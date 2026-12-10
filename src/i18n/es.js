@@ -39,6 +39,18 @@ export default {
   // Compass directions every 45°, starting at north and going east
   directions: ["norte", "noreste", "este", "sureste", "sur", "suroeste", "oeste", "noroeste"],
 
+  // Layers button and panel (step 18)
+  layers: {
+    button: "Capas",
+    title: "Capas",
+    items: {
+      names: { name: "Nombres", description: "Planetas y estrellas más brillantes" },
+      planets: { name: "Planetas", description: "Sol, Luna y planetas" },
+      stars: { name: "Estrellas", description: "Las 1.637 estrellas del catálogo" },
+      landscape: { name: "Paisaje", description: "El suelo; sin él se ve lo que está bajo el horizonte" },
+    },
+  },
+
   // Object card (step 16)
   card: {
     label: "Ficha del objeto",

@@ -14,6 +14,8 @@ import { FONT, SKY_STYLE } from "./render/theme.js";
 import { cardKey, loadCards } from "./services/cards.js";
 import { loadStars } from "./services/catalog.js";
 import { createCard } from "./ui/card.js";
+import { isShown, loadLayers, saveLayers } from "./ui/layers.js";
+import { createLayersPanel } from "./ui/layersPanel.js";
 import { cardInfo } from "./ui/cardInfo.js";
 import { attachGestures } from "./ui/gestures.js";
 import { pickObject, selectableMagLimit } from "./ui/picking.js";
@@ -45,6 +47,7 @@ function currentBodies(date) {
 }
 
 let hits = []; // where each object was drawn in the last frame, for taps
+let layers = loadLayers(); // what is shown (step 18), remembered between visits
 let selected = null; // tapped object: { kind: "star" | "body", id }
 
 const { redraw } = setupCanvas(canvas, (ctx, size) => {
@@ -60,6 +63,7 @@ const { redraw } = setupCanvas(canvas, (ctx, size) => {
     style: SKY_STYLE,
     texts,
     selected,
+    layers,
   });
 });
 
@@ -93,6 +97,25 @@ function showCard() {
   card.show(cardInfo(object, new Date(), FING, texts), cards[cardKey(selected)] ?? null);
 }
 
+// Layers button and panel (step 18)
+const layersPanel = createLayersPanel(
+  { button: document.getElementById("layers-button"), panel: document.getElementById("layers-panel") },
+  {
+    texts,
+    getLayers: () => layers,
+    onChange(newLayers) {
+      layers = newLayers;
+      saveLayers(layers);
+      // The selected object was hidden: nothing left to show in its card
+      if (selected && !isShown(selected, layers)) {
+        selected = null;
+        if (card.isOpen) card.close();
+      }
+      requestRedraw();
+    },
+  },
+);
+
 attachGestures(canvas, {
   onDrag(dx, dy) {
     userMoved = true;
@@ -112,7 +135,9 @@ attachGestures(canvas, {
       selected = { kind: hit.kind, id: hit.id };
       showCard();
     } else {
-      card.close(); // tapping empty sky closes the card; its onClose clears the selection
+      // Tapping empty sky closes whatever panel is open; the card's onClose clears the selection
+      card.close();
+      layersPanel.close();
     }
     requestRedraw();
   },

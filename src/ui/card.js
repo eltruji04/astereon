@@ -2,20 +2,12 @@
  * The object card: a panel over the sky with the facts from cardInfo.js.
  * Design "A" chosen in step 16 (like the sketch): on phones it slides up
  * from the bottom; on computers it is a card at the top right.
- *
- * Ways to close it, as the project doc asks:
- * - the × button, or the Escape key
- * - dragging the handle down (phones)
- * - tapping empty sky (src/main.js calls close())
- * - the browser's back button, or Android's back gesture: opening the card
- *   adds a step to the browser history, so "back" closes the card instead
- *   of leaving the app.
+ * Opening, closing and the back button are handled by sheet.js; tapping
+ * empty sky also closes it (src/main.js calls close()).
  */
 
 import { starColor } from "../render/starStyle.js";
-
-/** How far (CSS px) the handle must be dragged down to close the card. */
-const DRAG_CLOSE_PX = 80;
+import { createSheet } from "./sheet.js";
 
 /**
  * @param {HTMLElement} element empty container for the card
@@ -27,11 +19,8 @@ const DRAG_CLOSE_PX = 80;
  *   close: () => void, readonly isOpen: boolean}}
  */
 export function createCard(element, { texts, style, onClose }) {
-  let open = false;
-
-  element.setAttribute("role", "dialog");
   element.setAttribute("aria-labelledby", "card-title");
-  element.inert = true; // closed: not reachable with the keyboard or screen readers
+  const sheet = createSheet(element, { id: "card", onClose });
 
   /**
    * Shows the card, or updates it if already open.
@@ -42,75 +31,17 @@ export function createCard(element, { texts, style, onClose }) {
     // Keep the reading position when the facts refresh every minute
     const scrollTop = element.querySelector(".card-body")?.scrollTop ?? 0;
     element.innerHTML = template(info, content, texts, style);
-    if (open) {
-      element.querySelector(".card-body").scrollTop = scrollTop;
-      return;
-    }
-    open = true;
-    element.inert = false;
-    element.classList.add("open");
-    history.pushState({ astereonCard: true }, "");
+    if (sheet.isOpen) element.querySelector(".card-body").scrollTop = scrollTop;
+    else sheet.open();
   }
-
-  /** Closes the card (going back in history, which finishes the job). */
-  function close() {
-    if (!open) return;
-    if (history.state?.astereonCard) history.back();
-    else finishClose();
-  }
-
-  function finishClose() {
-    open = false;
-    element.inert = true;
-    element.classList.remove("open");
-    element.style.transform = "";
-    onClose();
-  }
-
-  window.addEventListener("popstate", () => {
-    if (open) finishClose();
-  });
-  window.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") close();
-  });
-  element.addEventListener("click", (event) => {
-    if (event.target.closest("[data-action='close']")) close();
-  });
-  attachHandleDrag(element, close);
 
   return {
     show,
-    close,
+    close: sheet.close,
     get isOpen() {
-      return open;
+      return sheet.isOpen;
     },
   };
-}
-
-/** Dragging the handle moves the card down; far enough closes it. */
-function attachHandleDrag(element, close) {
-  let startY = null;
-
-  element.addEventListener("pointerdown", (event) => {
-    if (!event.target.closest(".card-handle")) return;
-    startY = event.clientY;
-    event.target.setPointerCapture(event.pointerId);
-    element.classList.add("dragging"); // no animation while following the finger
-  });
-  element.addEventListener("pointermove", (event) => {
-    if (startY === null) return;
-    element.style.transform = `translateY(${Math.max(0, event.clientY - startY)}px)`;
-  });
-  const end = (event) => {
-    if (startY === null) return;
-    const dy = event.clientY - startY;
-    startY = null;
-    element.classList.remove("dragging");
-    element.style.transform = "";
-    if (dy > DRAG_CLOSE_PX) close();
-  };
-  element.addEventListener("pointerup", end);
-  element.addEventListener("pointercancel", end);
 }
 
 /** Text from data files goes through this before entering the page. */

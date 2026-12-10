@@ -44,6 +44,8 @@ export const SKY_STYLE = {
     minDiskRadius: 9,
     label: { color: "#9aa0b8", font: `500 12px ${FONT}`, gap: 6 },
   },
+  // Names of the brightest stars, when the "names" layer is on (step 18)
+  starNames: { maxMag: 1.5, color: "rgba(154, 160, 184, 0.75)" },
   // Ring around the tapped object (like the mockup)
   selection: {
     ring: "#8b5cf6",

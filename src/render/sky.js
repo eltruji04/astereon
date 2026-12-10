@@ -5,10 +5,13 @@
 
 import { createSkyContext, starToHorizontal } from "../astro/coordinates.js";
 import { drawBodies } from "./bodies.js";
-import { drawCardinals, drawGround } from "./horizon.js";
+import { drawCardinals, drawGround, drawHorizonLine } from "./horizon.js";
 import { drawSelection } from "./selection.js";
 import { fitView } from "./projection.js";
 import { starColor, starRadius } from "./starStyle.js";
+
+/** Layers shown when nothing else is said: all of them. */
+export const ALL_LAYERS = { names: true, planets: true, stars: true, landscape: true };
 
 /**
  * @param {CanvasRenderingContext2D} ctx
@@ -22,10 +25,14 @@ import { starColor, starRadius } from "./starStyle.js";
  * @param {object} scene.style colors and sizes (see src/render/theme.js)
  * @param {object} scene.texts from i18n (cardinals, bodies, selection)
  * @param {{kind: string, id: string} | null} [scene.selected] object to highlight
+ * @param {{names: boolean, planets: boolean, stars: boolean, landscape: boolean}} [scene.layers]
+ *   what to show (step 18); everything by default. Without the landscape,
+ *   objects below the horizon are drawn too.
  * @returns {import("../ui/picking.js").Hit[]} where each object was drawn, for taps
  */
 export function drawSky(ctx, size, scene) {
   const { stars, bodies, date, observer, view, style, texts, selected = null } = scene;
+  const layers = { ...ALL_LAYERS, ...scene.layers };
   ctx.fillStyle = style.background;
   ctx.fillRect(0, 0, size.width, size.height);
 
@@ -33,9 +40,10 @@ export function drawSky(ctx, size, scene) {
   const frame = fitView(size, view);
   const hits = [];
 
-  for (const star of stars) {
+  const starLabels = [];
+  for (const star of layers.stars ? stars : []) {
     const { altDeg, azDeg } = starToHorizontal(star, sky);
-    if (altDeg < 0) continue; // below the horizon
+    if (altDeg < 0 && layers.landscape) continue; // hidden by the ground
 
     const point = frame.toScreen(altDeg, azDeg);
     if (!point) continue;
@@ -66,6 +74,10 @@ export function drawSky(ctx, size, scene) {
     ctx.arc(point.x, point.y, radius, 0, Math.PI * 2);
     ctx.fill();
 
+    if (layers.names && star.name && star.mag < style.starNames.maxMag) {
+      starLabels.push({ x: point.x, y: point.y, radius, id: star.id, text: star.name.es });
+    }
+
     hits.push({
       kind: "star",
       id: star.id,
@@ -78,8 +90,29 @@ export function drawSky(ctx, size, scene) {
   }
 
   const selectedBodyId = selected?.kind === "body" ? selected.id : null;
-  hits.push(...drawBodies(ctx, size, frame, bodies, style.bodies, texts.bodies, selectedBodyId));
-  drawGround(ctx, size, frame, style.horizon);
+  if (layers.planets) {
+    hits.push(
+      ...drawBodies(ctx, size, frame, bodies, style.bodies, texts.bodies, {
+        selectedId: selectedBodyId,
+        showNames: layers.names,
+        belowHorizon: !layers.landscape,
+      }),
+    );
+  }
+
+  // Names of the brightest stars (the selected one gets its name in the selection)
+  ctx.save();
+  ctx.font = style.bodies.label.font;
+  ctx.fillStyle = style.starNames.color;
+  ctx.textBaseline = "middle";
+  const unselected = starLabels.filter((l) => !(selected?.kind === "star" && selected.id === l.id));
+  for (const label of placeLabels(unselected, (text) => ctx.measureText(text).width, style.bodies.label.gap)) {
+    ctx.fillText(label.text, label.x, label.y);
+  }
+  ctx.restore();
+
+  if (layers.landscape) drawGround(ctx, size, frame, style.horizon);
+  else drawHorizonLine(ctx, frame, style.horizon);
   drawCardinals(ctx, size, frame, texts.cardinals, style.cardinals);
 
   const selectedHit =
@@ -90,6 +123,42 @@ export function drawSky(ctx, size, scene) {
 
   return hits;
 }
+
+/**
+ * Where to write each star name so they do not run into each other or into
+ * another named star. Names go to the right of their star; if that space is
+ * taken, to the left; if both are, the name is left out. Stars come
+ * brightest first, so the brighter star keeps its name.
+ *
+ * @param {Array<{x: number, y: number, radius: number, text: string}>} labels
+ * @param {(text: string) => number} measure text width in CSS pixels
+ * @param {number} gap space between a star and its name
+ * @returns {Array<{x: number, y: number, text: string}>} left end of each name to draw
+ */
+export function placeLabels(labels, measure, gap) {
+  const HEIGHT = 14;
+  const taken = labels.map((l) => box(l.x - l.radius - 2, l.y - l.radius - 2, 2 * l.radius + 4, 2 * l.radius + 4));
+  const placed = [];
+  for (const label of labels) {
+    const width = measure(label.text);
+    const right = box(label.x + label.radius + gap, label.y - HEIGHT / 2, width, HEIGHT);
+    const left = box(label.x - label.radius - gap - width, label.y - HEIGHT / 2, width, HEIGHT);
+    const index = labels.indexOf(label);
+    const own = taken[index];
+    // A star right on top of a brighter named star gets no name of its own
+    // (Toliman is 0.003° from Rigil Kentaurus)
+    if (taken.slice(0, index).some((t) => overlaps(own, t))) continue;
+    const free = (b) => !taken.some((t) => t !== own && overlaps(b, t));
+    const spot = free(right) ? right : free(left) ? left : null;
+    if (!spot) continue;
+    taken.push(spot);
+    placed.push({ x: spot.x, y: label.y, text: label.text });
+  }
+  return placed;
+}
+
+const box = (x, y, w, h) => ({ x, y, w, h });
+const overlaps = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 
 /** Name shown next to the selection ring. */
 function selectionLabel(hit, texts) {

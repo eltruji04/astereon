@@ -1,0 +1,56 @@
+import { describe, expect, it } from "vitest";
+import { STORAGE_KEY, isShown, loadLayers, parseLayers, saveLayers } from "../../src/ui/layers.js";
+
+const ALL = { names: true, planets: true, stars: true, landscape: true };
+
+/** A pretend localStorage, so the tests do not need a browser. */
+function memoryStorage() {
+  const data = new Map();
+  return { getItem: (k) => data.get(k) ?? null, setItem: (k, v) => data.set(k, String(v)) };
+}
+
+describe("parseLayers", () => {
+  it("shows everything the first time (nothing saved)", () => {
+    expect(parseLayers(null)).toEqual(ALL);
+  });
+
+  it("keeps what was saved", () => {
+    expect(parseLayers('{"names":false,"landscape":false}')).toEqual({ ...ALL, names: false, landscape: false });
+  });
+
+  it("ignores anything unexpected", () => {
+    expect(parseLayers("not json")).toEqual(ALL);
+    expect(parseLayers('{"stars":"no","comets":false}')).toEqual(ALL);
+  });
+});
+
+describe("loadLayers and saveLayers", () => {
+  it("remember the choice between visits", () => {
+    const storage = memoryStorage();
+    saveLayers({ ...ALL, stars: false }, storage);
+    expect(JSON.parse(storage.getItem(STORAGE_KEY)).stars).toBe(false);
+    expect(loadLayers(storage)).toEqual({ ...ALL, stars: false });
+  });
+
+  it("work without storage (for example, private browsing that blocks it)", () => {
+    const broken = {
+      getItem() {
+        throw new Error("blocked");
+      },
+      setItem() {
+        throw new Error("blocked");
+      },
+    };
+    expect(loadLayers(broken)).toEqual(ALL);
+    expect(() => saveLayers(ALL, broken)).not.toThrow();
+  });
+});
+
+describe("isShown", () => {
+  it("hides a selected star with the stars layer, and a planet with the planets layer", () => {
+    expect(isShown({ kind: "star" }, { ...ALL, stars: false })).toBe(false);
+    expect(isShown({ kind: "star" }, { ...ALL, planets: false })).toBe(true);
+    expect(isShown({ kind: "body" }, { ...ALL, planets: false })).toBe(false);
+    expect(isShown(null, ALL)).toBe(false);
+  });
+});

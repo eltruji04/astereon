@@ -65,6 +65,24 @@ export function drawGround(ctx, size, frame, style) {
 }
 
 /**
+ * Only the horizon line, without the ground: used when the landscape layer
+ * is hidden, so objects below the horizon can be seen.
+ */
+export function drawHorizonLine(ctx, frame, style) {
+  const points = horizonPoints(frame);
+  if (points.length < 3) return;
+  ctx.save();
+  ctx.beginPath();
+  points.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+  ctx.closePath();
+  ctx.setLineDash([6, 6]); // dashed: it is still there, just not hiding anything
+  ctx.strokeStyle = style.line;
+  ctx.lineWidth = style.lineWidth;
+  ctx.stroke();
+  ctx.restore();
+}
+
+/**
  * Labels for the cardinal points, just below the horizon.
  *
  * @param {string[]} labels 8 labels: N, NE, E, SE, S, SW, W, NW (from i18n)

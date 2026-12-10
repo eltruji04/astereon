@@ -17,10 +17,15 @@ const DISK_RADIUS_DEG = 0.27;
  * @param {Array<{id: string, altDeg: number, azDeg: number, mag: number}>} bodies
  * @param {object} style SKY_STYLE.bodies
  * @param {Record<string, string>} names display names from i18n
- * @param {string | null} [selectedId] selected body: its name goes in the selection instead
+ * @param {object} [options]
+ * @param {string | null} [options.selectedId] selected body: its name goes in the selection instead
+ * @param {boolean} [options.showNames] write each body's name next to it
+ * @param {boolean} [options.belowHorizon] also draw bodies below the horizon
+ *   (when the landscape is hidden)
  * @returns {import("../ui/picking.js").Hit[]} where each body was drawn
  */
-export function drawBodies(ctx, size, frame, bodies, style, names, selectedId = null) {
+export function drawBodies(ctx, size, frame, bodies, style, names, options = {}) {
+  const { selectedId = null, showNames = true, belowHorizon = false } = options;
   const realDiskRadius = frame.scale * radiusForAngle(DISK_RADIUS_DEG);
   const hits = [];
   ctx.save();
@@ -32,7 +37,7 @@ export function drawBodies(ctx, size, frame, bodies, style, names, selectedId = 
       : Math.max(starRadius(body.mag) + 0.8, 2.2);
 
     // Skip it once the whole disk or dot is below the horizon
-    if (body.altDeg < -1) continue;
+    if (body.altDeg < -1 && !belowHorizon) continue;
     const point = frame.toScreen(body.altDeg, body.azDeg);
     if (!point) continue;
     if (point.x < -50 || point.y < -50 || point.x > size.width + 50 || point.y > size.height + 50) {
@@ -64,7 +69,7 @@ export function drawBodies(ctx, size, frame, bodies, style, names, selectedId = 
       ctx.fill();
     }
 
-    if (body.id !== selectedId) {
+    if (showNames && body.id !== selectedId) {
       ctx.font = style.label.font;
       ctx.fillStyle = style.label.color;
       ctx.textBaseline = "middle";
