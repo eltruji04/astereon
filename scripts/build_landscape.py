@@ -166,10 +166,26 @@ def pseudo_random(x, y, seed):
     return value - math.floor(value)
 
 
-def first_coast_hit(coast, az_deg):
-    """Distance along a ray from the viewpoint to the first coastline crossing (into the river)."""
+def water_stretches(coast, az_deg, far_m):
+    """
+    Stretches of water along a ray from the viewpoint, as (from, to) in meters.
+
+    We stand on land, so the first coastline crossing goes into the water,
+    the second back onto land (the other side of a bay, like Punta
+    Carretas), the third into the water again, and so on.
+    """
+    crossings = coast_crossings(coast, az_deg)
+    stretches = []
+    for i in range(0, len(crossings), 2):
+        end = crossings[i + 1] if i + 1 < len(crossings) else far_m
+        stretches.append((crossings[i], end))
+    return stretches
+
+
+def coast_crossings(coast, az_deg):
+    """Distances along a ray from the viewpoint where it crosses the coastline, nearest first."""
     dx, dy = math.sin(math.radians(az_deg)), math.cos(math.radians(az_deg))
-    best = None
+    hits = []
     for line in coast:
         for (ax, ay), (bx, by) in zip(line, line[1:]):
             ex, ey = bx - ax, by - ay
@@ -178,9 +194,10 @@ def first_coast_hit(coast, az_deg):
                 continue
             t = (ax * ey - ay * ex) / den
             u = (ax * dy - ay * dx) / den
-            if t > 0 and 0 <= u <= 1 and (best is None or t < best):
-                best = t
-    return best
+            # The same crossing can show up twice where two coastline pieces meet
+            if t > 0 and 0 <= u <= 1 and not any(abs(t - h) < 0.5 for h in hits):
+                hits.append(t)
+    return sorted(hits)
 
 
 def main():
@@ -288,12 +305,9 @@ def main():
     def hides_fing(x, y):
         return fing_from <= math.degrees(math.atan2(x, y)) % 360 <= fing_to and math.hypot(x, y) < fing_near
 
-    # Where the river starts, seen along each half-degree
+    # Where there is water, seen along each half-degree
     sectors = int(360 / SECTOR_DEG)
-    water_from = []
-    for i in range(sectors):
-        hit = first_coast_hit(coast, (i + 0.5) * SECTOR_DEG)
-        water_from.append(hit if hit is not None and hit < 3000 else None)
+    water = [water_stretches(coast, (i + 0.5) * SECTOR_DEG, math.inf) for i in range(sectors)]
 
     # Ground on the polar grid
     rings = [RING_FIRST_M]
@@ -308,10 +322,11 @@ def main():
     road_segments = [(a, b, half) for half, points in roads for a, b in zip(points, points[1:])]
 
     def ground_at(x, y, r, sector):
-        start = water_from[sector]
-        if start is not None and r >= start:
+        stretches = water[sector]
+        if any(start <= r < end for start, end in stretches):
             return GROUND["water"]
-        if start is not None and start < NEAR_SAND_M and r >= start - SAND_WIDTH_M:
+        # A beach just before the nearest water, when it is close (Playa Ramírez)
+        if stretches and stretches[0][0] < NEAR_SAND_M and stretches[0][0] - SAND_WIDTH_M <= r < stretches[0][0]:
             return GROUND["sand"]
         for a, b, half in road_segments:
             if min(a[0], b[0]) - half <= x <= max(a[0], b[0]) + half and min(a[1], b[1]) - half <= y <= max(a[1], b[1]) + half:

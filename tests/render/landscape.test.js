@@ -113,7 +113,26 @@ describe("landscape-fing.json", () => {
   it("has the river to the west: water in the far rings", () => {
     const farRing = scene.ground.at(-1);
     const isWater = (az) => farRing.some(([from, to, kind]) => kind === 1 && from <= az && az < to);
-    for (let az = 240; az <= 290; az += 5) expect(isWater(az)).toBe(true);
+    for (let az = 240; az <= 280; az += 5) expect(isWater(az)).toBe(true);
+    // Farther northwest the coast turns: past the bay it is land again (Barrio Sur)
+    expect(isWater(300)).toBe(false);
+  });
+
+  it("has no building standing on the water", () => {
+    // The ground kind under a point: find its ring, then the run that covers its azimuth
+    const groundKindAt = (x, y) => {
+      const r = Math.hypot(x, y);
+      const az = ((Math.atan2(x, y) * 180) / Math.PI + 360) % 360;
+      const k = scene.rings.findIndex((ring, i) => r >= ring && r < scene.rings[i + 1]);
+      if (k < 0) return 0;
+      return scene.ground[k].find(([from, to]) => from <= az && az < to)?.[2] ?? 0;
+    };
+    const onWater = scene.buildings.filter((building) => {
+      const cx = building.p.reduce((sum, [x]) => sum + x, 0) / building.p.length;
+      const cy = building.p.reduce((sum, [, y]) => sum + y, 0) / building.p.length;
+      return groundKindAt(cx, cy) === 1;
+    });
+    expect(onWater).toEqual([]);
   });
 
   it("has nothing above the horizon toward the river", () => {
