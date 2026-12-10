@@ -1,11 +1,10 @@
 import { describe, expect, it } from "vitest";
+import { degToHours, normalizeDeg } from "../../src/astro/angles.js";
 import {
   JD_J2000,
-  degToHours,
   greenwichSiderealDeg,
   julianDate,
   localSiderealDeg,
-  normalizeDeg,
 } from "../../src/astro/time.js";
 import { FING } from "../../src/astro/location.js";
 

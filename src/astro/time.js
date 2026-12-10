@@ -5,6 +5,8 @@
  * Nothing here draws or touches the page.
  */
 
+import { normalizeDeg } from "./angles.js";
+
 /** Milliseconds in one day. */
 const MS_PER_DAY = 86_400_000;
 
@@ -15,16 +17,7 @@ const JD_UNIX_EPOCH = 2_440_587.5;
 export const JD_J2000 = 2_451_545.0;
 
 /** Days in one Julian century. */
-const DAYS_PER_CENTURY = 36_525;
-
-/**
- * Wraps any angle into the range [0, 360).
- * Example: 370 -> 10, -10 -> 350.
- */
-export function normalizeDeg(angleDeg) {
-  const wrapped = angleDeg % 360;
-  return wrapped < 0 ? wrapped + 360 : wrapped;
-}
+export const DAYS_PER_CENTURY = 36_525;
 
 /**
  * Julian Date: days (with fraction) counted continuously since
@@ -60,7 +53,18 @@ export function julianDate(date) {
  * @returns {number} GMST in degrees, in [0, 360)
  */
 export function greenwichSiderealDeg(date) {
-  const daysSinceJ2000 = julianDate(date) - JD_J2000;
+  return greenwichSiderealDegFromJd(julianDate(date));
+}
+
+/**
+ * Same as greenwichSiderealDeg, but takes a Julian Date directly.
+ * Useful when the date is already a JD (tests, book examples).
+ *
+ * @param {number} jd Julian Date (UT)
+ * @returns {number} GMST in degrees, in [0, 360)
+ */
+export function greenwichSiderealDegFromJd(jd) {
+  const daysSinceJ2000 = jd - JD_J2000;
   const centuries = daysSinceJ2000 / DAYS_PER_CENTURY;
 
   const thetaDeg =
@@ -82,9 +86,4 @@ export function greenwichSiderealDeg(date) {
  */
 export function localSiderealDeg(date, lonDeg) {
   return normalizeDeg(greenwichSiderealDeg(date) + lonDeg);
-}
-
-/** Converts an angle in degrees to hours (360° = 24 h). */
-export function degToHours(angleDeg) {
-  return angleDeg / 15;
 }
