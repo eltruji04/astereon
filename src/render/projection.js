@@ -1,0 +1,103 @@
+/**
+ * Stereographic projection: how the sky (a sphere around the observer) is
+ * drawn on the flat screen.
+ *
+ * It projects every point from the spot directly behind the viewer onto a
+ * plane in front. It keeps angles and shapes everywhere (constellations look
+ * the same in the center and at the edges) and turns circles into circles.
+ * Sizes grow towards the edges. Stellarium uses it by default.
+ * Chosen in step 10 over the gnomonic and cylindrical projections.
+ *
+ * Reference: Snyder, "Map Projections: A Working Manual", USGS Professional
+ * Paper 1395 (1987), stereographic projection (oblique aspect).
+ */
+
+import { DEG_TO_RAD, RAD_TO_DEG } from "../astro/angles.js";
+
+/**
+ * Unit vector for a direction in the sky, in the observer's frame:
+ * x towards east, y towards north, z straight up.
+ */
+function directionVector(altDeg, azDeg) {
+  const alt = altDeg * DEG_TO_RAD;
+  const az = azDeg * DEG_TO_RAD;
+  return [Math.cos(alt) * Math.sin(az), Math.cos(alt) * Math.cos(az), Math.sin(alt)];
+}
+
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+
+/**
+ * A view looking at (altDeg, azDeg). Precomputes the three axes of the
+ * "camera": forward, right and up, so each star only needs three dot products.
+ *
+ * @param {{altDeg: number, azDeg: number}} center
+ */
+export function createView(center) {
+  const az = center.azDeg * DEG_TO_RAD;
+  const forward = directionVector(center.altDeg, center.azDeg);
+  // Right is always horizontal, 90° clockwise from where we look
+  // (looking east, right is south). This also works looking straight up.
+  const right = [Math.cos(az), -Math.sin(az), 0];
+  // Up = right × forward
+  const up = [
+    right[1] * forward[2],
+    -right[0] * forward[2],
+    right[0] * forward[1] - right[1] * forward[0],
+  ];
+  return { center, forward, right, up };
+}
+
+/**
+ * Projects a direction to plane coordinates around the view center:
+ * x grows to the right, y grows upwards, (0, 0) is the center.
+ *
+ * With X, Y, Z the position relative to the view (right, up, forward),
+ * the stereographic projection is (X, Y) · 2 / (1 + Z).
+ *
+ * @returns {{x: number, y: number} | null} null for the point straight behind
+ */
+export function project(altDeg, azDeg, view) {
+  const v = directionVector(altDeg, azDeg);
+  const x = dot(v, view.right);
+  const y = dot(v, view.up);
+  const z = dot(v, view.forward);
+  if (z < -0.999) return null;
+  const k = 2 / (1 + z);
+  return { x: k * x, y: k * y };
+}
+
+/** Plane distance from the center for a point `angleDeg` away from it. */
+export function radiusForAngle(angleDeg) {
+  return 2 * Math.tan((angleDeg * DEG_TO_RAD) / 2);
+}
+
+/** Inverse of radiusForAngle: which angle is at a given plane distance. */
+export function angleForRadius(radius) {
+  return 2 * Math.atan(radius / 2) * RAD_TO_DEG;
+}
+
+/**
+ * Fits a view to the screen: a given horizontal field of view, looking
+ * towards an azimuth, tilted up just enough to leave the horizon at a
+ * given height of the screen (like the mockup, with the landscape below).
+ *
+ * @param {{width: number, height: number}} size screen size in CSS pixels
+ * @param {{azDeg: number, fovDeg: number, horizonAt: number}} options
+ *   horizonAt: 0 = top of the screen, 1 = bottom
+ */
+export function fitView({ width, height }, { azDeg, fovDeg, horizonAt }) {
+  const scale = width / 2 / radiusForAngle(fovDeg / 2);
+  // Straight below the center, the horizon is exactly `altDeg` degrees away
+  const horizonDistance = Math.max(0, (horizonAt - 0.5) * height) / scale;
+  const view = createView({ azDeg, altDeg: Math.min(angleForRadius(horizonDistance), 90) });
+
+  return {
+    view,
+    scale,
+    /** Screen position in CSS pixels, or null if it cannot be drawn. */
+    toScreen(altDeg, azDeg) {
+      const p = project(altDeg, azDeg, view);
+      return p && { x: width / 2 + p.x * scale, y: height / 2 - p.y * scale };
+    },
+  };
+}

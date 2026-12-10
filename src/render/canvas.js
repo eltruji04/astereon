@@ -11,9 +11,12 @@
  * @param {HTMLCanvasElement} canvas
  * @param {(ctx: CanvasRenderingContext2D, size: {width: number, height: number}) => void} draw
  *   Called with the size in CSS pixels every time the canvas changes size.
+ * @returns {{redraw: () => void}} redraw: draws again without resizing
+ *   (for example when the data or the time change)
  */
 export function setupCanvas(canvas, draw) {
   const ctx = canvas.getContext("2d");
+  let size = { width: 0, height: 0 };
 
   function resize() {
     const pixelRatio = window.devicePixelRatio || 1;
@@ -25,11 +28,14 @@ export function setupCanvas(canvas, draw) {
     canvas.height = Math.round(height * pixelRatio);
     ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
-    draw(ctx, { width, height });
+    size = { width, height };
+    draw(ctx, size);
   }
 
   // Draw right away, then again whenever the canvas changes size:
   // rotating the phone, resizing the window, browser zoom.
   resize();
   new ResizeObserver(resize).observe(canvas);
+
+  return { redraw: () => draw(ctx, size) };
 }
