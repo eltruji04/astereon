@@ -3,6 +3,7 @@ import texts from "./i18n/es.js";
 import { FING } from "./astro/location.js";
 import { setupCanvas } from "./render/canvas.js";
 import { drawSky } from "./render/sky.js";
+import { SKY_STYLE } from "./render/theme.js";
 import { loadStars } from "./services/catalog.js";
 
 const canvas = document.getElementById("sky");
@@ -11,17 +12,16 @@ const canvas = document.getElementById("sky");
 canvas.setAttribute("role", "img");
 canvas.setAttribute("aria-label", texts.sky.label);
 
-// Colors are defined once, in the CSS variables.
-const css = getComputedStyle(document.documentElement);
-const colors = {
-  background: css.getPropertyValue("--color-bg").trim(),
-  star: css.getPropertyValue("--color-text").trim(),
-};
-
 let stars = [];
 
 const { redraw } = setupCanvas(canvas, (ctx, size) =>
-  drawSky(ctx, size, { stars, date: new Date(), observer: FING, colors }),
+  drawSky(ctx, size, {
+    stars,
+    date: new Date(),
+    observer: FING,
+    style: SKY_STYLE,
+    cardinals: texts.cardinals,
+  }),
 );
 
 stars = await loadStars();

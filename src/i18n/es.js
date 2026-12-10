@@ -4,4 +4,6 @@ export default {
   sky: {
     label: "Cielo de esta noche visto desde Montevideo",
   },
+  // Cardinal points every 45°, starting at north and going east.
+  cardinals: ["N", "NE", "E", "SE", "S", "SO", "O", "NO"],
 };

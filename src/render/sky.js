@@ -1,10 +1,12 @@
 /**
- * Draws the sky: background and stars, using the stereographic projection.
- * The horizon, cardinal points and final star style come in step 11.
+ * Draws the sky: background, stars, ground, horizon and cardinal points,
+ * using the stereographic projection.
  */
 
 import { createSkyContext, starToHorizontal } from "../astro/coordinates.js";
+import { drawCardinals, drawGround } from "./horizon.js";
 import { fitView } from "./projection.js";
+import { starColor, starRadius } from "./starStyle.js";
 
 /**
  * Default view, like the mockup: looking east-southeast (NE to S on screen),
@@ -13,49 +15,56 @@ import { fitView } from "./projection.js";
 export const DEFAULT_VIEW = { azDeg: 112.5, fovDeg: 100, horizonAt: 0.82 };
 
 /**
- * Provisional star size by brightness (brighter = bigger), in CSS pixels.
- * Magnitude −1.4 (Sirius) → about 4 px; magnitude 5 → 0.5 px.
- * The final style is decided in step 11.
- */
-function starRadius(mag) {
-  return Math.max(0.5, 3.2 - 0.55 * mag);
-}
-
-/**
  * @param {CanvasRenderingContext2D} ctx
  * @param {{width: number, height: number}} size in CSS pixels
  * @param {object} scene
  * @param {Array} scene.stars from stars.json
  * @param {Date} scene.date moment to show
  * @param {{latDeg: number, lonDeg: number}} scene.observer
- * @param {{background: string, star: string}} scene.colors
+ * @param {object} scene.style colors and sizes (see src/render/theme.js)
+ * @param {string[]} scene.cardinals labels from i18n
  */
-export function drawSky(ctx, size, { stars, date, observer, colors }) {
-  ctx.fillStyle = colors.background;
+export function drawSky(ctx, size, { stars, date, observer, style, cardinals }) {
+  ctx.fillStyle = style.background;
   ctx.fillRect(0, 0, size.width, size.height);
 
   const sky = createSkyContext(date, observer);
   const frame = fitView(size, DEFAULT_VIEW);
 
-  ctx.fillStyle = colors.star;
   for (const star of stars) {
     const { altDeg, azDeg } = starToHorizontal(star, sky);
     if (altDeg < 0) continue; // below the horizon
 
     const point = frame.toScreen(altDeg, azDeg);
     if (!point) continue;
-    const radius = starRadius(star.mag);
+    const radius = starRadius(star.mag, style.star.sizes);
+    const reach = radius * (style.star.halo ? 4 : 1);
     if (
-      point.x < -radius ||
-      point.y < -radius ||
-      point.x > size.width + radius ||
-      point.y > size.height + radius
+      point.x < -reach ||
+      point.y < -reach ||
+      point.x > size.width + reach ||
+      point.y > size.height + reach
     ) {
       continue; // off screen
     }
 
+    const color = starColor(star.colorIndex, style.star.saturation);
+
+    // Soft glow around the brightest stars
+    if (style.star.halo && star.mag < 1.5) {
+      const glow = ctx.createRadialGradient(point.x, point.y, 0, point.x, point.y, reach);
+      glow.addColorStop(0, color.replace("rgb", "rgba").replace(")", ", 0.35)"));
+      glow.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(point.x - reach, point.y - reach, reach * 2, reach * 2);
+    }
+
+    ctx.fillStyle = color;
     ctx.beginPath();
     ctx.arc(point.x, point.y, radius, 0, Math.PI * 2);
     ctx.fill();
   }
+
+  drawGround(ctx, size, frame, style.horizon);
+  drawCardinals(ctx, size, frame, cardinals, style.cardinals);
 }
