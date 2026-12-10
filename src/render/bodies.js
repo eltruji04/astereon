@@ -3,6 +3,7 @@
  * Positions come from src/astro/solarSystem.js.
  */
 
+import { brightLimbAngle, drawMoonPhase } from "./moonPhase.js";
 import { radiusForAngle } from "./projection.js";
 import { starRadius } from "./starStyle.js";
 
@@ -45,14 +46,17 @@ export function drawBodies(ctx, size, frame, bodies, style, names) {
       ctx.fillRect(point.x - radius * 3, point.y - radius * 3, radius * 6, radius * 6);
     }
 
-    ctx.beginPath();
-    ctx.arc(point.x, point.y, radius, 0, Math.PI * 2);
-    if (body.id === "Moon") {
-      // Outline only for now: the lit part (phase) is drawn in step 14
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
+    const sun = bodies.find((b) => b.id === "Sun");
+    const moonAngle = body.id === "Moon" && sun ? brightLimbAngle(frame, body, sun) : null;
+
+    if (moonAngle !== null) {
+      drawMoonPhase(ctx, point, radius, body.phaseFraction, moonAngle, {
+        lit: color,
+        dark: style.moonDark,
+      });
     } else {
+      ctx.beginPath();
+      ctx.arc(point.x, point.y, radius, 0, Math.PI * 2);
       ctx.fillStyle = color;
       ctx.fill();
     }

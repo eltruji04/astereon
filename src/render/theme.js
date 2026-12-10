@@ -37,8 +37,10 @@ export const SKY_STYLE = {
       Jupiter: "#f3dcc0",
       Saturn: "#f0dca0",
     },
+    // Dark side of the Moon: faintly visible, like earthshine
+    moonDark: "rgba(232, 234, 242, 0.10)",
     // The real Sun and Moon are only ~0.5° wide: drawn bigger to be visible
-    minDiskRadius: 8,
+    minDiskRadius: 9,
     label: { color: "#9aa0b8", font: `500 12px ${FONT}`, gap: 6 },
   },
 };

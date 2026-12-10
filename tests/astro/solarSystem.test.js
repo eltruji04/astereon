@@ -57,6 +57,19 @@ describe("solarSystemPositions", () => {
     expect(byId.Moon.phaseFraction).toBeLessThan(0.1);
   });
 
+  // Lit fraction of the Moon checked with JPL Horizons (quantity 10,
+  // "illuminated fraction"), as seen from the FING. Astronomy Engine gives
+  // the value seen from the Earth's center, so allow 1 percentage point.
+  it.each([
+    ["2026-03-03T11:33:00Z", 0.9999, "full Moon, total lunar eclipse"],
+    ["2026-08-12T17:46:00Z", 0.0002, "new Moon, total solar eclipse"],
+    ["2026-08-20T21:00:00Z", 0.5753, "waxing, just past first quarter"],
+    ["2026-12-11T01:30:00Z", 0.0354, "thin Moon right after new Moon"],
+  ])("lights %s at %f (%s)", (utc, expected) => {
+    const moon = bodyPosition("Moon", new Date(utc), observer);
+    expect(Math.abs(moon.phaseFraction - expected)).toBeLessThan(0.01);
+  });
+
   it("raises bodies near the horizon a bit when refraction is on", () => {
     const date = new Date("2026-12-11T01:30:00Z");
     const withAir = bodyPosition("Saturn", date, observer);
