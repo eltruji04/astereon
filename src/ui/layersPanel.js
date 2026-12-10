@@ -61,6 +61,7 @@ export function createLayersPanel({ button, panel }, { texts, getLayers, onChang
       </header>
       <div class="card-body layer-list">${rows}
         <p class="layers-credit"><a href="${t.landscapeCreditUrl}" target="_blank" rel="noopener">${t.landscapeCredit}</a></p>
+        <p class="layers-credit"><a href="${t.allCreditsUrl}" target="_blank" rel="noopener">${t.allCredits}</a></p>
       </div>`;
   }
 

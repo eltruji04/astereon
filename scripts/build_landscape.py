@@ -13,7 +13,7 @@ and north (y) of the viewpoint, so the app does not need any map math.
 
 The ground (water, sand, green, streets) is stored on a "polar grid":
 rings around the viewpoint, each 8% farther than the previous one, cut in
-half-degree sectors. Each piece gets one kind of ground. This way nothing
+half-degree sectors (finer near the viewpoint). Each piece gets one kind of ground. This way nothing
 surrounds the viewpoint (we stand on the rambla itself), and pieces close
 to us are small while far ones are big, like on screen.
 
@@ -79,6 +79,11 @@ NEAR_SAND_M = 250
 
 RING_FIRST_M = 12  # the ground nearer than this is out of view
 RING_GROWTH = 1.08
+# Near the viewpoint each piece of ground looks big on screen: there the
+# grid is finer, so street and beach edges do not look like stairs
+NEAR_M = 300
+NEAR_RING_GROWTH = 1.04
+NEAR_SECTOR_DEG = 0.25
 RING_LAST_M = 8000
 SECTOR_DEG = 0.5
 GROUND = {"water": 1, "sand": 2, "green": 3, "road": 4}  # land (0) is not stored
@@ -335,13 +340,14 @@ def main():
     # Ground on the polar grid
     rings = [RING_FIRST_M]
     while rings[-1] < RING_LAST_M:
-        rings.append(round(rings[-1] * RING_GROWTH, 2))
+        growth = NEAR_RING_GROWTH if rings[-1] < NEAR_M else RING_GROWTH
+        rings.append(round(rings[-1] * growth, 2))
 
     green_boxes = [(box(points), points) for _, points in greens]
     road_segments = [(a, b, half) for half, points in roads for a, b in zip(points, points[1:])]
 
-    def ground_at(x, y, r, sector):
-        stretches = water[sector]
+    def ground_at(x, y, r, az_deg):
+        stretches = water[int(az_deg / SECTOR_DEG) % sectors]
         if any(start <= r < end for start, end in stretches):
             return GROUND["water"]
         # A beach just before the nearest water, when it is close (Playa Ramírez)
@@ -359,16 +365,18 @@ def main():
     ground = []
     for k in range(len(rings) - 1):
         r = (rings[k] + rings[k + 1]) / 2
+        step = NEAR_SECTOR_DEG if r < NEAR_M else SECTOR_DEG
         runs = []
-        for i in range(sectors):
-            az = math.radians((i + 0.5) * SECTOR_DEG)
-            kind = ground_at(math.sin(az) * r, math.cos(az) * r, r, i)
+        for i in range(int(360 / step)):
+            az_deg = (i + 0.5) * step
+            az = math.radians(az_deg)
+            kind = ground_at(math.sin(az) * r, math.cos(az) * r, r, az_deg)
             if runs and runs[-1][2] == kind and runs[-1][1] == i:
                 runs[-1][1] = i + 1
             else:
                 runs.append([i, i + 1, kind])
         # Sector numbers become degrees
-        ground.append([[a * SECTOR_DEG, b * SECTOR_DEG, kind] for a, b, kind in runs if kind])
+        ground.append([[a * step, b * step, kind] for a, b, kind in runs if kind])
 
     # Trees in parks and woods
     trees = []

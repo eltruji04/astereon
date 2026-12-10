@@ -69,6 +69,9 @@ export default {
     // Credit required by OpenStreetMap's license for the landscape silhouette
     landscapeCredit: "Paisaje calculado con datos de © colaboradores de OpenStreetMap",
     landscapeCreditUrl: "https://www.openstreetmap.org/copyright",
+    // Every source and license (star catalog, names, fonts, photos, map data)
+    allCredits: "Créditos y fuentes de todos los datos",
+    allCreditsUrl: "https://github.com/eltruji04/astereon#data",
     // Red night mode (step 19), at the end of the same list
     night: { name: "Modo rojo", description: "Todo en rojo, para cuidar la vista en la oscuridad" },
   },

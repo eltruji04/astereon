@@ -190,17 +190,26 @@ export function buildPanorama(scene, items, colors, createCanvas) {
     }
   };
 
-  // Ground: plain land, then the rings of water, sand, green and streets
-  ctx.fillStyle = colors.land;
-  ctx.fillRect(0, Y(0), width, height - Y(0));
+  // Ground: plain land, then the rings of water, sand, green and streets.
+  // Drawn apart and copied with a very light blur, so the edges of the grid
+  // pieces (streets, beach) look smooth instead of like small stairs.
+  // Browsers without canvas filters just skip the blur.
+  const groundCanvas = createCanvas(width, height);
+  const ground = groundCanvas.getContext("2d");
+  ground.fillStyle = colors.land;
+  ground.fillRect(0, Y(0), width, height - Y(0));
   scene.ground.forEach((runs, k) => {
     const top = Y(groundAltDeg(scene.rings[k + 1]));
     const bottom = Y(groundAltDeg(scene.rings[k]));
     for (const [fromDeg, toDeg, kind] of runs) {
-      ctx.fillStyle = colors[GROUND_KINDS[kind]];
-      ctx.fillRect(X(fromDeg), top, X(toDeg) - X(fromDeg), bottom - top + 0.5);
+      ground.fillStyle = colors[GROUND_KINDS[kind]];
+      ground.fillRect(X(fromDeg), top, X(toDeg) - X(fromDeg), bottom - top + 0.5);
     }
   });
+  ctx.save();
+  ctx.filter = "blur(1.2px)";
+  ctx.drawImage(groundCanvas, 0, 0);
+  ctx.restore();
 
   /** A band of the wall between two heights, as a shape on the strip. */
   const band = (points, fromZ, toZ) => [
