@@ -34,7 +34,7 @@ Everything runs in the browser: there is no backend. Positions are computed on t
 - **Hosting:** GitHub Pages, published automatically by GitHub Actions on every push to `main`.
 - **Star catalog:** the [HYG Database](https://codeberg.org/astronexus/hyg), filtered by a Python script (see [Data](#data)).
 - **Planned libraries and data**, each to be checked before it is added: [Astronomy Engine](https://github.com/cosinekitty/astronomy) for the Sun, Moon and planets, [satellite.js](https://github.com/shashwatak/satellite-js) with orbital data from [CelesTrak](https://celestrak.org) for satellites, constellation data from [d3-celestial](https://github.com/ofrohn/d3-celestial), and [Open-Meteo](https://open-meteo.com) for the weather.
-- **Accuracy goal:** positions within 0.1° of Stellarium or JPL Horizons, checked with automated tests.
+- **Accuracy:** the goal is 0.1°. Automated tests compare the app with the worked examples in Meeus' *Astronomical Algorithms* and with [Astropy](https://www.astropy.org) (IAU SOFA/ERFA algorithms): 22 bright stars at 5 dates from Montevideo agree within **0.008°**.
 
 ## What this project teaches
 
@@ -52,6 +52,15 @@ npm install      # install dependencies
 npm run dev      # start a local server at http://localhost:5173/astereon/
 npm run build    # build the site into dist/
 npm run preview  # serve the built site locally
+npm test         # run the automated tests
+```
+
+The reference positions used by the tests come from Astropy. To regenerate them (only needed if the stars or dates change):
+
+```bash
+python3 -m venv scripts/.venv
+scripts/.venv/bin/pip install -r scripts/requirements.txt
+scripts/.venv/bin/python scripts/make_reference_positions.py
 ```
 
 ## Observing location

@@ -1,0 +1,3 @@
+# Only for scripts/make_reference_positions.py (test reference data).
+# The app and the deploy workflow do not use these.
+astropy==8.0.3

@@ -1,0 +1,1363 @@
+{
+  "meta": {
+    "description": "Reference positions from Astropy for the FING, Montevideo",
+    "generatedBy": "scripts/make_reference_positions.py",
+    "astropy": "8.0.3",
+    "erfa": "2.0.1.5",
+    "location": {
+      "latDeg": -34.91973,
+      "lonDeg": -56.16687,
+      "heightM": 37
+    },
+    "refraction": {
+      "pressureHpa": 1010,
+      "temperatureC": 10,
+      "wavelengthMicron": 0.55
+    },
+    "azimuth": "degrees from north towards east"
+  },
+  "sidereal": [
+    {
+      "utc": "2026-12-10T03:00:00Z",
+      "lmstDeg": 67.6938059607459
+    },
+    {
+      "utc": "2026-12-11T01:30:00Z",
+      "lmstDeg": 46.1178481882041
+    },
+    {
+      "utc": "2027-06-21T02:00:00Z",
+      "lmstDeg": 242.88186667822808
+    },
+    {
+      "utc": "2027-03-20T09:00:00Z",
+      "lmstDeg": 256.50451664754013
+    },
+    {
+      "utc": "2030-09-15T00:00:00Z",
+      "lmstDeg": 297.83500966082505
+    }
+  ],
+  "positions": [
+    {
+      "starId": "sirius",
+      "utc": "2026-12-10T03:00:00Z",
+      "geometric": {
+        "altDeg": 54.748818,
+        "azDeg": 67.725801
+      },
+      "apparent": {
+        "altDeg": 54.760207,
+        "azDeg": 67.725801
+      }
+    },
+    {
+      "starId": "canopus",
+      "utc": "2026-12-10T03:00:00Z",
+      "geometric": {
+        "altDeg": 63.149822,
+        "azDeg": 140.277089
+      },
+      "apparent": {
+        "altDeg": 63.157983,
+        "azDeg": 140.277089
+      }
+    },
+    {
+      "starId": "arcturus",
+      "utc": "2026-12-10T03:00:00Z",
+      "geometric": {
+        "altDeg": -56.451744,
+        "azDeg": 109.41006
+      },
+      "apparent": {
+        "altDeg": -56.413635,
+        "azDeg": 109.41006
+      }
+    },
+    {
+      "starId": "rigil-kentaurus",
+      "utc": "2026-12-10T03:00:00Z",
+      "geometric": {
+        "altDeg": 8.423265,
+        "azDeg": 166.999436
+      },
+      "apparent": {
+        "altDeg": 8.525497,
+        "azDeg": 166.999436
+      }
+    },
+    {
+      "starId": "vega",
+      "utc": "2026-12-10T03:00:00Z",
+      "geometric": {
+        "altDeg": -64.425936,
+        "azDeg": 288.16833
+      },
+      "apparent": {
+        "altDeg": -64.409297,
+        "azDeg": 288.16833
+      }
+    },
+    {
+      "starId": "capella",
+      "utc": "2026-12-10T03:00:00Z",
+      "geometric": {
+        "altDeg": 8.333177,
+        "azDeg": 8.378994
+      },
+      "apparent": {
+        "altDeg": 8.436388,
+        "azDeg": 8.378994
+      }
+    },
+    {
+      "starId": "rigel",
+      "utc": "2026-12-10T03:00:00Z",
+      "geometric": {
+        "altDeg": 61.321915,
+        "azDeg": 23.774054
+      },
+      "apparent": {
+        "altDeg": 61.330732,
+        "azDeg": 23.774054
+      }
+    },
+    {
+      "starId": "procyon",
+      "utc": "2026-12-10T03:00:00Z",
+      "geometric": {
+        "altDeg": 30.016947,
+        "azDeg": 57.98882
+      },
+      "apparent": {
+        "altDeg": 30.044742,
+        "azDeg": 57.98882
+      }
+    },
+    {
+      "starId": "achernar",
+      "utc": "2026-12-10T03:00:00Z",
+      "geometric": {
+        "altDeg": 53.735711,
+        "azDeg": 218.779707
+      },
+      "apparent": {
+        "altDeg": 53.747532,
+        "azDeg": 218.779707
+      }
+    },
+    {
+      "starId": "betelgeuse",
+      "utc": "2026-12-10T03:00:00Z",
+      "geometric": {
+        "altDeg": 43.065909,
+        "azDeg": 29.788948
+      },
+      "apparent": {
+        "altDeg": 43.083135,
+        "azDeg": 29.788948
+      }
+    },
+    {
+      "starId": "hadar",
+      "utc": "2026-12-10T03:00:00Z",
+      "geometric": {
+        "altDeg": 9.942124,
+        "azDeg": 162.798584
+      },
+      "apparent": {
+        "altDeg": 10.030056,
+        "azDeg": 162.798584
+      }
+    },
+    {
+      "starId": "altair",
+      "utc": "2026-12-10T03:00:00Z",
+      "geometric": {
+        "altDeg": -37.30833,
+        "azDeg": 252.917146
+      },
+      "apparent": {
+        "altDeg": -37.199225,
+        "azDeg": 252.917146
+      }
+    },
+    {
+      "starId": "acrux",
+      "utc": "2026-12-10T03:00:00Z",
+      "geometric": {
+        "altDeg": 19.288628,
+        "azDeg": 155.428484
+      },
+      "apparent": {
+        "altDeg": 19.334184,
+        "azDeg": 155.428484
+      }
+    },
+    {
+      "starId": "aldebaran",
+      "utc": "2026-12-10T03:00:00Z",
+      "geometric": {
+        "altDeg": 38.490183,
+        "azDeg": 2.056523
+      },
+      "apparent": {
+        "altDeg": 38.510419,
+        "azDeg": 2.056523
+      }
+    },
+    {
+      "starId": "antares",
+      "utc": "2026-12-10T03:00:00Z",
+      "geometric": {
+        "altDeg": -28.589878,
+        "azDeg": 180.067278
+      },
+      "apparent": {
+        "altDeg": -28.450556,
+        "azDeg": 180.067278
+      }
+    },
+    {
+      "starId": "spica",
+      "utc": "2026-12-10T03:00:00Z",
+      "geometric": {
+        "altDeg": -26.483212,
+        "azDeg": 127.939378
+      },
+      "apparent": {
+        "altDeg": -26.337549,
+        "azDeg": 127.939378
+      }
+    },
+    {
+      "starId": "fomalhaut",
+      "utc": "2026-12-10T03:00:00Z",
+      "geometric": {
+        "altDeg": 21.701292,
+        "azDeg": 248.400229
+      },
+      "apparent": {
+        "altDeg": 21.741456,
+        "azDeg": 248.400229
+      }
+    },
+    {
+      "starId": "deneb",
+      "utc": "2026-12-10T03:00:00Z",
+      "geometric": {
+        "altDeg": -42.061529,
+        "azDeg": 302.635921
+      },
+      "apparent": {
+        "altDeg": -41.970645,
+        "azDeg": 302.635921
+      }
+    },
+    {
+      "starId": "mimosa",
+      "utc": "2026-12-10T03:00:00Z",
+      "geometric": {
+        "altDeg": 15.114004,
+        "azDeg": 154.638204
+      },
+      "apparent": {
+        "altDeg": 15.172581,
+        "azDeg": 154.638204
+      }
+    },
+    {
+      "starId": "regulus",
+      "utc": "2026-12-10T03:00:00Z",
+      "geometric": {
+        "altDeg": -2.528279,
+        "azDeg": 77.319151
+      },
+      "apparent": {
+        "altDeg": -2.34365,
+        "azDeg": 77.319151
+      }
+    },
+    {
+      "starId": "atria",
+      "utc": "2026-12-10T03:00:00Z",
+      "geometric": {
+        "altDeg": 14.064253,
+        "azDeg": 181.90355
+      },
+      "apparent": {
+        "altDeg": 14.127209,
+        "azDeg": 181.90355
+      }
+    },
+    {
+      "starId": "polaris",
+      "utc": "2026-12-10T03:00:00Z",
+      "geometric": {
+        "altDeg": -34.338893,
+        "azDeg": 359.737461
+      },
+      "apparent": {
+        "altDeg": -34.218889,
+        "azDeg": 359.737461
+      }
+    },
+    {
+      "starId": "sirius",
+      "utc": "2026-12-11T01:30:00Z",
+      "geometric": {
+        "altDeg": 37.583755,
+        "azDeg": 84.608626
+      },
+      "apparent": {
+        "altDeg": 37.604658,
+        "azDeg": 84.608626
+      }
+    },
+    {
+      "starId": "canopus",
+      "utc": "2026-12-11T01:30:00Z",
+      "geometric": {
+        "altDeg": 50.764362,
+        "azDeg": 132.77085
+      },
+      "apparent": {
+        "altDeg": 50.777518,
+        "azDeg": 132.77085
+      }
+    },
+    {
+      "starId": "arcturus",
+      "utc": "2026-12-11T01:30:00Z",
+      "geometric": {
+        "altDeg": -70.958525,
+        "azDeg": 143.350009
+      },
+      "apparent": {
+        "altDeg": -70.953113,
+        "azDeg": 143.350009
+      }
+    },
+    {
+      "starId": "rigil-kentaurus",
+      "utc": "2026-12-11T01:30:00Z",
+      "geometric": {
+        "altDeg": 5.98013,
+        "azDeg": 177.221229
+      },
+      "apparent": {
+        "altDeg": 6.115959,
+        "azDeg": 177.221229
+      }
+    },
+    {
+      "starId": "vega",
+      "utc": "2026-12-11T01:30:00Z",
+      "geometric": {
+        "altDeg": -47.755962,
+        "azDeg": 291.602518
+      },
+      "apparent": {
+        "altDeg": -47.687115,
+        "azDeg": 291.602518
+      }
+    },
+    {
+      "starId": "capella",
+      "utc": "2026-12-11T01:30:00Z",
+      "geometric": {
+        "altDeg": 3.579466,
+        "azDeg": 22.617978
+      },
+      "apparent": {
+        "altDeg": 3.761679,
+        "azDeg": 22.617978
+      }
+    },
+    {
+      "starId": "rigel",
+      "utc": "2026-12-11T01:30:00Z",
+      "geometric": {
+        "altDeg": 49.749215,
+        "azDeg": 56.193203
+      },
+      "apparent": {
+        "altDeg": 49.762853,
+        "azDeg": 56.193203
+      }
+    },
+    {
+      "starId": "procyon",
+      "utc": "2026-12-11T01:30:00Z",
+      "geometric": {
+        "altDeg": 13.898844,
+        "azDeg": 73.392636
+      },
+      "apparent": {
+        "altDeg": 13.962545,
+        "azDeg": 73.392636
+      }
+    },
+    {
+      "starId": "achernar",
+      "utc": "2026-12-11T01:30:00Z",
+      "geometric": {
+        "altDeg": 63.532473,
+        "azDeg": 206.442737
+      },
+      "apparent": {
+        "altDeg": 63.540499,
+        "azDeg": 206.442737
+      }
+    },
+    {
+      "starId": "betelgeuse",
+      "utc": "2026-12-11T01:30:00Z",
+      "geometric": {
+        "altDeg": 31.357719,
+        "azDeg": 52.434595
+      },
+      "apparent": {
+        "altDeg": 31.384082,
+        "azDeg": 52.434595
+      }
+    },
+    {
+      "starId": "hadar",
+      "utc": "2026-12-11T01:30:00Z",
+      "geometric": {
+        "altDeg": 6.178903,
+        "azDeg": 172.784476
+      },
+      "apparent": {
+        "altDeg": 6.311368,
+        "azDeg": 172.784476
+      }
+    },
+    {
+      "starId": "altair",
+      "utc": "2026-12-11T01:30:00Z",
+      "geometric": {
+        "altDeg": -19.914538,
+        "azDeg": 267.054831
+      },
+      "apparent": {
+        "altDeg": -19.752062,
+        "azDeg": 267.054831
+      }
+    },
+    {
+      "starId": "acrux",
+      "utc": "2026-12-11T01:30:00Z",
+      "geometric": {
+        "altDeg": 12.982378,
+        "azDeg": 163.06176
+      },
+      "apparent": {
+        "altDeg": 13.050516,
+        "azDeg": 163.06176
+      }
+    },
+    {
+      "starId": "aldebaran",
+      "utc": "2026-12-11T01:30:00Z",
+      "geometric": {
+        "altDeg": 33.977398,
+        "azDeg": 27.152477
+      },
+      "apparent": {
+        "altDeg": 34.001252,
+        "azDeg": 27.152477
+      }
+    },
+    {
+      "starId": "antares",
+      "utc": "2026-12-11T01:30:00Z",
+      "geometric": {
+        "altDeg": -25.264885,
+        "azDeg": 201.407536
+      },
+      "apparent": {
+        "altDeg": -25.115757,
+        "azDeg": 201.407536
+      }
+    },
+    {
+      "starId": "spica",
+      "utc": "2026-12-11T01:30:00Z",
+      "geometric": {
+        "altDeg": -38.292561,
+        "azDeg": 148.837469
+      },
+      "apparent": {
+        "altDeg": -38.187169,
+        "azDeg": 148.837469
+      }
+    },
+    {
+      "starId": "fomalhaut",
+      "utc": "2026-12-11T01:30:00Z",
+      "geometric": {
+        "altDeg": 38.614584,
+        "azDeg": 257.847294
+      },
+      "apparent": {
+        "altDeg": 38.63473,
+        "azDeg": 257.847294
+      }
+    },
+    {
+      "starId": "deneb",
+      "utc": "2026-12-11T01:30:00Z",
+      "geometric": {
+        "altDeg": -27.582183,
+        "azDeg": 307.929896
+      },
+      "apparent": {
+        "altDeg": -27.439775,
+        "azDeg": 307.929896
+      }
+    },
+    {
+      "starId": "mimosa",
+      "utc": "2026-12-11T01:30:00Z",
+      "geometric": {
+        "altDeg": 8.769606,
+        "azDeg": 163.570636
+      },
+      "apparent": {
+        "altDeg": 8.868225,
+        "azDeg": 163.570636
+      }
+    },
+    {
+      "starId": "regulus",
+      "utc": "2026-12-11T01:30:00Z",
+      "geometric": {
+        "altDeg": -20.067834,
+        "azDeg": 89.356221
+      },
+      "apparent": {
+        "altDeg": -19.905697,
+        "azDeg": 89.356221
+      }
+    },
+    {
+      "starId": "atria",
+      "utc": "2026-12-11T01:30:00Z",
+      "geometric": {
+        "altDeg": 15.852504,
+        "azDeg": 189.620723
+      },
+      "apparent": {
+        "altDeg": 15.908319,
+        "azDeg": 189.620723
+      }
+    },
+    {
+      "starId": "polaris",
+      "utc": "2026-12-11T01:30:00Z",
+      "geometric": {
+        "altDeg": -34.300206,
+        "azDeg": 0.014328
+      },
+      "apparent": {
+        "altDeg": -34.180063,
+        "azDeg": 0.014328
+      }
+    },
+    {
+      "starId": "sirius",
+      "utc": "2027-06-21T02:00:00Z",
+      "geometric": {
+        "altDeg": -26.602786,
+        "azDeg": 222.044383
+      },
+      "apparent": {
+        "altDeg": -26.457471,
+        "azDeg": 222.044383
+      }
+    },
+    {
+      "starId": "canopus",
+      "utc": "2027-06-21T02:00:00Z",
+      "geometric": {
+        "altDeg": 2.290679,
+        "azDeg": 199.415418
+      },
+      "apparent": {
+        "altDeg": 2.476092,
+        "azDeg": 199.415418
+      }
+    },
+    {
+      "starId": "arcturus",
+      "utc": "2027-06-21T02:00:00Z",
+      "geometric": {
+        "altDeg": 29.558497,
+        "azDeg": 328.611795
+      },
+      "apparent": {
+        "altDeg": 29.586809,
+        "azDeg": 328.611795
+      }
+    },
+    {
+      "starId": "rigil-kentaurus",
+      "utc": "2027-06-21T02:00:00Z",
+      "geometric": {
+        "altDeg": 60.271435,
+        "azDeg": 201.938006
+      },
+      "apparent": {
+        "altDeg": 60.280639,
+        "azDeg": 201.938006
+      }
+    },
+    {
+      "starId": "vega",
+      "utc": "2027-06-21T02:00:00Z",
+      "geometric": {
+        "altDeg": 8.876669,
+        "azDeg": 28.042821
+      },
+      "apparent": {
+        "altDeg": 8.974216,
+        "azDeg": 28.042821
+      }
+    },
+    {
+      "starId": "capella",
+      "utc": "2027-06-21T02:00:00Z",
+      "geometric": {
+        "altDeg": -73.135657,
+        "azDeg": 316.259878
+      },
+      "apparent": {
+        "altDeg": -73.132683,
+        "azDeg": 316.259878
+      }
+    },
+    {
+      "starId": "rigel",
+      "utc": "2027-06-21T02:00:00Z",
+      "geometric": {
+        "altDeg": -44.310205,
+        "azDeg": 202.524753
+      },
+      "apparent": {
+        "altDeg": -44.228071,
+        "azDeg": 202.524753
+      }
+    },
+    {
+      "starId": "procyon",
+      "utc": "2027-06-21T02:00:00Z",
+      "geometric": {
+        "altDeg": -33.425525,
+        "azDeg": 250.772934
+      },
+      "apparent": {
+        "altDeg": -33.302277,
+        "azDeg": 250.772934
+      }
+    },
+    {
+      "starId": "achernar",
+      "utc": "2027-06-21T02:00:00Z",
+      "geometric": {
+        "altDeg": 7.498776,
+        "azDeg": 160.189954
+      },
+      "apparent": {
+        "altDeg": 7.611894,
+        "azDeg": 160.189954
+      }
+    },
+    {
+      "starId": "betelgeuse",
+      "utc": "2027-06-21T02:00:00Z",
+      "geometric": {
+        "altDeg": -53.409778,
+        "azDeg": 227.434064
+      },
+      "apparent": {
+        "altDeg": -53.361581,
+        "azDeg": 227.434064
+      }
+    },
+    {
+      "starId": "hadar",
+      "utc": "2027-06-21T02:00:00Z",
+      "geometric": {
+        "altDeg": 57.424684,
+        "azDeg": 208.474183
+      },
+      "apparent": {
+        "altDeg": 57.434982,
+        "azDeg": 208.474183
+      }
+    },
+    {
+      "starId": "altair",
+      "utc": "2027-06-21T02:00:00Z",
+      "geometric": {
+        "altDeg": 21.957738,
+        "azDeg": 60.936898
+      },
+      "apparent": {
+        "altDeg": 21.997394,
+        "azDeg": 60.936898
+      }
+    },
+    {
+      "starId": "acrux",
+      "utc": "2027-06-21T02:00:00Z",
+      "geometric": {
+        "altDeg": 45.91812,
+        "azDeg": 212.361363
+      },
+      "apparent": {
+        "altDeg": 45.933717,
+        "azDeg": 212.361363
+      }
+    },
+    {
+      "starId": "aldebaran",
+      "utc": "2027-06-21T02:00:00Z",
+      "geometric": {
+        "altDeg": -70.750818,
+        "azDeg": 199.176966
+      },
+      "apparent": {
+        "altDeg": -70.74514,
+        "azDeg": 199.176966
+      }
+    },
+    {
+      "starId": "antares",
+      "utc": "2027-06-21T02:00:00Z",
+      "geometric": {
+        "altDeg": 80.583358,
+        "azDeg": 27.846969
+      },
+      "apparent": {
+        "altDeg": 80.586033,
+        "azDeg": 27.846969
+      }
+    },
+    {
+      "starId": "spica",
+      "utc": "2027-06-21T02:00:00Z",
+      "geometric": {
+        "altDeg": 45.809867,
+        "azDeg": 292.030858
+      },
+      "apparent": {
+        "altDeg": 45.825523,
+        "azDeg": 292.030858
+      }
+    },
+    {
+      "starId": "fomalhaut",
+      "utc": "2027-06-21T02:00:00Z",
+      "geometric": {
+        "altDeg": 7.71953,
+        "azDeg": 120.721887
+      },
+      "apparent": {
+        "altDeg": 7.829871,
+        "azDeg": 120.721887
+      }
+    },
+    {
+      "starId": "deneb",
+      "utc": "2027-06-21T02:00:00Z",
+      "geometric": {
+        "altDeg": -10.894112,
+        "azDeg": 41.445173
+      },
+      "apparent": {
+        "altDeg": -10.716211,
+        "azDeg": 41.445173
+      }
+    },
+    {
+      "starId": "mimosa",
+      "utc": "2027-06-21T02:00:00Z",
+      "geometric": {
+        "altDeg": 49.175509,
+        "azDeg": 216.391592
+      },
+      "apparent": {
+        "altDeg": 49.189426,
+        "azDeg": 216.391592
+      }
+    },
+    {
+      "starId": "regulus",
+      "utc": "2027-06-21T02:00:00Z",
+      "geometric": {
+        "altDeg": -7.083543,
+        "azDeg": 279.511473
+      },
+      "apparent": {
+        "altDeg": -6.901714,
+        "azDeg": 279.511473
+      }
+    },
+    {
+      "starId": "atria",
+      "utc": "2027-06-21T02:00:00Z",
+      "geometric": {
+        "altDeg": 55.388123,
+        "azDeg": 173.710715
+      },
+      "apparent": {
+        "altDeg": 55.399245,
+        "azDeg": 173.710715
+      }
+    },
+    {
+      "starId": "polaris",
+      "utc": "2027-06-21T02:00:00Z",
+      "geometric": {
+        "altDeg": -35.518927,
+        "azDeg": 0.214818
+      },
+      "apparent": {
+        "altDeg": -35.403193,
+        "azDeg": 0.214818
+      }
+    },
+    {
+      "starId": "sirius",
+      "utc": "2027-03-20T09:00:00Z",
+      "geometric": {
+        "altDeg": -33.103304,
+        "azDeg": 208.991844
+      },
+      "apparent": {
+        "altDeg": -32.978927,
+        "azDeg": 208.991844
+      }
+    },
+    {
+      "starId": "canopus",
+      "utc": "2027-03-20T09:00:00Z",
+      "geometric": {
+        "altDeg": -0.709918,
+        "azDeg": 191.744957
+      },
+      "apparent": {
+        "altDeg": -0.524732,
+        "azDeg": 191.744957
+      }
+    },
+    {
+      "starId": "arcturus",
+      "utc": "2027-03-20T09:00:00Z",
+      "geometric": {
+        "altDeg": 22.750241,
+        "azDeg": 316.421144
+      },
+      "apparent": {
+        "altDeg": 22.788392,
+        "azDeg": 316.421144
+      }
+    },
+    {
+      "starId": "rigil-kentaurus",
+      "utc": "2027-03-20T09:00:00Z",
+      "geometric": {
+        "altDeg": 55.312405,
+        "azDeg": 210.149563
+      },
+      "apparent": {
+        "altDeg": 55.323559,
+        "azDeg": 210.149563
+      }
+    },
+    {
+      "starId": "vega",
+      "utc": "2027-03-20T09:00:00Z",
+      "geometric": {
+        "altDeg": 13.279818,
+        "azDeg": 18.198292
+      },
+      "apparent": {
+        "altDeg": 13.346456,
+        "azDeg": 18.198292
+      }
+    },
+    {
+      "starId": "capella",
+      "utc": "2027-03-20T09:00:00Z",
+      "geometric": {
+        "altDeg": -78.633232,
+        "azDeg": 348.765608
+      },
+      "apparent": {
+        "altDeg": -78.633807,
+        "azDeg": 348.765608
+      }
+    },
+    {
+      "starId": "rigel",
+      "utc": "2027-03-20T09:00:00Z",
+      "geometric": {
+        "altDeg": -46.844993,
+        "azDeg": 183.555805
+      },
+      "apparent": {
+        "altDeg": -46.772663,
+        "azDeg": 183.555805
+      }
+    },
+    {
+      "starId": "procyon",
+      "utc": "2027-03-20T09:00:00Z",
+      "geometric": {
+        "altDeg": -43.546969,
+        "azDeg": 239.187151
+      },
+      "apparent": {
+        "altDeg": -43.461866,
+        "azDeg": 239.187151
+      }
+    },
+    {
+      "starId": "achernar",
+      "utc": "2027-03-20T09:00:00Z",
+      "geometric": {
+        "altDeg": 11.85223,
+        "azDeg": 154.129072
+      },
+      "apparent": {
+        "altDeg": 11.92668,
+        "azDeg": 154.129072
+      }
+    },
+    {
+      "starId": "betelgeuse",
+      "utc": "2027-03-20T09:00:00Z",
+      "geometric": {
+        "altDeg": -60.132192,
+        "azDeg": 205.86879
+      },
+      "apparent": {
+        "altDeg": -60.104978,
+        "azDeg": 205.86879
+      }
+    },
+    {
+      "starId": "hadar",
+      "utc": "2027-03-20T09:00:00Z",
+      "geometric": {
+        "altDeg": 51.576188,
+        "azDeg": 214.107402
+      },
+      "apparent": {
+        "altDeg": 51.588969,
+        "azDeg": 214.107402
+      }
+    },
+    {
+      "starId": "altair",
+      "utc": "2027-03-20T09:00:00Z",
+      "geometric": {
+        "altDeg": 31.17156,
+        "azDeg": 49.93169
+      },
+      "apparent": {
+        "altDeg": 31.198116,
+        "azDeg": 49.93169
+      }
+    },
+    {
+      "starId": "acrux",
+      "utc": "2027-03-20T09:00:00Z",
+      "geometric": {
+        "altDeg": 39.839392,
+        "azDeg": 213.291718
+      },
+      "apparent": {
+        "altDeg": 39.858681,
+        "azDeg": 213.291718
+      }
+    },
+    {
+      "starId": "aldebaran",
+      "utc": "2027-03-20T09:00:00Z",
+      "geometric": {
+        "altDeg": -70.568198,
+        "azDeg": 159.030551
+      },
+      "apparent": {
+        "altDeg": -70.562282,
+        "azDeg": 159.030551
+      }
+    },
+    {
+      "starId": "antares",
+      "utc": "2027-03-20T09:00:00Z",
+      "geometric": {
+        "altDeg": 78.723952,
+        "azDeg": 315.984428
+      },
+      "apparent": {
+        "altDeg": 78.727167,
+        "azDeg": 315.984428
+      }
+    },
+    {
+      "starId": "spica",
+      "utc": "2027-03-20T09:00:00Z",
+      "geometric": {
+        "altDeg": 35.115069,
+        "azDeg": 281.456405
+      },
+      "apparent": {
+        "altDeg": 35.137936,
+        "azDeg": 281.456405
+      }
+    },
+    {
+      "starId": "fomalhaut",
+      "utc": "2027-03-20T09:00:00Z",
+      "geometric": {
+        "altDeg": 17.647579,
+        "azDeg": 114.05799
+      },
+      "apparent": {
+        "altDeg": 17.697575,
+        "azDeg": 114.05799
+      }
+    },
+    {
+      "starId": "deneb",
+      "utc": "2027-03-20T09:00:00Z",
+      "geometric": {
+        "altDeg": -3.983357,
+        "azDeg": 34.768385
+      },
+      "apparent": {
+        "altDeg": -3.799403,
+        "azDeg": 34.768385
+      }
+    },
+    {
+      "starId": "mimosa",
+      "utc": "2027-03-20T09:00:00Z",
+      "geometric": {
+        "altDeg": 42.412863,
+        "azDeg": 217.770716
+      },
+      "apparent": {
+        "altDeg": 42.430486,
+        "azDeg": 217.770716
+      }
+    },
+    {
+      "starId": "regulus",
+      "utc": "2027-03-20T09:00:00Z",
+      "geometric": {
+        "altDeg": -18.185562,
+        "azDeg": 271.94039
+      },
+      "apparent": {
+        "altDeg": -18.019442,
+        "azDeg": 271.94039
+      }
+    },
+    {
+      "starId": "atria",
+      "utc": "2027-03-20T09:00:00Z",
+      "geometric": {
+        "altDeg": 55.788782,
+        "azDeg": 182.290239
+      },
+      "apparent": {
+        "altDeg": 55.799739,
+        "azDeg": 182.290239
+      }
+    },
+    {
+      "starId": "polaris",
+      "utc": "2027-03-20T09:00:00Z",
+      "geometric": {
+        "altDeg": -35.454008,
+        "azDeg": 0.378541
+      },
+      "apparent": {
+        "altDeg": -35.338037,
+        "azDeg": 0.378541
+      }
+    },
+    {
+      "starId": "sirius",
+      "utc": "2030-09-15T00:00:00Z",
+      "geometric": {
+        "altDeg": -36.087849,
+        "azDeg": 160.686611
+      },
+      "apparent": {
+        "altDeg": -35.974203,
+        "azDeg": 160.686611
+      }
+    },
+    {
+      "starId": "canopus",
+      "utc": "2030-09-15T00:00:00Z",
+      "geometric": {
+        "altDeg": -0.356791,
+        "azDeg": 167.065537
+      },
+      "apparent": {
+        "altDeg": -0.171534,
+        "azDeg": 167.065537
+      }
+    },
+    {
+      "starId": "arcturus",
+      "utc": "2030-09-15T00:00:00Z",
+      "geometric": {
+        "altDeg": -5.732727,
+        "azDeg": 289.258834
+      },
+      "apparent": {
+        "altDeg": -5.549855,
+        "azDeg": 289.258834
+      }
+    },
+    {
+      "starId": "rigil-kentaurus",
+      "utc": "2030-09-15T00:00:00Z",
+      "geometric": {
+        "altDeg": 35.996663,
+        "azDeg": 215.820377
+      },
+      "apparent": {
+        "altDeg": 36.018803,
+        "azDeg": 215.820377
+      }
+    },
+    {
+      "starId": "vega",
+      "utc": "2030-09-15T00:00:00Z",
+      "geometric": {
+        "altDeg": 14.33496,
+        "azDeg": 345.340898
+      },
+      "apparent": {
+        "altDeg": 14.396731,
+        "azDeg": 345.340898
+      }
+    },
+    {
+      "starId": "capella",
+      "utc": "2030-09-15T00:00:00Z",
+      "geometric": {
+        "altDeg": -59.317819,
+        "azDeg": 57.082957
+      },
+      "apparent": {
+        "altDeg": -59.288331,
+        "azDeg": 57.082957
+      }
+    },
+    {
+      "starId": "rigel",
+      "utc": "2030-09-15T00:00:00Z",
+      "geometric": {
+        "altDeg": -33.432868,
+        "azDeg": 131.949368
+      },
+      "apparent": {
+        "altDeg": -33.309647,
+        "azDeg": 131.949368
+      }
+    },
+    {
+      "starId": "procyon",
+      "utc": "2030-09-15T00:00:00Z",
+      "geometric": {
+        "altDeg": -60.136254,
+        "azDeg": 174.784449
+      },
+      "apparent": {
+        "altDeg": -60.109051,
+        "azDeg": 174.784449
+      }
+    },
+    {
+      "starId": "achernar",
+      "utc": "2030-09-15T00:00:00Z",
+      "geometric": {
+        "altDeg": 30.31329,
+        "azDeg": 141.047919
+      },
+      "apparent": {
+        "altDeg": 30.340759,
+        "azDeg": 141.047919
+      }
+    },
+    {
+      "starId": "betelgeuse",
+      "utc": "2030-09-15T00:00:00Z",
+      "geometric": {
+        "altDeg": -51.956722,
+        "azDeg": 129.560957
+      },
+      "apparent": {
+        "altDeg": -51.903419,
+        "azDeg": 129.560957
+      }
+    },
+    {
+      "starId": "hadar",
+      "utc": "2030-09-15T00:00:00Z",
+      "geometric": {
+        "altDeg": 31.608851,
+        "azDeg": 215.213406
+      },
+      "apparent": {
+        "altDeg": 31.634958,
+        "azDeg": 215.213406
+      }
+    },
+    {
+      "starId": "altair",
+      "utc": "2030-09-15T00:00:00Z",
+      "geometric": {
+        "altDeg": 46.127248,
+        "azDeg": 0.33279
+      },
+      "apparent": {
+        "altDeg": 46.142732,
+        "azDeg": 0.33279
+      }
+    },
+    {
+      "starId": "acrux",
+      "utc": "2030-09-15T00:00:00Z",
+      "geometric": {
+        "altDeg": 22.366594,
+        "azDeg": 207.051015
+      },
+      "apparent": {
+        "altDeg": 22.405462,
+        "azDeg": 207.051015
+      }
+    },
+    {
+      "starId": "aldebaran",
+      "utc": "2030-09-15T00:00:00Z",
+      "geometric": {
+        "altDeg": -43.228608,
+        "azDeg": 100.303801
+      },
+      "apparent": {
+        "altDeg": -43.142265,
+        "azDeg": 100.303801
+      }
+    },
+    {
+      "starId": "antares",
+      "utc": "2030-09-15T00:00:00Z",
+      "geometric": {
+        "altDeg": 46.63325,
+        "azDeg": 266.943623
+      },
+      "apparent": {
+        "altDeg": 46.648463,
+        "azDeg": 266.943623
+      }
+    },
+    {
+      "starId": "spica",
+      "utc": "2030-09-15T00:00:00Z",
+      "geometric": {
+        "altDeg": 1.514654,
+        "azDeg": 257.231262
+      },
+      "apparent": {
+        "altDeg": 1.70009,
+        "azDeg": 257.231262
+      }
+    },
+    {
+      "starId": "fomalhaut",
+      "utc": "2030-09-15T00:00:00Z",
+      "geometric": {
+        "altDeg": 50.208956,
+        "azDeg": 95.673611
+      },
+      "apparent": {
+        "altDeg": 50.222374,
+        "azDeg": 95.673611
+      }
+    },
+    {
+      "starId": "deneb",
+      "utc": "2030-09-15T00:00:00Z",
+      "geometric": {
+        "altDeg": 8.854033,
+        "azDeg": 9.051224
+      },
+      "apparent": {
+        "altDeg": 8.951805,
+        "azDeg": 9.051224
+      }
+    },
+    {
+      "starId": "mimosa",
+      "utc": "2030-09-15T00:00:00Z",
+      "geometric": {
+        "altDeg": 22.661647,
+        "azDeg": 211.632775
+      },
+      "apparent": {
+        "altDeg": 22.699961,
+        "azDeg": 211.632775
+      }
+    },
+    {
+      "starId": "regulus",
+      "utc": "2030-09-15T00:00:00Z",
+      "geometric": {
+        "altDeg": -51.018156,
+        "azDeg": 242.245228
+      },
+      "apparent": {
+        "altDeg": -50.961471,
+        "azDeg": 242.245228
+      }
+    },
+    {
+      "starId": "atria",
+      "utc": "2030-09-15T00:00:00Z",
+      "geometric": {
+        "altDeg": 47.923765,
+        "azDeg": 202.068374
+      },
+      "apparent": {
+        "altDeg": 47.938307,
+        "azDeg": 202.068374
+      }
+    },
+    {
+      "starId": "polaris",
+      "utc": "2030-09-15T00:00:00Z",
+      "geometric": {
+        "altDeg": -35.136741,
+        "azDeg": 0.70173
+      },
+      "apparent": {
+        "altDeg": -35.019614,
+        "azDeg": 0.70173
+      }
+    }
+  ]
+}

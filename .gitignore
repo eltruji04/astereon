@@ -10,8 +10,9 @@ lerna-debug.log*
 node_modules
 dist
 
-# Python: downloaded catalogs and bytecode
+# Python: downloaded catalogs, virtual environment and bytecode
 scripts/.cache/
+scripts/.venv/
 __pycache__/
 dist-ssr
 *.local
