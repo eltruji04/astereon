@@ -12,6 +12,9 @@
  * Functions used (checked against astronomy.d.ts of v2.1.19):
  * - SearchRiseSet(body, observer, direction, dateStart, limitDays)
  * - SearchHourAngle(body, observer, hourAngle, dateStart, direction)
+ * - SearchAltitude(body, observer, direction, dateStart, limitDays, altitude):
+ *   when a body's center reaches an altitude (without refraction), used for
+ *   the twilight
  * - DefineStar(body, ra, dec, distanceLightYears): lets the functions above
  *   work for a star too, given its J2000 coordinates (the catalog's).
  * - Equator, Horizon, Constellation
@@ -23,6 +26,7 @@ import {
   DefineStar,
   Equator,
   Horizon,
+  SearchAltitude,
   SearchHourAngle,
   SearchRiseSet,
 } from "astronomy-engine";
@@ -138,4 +142,46 @@ export function tonight(target, date, location) {
 
   if (beforeSunrise) return { up, event: { type: up ? "set" : "rise", date: when } };
   return { up, event: { type: up ? "allNight" : "notTonight" } };
+}
+
+/**
+ * The Sun's altitude when the sky becomes fully dark: astronomical
+ * twilight ends when the Sun is 18° below the horizon. Before that, some
+ * sunlight still brightens the sky and hides the faintest objects.
+ */
+export const DARK_SUN_ALT_DEG = -18;
+
+const DAY_MS = 86_400_000;
+
+/**
+ * The night around a moment (the coming one, if the Sun is up): when the
+ * Sun sets, when the sky gets fully dark and light again, and when the
+ * Sun rises. Used by the time control (step 23).
+ *
+ * @param {Date} date
+ * @param {{latDeg: number, lonDeg: number}} location
+ * @returns {{sunset: Date, sunrise: Date, darkFrom: Date | null, darkTo: Date | null}}
+ *   darkFrom/darkTo are null if the Sun never gets 18° below the horizon
+ *   that night (it does not happen in Montevideo, but it does in summer
+ *   far from the equator)
+ */
+export function nightAround(date, location) {
+  const sun = { kind: "body", id: "Sun" };
+  const observer = toObserver(location);
+  let sunset;
+  let sunrise;
+  if (altitudeDeg(Body.Sun, date, observer) > 0) {
+    // Daytime: the night that comes
+    sunset = nextRiseSet(sun, date, location, "set");
+    sunrise = nextRiseSet(sun, sunset, location, "rise");
+  } else {
+    // Night: the sunset before now is the first one in the day before the next sunrise
+    sunrise = nextRiseSet(sun, date, location, "rise");
+    sunset = nextRiseSet(sun, new Date(sunrise - DAY_MS), location, "set");
+  }
+
+  const darkStart = SearchAltitude(Body.Sun, observer, -1, sunset, 1, DARK_SUN_ALT_DEG);
+  const darkFrom = darkStart && darkStart.date < sunrise ? darkStart.date : null;
+  const darkTo = darkFrom ? SearchAltitude(Body.Sun, observer, +1, darkFrom, 1, DARK_SUN_ALT_DEG).date : null;
+  return { sunset, sunrise, darkFrom, darkTo };
 }

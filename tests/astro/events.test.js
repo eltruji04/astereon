@@ -13,6 +13,7 @@ import {
   constellationOf,
   nearestCulmination,
   nextRiseSet,
+  nightAround,
   tonight,
 } from "../../src/astro/events.js";
 import { FING } from "../../src/astro/location.js";
@@ -21,6 +22,9 @@ import { julianDate, localSiderealDeg } from "../../src/astro/time.js";
 
 const horizons = JSON.parse(
   readFileSync(new URL("../fixtures/horizons-events.json", import.meta.url), "utf-8"),
+);
+const twilight = JSON.parse(
+  readFileSync(new URL("../fixtures/horizons-twilight.json", import.meta.url), "utf-8"),
 );
 
 const MINUTE_MS = 60_000;
@@ -184,5 +188,49 @@ describe("constellationOf", () => {
     [{ kind: "body", id: "Saturn" }, "Cetus"],
   ])("%o is in %s", (target, name) => {
     expect(constellationOf(target, TONIGHT, FING).name).toBe(name);
+  });
+});
+
+describe("nightAround", () => {
+  it("finds full darkness (Sun 18° below the horizon) as JPL Horizons does, within 5 s (measured: under 1 s)", () => {
+    // Horizons: the Sun's altitude every minute, the −18° crossing found between two minutes
+    for (const { utc, direction } of twilight.crossings) {
+      const expected = new Date(utc);
+      // Ask about a moment in the middle of that night
+      const probe = new Date(+expected + (direction === "darkening" ? 2 : -2) * HOUR_MS);
+      const night = nightAround(probe, FING);
+      const ours = direction === "darkening" ? night.darkFrom : night.darkTo;
+      expect(Math.abs(ours - expected)).toBeLessThan(5_000);
+    }
+  });
+
+  it("at night, gives the current night: sunset before, sunrise after", () => {
+    const night = nightAround(TONIGHT, FING);
+    expect(night.sunset < TONIGHT && TONIGHT < night.sunrise).toBe(true);
+    // Horizons: sunset 22:53 UT on Dec 10, sunrise 08:24 UT on Dec 11 (whole minutes)
+    expect(Math.abs(night.sunset - new Date("2026-12-10T22:53:00Z"))).toBeLessThan(2 * MINUTE_MS);
+    expect(Math.abs(night.sunrise - new Date("2026-12-11T08:24:00Z"))).toBeLessThan(2 * MINUTE_MS);
+  });
+
+  it("during the day, gives the coming night", () => {
+    const noon = new Date("2026-12-10T15:00:00Z");
+    const night = nightAround(noon, FING);
+    expect(night.sunset > noon).toBe(true);
+    expect(night.sunset - noon).toBeLessThan(12 * HOUR_MS);
+  });
+
+  it("puts full darkness inside the night, in order", () => {
+    for (const date of [TONIGHT, new Date("2027-06-21T03:00:00Z")]) {
+      const { sunset, darkFrom, darkTo, sunrise } = nightAround(date, FING);
+      expect(sunset < darkFrom && darkFrom < darkTo && darkTo < sunrise).toBe(true);
+    }
+  });
+
+  it("is longer in winter than in summer", () => {
+    const length = (date) => {
+      const night = nightAround(date, FING);
+      return night.sunrise - night.sunset;
+    };
+    expect(length(new Date("2027-06-21T03:00:00Z"))).toBeGreaterThan(length(TONIGHT) + 4 * HOUR_MS);
   });
 });

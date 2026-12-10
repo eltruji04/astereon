@@ -28,11 +28,23 @@ export const MAX_ALT_DEG = 90;
 
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 
-/** The starting view for a screen size. */
-export function initialView(size) {
+/** Room left between the horizon and a panel at the bottom, for the cardinal points. */
+const HORIZON_MARGIN_PX = 48;
+
+/**
+ * The starting view for a screen size. If a panel covers the bottom of the
+ * screen (the time control, step 23), the horizon goes up so it stays in
+ * sight above it.
+ *
+ * @param {{width: number, height: number}} size
+ * @param {number} [coveredBottomPx] height covered at the bottom, in CSS pixels
+ */
+export function initialView(size, coveredBottomPx = 0) {
+  const highestFree = (size.height - coveredBottomPx - HORIZON_MARGIN_PX) / size.height;
+  const horizonAt = coveredBottomPx > 0 ? Math.min(INITIAL_VIEW.horizonAt, highestFree) : INITIAL_VIEW.horizonAt;
   return {
     azDeg: INITIAL_VIEW.azDeg,
-    altDeg: altitudeForHorizonAt(size, INITIAL_VIEW.fovDeg, INITIAL_VIEW.horizonAt),
+    altDeg: altitudeForHorizonAt(size, INITIAL_VIEW.fovDeg, horizonAt),
     fovDeg: INITIAL_VIEW.fovDeg,
   };
 }

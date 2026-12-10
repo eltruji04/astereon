@@ -3,6 +3,7 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
 import "./styles/main.css";
 import "./styles/card.css";
+import "./styles/time.css";
 import texts from "./i18n/es.js";
 import { DEG_TO_RAD } from "./astro/angles.js";
 import { FING } from "./astro/location.js";
@@ -22,6 +23,8 @@ import { applyNightMode, loadNightMode, saveNightMode } from "./ui/nightMode.js"
 import { cardInfo } from "./ui/cardInfo.js";
 import { attachGestures } from "./ui/gestures.js";
 import { pickObject, selectableMagLimit } from "./ui/picking.js";
+import { createTimePanel } from "./ui/timePanel.js";
+import { currentTime, liveState } from "./ui/timeState.js";
 import { dragView, initialView, zoomView } from "./ui/viewState.js";
 
 const canvas = document.getElementById("sky");
@@ -75,11 +78,13 @@ let layers = loadLayers(); // what is shown (step 18), remembered between visits
 let night = loadNightMode(); // red night mode (step 19), remembered too
 applyNightMode(night);
 let selected = null; // tapped object: { kind: "star" | "body", id }
+let timeState = liveState(); // the moment shown (step 23): now, or one the user picked
+const timePanelElement = document.getElementById("time-panel");
 
 const { redraw } = setupCanvas(canvas, (ctx, size) => {
   screenSize = size;
-  if (!userMoved) view = initialView(size);
-  const date = new Date();
+  if (!userMoved) view = initialView(size, size.height - timePanelElement.getBoundingClientRect().top);
+  const date = currentTime(timeState);
   hits = drawSky(ctx, size, {
     stars,
     bodies: currentBodies(date),
@@ -121,7 +126,8 @@ function showCard() {
     selected.kind === "star"
       ? { kind: "star", star: starsById.get(selected.id) }
       : { kind: "body", id: selected.id };
-  card.show(cardInfo(object, new Date(), FING, texts), cards[cardKey(selected)] ?? null);
+  const info = cardInfo(object, currentTime(timeState), FING, texts, { simulated: !timeState.live });
+  card.show(info, cards[cardKey(selected)] ?? null);
 }
 
 // Layers button and panel (step 18)
@@ -149,6 +155,19 @@ const layersPanel = createLayersPanel(
     },
   },
 );
+
+// Time control (step 23): a slider across the night, day arrows and "Ahora"
+const timePanel = createTimePanel(timePanelElement, {
+  texts,
+  location: FING,
+  getState: () => timeState,
+  onChange(state, settled) {
+    timeState = state;
+    requestRedraw();
+    // While the slider is dragged only the sky follows; the card waits until it is let go
+    if (settled && card.isOpen && selected) showCard();
+  },
+});
 
 attachGestures(canvas, {
   onDrag(dx, dy) {
@@ -200,9 +219,11 @@ loadCards().then((loaded) => {
 // load it, then draw again.
 document.fonts.load(`600 15px ${FONT}`).then(requestRedraw);
 
-// The sky turns about 0.25° per minute: redraw once a minute to follow it,
-// and update the card's facts ("altitude now").
+// The sky turns about 0.25° per minute: while showing "now", redraw once a
+// minute to follow it, and update the clock and the card's facts ("altitude now").
 setInterval(() => {
+  if (!timeState.live) return;
   requestRedraw();
+  timePanel.update();
   if (card.isOpen && selected) showCard();
 }, 60_000);

@@ -20,6 +20,7 @@
 
 - **Shows the sky right now** as seen from Montevideo: 1,637 stars with their real colors, the Sun, the Moon with its phase, and the planets, with the cardinal points.
 - **Drag and pinch** to look around and zoom, with a finger or a mouse.
+- **Travel in time:** a slider across the night, from sunset to sunrise, with the fully dark hours marked (Sun more than 18° below the horizon); arrows to change the day, and "Ahora" to come back to the present.
 - **Tap any object** to open its card: how bright it is, where it is now, when it rises or sets tonight, when it is highest, and, for 29 objects, a photo, a short text and links to learn more.
 - **Feels local:** the horizon is a 3D model of the Rambla del Parque Rodó with the Facultad de Ingeniería behind, built from OpenStreetMap. Buildings and trees hide what is behind them, like in the real sky.
 - **Layers:** show or hide names, planets, stars and the landscape (without it, you can see what is below the horizon).
@@ -45,7 +46,7 @@ Everything runs in the browser: there is no backend. Positions are computed on t
 - **3D landscape:** `scripts/build_landscape.py` turns OpenStreetMap data (building outlines and floors, coast, parks, streets) into a small model; the app draws it once as a 360° panorama and then only places columns of it on the sky, so dragging stays smooth on a phone.
 - **Tests:** 575 automated tests with [Vitest](https://vitest.dev/), run before every publication.
 - **Planned libraries and data**, each to be checked before it is added: [satellite.js](https://github.com/shashwatak/satellite-js) with orbital data from [CelesTrak](https://celestrak.org) for satellites, constellation data from [d3-celestial](https://github.com/ofrohn/d3-celestial), and [Open-Meteo](https://open-meteo.com) for the weather.
-- **Accuracy:** the goal is 0.1°. Automated tests compare the app with the worked examples in Meeus' *Astronomical Algorithms* and with [Astropy](https://www.astropy.org) (IAU SOFA/ERFA algorithms): 22 bright stars at 5 dates from Montevideo agree within **0.008°**. The Sun, Moon and planets are compared with NASA's [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) and agree within **0.005°**. Rise, transit and set times agree with Horizons within 2 minutes (Horizons gives whole minutes), and star times with the classic formulas in Meeus within 30 seconds.
+- **Accuracy:** the goal is 0.1°. Automated tests compare the app with the worked examples in Meeus' *Astronomical Algorithms* and with [Astropy](https://www.astropy.org) (IAU SOFA/ERFA algorithms): 22 bright stars at 5 dates from Montevideo agree within **0.008°**. The Sun, Moon and planets are compared with NASA's [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) and agree within **0.005°**. Rise, transit and set times agree with Horizons within 2 minutes (Horizons gives whole minutes), and star times with the classic formulas in Meeus within 30 seconds. The start and end of full darkness (astronomical twilight) agree with Horizons within 1 second.
 
 ## What this project teaches
 
@@ -106,8 +107,8 @@ The code is under the [MIT](LICENSE) license. Data files in `public/data/` keep 
 
 **Astereon** es una app web para observar el cielo de esta noche desde Montevideo y aprender astronomía, pensada primero para el celular. El nombre mezcla *astro* y *estéreo*.
 
-Muestra el cielo de este momento con 1.637 estrellas, el Sol, la Luna con su fase y los planetas. Si tocás un objeto, se abre su ficha: cuánto brilla, dónde está, cuándo sale o se pone y, para 29 objetos, una foto, un texto corto y enlaces para aprender más. En el horizonte está la rambla del Parque Rodó con la Facultad de Ingeniería en 3D, armada con datos de OpenStreetMap. Tiene capas para mostrar u ocultar cosas y un modo rojo para usar afuera de noche.
+Muestra el cielo de este momento con 1.637 estrellas, el Sol, la Luna con su fase y los planetas. Si tocás un objeto, se abre su ficha: cuánto brilla, dónde está, cuándo sale o se pone y, para 29 objetos, una foto, un texto corto y enlaces para aprender más. En el horizonte está la rambla del Parque Rodó con la Facultad de Ingeniería en 3D, armada con datos de OpenStreetMap. Tiene capas para mostrar u ocultar cosas, un modo rojo para usar afuera de noche y un deslizador para ver el cielo a cualquier hora de la noche, con las horas de oscuridad total marcadas.
 
-**Estado:** versión 1 publicada. Lo que sigue (v2): constelaciones, control del tiempo, buscador, cielo profundo, la ISS y la app instalable.
+**Estado:** versión 1 publicada; la v2 está en camino (ya tiene el control del tiempo). Lo que sigue: constelaciones, buscador, cielo profundo, la ISS y la app instalable.
 
 Todo corre en el navegador, sin servidor propio, y se publica gratis en GitHub Pages. Cada función está pensada para aprender un concepto real de astronomía o de programación.

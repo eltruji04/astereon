@@ -1,0 +1,150 @@
+/*
+ * Time control (step 23, design "B"): a panel at the bottom with the date,
+ * the time, the day arrows, "Ahora", and a slider across the night.
+ */
+
+.time-panel {
+  position: fixed;
+  z-index: 6; /* under the card and layers panels (10), over the sky */
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  padding: 8px 14px 14px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+}
+
+.time-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.time-day,
+.time-now {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  border: none;
+  border-radius: 12px;
+  color: var(--color-text);
+  font: 600 15px var(--font-sans);
+  background: var(--color-fill-strong);
+  cursor: pointer;
+}
+.time-day {
+  font-size: 22px;
+  line-height: 1;
+}
+.time-now {
+  padding: 0 14px;
+  color: white;
+  background: var(--color-accent);
+}
+.time-now:disabled {
+  color: var(--color-text-muted);
+  background: var(--color-fill-strong);
+  cursor: default;
+}
+[data-night] .time-now:not(:disabled) {
+  color: #000000;
+}
+.time-day:focus-visible,
+.time-now:focus-visible,
+.night-slider:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.time-when {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  column-gap: 6px;
+  text-align: center;
+}
+.time-date {
+  color: var(--color-text-muted);
+  font-size: 15px;
+}
+.time-clock {
+  font: 600 17px var(--font-mono);
+}
+.time-badge {
+  width: 100%;
+  font-size: 12px;
+  color: var(--color-accent);
+}
+.time-badge.is-live {
+  color: var(--color-text-muted);
+}
+
+.night-slider {
+  position: relative;
+  height: 52px;
+  margin: 8px 4px 0;
+  touch-action: none; /* the drag is handled in timePanel.js */
+  cursor: pointer;
+  border-radius: 8px;
+}
+.night-track,
+.night-dark {
+  position: absolute;
+  top: 12px;
+  height: 6px;
+  border-radius: 3px;
+}
+.night-track {
+  left: 0;
+  right: 0;
+  background: var(--color-fill-strong);
+}
+.night-dark {
+  background: var(--color-accent);
+  opacity: 0.75;
+}
+.night-knob {
+  position: absolute;
+  top: 4px;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  border-radius: 50%;
+  background: var(--color-text);
+  box-shadow: 0 0 0 4px var(--color-accent-border);
+}
+.night-labels span {
+  position: absolute;
+  top: 28px;
+  transform: translateX(-50%);
+  font: 500 11px var(--font-mono);
+  color: var(--color-text-muted);
+  text-align: center;
+  white-space: nowrap;
+}
+.night-labels .first {
+  transform: none;
+  text-align: left;
+}
+.night-labels .last {
+  transform: translateX(-100%);
+  text-align: right;
+}
+.night-labels small {
+  font: 400 10px var(--font-sans);
+}
+
+@media (min-width: 900px) {
+  .time-panel {
+    left: 50%;
+    right: auto;
+    width: 620px;
+    transform: translateX(-50%);
+  }
+}

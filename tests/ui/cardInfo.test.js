@@ -34,6 +34,12 @@ describe("cardInfo", () => {
     ]);
   });
 
+  it("names the picked time instead of 'now' when the time control is used", () => {
+    const info = cardInfo(star("canopus"), TONIGHT, FING, texts, { simulated: true });
+    expect(factsOf(info)["Altura a las 22:30"]).toBe("51° · sureste");
+    expect(info.howTo[0]).toBe("A las 22:30 está al sureste, a 51° sobre el horizonte.");
+  });
+
   it("describes Saturn, with its distance and when it sets", () => {
     const info = cardInfo(body("Saturn"), TONIGHT, FING, texts);
     expect(info.title).toBe("Saturno");

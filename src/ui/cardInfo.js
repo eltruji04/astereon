@@ -17,6 +17,8 @@ const KM_PER_AU = 149_597_870.7;
  * @param {Date} date
  * @param {{latDeg: number, lonDeg: number, timeZone: string}} location
  * @param {object} texts from i18n
+ * @param {{simulated?: boolean}} [options] simulated: the date is not now but
+ *   one picked with the time control (step 23), so "altitude now" names its time
  * @returns {{
  *   title: string,
  *   subtitle: string,
@@ -25,7 +27,7 @@ const KM_PER_AU = 149_597_870.7;
  *   howTo: string[],
  * }}
  */
-export function cardInfo(object, date, location, texts) {
+export function cardInfo(object, date, location, texts, { simulated = false } = {}) {
   const t = texts.card;
   const number = (value, digits = 0) => texts.formatNumber(value, digits);
   const clock = (moment) => texts.formatTime(moment, location.timeZone);
@@ -71,7 +73,8 @@ export function cardInfo(object, date, location, texts) {
   } else {
     facts.push({ label: t.facts.brightness, value: t.magnitude(number(info.mag, 1)) });
   }
-  facts.push({ label: t.facts.altitudeNow, value: t.altitudeDirection(number(altDeg), direction) });
+  const altitudeLabel = simulated ? t.facts.altitudeAt(clock(date)) : t.facts.altitudeNow;
+  facts.push({ label: altitudeLabel, value: t.altitudeDirection(number(altDeg), direction) });
   facts.push(riseSetFact(event, t, clock));
   if (object.kind === "star") {
     facts.push({
@@ -84,7 +87,8 @@ export function cardInfo(object, date, location, texts) {
 
   const howTo = [];
   if (object.kind === "body" && object.id === "Sun") howTo.push(t.sunWarning);
-  howTo.push(up ? t.howToUp(direction, number(altDeg)) : t.howToDown);
+  const when = t.when(simulated ? clock(date) : null);
+  howTo.push(up ? t.howToUp(when, direction, number(altDeg)) : t.howToDown(when));
   if (culmination.altDeg > 0) {
     const time = clock(culmination.date);
     howTo.push(culmination.past ? t.highestPast(time) : t.highestNext(time));

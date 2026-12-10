@@ -44,6 +44,29 @@ export default {
   formatTime: (date, timeZone) =>
     date.toLocaleTimeString(LOCALE, { timeZone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }),
 
+  /** Short date, like "jue 10 dic", in the given time zone. */
+  formatDay: (date, timeZone) =>
+    date
+      .toLocaleDateString(LOCALE, { timeZone, weekday: "short", day: "numeric", month: "short" })
+      .replace(/[.,]/g, ""),
+
+  // Time control (step 23)
+  time: {
+    panel: "Control del tiempo",
+    now: "Ahora",
+    nowLabel: "Volver a la hora actual",
+    live: "ahora",
+    simulated: "hora simulada",
+    previousDay: "Día anterior",
+    nextDay: "Día siguiente",
+    slider: "Hora de la noche, de la puesta a la salida del Sol",
+    sunset: "puesta",
+    dark: "oscuro",
+    sunrise: "salida",
+    /** Read by screen readers on the slider, e.g. "22:30, noche cerrada". */
+    sliderValue: (time, dark) => (dark ? `${time}, noche cerrada` : time),
+  },
+
   selection: {
     /** Label for a star without a proper name, e.g. "Estrella · 4,2 mag". */
     unnamedStar: (mag) => `Estrella · ${mag} mag`,
@@ -97,6 +120,7 @@ export default {
       brightness: "Brillo",
       lit: "Iluminada",
       altitudeNow: "Altura ahora",
+      altitudeAt: (time) => `Altura a las ${time}`,
       sets: "Se pone",
       rises: "Sale",
       visible: "Visible",
@@ -115,8 +139,10 @@ export default {
     /** "01:49 · 72°" */
     timeAltitude: (time, deg) => `${time} · ${deg}°`,
     howToTitle: "Cómo observarlo",
-    howToUp: (direction, deg) => `Ahora está al ${direction}, a ${deg}° sobre el horizonte.`,
-    howToDown: "Ahora está debajo del horizonte.",
+    /** "Ahora", or "A las 03:00" when another time was picked with the time control. */
+    when: (time) => (time ? `A las ${time}` : "Ahora"),
+    howToUp: (when, direction, deg) => `${when} está al ${direction}, a ${deg}° sobre el horizonte.`,
+    howToDown: (when) => `${when} está debajo del horizonte.`,
     highestPast: (time) => `Estuvo en su punto más alto a las ${time}.`,
     highestNext: (time) => `Va a estar en su punto más alto a las ${time}.`,
     sunWarning: "Nunca mires el Sol directamente, ni con binoculares ni con telescopio: daña la vista.",

@@ -19,6 +19,18 @@ describe("initialView", () => {
     const horizon = fitView(size, start).toScreen(0, start.azDeg);
     expect(horizon.y).toBeCloseTo(0.82 * size.height, 6);
   });
+
+  it("raises the horizon above a panel at the bottom, leaving room for the cardinal points", () => {
+    const covered = 140;
+    const view = initialView(size, covered);
+    const horizon = fitView(size, view).toScreen(0, view.azDeg);
+    expect(horizon.y).toBeCloseTo(size.height - covered - 48, 6);
+  });
+
+  it("does not lower the horizon when the panel is small", () => {
+    const view = initialView(size, 20);
+    expect(fitView(size, view).toScreen(0, view.azDeg).y).toBeCloseTo(0.82 * size.height, 6);
+  });
 });
 
 describe("dragView", () => {
