@@ -1,0 +1,160 @@
+{
+  "meta": {
+    "description": "Rise, transit and set times (UTC, whole minutes), from JPL Horizons",
+    "source": "NASA/JPL Horizons API, https://ssd.jpl.nasa.gov/horizons/",
+    "generatedBy": "scripts/fetch_horizons_events.py",
+    "site": {
+      "latDeg": -34.91973,
+      "lonDeg": -56.16687,
+      "heightKm": 0.037
+    },
+    "horizon": "true visual horizon with refraction (R_T_S_ONLY = TVH)"
+  },
+  "events": [
+    {
+      "body": "Sun",
+      "type": "set",
+      "utc": "2026-12-10T22:53:00Z"
+    },
+    {
+      "body": "Sun",
+      "type": "rise",
+      "utc": "2026-12-11T08:24:00Z"
+    },
+    {
+      "body": "Sun",
+      "type": "transit",
+      "utc": "2026-12-11T15:38:00Z"
+    },
+    {
+      "body": "Sun",
+      "type": "rise",
+      "utc": "2027-06-21T10:52:00Z"
+    },
+    {
+      "body": "Sun",
+      "type": "transit",
+      "utc": "2027-06-21T15:47:00Z"
+    },
+    {
+      "body": "Sun",
+      "type": "set",
+      "utc": "2027-06-21T20:42:00Z"
+    },
+    {
+      "body": "Moon",
+      "type": "set",
+      "utc": "2026-12-11T00:35:00Z"
+    },
+    {
+      "body": "Moon",
+      "type": "rise",
+      "utc": "2026-12-11T10:14:00Z"
+    },
+    {
+      "body": "Moon",
+      "type": "rise",
+      "utc": "2027-06-20T22:06:00Z"
+    },
+    {
+      "body": "Moon",
+      "type": "set",
+      "utc": "2027-06-21T12:52:00Z"
+    },
+    {
+      "body": "Mars",
+      "type": "rise",
+      "utc": "2026-12-11T03:29:00Z"
+    },
+    {
+      "body": "Mars",
+      "type": "transit",
+      "utc": "2026-12-11T08:58:00Z"
+    },
+    {
+      "body": "Mars",
+      "type": "set",
+      "utc": "2026-12-11T14:27:00Z"
+    },
+    {
+      "body": "Mars",
+      "type": "transit",
+      "utc": "2027-06-20T21:02:00Z"
+    },
+    {
+      "body": "Mars",
+      "type": "set",
+      "utc": "2027-06-21T02:49:00Z"
+    },
+    {
+      "body": "Mars",
+      "type": "rise",
+      "utc": "2027-06-21T15:13:00Z"
+    },
+    {
+      "body": "Mars",
+      "type": "transit",
+      "utc": "2027-06-21T21:00:00Z"
+    },
+    {
+      "body": "Jupiter",
+      "type": "rise",
+      "utc": "2026-12-11T02:58:00Z"
+    },
+    {
+      "body": "Jupiter",
+      "type": "transit",
+      "utc": "2026-12-11T08:23:00Z"
+    },
+    {
+      "body": "Jupiter",
+      "type": "set",
+      "utc": "2026-12-11T13:48:00Z"
+    },
+    {
+      "body": "Jupiter",
+      "type": "set",
+      "utc": "2027-06-21T00:55:00Z"
+    },
+    {
+      "body": "Jupiter",
+      "type": "rise",
+      "utc": "2027-06-21T14:09:00Z"
+    },
+    {
+      "body": "Jupiter",
+      "type": "transit",
+      "utc": "2027-06-21T19:31:00Z"
+    },
+    {
+      "body": "Saturn",
+      "type": "transit",
+      "utc": "2026-12-10T23:00:00Z"
+    },
+    {
+      "body": "Saturn",
+      "type": "set",
+      "utc": "2026-12-11T05:00:00Z"
+    },
+    {
+      "body": "Saturn",
+      "type": "rise",
+      "utc": "2026-12-11T16:55:00Z"
+    },
+    {
+      "body": "Saturn",
+      "type": "rise",
+      "utc": "2027-06-21T05:46:00Z"
+    },
+    {
+      "body": "Saturn",
+      "type": "transit",
+      "utc": "2027-06-21T11:27:00Z"
+    },
+    {
+      "body": "Saturn",
+      "type": "set",
+      "utc": "2027-06-21T17:08:00Z"
+    }
+  ]
+}

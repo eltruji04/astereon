@@ -1,4 +1,8 @@
+// Fonts chosen in step 16, served with the app (SIL Open Font License 1.1)
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
 import "./styles/main.css";
+import "./styles/card.css";
 import texts from "./i18n/es.js";
 import { DEG_TO_RAD } from "./astro/angles.js";
 import { FING } from "./astro/location.js";
@@ -6,8 +10,10 @@ import { solarSystemPositions } from "./astro/solarSystem.js";
 import { setupCanvas } from "./render/canvas.js";
 import { screenScale } from "./render/projection.js";
 import { drawSky } from "./render/sky.js";
-import { SKY_STYLE } from "./render/theme.js";
+import { FONT, SKY_STYLE } from "./render/theme.js";
 import { loadStars } from "./services/catalog.js";
+import { createCard } from "./ui/card.js";
+import { cardInfo } from "./ui/cardInfo.js";
 import { attachGestures } from "./ui/gestures.js";
 import { pickObject, selectableMagLimit } from "./ui/picking.js";
 import { dragView, initialView, zoomView } from "./ui/viewState.js";
@@ -19,6 +25,7 @@ canvas.setAttribute("role", "img");
 canvas.setAttribute("aria-label", texts.sky.label);
 
 let stars = [];
+let starsById = new Map();
 let view = null; // where we look: { azDeg, altDeg, fovDeg }
 let userMoved = false; // until the first drag or zoom, the view follows the screen size
 let screenSize = { width: 0, height: 0 };
@@ -65,6 +72,25 @@ function requestRedraw() {
   });
 }
 
+// Object card: opens when an object is tapped (step 16)
+const card = createCard(document.getElementById("card"), {
+  texts,
+  style: SKY_STYLE,
+  onClose() {
+    selected = null;
+    requestRedraw();
+  },
+});
+
+/** Fills the card with the selected object's facts for this moment. */
+function showCard() {
+  const object =
+    selected.kind === "star"
+      ? { kind: "star", star: starsById.get(selected.id) }
+      : { kind: "body", id: selected.id };
+  card.show(cardInfo(object, new Date(), FING, texts));
+}
+
 attachGestures(canvas, {
   onDrag(dx, dy) {
     userMoved = true;
@@ -77,17 +103,30 @@ attachGestures(canvas, {
     requestRedraw();
   },
   onTap(point) {
-    // Tapping empty sky clears the selection
     // How spread out the sky is on this screen, in pixels per degree
     const pxPerDeg = screenScale(screenSize.width, view.fovDeg) * DEG_TO_RAD;
     const hit = pickObject(hits, point, { maxStarMag: selectableMagLimit(pxPerDeg) });
-    selected = hit && { kind: hit.kind, id: hit.id };
+    if (hit) {
+      selected = { kind: hit.kind, id: hit.id };
+      showCard();
+    } else {
+      card.close(); // tapping empty sky closes the card; its onClose clears the selection
+    }
     requestRedraw();
   },
 });
 
 stars = await loadStars();
+starsById = new Map(stars.map((star) => [star.id, star]));
 redraw();
 
-// The sky turns about 0.25° per minute: redraw once a minute to follow it.
-setInterval(requestRedraw, 60_000);
+// Canvas text (cardinal points, names) only uses Inter once it has loaded:
+// load it, then draw again.
+document.fonts.load(`600 15px ${FONT}`).then(requestRedraw);
+
+// The sky turns about 0.25° per minute: redraw once a minute to follow it,
+// and update the card's facts ("altitude now").
+setInterval(() => {
+  requestRedraw();
+  if (card.isOpen && selected) showCard();
+}, 60_000);

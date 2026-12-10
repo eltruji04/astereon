@@ -15,6 +15,15 @@ export function normalizeDeg(angleDeg) {
   return wrapped < 0 ? wrapped + 360 : wrapped;
 }
 
+/**
+ * Which of the 8 compass directions an azimuth is closest to:
+ * 0 = north, 1 = northeast, 2 = east, ... 7 = northwest.
+ * Each direction covers 45°, centered on it: north is 337.5° to 22.5°.
+ */
+export function compassIndex(azDeg) {
+  return Math.round(normalizeDeg(azDeg) / 45) % 8;
+}
+
 /** Converts an angle in degrees to hours (360° = 24 h). */
 export function degToHours(angleDeg) {
   return angleDeg / 15;

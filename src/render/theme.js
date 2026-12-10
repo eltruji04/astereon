@@ -9,7 +9,8 @@
  * Background and violet match the CSS variables in src/styles/main.css.
  */
 
-const FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+// Same font as the rest of the interface (see --font-sans in src/styles/main.css)
+export const FONT = "'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
 
 export const SKY_STYLE = {
   background: "#0b0e1a",

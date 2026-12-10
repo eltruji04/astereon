@@ -8,6 +8,15 @@
   --color-accent: #8b5cf6;
   --color-text: #e8eaf2;
   --color-text-muted: #9aa0b8;
+  --color-border: rgb(255 255 255 / 9%);
+
+  /* Fonts chosen in step 16 (both SIL Open Font License 1.1, served with
+     the app through @fontsource, so no requests go to Google) */
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Animations start fast and slow down at the end */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   color-scheme: dark;
 }
@@ -17,6 +26,7 @@ body {
   margin: 0;
   height: 100%;
   background: var(--color-bg);
+  font-family: var(--font-sans);
   /* No pull-to-refresh or rubber-band scrolling: the sky never scrolls */
   overscroll-behavior: none;
 }
