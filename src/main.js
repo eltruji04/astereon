@@ -11,6 +11,7 @@ import { setupCanvas } from "./render/canvas.js";
 import { screenScale } from "./render/projection.js";
 import { drawSky } from "./render/sky.js";
 import { FONT, SKY_STYLE } from "./render/theme.js";
+import { cardKey, loadCards } from "./services/cards.js";
 import { loadStars } from "./services/catalog.js";
 import { createCard } from "./ui/card.js";
 import { cardInfo } from "./ui/cardInfo.js";
@@ -26,6 +27,7 @@ canvas.setAttribute("aria-label", texts.sky.label);
 
 let stars = [];
 let starsById = new Map();
+let cards = {}; // photos, texts and links for some objects (step 17), loaded after the sky
 let view = null; // where we look: { azDeg, altDeg, fovDeg }
 let userMoved = false; // until the first drag or zoom, the view follows the screen size
 let screenSize = { width: 0, height: 0 };
@@ -88,7 +90,7 @@ function showCard() {
     selected.kind === "star"
       ? { kind: "star", star: starsById.get(selected.id) }
       : { kind: "body", id: selected.id };
-  card.show(cardInfo(object, new Date(), FING, texts));
+  card.show(cardInfo(object, new Date(), FING, texts), cards[cardKey(selected)] ?? null);
 }
 
 attachGestures(canvas, {
@@ -119,6 +121,13 @@ attachGestures(canvas, {
 stars = await loadStars();
 starsById = new Map(stars.map((star) => [star.id, star]));
 redraw();
+
+// Card content is not needed to draw the sky: load it afterwards, and
+// refresh the card if one was opened before it arrived.
+loadCards().then((loaded) => {
+  cards = loaded;
+  if (card.isOpen && selected) showCard();
+});
 
 // Canvas text (cardinal points, names) only uses Inter once it has loaded:
 // load it, then draw again.

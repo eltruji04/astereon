@@ -1,0 +1,1023 @@
+{
+  "meta": {
+    "description": "Object card content: short texts written for Astereon from the sources listed in each card, links to learn more and (added by scripts/fetch_images.py) photos with credit and license.",
+    "texts": "Written for Astereon (MIT, like the code). Facts come from NASA Science fact pages and English Wikipedia (pinned revisions), as listed in each card's sources; Montevideo-specific facts are computed by the app.",
+    "photos": "Each photo keeps its own license, shown in its card; see image.license and image.sourceUrl."
+  },
+  "cards": {
+    "sun": {
+      "type": "star",
+      "summary": {
+        "es": "El Sol es una estrella enana amarilla de unos 4.500 millones de años. Está a unos 150 millones de kilómetros de la Tierra y reúne el 99,8 % de toda la masa del sistema solar. Su superficie está a unos 5.500 °C, y su centro, a unos 15 millones de grados."
+      },
+      "sources": [
+        {
+          "label": "NASA Science, «Sun: Facts»",
+          "url": "https://science.nasa.gov/sun/facts/"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "NASA · El Sol"
+          },
+          "url": "https://science.nasa.gov/sun/"
+        },
+        {
+          "label": {
+            "es": "Wikipedia · Sol"
+          },
+          "url": "https://es.wikipedia.org/wiki/Sol"
+        }
+      ],
+      "image": {
+        "file": "images/sun.jpg",
+        "width": 960,
+        "height": 960,
+        "fit": "contain",
+        "alt": {
+          "es": "El disco del Sol, anaranjado, con algunas manchas solares"
+        },
+        "credit": "NASA / SDO y equipos de AIA, EVE y HMI",
+        "license": "public-domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:SDO_20240810_000000_4096_HMIIC_(HMI).jpg"
+      }
+    },
+    "moon": {
+      "type": "moon",
+      "summary": {
+        "es": "La Luna está en promedio a 384.400 km y mide menos de un tercio del ancho de la Tierra. Tarda 27 días en dar una vuelta a nuestro alrededor y gira sobre sí misma al mismo ritmo: por eso siempre vemos la misma cara. Como la Tierra también avanza alrededor del Sol, el ciclo de fases que vemos desde acá dura unos 29 días."
+      },
+      "sources": [
+        {
+          "label": "NASA Science, «Moon: Facts»",
+          "url": "https://science.nasa.gov/moon/facts/"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "NASA · La Luna"
+          },
+          "url": "https://science.nasa.gov/moon/"
+        },
+        {
+          "label": {
+            "es": "Wikipedia · Luna"
+          },
+          "url": "https://es.wikipedia.org/wiki/Luna"
+        }
+      ],
+      "image": {
+        "file": "images/moon.png",
+        "width": 960,
+        "height": 960,
+        "fit": "contain",
+        "alt": {
+          "es": "La cara visible de la Luna, con sus cráteres y mares oscuros"
+        },
+        "credit": "NASA / GSFC / Arizona State University (LRO)",
+        "license": "public-domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moon_nearside_LRO_5000_(2).png"
+      }
+    },
+    "mercury": {
+      "type": "planet",
+      "summary": {
+        "es": "Mercurio es el planeta más chico del sistema solar y el más cercano al Sol, al que le da una vuelta cada 88 días. Gira tan despacio que de un amanecer al siguiente pasan 176 días terrestres. De día llega a 430 °C y de noche baja a −180 °C. No tiene lunas."
+      },
+      "sources": [
+        {
+          "label": "NASA Science, «Mercury: Facts»",
+          "url": "https://science.nasa.gov/mercury/facts/"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "NASA · Mercurio"
+          },
+          "url": "https://science.nasa.gov/mercury/"
+        },
+        {
+          "label": {
+            "es": "Wikipedia · Mercurio"
+          },
+          "url": "https://es.wikipedia.org/wiki/Mercurio_(planeta)"
+        }
+      ],
+      "image": {
+        "file": "images/mercury.jpg",
+        "width": 960,
+        "height": 960,
+        "fit": "contain",
+        "alt": {
+          "es": "Mercurio, gris y lleno de cráteres"
+        },
+        "credit": "NASA / Johns Hopkins APL / Carnegie Institution of Washington (MESSENGER)",
+        "license": "public-domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mercury_in_true_color.jpg"
+      }
+    },
+    "venus": {
+      "type": "planet",
+      "summary": {
+        "es": "Venus es el segundo planeta desde el Sol y es casi tan grande como la Tierra. Es el más caliente de todos, porque su atmósfera espesa atrapa el calor con un efecto invernadero descontrolado. Gira al revés que casi todos los planetas, y tan despacio que su día (243 días terrestres) dura más que su año (225 días). Después del Sol y la Luna, es lo más brillante del cielo."
+      },
+      "sources": [
+        {
+          "label": "NASA Science, «Venus: Facts»",
+          "url": "https://science.nasa.gov/venus/facts/"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "NASA · Venus"
+          },
+          "url": "https://science.nasa.gov/venus/"
+        },
+        {
+          "label": {
+            "es": "Wikipedia · Venus"
+          },
+          "url": "https://es.wikipedia.org/wiki/Venus_(planeta)"
+        }
+      ],
+      "image": {
+        "file": "images/venus.png",
+        "width": 760,
+        "height": 720,
+        "fit": "contain",
+        "alt": {
+          "es": "Venus, cubierto por nubes de color crema"
+        },
+        "credit": "NASA (Mariner 10), imagen procesada por Omarius257",
+        "license": "public-domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Venus_Mariner_10_true_color.png"
+      }
+    },
+    "mars": {
+      "type": "planet",
+      "summary": {
+        "es": "Marte es el cuarto planeta desde el Sol y mide más o menos la mitad que la Tierra. Se ve rojo porque los minerales de hierro de su suelo se oxidan, como un clavo viejo. Su día dura 24,6 horas, casi como el nuestro, pero su año dura 687 días. Tiene dos lunas, Fobos y Deimos, y el volcán más grande del sistema solar: el monte Olimpo."
+      },
+      "sources": [
+        {
+          "label": "NASA Science, «Mars: Facts»",
+          "url": "https://science.nasa.gov/mars/facts/"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "NASA · Marte"
+          },
+          "url": "https://science.nasa.gov/mars/"
+        },
+        {
+          "label": {
+            "es": "Wikipedia · Marte"
+          },
+          "url": "https://es.wikipedia.org/wiki/Marte_(planeta)"
+        }
+      ],
+      "image": {
+        "file": "images/mars.jpg",
+        "width": 960,
+        "height": 720,
+        "fit": "contain",
+        "alt": {
+          "es": "Marte, rojizo, con manchas oscuras en su superficie"
+        },
+        "credit": "NASA",
+        "license": "public-domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mars_Rotate_(True_Color).jpg"
+      }
+    },
+    "jupiter": {
+      "type": "planet",
+      "summary": {
+        "es": "Júpiter es el quinto planeta desde el Sol y el más grande de todos. Su Gran Mancha Roja es una tormenta más grande que la Tierra que se observa desde hace más de 300 años. Gira tan rápido que su día dura 9,9 horas, y tarda unos 12 años en dar una vuelta al Sol. Sus cuatro lunas más grandes son Ío, Europa, Ganímedes y Calisto."
+      },
+      "sources": [
+        {
+          "label": "NASA Science, «Jupiter: Facts»",
+          "url": "https://science.nasa.gov/jupiter/facts/"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "NASA · Júpiter"
+          },
+          "url": "https://science.nasa.gov/jupiter/"
+        },
+        {
+          "label": {
+            "es": "Wikipedia · Júpiter"
+          },
+          "url": "https://es.wikipedia.org/wiki/J%C3%BApiter_(planeta)"
+        }
+      ],
+      "image": {
+        "file": "images/jupiter.jpg",
+        "width": 940,
+        "height": 940,
+        "fit": "contain",
+        "alt": {
+          "es": "Júpiter con sus franjas de nubes y la Gran Mancha Roja"
+        },
+        "credit": "NASA, ESA y A. Simon (Goddard Space Flight Center)",
+        "license": "public-domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jupiter_and_its_shrunken_Great_Red_Spot.jpg"
+      }
+    },
+    "saturn": {
+      "type": "planet",
+      "summary": {
+        "es": "Saturno es el sexto planeta desde el Sol y el segundo más grande, después de Júpiter. Gira tan rápido que un día dura solo 10,7 horas, pero tarda 29,4 años en dar una vuelta al Sol. Sus anillos están hechos de miles de millones de pedazos de hielo y roca. Se conoce desde la Antigüedad, porque se ve a simple vista."
+      },
+      "sources": [
+        {
+          "label": "NASA Science, «Saturn: Facts»",
+          "url": "https://science.nasa.gov/saturn/facts/"
+        },
+        {
+          "label": "NASA Science, «Jupiter: Facts»",
+          "url": "https://science.nasa.gov/jupiter/facts/"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "NASA · Saturno"
+          },
+          "url": "https://science.nasa.gov/saturn/"
+        },
+        {
+          "label": {
+            "es": "Wikipedia · Saturno"
+          },
+          "url": "https://es.wikipedia.org/wiki/Saturno_(planeta)"
+        }
+      ],
+      "image": {
+        "file": "images/saturn.jpg",
+        "width": 960,
+        "height": 465,
+        "fit": "cover",
+        "alt": {
+          "es": "Saturno y sus anillos, vistos casi de canto por la sonda Cassini"
+        },
+        "credit": "NASA / JPL / Space Science Institute (Cassini)",
+        "license": "public-domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saturn_during_Equinox.jpg"
+      }
+    },
+    "sirius": {
+      "type": "star",
+      "summary": {
+        "es": "Sirio es la estrella más brillante del cielo de noche: brilla casi el doble que Canopus, la que le sigue. Se ve tan brillante porque es luminosa y está cerca, a 8,6 años luz. En realidad son dos estrellas: Sirio A y una enana blanca muy débil, Sirio B, que giran una alrededor de la otra cada 50 años. Su nombre viene del griego y quiere decir «abrasador». Desde Montevideo llega a 72° de altura."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «Sirius»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Sirius&oldid=1389987699"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima = 90° − |latitud − declinación|)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · Sirio"
+          },
+          "url": "https://es.wikipedia.org/wiki/Sirio"
+        }
+      ],
+      "image": {
+        "file": "images/sirius.jpg",
+        "width": 369,
+        "height": 403,
+        "fit": "contain",
+        "alt": {
+          "es": "Sirio A, muy brillante, y Sirio B, un punto débil al lado, fotografiados por el Hubble"
+        },
+        "credit": "NASA, ESA, H. Bond (STScI) y M. Barstow (Universidad de Leicester)",
+        "license": "public-domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sirius_A_and_B_Hubble_photo.jpg"
+      }
+    },
+    "canopus": {
+      "type": "star",
+      "summary": {
+        "es": "Canopus es la segunda estrella más brillante del cielo de noche, después de Sirio. Está a unos 310 años luz y brilla más de 10.000 veces más que el Sol. Es una estrella del cielo del sur: desde Montevideo pasa más de 21 horas por día sobre el horizonte, pero desde Madrid nunca sale. Su nombre viene del griego Kanôbos, el piloto de un barco en la mitología."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «Canopus»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Canopus&oldid=1383343027"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima = 90° − |latitud − declinación|)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · Canopus"
+          },
+          "url": "https://es.wikipedia.org/wiki/Canopus"
+        }
+      ],
+      "image": {
+        "file": "images/canopus.jpg",
+        "width": 960,
+        "height": 629,
+        "fit": "cover",
+        "alt": {
+          "es": "Canopus brillando sobre un campo de estrellas, visto desde la Estación Espacial"
+        },
+        "credit": "NASA (tripulación de la Estación Espacial, Expedición 6)",
+        "license": "public-domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canopus.jpg"
+      }
+    },
+    "arcturus": {
+      "type": "star",
+      "summary": {
+        "es": "Arturo es una gigante roja a 36,7 años luz y la estrella más brillante de la mitad norte del cielo. Es una estrella vieja, de unos 7.100 millones de años, que ya gastó el hidrógeno de su centro y se hinchó: hoy es 25 veces más grande que el Sol y unas 170 veces más luminosa. Desde Montevideo se ve hacia el norte y llega a 36° de altura."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «Arcturus»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Arcturus&oldid=1381380472"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima = 90° − |latitud − declinación|)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · Arturo"
+          },
+          "url": "https://es.wikipedia.org/wiki/Arturo_(estrella)"
+        }
+      ],
+      "image": {
+        "file": "images/arcturus.jpg",
+        "width": 960,
+        "height": 505,
+        "fit": "contain",
+        "alt": {
+          "es": "Ilustración que compara el tamaño del Sol, chico, con el de Arturo, mucho más grande"
+        },
+        "credit": "Daniel William Wilson",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sun_to_Arcturus_comparison.jpg"
+      }
+    },
+    "rigil-kentaurus": {
+      "type": "star",
+      "summary": {
+        "es": "Rigil Kentaurus y su compañera Toliman forman Alfa Centauri, el par de estrellas más cercano que se ve a simple vista: está a 4,3 años luz. A simple vista se ven como una sola, la tercera más brillante del cielo. Rigil Kentaurus se parece al Sol, aunque es un poco más grande y brilla 1,5 veces más. Una tercera estrella del sistema, Próxima Centauri, es la más cercana al Sol. Desde Montevideo nunca se pone: da vueltas alrededor del polo sur del cielo."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «Alpha Centauri»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Alpha_Centauri&oldid=1390619177"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima = 90° − |latitud − declinación|)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · Alfa Centauri"
+          },
+          "url": "https://es.wikipedia.org/wiki/Alfa_Centauri"
+        }
+      ],
+      "image": {
+        "file": "images/rigil-kentaurus.jpg",
+        "width": 960,
+        "height": 640,
+        "fit": "cover",
+        "alt": {
+          "es": "Alfa Centauri y Beta Centauri, dos estrellas muy brillantes sobre la Vía Láctea"
+        },
+        "credit": "Zdeněk Bardon / ESO",
+        "license": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alpha_Centauri_and_Beta_Centauri_(centaurus-ch17-bardon-cc).tiff"
+      }
+    },
+    "toliman": {
+      "type": "star",
+      "summary": {
+        "es": "Toliman es la compañera de Rigil Kentaurus: juntas forman Alfa Centauri, a 4,3 años luz, y a simple vista se ven como una sola estrella. Toliman es un poco más chica y más fría que el Sol, y brilla menos de la mitad. Las dos giran alrededor de un centro común. Desde Montevideo nunca se pone: da vueltas alrededor del polo sur del cielo."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «Alpha Centauri»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Alpha_Centauri&oldid=1390619177"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima = 90° − |latitud − declinación|)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · Alfa Centauri"
+          },
+          "url": "https://es.wikipedia.org/wiki/Alfa_Centauri"
+        }
+      ],
+      "image": {
+        "file": "images/rigil-kentaurus.jpg",
+        "width": 960,
+        "height": 640,
+        "fit": "cover",
+        "alt": {
+          "es": "Alfa Centauri y Beta Centauri, dos estrellas muy brillantes sobre la Vía Láctea"
+        },
+        "credit": "Zdeněk Bardon / ESO",
+        "license": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alpha_Centauri_and_Beta_Centauri_(centaurus-ch17-bardon-cc).tiff"
+      }
+    },
+    "vega": {
+      "type": "star",
+      "summary": {
+        "es": "Vega es la estrella más brillante de la Lira y está a solo 25 años luz. Fue la primera estrella, después del Sol, a la que se le sacó una foto. Hace unos 14.000 años fue la estrella polar del norte, y lo va a volver a ser cerca del año 13.700. Desde Montevideo se ve baja: como mucho sube 16° sobre el horizonte norte."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «Vega»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Vega&oldid=1384642476"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima = 90° − |latitud − declinación|)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · Vega"
+          },
+          "url": "https://es.wikipedia.org/wiki/Vega"
+        }
+      ],
+      "image": {
+        "file": "images/vega.jpg",
+        "width": 960,
+        "height": 960,
+        "fit": "cover",
+        "alt": {
+          "es": "Vega, una estrella blanca azulada muy brillante"
+        },
+        "credit": "Stephen Rahn",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vega_by_Stephen_Rahn.jpg"
+      }
+    },
+    "capella": {
+      "type": "star",
+      "summary": {
+        "es": "Capella parece una sola estrella, pero son cuatro, en dos parejas; las principales son dos gigantes amarillas. Está a 42,9 años luz. Su nombre quiere decir «cabrita» en latín, por la cabra Amaltea de la mitología griega. Desde Montevideo apenas asoma: sube como mucho 9° sobre el horizonte norte."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «Capella»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Capella&oldid=1389012386"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima = 90° − |latitud − declinación|)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · Capella"
+          },
+          "url": "https://es.wikipedia.org/wiki/Capella"
+        }
+      ]
+    },
+    "rigel": {
+      "type": "star",
+      "summary": {
+        "es": "Rigel es una supergigante azul de Orión, a unos 850 años luz. Es enorme: más de 70 veces el radio del Sol y entre 18 y 24 veces su masa, y brilla entre 61.500 y 363.000 veces más que el Sol, según cómo se calcule. Ya gastó el hidrógeno de su centro, y se espera que termine su vida como una supernova. Desde Montevideo llega a 63° de altura."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «Rigel»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Rigel&oldid=1386830241"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima = 90° − |latitud − declinación|)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · Rigel"
+          },
+          "url": "https://es.wikipedia.org/wiki/Rigel"
+        }
+      ],
+      "image": {
+        "file": "images/rigel.jpg",
+        "width": 960,
+        "height": 278,
+        "fit": "cover",
+        "alt": {
+          "es": "La constelación de Orión sobre las antenas del observatorio ALMA, en Chile"
+        },
+        "credit": "ESO / B. Tafreshi (twanight.org)",
+        "license": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Orion_the_Hunter_Watches_Over_ALMA.jpg"
+      }
+    },
+    "procyon": {
+      "type": "star",
+      "summary": {
+        "es": "Proción es la estrella más brillante del Can Menor y está a solo 11,46 años luz: es una de nuestras vecinas más cercanas. Son dos estrellas: una blanca y una enana blanca muy débil, Proción B, que giran una alrededor de la otra cada 40,84 años. Desde Montevideo se ve hacia el norte y llega a 50° de altura."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «Procyon»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Procyon&oldid=1381382189"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima = 90° − |latitud − declinación|)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · Proción"
+          },
+          "url": "https://es.wikipedia.org/wiki/Procyon_(estrella)"
+        }
+      ],
+      "image": {
+        "file": "images/procyon.jpg",
+        "width": 960,
+        "height": 962,
+        "fit": "cover",
+        "alt": {
+          "es": "Proción vista a través de un telescopio pequeño, con rayos de luz"
+        },
+        "credit": "Kjmiller84",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Procyon_-_through_a_small_telescope.jpg"
+      }
+    },
+    "achernar": {
+      "type": "star",
+      "summary": {
+        "es": "Achernar es la estrella más brillante del Eridano y está a unos 139 años luz. De las diez estrellas más brillantes del cielo, es la más caliente y la más azul. Gira tan rápido que está achatada. Desde Montevideo nunca se pone, aunque a veces pasa a solo 2° del horizonte sur."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «Achernar»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Achernar&oldid=1380318497"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima = 90° − |latitud − declinación|)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · Achernar"
+          },
+          "url": "https://es.wikipedia.org/wiki/Achernar"
+        }
+      ]
+    },
+    "betelgeuse": {
+      "type": "star",
+      "summary": {
+        "es": "Betelgeuse es una supergigante roja de Orión, y su color rojizo se nota a simple vista. Es gigantesca: si estuviera en el lugar del Sol, llegaría más allá de la órbita de Marte. Su brillo cambia, en un ciclo principal de unos 400 días. Está a entre 400 y 600 años luz: su distancia es difícil de medir. Desde Montevideo se ve hacia el norte y llega a 48° de altura."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «Betelgeuse»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Betelgeuse&oldid=1385993432"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima = 90° − |latitud − declinación|)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · Betelgeuse"
+          },
+          "url": "https://es.wikipedia.org/wiki/Betelgeuse"
+        }
+      ],
+      "image": {
+        "file": "images/betelgeuse.jpg",
+        "width": 960,
+        "height": 960,
+        "fit": "contain",
+        "alt": {
+          "es": "La superficie de Betelgeuse vista por el radiotelescopio ALMA: un disco anaranjado"
+        },
+        "credit": "ALMA (ESO/NAOJ/NRAO) / E. O’Gorman / P. Kervella",
+        "license": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Betelgeuse_captured_by_ALMA.jpg"
+      }
+    },
+    "hadar": {
+      "type": "star",
+      "summary": {
+        "es": "Hadar, también llamada Beta Centauri, es un sistema de tres estrellas en el Centauro. A simple vista es la undécima estrella más brillante del cielo y la segunda de su constelación, después de Alfa Centauri. Está a unos 361 años luz. Desde Montevideo nunca se pone: da vueltas alrededor del polo sur del cielo."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «Beta Centauri»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Beta_Centauri&oldid=1386068306"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima = 90° − |latitud − declinación|)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · Hadar"
+          },
+          "url": "https://es.wikipedia.org/wiki/Hadar"
+        }
+      ],
+      "image": {
+        "file": "images/hadar.jpg",
+        "width": 960,
+        "height": 593,
+        "fit": "cover",
+        "alt": {
+          "es": "Alfa Centauri, Hadar y la Cruz del Sur sobre un paisaje nocturno"
+        },
+        "credit": "ESO / Claus Madsen",
+        "license": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:ESO_-_Alpha_Centauri_and_the_Southern_Cross_(by).jpg"
+      }
+    },
+    "altair": {
+      "type": "star",
+      "summary": {
+        "es": "Altair es la estrella más brillante del Águila y está a 16,7 años luz. Gira muy rápido: unos 286 km por segundo en su ecuador. Por eso no es redonda, sino achatada en los polos, algo que se pudo ver combinando varios telescopios. Desde Montevideo se ve hacia el norte y llega a 46° de altura."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «Altair»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Altair&oldid=1389648307"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima = 90° − |latitud − declinación|)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · Altair"
+          },
+          "url": "https://es.wikipedia.org/wiki/Alta%C3%ADr"
+        }
+      ],
+      "image": {
+        "file": "images/altair.jpg",
+        "width": 761,
+        "height": 587,
+        "fit": "contain",
+        "alt": {
+          "es": "Imagen de Altair obtenida combinando telescopios: un disco achatado en los polos"
+        },
+        "credit": "Ming Zhao y John Monnier; versión de Omnidom 999",
+        "license": "public-domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Altair_PR_image6_(orange).jpg"
+      }
+    },
+    "acrux": {
+      "type": "star",
+      "summary": {
+        "es": "Acrux es la estrella más brillante de la Cruz del Sur y la que está más al sur de la cruz. A simple vista parece una, pero es un sistema de siete estrellas; con un telescopio se ven tres. En 1685 fue el segundo sistema reconocido como estrella doble. Está a 348 años luz. Desde Montevideo nunca se pone: la Cruz del Sur da vueltas alrededor del polo sur del cielo."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «Acrux»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Acrux&oldid=1389133983"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima = 90° − |latitud − declinación|)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · Acrux"
+          },
+          "url": "https://es.wikipedia.org/wiki/%C3%81crux"
+        }
+      ],
+      "image": {
+        "file": "images/acrux.jpg",
+        "width": 960,
+        "height": 640,
+        "fit": "cover",
+        "alt": {
+          "es": "La Cruz del Sur sobre la cúpula de un telescopio del observatorio La Silla, en Chile"
+        },
+        "credit": "Y. Beletsky (LCO) / ESO",
+        "license": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Southern_Cross_above_ESO%27s_3_6-m_telescope_at_La_Silla_(Beletsky_3p6_footprint).tiff"
+      }
+    },
+    "aldebaran": {
+      "type": "star",
+      "summary": {
+        "es": "Aldebarán es una gigante roja en Tauro, a unos 67 años luz. Su nombre viene del árabe y quiere decir «el que sigue». Es una estrella vieja, de más de 6.000 millones de años: aunque tiene casi la misma masa que el Sol, se hinchó hasta 45 veces su tamaño. Se ve en la dirección del cúmulo de las Híades, pero no tiene relación con él. Desde Montevideo llega a 39° de altura, hacia el norte."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «Aldebaran»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Aldebaran&oldid=1388675297"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima = 90° − |latitud − declinación|)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · Aldebarán"
+          },
+          "url": "https://es.wikipedia.org/wiki/Aldebar%C3%A1n"
+        }
+      ],
+      "image": {
+        "file": "images/aldebaran.jpg",
+        "width": 960,
+        "height": 640,
+        "fit": "cover",
+        "alt": {
+          "es": "Aldebarán, anaranjada, junto al cúmulo de las Híades"
+        },
+        "credit": "Giuseppe Donatiello",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aldebaran_and_the_Hyades_-_Flickr_-_gjdonatiello.jpg"
+      }
+    },
+    "spica": {
+      "type": "star",
+      "summary": {
+        "es": "Spica es la estrella más brillante de Virgo y está a unos 250 años luz. Son tres estrellas: dos tan cercanas entre sí que tienen forma de huevo y solo se pueden separar analizando su luz, y una tercera más lejos. La principal es una gigante azul. Desde Montevideo llega a 66° de altura."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «Spica»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Spica&oldid=1380637824"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima = 90° − |latitud − declinación|)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · Spica"
+          },
+          "url": "https://es.wikipedia.org/wiki/Espiga_(estrella)"
+        }
+      ]
+    },
+    "antares": {
+      "type": "star",
+      "summary": {
+        "es": "Antares es una supergigante roja, el «corazón del escorpión», y su color rojizo se nota a simple vista. Es una de las estrellas más grandes que se ven sin telescopio: si estuviera en el lugar del Sol, llegaría hasta el cinturón de asteroides. Está a unos 550 años luz. Desde Montevideo pasa casi por encima de la cabeza: llega a 81° de altura."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «Antares»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Antares&oldid=1389211906"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima = 90° − |latitud − declinación|)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · Antares"
+          },
+          "url": "https://es.wikipedia.org/wiki/Antares"
+        }
+      ]
+    },
+    "pollux": {
+      "type": "star",
+      "summary": {
+        "es": "Pollux es la estrella más brillante de Géminis: una gigante naranja a 34 años luz, la estrella gigante más cercana al Sol. En 2006 se anunció un planeta que gira a su alrededor, hoy llamado Thestias. Desde Montevideo se ve baja, hacia el norte: sube hasta 27°."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «Pollux (star)»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Pollux_(star)&oldid=1380621316"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima = 90° − |latitud − declinación|)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · Pollux"
+          },
+          "url": "https://es.wikipedia.org/wiki/P%C3%B3lux_(estrella)"
+        }
+      ],
+      "image": {
+        "file": "images/pollux.jpg",
+        "width": 640,
+        "height": 431,
+        "fit": "cover",
+        "alt": {
+          "es": "La constelación de Géminis, con Cástor y Pollux"
+        },
+        "credit": "Till Credner (AlltheSky.com)",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:GeminiCC.jpg"
+      }
+    },
+    "fomalhaut": {
+      "type": "star",
+      "summary": {
+        "es": "Fomalhaut es la estrella más brillante del Pez Austral y está a unos 25 años luz. Tiene a su alrededor un disco de polvo, que se descubrió porque emite más luz infrarroja de la esperada. Desde Montevideo pasa casi justo por encima de la cabeza: llega a 85° de altura."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «Fomalhaut»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Fomalhaut&oldid=1385101167"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima = 90° − |latitud − declinación|)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · Fomalhaut"
+          },
+          "url": "https://es.wikipedia.org/wiki/Fomalhaut"
+        }
+      ],
+      "image": {
+        "file": "images/fomalhaut.jpg",
+        "width": 960,
+        "height": 641,
+        "fit": "cover",
+        "alt": {
+          "es": "El anillo de polvo alrededor de Fomalhaut, fotografiado por el Hubble"
+        },
+        "credit": "NASA, ESA, P. Kalas y otros (Universidad de California, Berkeley)",
+        "license": "public-domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fomalhaut_with_Disk_Ring_and_extrasolar_planet_b.jpg"
+      }
+    },
+    "mimosa": {
+      "type": "star",
+      "summary": {
+        "es": "Mimosa es la segunda estrella más brillante de la Cruz del Sur, después de Acrux, y la número 20 de todo el cielo. Es un sistema de tres estrellas. Desde Montevideo nunca se pone: como toda la Cruz del Sur, da vueltas alrededor del polo sur del cielo."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «Mimosa (star)»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Mimosa_(star)&oldid=1376768699"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima = 90° − |latitud − declinación|)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · Mimosa"
+          },
+          "url": "https://es.wikipedia.org/wiki/Becrux"
+        }
+      ],
+      "image": {
+        "file": "images/acrux.jpg",
+        "width": 960,
+        "height": 640,
+        "fit": "cover",
+        "alt": {
+          "es": "La Cruz del Sur sobre la cúpula de un telescopio del observatorio La Silla, en Chile"
+        },
+        "credit": "Y. Beletsky (LCO) / ESO",
+        "license": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Southern_Cross_above_ESO%27s_3_6-m_telescope_at_La_Silla_(Beletsky_3p6_footprint).tiff"
+      }
+    },
+    "deneb": {
+      "type": "star",
+      "summary": {
+        "es": "Deneb es una supergigante azul del Cisne y una de las estrellas más lejanas que se ven a simple vista: está a unos 2.030 años luz. Para verse tan brillante desde tan lejos, brilla unas 120.000 veces más que el Sol. Desde Montevideo apenas asoma: sube como mucho 10° sobre el horizonte norte."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «Deneb»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Deneb&oldid=1384424654"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima = 90° − |latitud − declinación|)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · Deneb"
+          },
+          "url": "https://es.wikipedia.org/wiki/Deneb"
+        }
+      ],
+      "image": {
+        "file": "images/deneb.jpg",
+        "width": 960,
+        "height": 635,
+        "fit": "cover",
+        "alt": {
+          "es": "Deneb junto a las nebulosas Norteamérica y Pelícano"
+        },
+        "credit": "Giuseppe Donatiello",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:NGC_7000_-_IC_5070_-_Deneb_(Alpha_Cygni)_-_Flickr_-_gjdonatiello.jpg"
+      }
+    },
+    "regulus": {
+      "type": "star",
+      "summary": {
+        "es": "Régulo es la estrella más brillante de Leo y está a unos 79 años luz. Parece una, pero son cuatro estrellas organizadas en dos parejas. Junto con otras cinco estrellas forma «la Hoz», que dibuja la cabeza del león. Desde Montevideo se ve hacia el norte y llega a 43° de altura."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «Regulus»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Regulus&oldid=1380006793"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima = 90° − |latitud − declinación|)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · Régulo"
+          },
+          "url": "https://es.wikipedia.org/wiki/Regulus"
+        }
+      ],
+      "image": {
+        "file": "images/regulus.jpg",
+        "width": 960,
+        "height": 640,
+        "fit": "cover",
+        "alt": {
+          "es": "Régulo, muy brillante, sobre un campo de estrellas"
+        },
+        "credit": "Giuseppe Donatiello",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Regulus_and_Leo_I_dwarf_-_Flickr_-_gjdonatiello.jpg"
+      }
+    }
+  }
+}

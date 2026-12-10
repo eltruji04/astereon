@@ -34,7 +34,8 @@ export function cardInfo(object, date, location, texts) {
     object.kind === "star"
       ? { kind: "star", raHours: object.star.raHours, decDeg: object.star.decDeg }
       : { kind: "body", id: object.id };
-  const constellation = constellationOf(target, date, location).name;
+  const { symbol, name: latinName } = constellationOf(target, date, location);
+  const constellation = texts.constellations[symbol] ?? latinName;
 
   let info;
   if (object.kind === "star") {

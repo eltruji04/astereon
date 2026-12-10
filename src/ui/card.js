@@ -23,7 +23,7 @@ const DRAG_CLOSE_PX = 80;
  * @param {object} options.texts from i18n
  * @param {object} options.style SKY_STYLE, for the icon colors
  * @param {() => void} options.onClose called once the card has closed
- * @returns {{show: (info: ReturnType<import("./cardInfo.js").cardInfo>) => void,
+ * @returns {{show: (info: ReturnType<import("./cardInfo.js").cardInfo>, content?: object | null) => void,
  *   close: () => void, readonly isOpen: boolean}}
  */
 export function createCard(element, { texts, style, onClose }) {
@@ -33,10 +33,19 @@ export function createCard(element, { texts, style, onClose }) {
   element.setAttribute("aria-labelledby", "card-title");
   element.inert = true; // closed: not reachable with the keyboard or screen readers
 
-  /** Shows the card with this content, or updates it if already open. */
-  function show(info) {
-    element.innerHTML = template(info, texts, style);
-    if (open) return;
+  /**
+   * Shows the card, or updates it if already open.
+   * @param {object} info computed facts, from cardInfo()
+   * @param {object | null} [content] photo, text and links from cards.json, if the object has them
+   */
+  function show(info, content = null) {
+    // Keep the reading position when the facts refresh every minute
+    const scrollTop = element.querySelector(".card-body")?.scrollTop ?? 0;
+    element.innerHTML = template(info, content, texts, style);
+    if (open) {
+      element.querySelector(".card-body").scrollTop = scrollTop;
+      return;
+    }
     open = true;
     element.inert = false;
     element.classList.add("open");
@@ -129,7 +138,37 @@ function iconSvg(icon, style) {
   return `<svg viewBox="0 0 56 40" aria-hidden="true"><circle cx="28" cy="20" r="17" fill="${color}" opacity=".16"/><circle cx="28" cy="20" r="${radius}" fill="${color}"/></svg>`;
 }
 
-function template(info, texts, style) {
+const EXTERNAL_ICON =
+  '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/** Photo with its credit and license, linked to where it comes from. */
+function photoHtml(image, texts) {
+  const t = texts.card;
+  const license = t.licenses[image.license] ?? image.license;
+  return `
+    <figure class="card-photo card-photo-${image.fit === "contain" ? "contain" : "cover"}">
+      <img src="${import.meta.env.BASE_URL}${escapeHtml(image.file)}" alt="${escapeHtml(image.alt.es)}"
+        width="${image.width}" height="${image.height}" decoding="async" />
+      <figcaption>
+        <a href="${escapeHtml(image.sourceUrl)}" target="_blank" rel="noopener">${escapeHtml(t.photoCredit(image.credit, license))}</a>
+      </figcaption>
+    </figure>`;
+}
+
+/** "Learn more": one button per link, opening in a new tab. */
+function linksHtml(links, texts) {
+  const items = links
+    .map(
+      (link) =>
+        `<li><a class="card-link" href="${escapeHtml(link.url)}" target="_blank" rel="noopener">` +
+        `<span>${escapeHtml(link.label.es)}</span>${EXTERNAL_ICON}` +
+        `<span class="visually-hidden"> ${escapeHtml(texts.card.newTab)}</span></a></li>`,
+    )
+    .join("");
+  return `<h3>${escapeHtml(texts.card.learnMore)}</h3><ul class="card-links">${items}</ul>`;
+}
+
+function template(info, content, texts, style) {
   const facts = info.facts
     .map(
       ({ label, value }) =>
@@ -147,8 +186,11 @@ function template(info, texts, style) {
       <button class="card-close" type="button" data-action="close" aria-label="${escapeHtml(texts.card.close)}">${CLOSE_ICON}</button>
     </header>
     <div class="card-body">
+      ${content?.image ? photoHtml(content.image, texts) : ""}
+      ${content?.summary ? `<p class="card-summary">${escapeHtml(content.summary.es)}</p>` : ""}
       <dl class="card-facts">${facts}</dl>
       <h3>${escapeHtml(texts.card.howToTitle)}</h3>
       <p class="card-text">${info.howTo.map(escapeHtml).join(" ")}</p>
+      ${content?.links?.length ? linksHtml(content.links, texts) : ""}
     </div>`;
 }

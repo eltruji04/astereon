@@ -82,10 +82,13 @@ python3 scripts/build_stars.py --max-mag 6   # another limit
 | --- | --- | --- | --- |
 | `public/data/stars.json` | 1,637 stars brighter than magnitude 5: position (J2000), magnitude, color index, constellation and IAU name | [HYG Database v4.4](https://codeberg.org/astronexus/hyg) by David Nash (astronexus) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | | Spanish names for a few stars (e.g. Sirio, Arturo) | [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn | BSD-3-Clause |
+| `public/data/cards.json` | Object cards for the Sun, Moon, planets and 22 bright stars: short texts written for Astereon, links to learn more, and photo credits | Facts from [NASA Science](https://science.nasa.gov) fact pages and English Wikipedia (pinned revisions), listed per card; Montevideo facts computed by the app | Texts: MIT, like the code |
+| `public/images/` | 23 photos, reduced to at most 960 px wide by `scripts/fetch_images.py` | [Wikimedia Commons](https://commons.wikimedia.org) (NASA, ESA, ESO and others) | Each photo keeps its own license (public domain, CC0, CC BY or CC BY-SA), shown in its card with its author and a link to its source |
+| `src/i18n/constellations.es.js` | Spanish names of the 88 constellations | José Luis Comellas, *Astronomía*, as listed in [Spanish Wikipedia](https://es.wikipedia.org/w/index.php?title=Anexo:Constelaciones&oldid=175202297) | Names (facts) |
 
 ## License
 
-The code is under the [MIT](LICENSE) license. Data files in `public/data/` keep the license of their sources (see [Data](#data)).
+The code is under the [MIT](LICENSE) license. Data files in `public/data/` keep the license of their sources, and each photo in `public/images/` keeps its own license (see [Data](#data)).
 
 ---
 

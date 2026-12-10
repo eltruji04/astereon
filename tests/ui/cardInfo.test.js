@@ -1,3 +1,4 @@
+import { Constellation } from "astronomy-engine";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { FING } from "../../src/astro/location.js";
@@ -18,7 +19,7 @@ describe("cardInfo", () => {
   it("describes Canopus", () => {
     const info = cardInfo(star("canopus"), TONIGHT, FING, texts);
     expect(info.title).toBe("Canopus");
-    expect(info.subtitle).toBe("Estrella · constelación de Carina");
+    expect(info.subtitle).toBe("Estrella · en la Quilla");
     expect(info.icon.kind).toBe("star");
     // Highest point: 90° − |−34.9° − (−52.7°)| = 72°, as it crosses the meridian
     expect(factsOf(info)).toEqual({
@@ -36,7 +37,7 @@ describe("cardInfo", () => {
   it("describes Saturn, with its distance and when it sets", () => {
     const info = cardInfo(body("Saturn"), TONIGHT, FING, texts);
     expect(info.title).toBe("Saturno");
-    expect(info.subtitle).toBe("Planeta · en Cetus");
+    expect(info.subtitle).toBe("Planeta · en la Ballena");
     // JPL Horizons: sets at 05:00 UT = 02:00 in Montevideo, whole minutes
     // (see tests/astro/events.test.js)
     expect(factsOf(info)).toEqual({
@@ -59,6 +60,24 @@ describe("cardInfo", () => {
     const info = cardInfo(body("Sun"), TONIGHT, FING, texts);
     expect(info.howTo[0]).toBe(texts.card.sunWarning);
     expect(info.howTo[1]).toBe("Ahora está debajo del horizonte.");
+  });
+
+  it("has a Spanish name for each of the 88 constellations", () => {
+    const symbols = Object.keys(texts.constellations);
+    expect(symbols).toHaveLength(88);
+    expect(texts.constellations.Car).toBe("la Quilla");
+    expect(texts.constellations.Sgr).toBe("Sagitario");
+  });
+
+  it("finds a Spanish name for every constellation Astronomy Engine returns, all over the sky", () => {
+    const found = new Set();
+    for (let raHours = 0; raHours < 24; raHours += 0.1) {
+      for (let decDeg = -89.5; decDeg <= 89.5; decDeg += 1) {
+        found.add(Constellation(raHours, decDeg).symbol);
+      }
+    }
+    expect(found.size).toBe(88);
+    for (const symbol of found) expect(texts.constellations[symbol]).toBeDefined();
   });
 
   it("names a star without a proper name", () => {

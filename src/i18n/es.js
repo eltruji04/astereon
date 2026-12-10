@@ -1,6 +1,8 @@
 // User-facing texts in Spanish. Code never contains these strings directly:
 // it reads them from here, so an English file can be added later.
 
+import constellations from "./constellations.es.js";
+
 const LOCALE = "es-UY";
 
 export default {
@@ -32,6 +34,8 @@ export default {
     /** Label for a star without a proper name, e.g. "Estrella · 4,2 mag". */
     unnamedStar: (mag) => `Estrella · ${mag} mag`,
   },
+  // Constellation names by IAU abbreviation, e.g. Car -> "la Quilla"
+  constellations,
   // Compass directions every 45°, starting at north and going east
   directions: ["norte", "noreste", "este", "sureste", "sur", "suroeste", "oeste", "noroeste"],
 
@@ -40,8 +44,8 @@ export default {
     label: "Ficha del objeto",
     close: "Cerrar",
     unnamedStar: "Estrella sin nombre",
-    /** Subtitles; constellation names are in Latin for now (Spanish in step 17). */
-    starSubtitle: (constellation) => `Estrella · constelación de ${constellation}`,
+    /** Subtitles, e.g. "Estrella · en la Quilla", "Planeta · en Sagitario". */
+    starSubtitle: (constellation) => `Estrella · en ${constellation}`,
     bodySubtitle: (type, constellation) => `${type} · en ${constellation}`,
     bodyTypes: {
       Sun: "Estrella",
@@ -79,5 +83,12 @@ export default {
     highestPast: (time) => `Estuvo en su punto más alto a las ${time}.`,
     highestNext: (time) => `Va a estar en su punto más alto a las ${time}.`,
     sunWarning: "Nunca mires el Sol directamente, ni con binoculares ni con telescopio: daña la vista.",
+    /** Under the photo: "Foto: NASA · Dominio público" */
+    photoCredit: (credit, license) => `Foto: ${credit} · ${license}`,
+    // License codes in cards.json that need a translation; the rest (like
+    // "CC BY 4.0") are shown as they are
+    licenses: { "public-domain": "Dominio público", CC0: "CC0 (dominio público)" },
+    learnMore: "Aprender más",
+    newTab: "(se abre en otra pestaña)",
   },
 };
