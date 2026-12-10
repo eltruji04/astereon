@@ -39,6 +39,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # If any test fails, the job stops here and nothing is published
+      - name: Test
+        run: npm test
+
       - name: Build
         run: npm run build
 
