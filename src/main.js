@@ -24,6 +24,9 @@ import { dragView, initialView, zoomView } from "./ui/viewState.js";
 
 const canvas = document.getElementById("sky");
 
+// The page's language, from the texts file (screen readers use it)
+document.documentElement.lang = texts.lang;
+
 // Screen readers announce the canvas as an image with this description.
 canvas.setAttribute("role", "img");
 canvas.setAttribute("aria-label", texts.sky.label);

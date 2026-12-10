@@ -41,7 +41,7 @@ export function cardInfo(object, date, location, texts) {
   if (object.kind === "star") {
     const { star } = object;
     info = {
-      title: star.name?.es ?? t.unnamedStar,
+      title: texts.pick(star.name) ?? t.unnamedStar,
       subtitle: t.starSubtitle(constellation),
       icon: { kind: "star", colorIndex: star.colorIndex },
       position: starToHorizontal(star, createSkyContext(date, location)),

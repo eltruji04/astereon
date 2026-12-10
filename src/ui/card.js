@@ -78,7 +78,7 @@ function photoHtml(image, texts) {
   const license = t.licenses[image.license] ?? image.license;
   return `
     <figure class="card-photo card-photo-${image.fit === "contain" ? "contain" : "cover"}">
-      <img src="${import.meta.env.BASE_URL}${escapeHtml(image.file)}" alt="${escapeHtml(image.alt.es)}"
+      <img src="${import.meta.env.BASE_URL}${escapeHtml(image.file)}" alt="${escapeHtml(texts.pick(image.alt))}"
         width="${image.width}" height="${image.height}" decoding="async" />
       <figcaption>
         <a href="${escapeHtml(image.sourceUrl)}" target="_blank" rel="noopener">${escapeHtml(t.photoCredit(image.credit, license))}</a>
@@ -92,7 +92,7 @@ function linksHtml(links, texts) {
     .map(
       (link) =>
         `<li><a class="card-link" href="${escapeHtml(link.url)}" target="_blank" rel="noopener">` +
-        `<span>${escapeHtml(link.label.es)}</span>${EXTERNAL_ICON}` +
+        `<span>${escapeHtml(texts.pick(link.label))}</span>${EXTERNAL_ICON}` +
         `<span class="visually-hidden"> ${escapeHtml(texts.card.newTab)}</span></a></li>`,
     )
     .join("");
@@ -118,7 +118,7 @@ function template(info, content, texts, style) {
     </header>
     <div class="card-body">
       ${content?.image ? photoHtml(content.image, texts) : ""}
-      ${content?.summary ? `<p class="card-summary">${escapeHtml(content.summary.es)}</p>` : ""}
+      ${content?.summary ? `<p class="card-summary">${escapeHtml(texts.pick(content.summary))}</p>` : ""}
       <dl class="card-facts">${facts}</dl>
       <h3>${escapeHtml(texts.card.howToTitle)}</h3>
       <p class="card-text">${info.howTo.map(escapeHtml).join(" ")}</p>

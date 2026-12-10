@@ -76,7 +76,7 @@ export function drawSky(ctx, size, scene) {
     ctx.fill();
 
     if (layers.names && star.name && star.mag < style.starNames.maxMag) {
-      starLabels.push({ x: point.x, y: point.y, radius, id: star.id, text: star.name.es });
+      starLabels.push({ x: point.x, y: point.y, radius, id: star.id, text: texts.pick(star.name) });
     }
 
     hits.push({
@@ -86,7 +86,7 @@ export function drawSky(ctx, size, scene) {
       y: point.y,
       radius,
       mag: star.mag,
-      name: star.name?.es ?? null,
+      name: texts.pick(star.name),
     });
   }
 

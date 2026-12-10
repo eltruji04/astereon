@@ -1,12 +1,26 @@
 // User-facing texts in Spanish. Code never contains these strings directly:
 // it reads them from here, so an English file can be added later.
+//
+// To add English (step 21 left everything ready): copy this file to en.js,
+// translate it with lang "en", and have main.js import the right one. The
+// data files already keep their texts by language, like
+// { "es": "Sirio", "en": "Sirius" }: pick() chooses this file's language.
 
 import constellations from "./constellations.es.js";
 
 const LOCALE = "es-UY";
 
+const LANG = "es";
+
 export default {
+  /** Language code, for <html lang> and for the texts inside data files. */
+  lang: LANG,
   locale: LOCALE,
+  /**
+   * The text for this language from a data field like { es: "Sirio", en: "Sirius" }.
+   * @returns {string | null} null when the field is missing
+   */
+  pick: (field) => field?.[LANG] ?? null,
   /** Number with a decimal comma, like "4,2". */
   formatNumber: (value, digits) =>
     value.toLocaleString(LOCALE, { minimumFractionDigits: digits, maximumFractionDigits: digits }),
