@@ -1,8 +1,10 @@
 import "./styles/main.css";
 import texts from "./i18n/es.js";
+import { DEG_TO_RAD } from "./astro/angles.js";
 import { FING } from "./astro/location.js";
 import { solarSystemPositions } from "./astro/solarSystem.js";
 import { setupCanvas } from "./render/canvas.js";
+import { screenScale } from "./render/projection.js";
 import { drawSky } from "./render/sky.js";
 import { SKY_STYLE } from "./render/theme.js";
 import { loadStars } from "./services/catalog.js";
@@ -76,7 +78,9 @@ attachGestures(canvas, {
   },
   onTap(point) {
     // Tapping empty sky clears the selection
-    const hit = pickObject(hits, point, { maxStarMag: selectableMagLimit(view.fovDeg) });
+    // How spread out the sky is on this screen, in pixels per degree
+    const pxPerDeg = screenScale(screenSize.width, view.fovDeg) * DEG_TO_RAD;
+    const hit = pickObject(hits, point, { maxStarMag: selectableMagLimit(pxPerDeg) });
     selected = hit && { kind: hit.kind, id: hit.id };
     requestRedraw();
   },

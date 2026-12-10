@@ -16,14 +16,22 @@ export const TOUCH_RADIUS_PX = 22;
 const PX_PER_MAGNITUDE = 4;
 
 /**
- * Faintest star that can be tapped at a given zoom. With the wide default
- * view (100°) only stars down to magnitude 3 count, so there is empty sky
- * to tap (to clear the selection) between them; each time the field of view
- * halves, stars one magnitude fainter become tappable, down to the
- * catalog's limit. The Sun, Moon and planets can always be tapped.
+ * Screen density where only stars down to magnitude 3 can be tapped:
+ * a phone (375 px wide) showing 100° of sky has about 3.5 px per degree.
  */
-export function selectableMagLimit(fovDeg) {
-  return Math.min(Math.max(3 + Math.log2(100 / fovDeg), 3), 6);
+const BASE_PX_PER_DEG = 3.5;
+
+/**
+ * Faintest star that can be tapped, given how spread out the sky is on the
+ * screen (pixels per degree). When stars are packed together (a phone with
+ * the wide default view) only stars down to magnitude 3 count, so there is
+ * empty sky to tap to clear the selection. Each time the stars get twice as
+ * far apart (zooming in, or a bigger screen like a computer), stars one
+ * magnitude fainter become tappable, down to the catalog's limit.
+ * The Sun, Moon and planets can always be tapped.
+ */
+export function selectableMagLimit(pxPerDeg) {
+  return Math.min(Math.max(3 + Math.log2(pxPerDeg / BASE_PX_PER_DEG), 3), 6);
 }
 
 /**

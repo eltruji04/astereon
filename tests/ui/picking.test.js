@@ -1,18 +1,29 @@
 import { describe, expect, it } from "vitest";
+import { screenScale } from "../../src/render/projection.js";
 import { TOUCH_RADIUS_PX, pickObject, selectableMagLimit } from "../../src/ui/picking.js";
 
 const star = (id, x, y, mag, radius = 2) => ({ kind: "star", id, x, y, mag, radius });
 
 describe("selectableMagLimit", () => {
-  it("allows magnitude 3 at the default view and one more per halving of the field", () => {
-    expect(selectableMagLimit(100)).toBe(3);
-    expect(selectableMagLimit(50)).toBeCloseTo(4, 10);
-    expect(selectableMagLimit(25)).toBeCloseTo(5, 10);
+  // Pixels per degree at the view center: screenScale(width, fov) in px/rad × π/180
+  const pxPerDeg = (width, fovDeg) => (screenScale(width, fovDeg) * Math.PI) / 180;
+
+  it("allows magnitude 3 on a phone with the default view", () => {
+    expect(selectableMagLimit(pxPerDeg(375, 100))).toBeCloseTo(3, 1);
+  });
+
+  it("allows about one magnitude more each time the stars get twice as far apart", () => {
+    expect(selectableMagLimit(7)).toBeCloseTo(4, 10);
+    expect(selectableMagLimit(14)).toBeCloseTo(5, 10);
+  });
+
+  it("allows fainter stars on a computer screen, where they are more spread out", () => {
+    expect(selectableMagLimit(pxPerDeg(1440, 100))).toBeGreaterThan(4.5);
   });
 
   it("stays between 3 and 6", () => {
-    expect(selectableMagLimit(150)).toBe(3);
-    expect(selectableMagLimit(5)).toBe(6);
+    expect(selectableMagLimit(1)).toBe(3);
+    expect(selectableMagLimit(500)).toBe(6);
   });
 });
 
