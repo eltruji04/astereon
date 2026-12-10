@@ -135,6 +135,33 @@ describe("landscape-fing.json", () => {
     expect(onWater).toEqual([]);
   });
 
+  it("has no tree inside a building or touching one with its canopy", () => {
+    const inside = (points, x, y) => {
+      let result = false;
+      for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
+        const [ax, ay] = points[i];
+        const [bx, by] = points[j];
+        if (ay > y !== by > y && x < ax + ((y - ay) * (bx - ax)) / (by - ay)) result = !result;
+      }
+      return result;
+    };
+    const distanceToSegment = ([px, py], [ax, ay], [bx, by]) => {
+      const dx = bx - ax;
+      const dy = by - ay;
+      const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy || 1)));
+      return Math.hypot(px - ax - t * dx, py - ay - t * dy);
+    };
+    const touching = scene.trees.filter(([x, y, h]) => {
+      const reach = 0.42 * h; // canopy half-width, as drawn
+      return scene.buildings.some(
+        (b) =>
+          inside(b.p, x, y) ||
+          b.p.some((a, i) => distanceToSegment([x, y], a, b.p[(i + 1) % b.p.length]) < reach),
+      );
+    });
+    expect(touching).toEqual([]);
+  });
+
   it("has nothing above the horizon toward the river", () => {
     for (let az = 245; az <= 285; az += 1) expect(skylineAltDeg(skyline, az)).toBeLessThan(0.5);
   });

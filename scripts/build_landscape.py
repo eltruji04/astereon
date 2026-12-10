@@ -153,6 +153,12 @@ def inside(polygon, x, y):
     return result
 
 
+def box(points):
+    """Bounding box (x0, y0, x1, y1): a quick first check before the exact ones."""
+    xs, ys = [x for x, _ in points], [y for _, y in points]
+    return min(xs), min(ys), max(xs), max(ys)
+
+
 def levels_of(tags):
     try:
         return float(tags["building:levels"]) + float(tags.get("roof:levels", 0))
@@ -302,6 +308,23 @@ def main():
     fing_from, fing_to = min(fing_az) - TREE_CLEAR_MARGIN_DEG, max(fing_az) + TREE_CLEAR_MARGIN_DEG
     fing_near = min(math.hypot(x, y) for x, y in fing_points)
 
+    # Buildings near each tree spot, to keep trees off walls and roofs
+    building_boxes = [(box(b["p"]), b["p"]) for b in buildings]
+
+    def clear_of_buildings(x, y, height):
+        """True if a tree here would not stand inside a building or touch one with its canopy."""
+        reach = 0.42 * height + 2  # canopy half-width (as drawn) plus a little space
+        for (x0, y0, x1, y1), points in building_boxes:
+            if not (x0 - reach <= x <= x1 + reach and y0 - reach <= y <= y1 + reach):
+                continue
+            if inside(points, x, y):
+                return False
+            for a, b in zip(points, points[1:] + points[:1]):
+                if math.dist(nearest_on_segment((x, y), a, b), (x, y)) < reach:
+                    return False
+        # The Facultad's courtyards count as the Facultad
+        return not inside(fing_outline, x, y)
+
     def hides_fing(x, y):
         return fing_from <= math.degrees(math.atan2(x, y)) % 360 <= fing_to and math.hypot(x, y) < fing_near
 
@@ -313,10 +336,6 @@ def main():
     rings = [RING_FIRST_M]
     while rings[-1] < RING_LAST_M:
         rings.append(round(rings[-1] * RING_GROWTH, 2))
-
-    def box(points):
-        xs, ys = [x for x, _ in points], [y for _, y in points]
-        return min(xs), min(ys), max(xs), max(ys)
 
     green_boxes = [(box(points), points) for _, points in greens]
     road_segments = [(a, b, half) for half, points in roads for a, b in zip(points, points[1:])]
@@ -366,9 +385,15 @@ def main():
                 tx, ty = x + (n1 - 0.5) * 14, y + (n2 - 0.5) * 14
                 d = math.hypot(tx, ty)
                 visible = TREE_DISTANCE_M[0] < d < TREE_DISTANCE_M[1] and n2 > 0.25
-                if visible and not hides_fing(tx, ty) and inside(points, tx, ty):
-                    low, high = TREE_HEIGHT_M
-                    trees.append([round(tx, 1), round(ty, 1), round(low + (high - low) * n1, 1)])
+                low, high = TREE_HEIGHT_M
+                height = low + (high - low) * n1
+                if (
+                    visible
+                    and not hides_fing(tx, ty)
+                    and inside(points, tx, ty)
+                    and clear_of_buildings(tx, ty, height)
+                ):
+                    trees.append([round(tx, 1), round(ty, 1), round(height, 1)])
                 x += TREE_GRID_M
             y += TREE_GRID_M
     print(f"{len(trees)} stylized trees (none in front of the Facultad, {fing_from:.0f}°–{fing_to:.0f}°)")
