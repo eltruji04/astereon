@@ -13,6 +13,8 @@ import { drawSky } from "./render/sky.js";
 import { FONT, NIGHT_SKY_STYLE, SKY_STYLE } from "./render/theme.js";
 import { cardKey, loadCards } from "./services/cards.js";
 import { loadStars } from "./services/catalog.js";
+import { loadLandscape } from "./services/landscape.js";
+import { buildPanorama, sceneItems, skylineOf } from "./render/landscape3d.js";
 import { createCard } from "./ui/card.js";
 import { isShown, loadLayers, saveLayers } from "./ui/layers.js";
 import { createLayersPanel } from "./ui/layersPanel.js";
@@ -33,6 +35,21 @@ canvas.setAttribute("aria-label", texts.sky.label);
 
 let stars = [];
 let starsById = new Map();
+// 3D landscape (step 20): the model, its skyline, and one panorama per color style
+let landscapeScene = null;
+let landscapeItems = null;
+let skyline = null;
+const panoramas = new Map(); // style -> panorama strip, drawn the first time it is needed
+
+/** The landscape for the current style (drawing its panorama the first time). */
+function currentLandscape(style) {
+  if (!landscapeScene) return null;
+  if (!panoramas.has(style)) {
+    const createCanvas = (width, height) => Object.assign(document.createElement("canvas"), { width, height });
+    panoramas.set(style, buildPanorama(landscapeScene, landscapeItems, style.landscape, createCanvas));
+  }
+  return { skyline, panorama: panoramas.get(style) };
+}
 let cards = {}; // photos, texts and links for some objects (step 17), loaded after the sky
 let view = null; // where we look: { azDeg, altDeg, fovDeg }
 let userMoved = false; // until the first drag or zoom, the view follows the screen size
@@ -50,6 +67,9 @@ function currentBodies(date) {
   return bodies;
 }
 
+/** Sky colors: the red ones in night mode. */
+const skyStyle = () => (night ? NIGHT_SKY_STYLE : SKY_STYLE);
+
 let hits = []; // where each object was drawn in the last frame, for taps
 let layers = loadLayers(); // what is shown (step 18), remembered between visits
 let night = loadNightMode(); // red night mode (step 19), remembered too
@@ -66,10 +86,11 @@ const { redraw } = setupCanvas(canvas, (ctx, size) => {
     date,
     observer: FING,
     view,
-    style: night ? NIGHT_SKY_STYLE : SKY_STYLE,
+    style: skyStyle(),
     texts,
     selected,
     layers,
+    landscape: layers.landscape ? currentLandscape(skyStyle()) : null,
   });
 });
 
@@ -159,6 +180,14 @@ attachGestures(canvas, {
 stars = await loadStars();
 starsById = new Map(stars.map((star) => [star.id, star]));
 redraw();
+
+// The 3D landscape comes after the stars: the sky never waits for it
+loadLandscape().then((scene) => {
+  landscapeScene = scene;
+  landscapeItems = sceneItems(scene, SKY_STYLE.landscape.lightFromAzDeg);
+  skyline = skylineOf(landscapeItems);
+  requestRedraw();
+});
 
 // Card content is not needed to draw the sky: load it afterwards, and
 // refresh the card if one was opened before it arrived.

@@ -84,6 +84,7 @@ python3 scripts/build_stars.py --max-mag 6   # another limit
 | | Spanish names for a few stars (e.g. Sirio, Arturo) | [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn | BSD-3-Clause |
 | `public/data/cards.json` | Object cards for the Sun, Moon, planets and 22 bright stars: short texts written for Astereon, links to learn more, and photo credits | Facts from [NASA Science](https://science.nasa.gov) fact pages and English Wikipedia (pinned revisions), listed per card; Montevideo facts computed by the app | Texts: MIT, like the code |
 | `public/images/` | 23 photos, reduced to at most 960 px wide by `scripts/fetch_images.py` | [Wikimedia Commons](https://commons.wikimedia.org) (NASA, ESA, ESO and others) | Each photo keeps its own license (public domain, CC0, CC BY or CC BY-SA), shown in its card with its author and a link to its source |
+| `public/data/landscape-fing.json` | 3D landscape seen from the Rambla Wilson, with the Facultad de Ingeniería behind: building outlines and heights, ground (water, sand, green areas, streets) and stylized park trees, made by `scripts/build_landscape.py` | [OpenStreetMap](https://www.openstreetmap.org), via the Overpass API | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), © OpenStreetMap contributors |
 | `src/i18n/constellations.es.js` | Spanish names of the 88 constellations | José Luis Comellas, *Astronomía*, as listed in [Spanish Wikipedia](https://es.wikipedia.org/w/index.php?title=Anexo:Constelaciones&oldid=175202297) | Names (facts) |
 
 ## License

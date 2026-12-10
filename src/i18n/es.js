@@ -61,8 +61,14 @@ export default {
       names: { name: "Nombres", description: "Planetas y estrellas más brillantes" },
       planets: { name: "Planetas", description: "Sol, Luna y planetas" },
       stars: { name: "Estrellas", description: "Las 1.637 estrellas del catálogo" },
-      landscape: { name: "Paisaje", description: "El suelo; sin él se ve lo que está bajo el horizonte" },
+      landscape: {
+        name: "Paisaje",
+        description: "La rambla del Parque Rodó con la Facultad detrás; sin él se ve lo que está bajo el horizonte",
+      },
     },
+    // Credit required by OpenStreetMap's license for the landscape silhouette
+    landscapeCredit: "Paisaje calculado con datos de © colaboradores de OpenStreetMap",
+    landscapeCreditUrl: "https://www.openstreetmap.org/copyright",
     // Red night mode (step 19), at the end of the same list
     night: { name: "Modo rojo", description: "Todo en rojo, para cuidar la vista en la oscuridad" },
   },

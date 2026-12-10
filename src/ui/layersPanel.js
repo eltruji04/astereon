@@ -59,7 +59,9 @@ export function createLayersPanel({ button, panel }, { texts, getLayers, onChang
         <div class="card-titles"><h2 id="layers-title">${t.title}</h2></div>
         <button class="card-close" type="button" data-action="close" aria-label="${texts.card.close}">${CLOSE_ICON}</button>
       </header>
-      <div class="card-body layer-list">${rows}</div>`;
+      <div class="card-body layer-list">${rows}
+        <p class="layers-credit"><a href="${t.landscapeCreditUrl}" target="_blank" rel="noopener">${t.landscapeCredit}</a></p>
+      </div>`;
   }
 
   button.addEventListener("click", () => {

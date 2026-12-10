@@ -6,6 +6,25 @@
  * ground is everything outside it; when looking below, the other way round.
  */
 
+/**
+ * Altitude of the landscape's top edge (the skyline) in a direction, from
+ * skylineOf() in landscape3d.js: one value every `stepDeg` of azimuth,
+ * joined by straight lines. 0 where nothing rises above the horizon (the
+ * river side), and everywhere without a landscape.
+ *
+ * @param {{stepDeg: number, altDeg: number[]} | null} landscape
+ * @param {number} azDeg
+ * @returns {number} altitude in degrees
+ */
+export function skylineAltDeg(landscape, azDeg) {
+  if (!landscape) return 0;
+  const { stepDeg, altDeg } = landscape;
+  const position = (((azDeg % 360) + 360) % 360) / stepDeg;
+  const i = Math.floor(position);
+  const t = position - i;
+  return altDeg[i % altDeg.length] * (1 - t) + altDeg[(i + 1) % altDeg.length] * t;
+}
+
 /** Screen points of the whole horizon, one per degree of azimuth. */
 function horizonPoints(frame) {
   const points = [];

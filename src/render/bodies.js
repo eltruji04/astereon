@@ -22,10 +22,12 @@ const DISK_RADIUS_DEG = 0.27;
  * @param {boolean} [options.showNames] write each body's name next to it
  * @param {boolean} [options.belowHorizon] also draw bodies below the horizon
  *   (when the landscape is hidden)
+ * @param {(altDeg: number, azDeg: number) => boolean} [options.isHidden] true for
+ *   a position behind the landscape (step 20)
  * @returns {import("../ui/picking.js").Hit[]} where each body was drawn
  */
 export function drawBodies(ctx, size, frame, bodies, style, names, options = {}) {
-  const { selectedId = null, showNames = true, belowHorizon = false } = options;
+  const { selectedId = null, showNames = true, belowHorizon = false, isHidden = null } = options;
   const realDiskRadius = frame.scale * radiusForAngle(DISK_RADIUS_DEG);
   const hits = [];
   ctx.save();
@@ -38,6 +40,8 @@ export function drawBodies(ctx, size, frame, bodies, style, names, options = {})
 
     // Skip it once the whole disk or dot is below the horizon
     if (body.altDeg < -1 && !belowHorizon) continue;
+    // Behind a building: hidden once its top edge (a disk's radius above its center) is covered
+    if (isHidden && isHidden(body.altDeg + (isDisk ? 0.27 : 0), body.azDeg) && body.altDeg > 0) continue;
     const point = frame.toScreen(body.altDeg, body.azDeg);
     if (!point) continue;
     if (point.x < -50 || point.y < -50 || point.x > size.width + 50 || point.y > size.height + 50) {

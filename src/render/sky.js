@@ -5,7 +5,8 @@
 
 import { createSkyContext, starToHorizontal } from "../astro/coordinates.js";
 import { drawBodies } from "./bodies.js";
-import { drawCardinals, drawGround, drawHorizonLine } from "./horizon.js";
+import { drawCardinals, drawGround, drawHorizonLine, skylineAltDeg } from "./horizon.js";
+import { drawPanorama } from "./landscape3d.js";
 import { drawSelection } from "./selection.js";
 import { fitView } from "./projection.js";
 import { starColor, starRadius } from "./starStyle.js";
@@ -25,6 +26,9 @@ export const ALL_LAYERS = { names: true, planets: true, stars: true, landscape: 
  * @param {object} scene.style colors and sizes (see src/render/theme.js)
  * @param {object} scene.texts from i18n (cardinals, bodies, selection)
  * @param {{kind: string, id: string} | null} [scene.selected] object to highlight
+ * @param {{skyline: {stepDeg: number, altDeg: number[]}, panorama: HTMLCanvasElement | null} | null}
+ *   [scene.landscape] the 3D landscape (step 20): its panorama is drawn on the horizon, and
+ *   whatever is behind its skyline is hidden, like in the real sky
  * @param {{names: boolean, planets: boolean, stars: boolean, landscape: boolean}} [scene.layers]
  *   what to show (step 18); everything by default. Without the landscape,
  *   objects below the horizon are drawn too.
@@ -33,6 +37,9 @@ export const ALL_LAYERS = { names: true, planets: true, stars: true, landscape: 
 export function drawSky(ctx, size, scene) {
   const { stars, bodies, date, observer, view, style, texts, selected = null } = scene;
   const layers = { ...ALL_LAYERS, ...scene.layers };
+  // With the landscape layer on, objects behind the ground or a building are hidden
+  const landscape = layers.landscape ? (scene.landscape ?? null) : null;
+  const hidden = (altDeg, azDeg) => layers.landscape && altDeg < skylineAltDeg(landscape?.skyline, azDeg);
   ctx.fillStyle = style.background;
   ctx.fillRect(0, 0, size.width, size.height);
 
@@ -43,7 +50,7 @@ export function drawSky(ctx, size, scene) {
   const starLabels = [];
   for (const star of layers.stars ? stars : []) {
     const { altDeg, azDeg } = starToHorizontal(star, sky);
-    if (altDeg < 0 && layers.landscape) continue; // hidden by the ground
+    if (hidden(altDeg, azDeg)) continue; // behind the ground or the landscape
 
     const point = frame.toScreen(altDeg, azDeg);
     if (!point) continue;
@@ -97,6 +104,7 @@ export function drawSky(ctx, size, scene) {
         selectedId: selectedBodyId,
         showNames: layers.names,
         belowHorizon: !layers.landscape,
+        isHidden: hidden,
       }),
     );
   }
@@ -112,8 +120,12 @@ export function drawSky(ctx, size, scene) {
   }
   ctx.restore();
 
-  if (layers.landscape) drawGround(ctx, size, frame, style.horizon);
-  else drawHorizonLine(ctx, frame, style.horizon);
+  if (layers.landscape) {
+    drawGround(ctx, size, frame, style.horizon);
+    if (landscape?.panorama) drawPanorama(ctx, size, frame, landscape.panorama);
+  } else {
+    drawHorizonLine(ctx, frame, style.horizon);
+  }
   drawCardinals(ctx, size, frame, texts.cardinals, style.cardinals);
 
   const selectedHit =

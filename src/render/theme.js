@@ -45,6 +45,22 @@ export const SKY_STYLE = {
     minDiskRadius: 9,
     label: { color: "#9aa0b8", font: `500 12px ${FONT}`, gap: 6 },
   },
+  // 3D landscape (step 20): a night scene, lit softly from the northwest.
+  // Colors given as [r, g, b] are mixed in src/render/landscape3d.js.
+  landscape: {
+    lightFromAzDeg: 300,
+    land: "#0d1020", // same as the ground, so they join seamlessly
+    water: "#0c1a3a",
+    sand: "#34303f",
+    green: "#0f1c1b",
+    road: "#20243a",
+    wallDark: [20, 23, 42],
+    wallLit: [92, 100, 142],
+    edge: "rgba(170, 180, 230, 0.35)",
+    tree: [18, 38, 34],
+    haze: [11, 14, 26], // far things fade toward this
+    window: "rgba(255, 210, 140, 0.8)",
+  },
   // Names of the brightest stars, when the "names" layer is on (step 18)
   starNames: { maxMag: 1.5, color: "rgba(154, 160, 184, 0.75)" },
   // Ring around the tapped object (like the mockup)
@@ -98,6 +114,20 @@ export function nightSkyStyle(red) {
       label: { ...SKY_STYLE.bodies.label, color: shade(0.75) },
     },
     starNames: { ...SKY_STYLE.starNames, color: shade(0.6) },
+    landscape: {
+      ...SKY_STYLE.landscape,
+      land: "#0a0000",
+      water: "#080000",
+      sand: "#1c0503",
+      green: "#0c0201",
+      road: "#1a0402",
+      wallDark: [26, 0, 0],
+      wallLit: [Math.round(red[0] * 0.43), Math.round(red[1] * 0.26), Math.round(red[2] * 0.23)],
+      edge: shade(0.35),
+      tree: [40, 6, 4],
+      haze: [0, 0, 0],
+      window: shade(0.55),
+    },
     selection: {
       ...SKY_STYLE.selection,
       ring: solid,

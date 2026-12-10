@@ -11,6 +11,10 @@ function memoryStorage() {
 /** Every color string inside a style object, however deep. */
 function colorsIn(value) {
   if (typeof value === "string") return /^(#|rgb)/.test(value) ? [value] : [];
+  // [r, g, b] colors (the 3D landscape mixes them)
+  if (Array.isArray(value) && value.length === 3 && value.every((v) => typeof v === "number")) {
+    return [`rgb(${value.join(", ")})`];
+  }
   if (value && typeof value === "object") return Object.values(value).flatMap(colorsIn);
   return [];
 }

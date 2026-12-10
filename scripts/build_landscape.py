@@ -1,0 +1,336 @@
+"""Build the 3D landscape of the Rambla del Parque Rodó, with the Facultad
+de Ingeniería behind, from OpenStreetMap data (step 20).
+
+The viewpoint is on the Rambla Wilson, at the point closest to the
+Facultad. Around it, OpenStreetMap gives:
+- each building's outline and number of floors (the app raises them as
+  blocks: floors × FLOOR_HEIGHT_M);
+- the Parque Rodó and other green areas, the main streets, and the coast.
+
+The app draws all this once as a 360° panorama (src/render/landscape3d.js).
+This script prepares it in the viewpoint's own coordinates: meters east (x)
+and north (y) of the viewpoint, so the app does not need any map math.
+
+The ground (water, sand, green, streets) is stored on a "polar grid":
+rings around the viewpoint, each 8% farther than the previous one, cut in
+half-degree sectors. Each piece gets one kind of ground. This way nothing
+surrounds the viewpoint (we stand on the rambla itself), and pieces close
+to us are small while far ones are big, like on screen.
+
+Trees: OpenStreetMap does not list each tree in the park, so they are
+placed on a grid with a little random-looking shift and height (always the
+same result: a fixed formula, not real randomness). A stylized choice.
+
+Output: public/data/landscape-fing.json. Data © OpenStreetMap contributors,
+ODbL 1.0. Only the Python standard library is used. Run it again only to
+update the data (from the repository root):
+
+    python3 scripts/build_landscape.py
+    python3 scripts/build_landscape.py --osm saved.json   # reuse a saved answer
+"""
+
+import json
+import math
+import sys
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUTPUT = ROOT / "public" / "data" / "landscape-fing.json"
+HEADERS = {"User-Agent": "astereon/0.1 (https://github.com/eltruji04/astereon)"}
+# Public Overpass API servers (OpenStreetMap queries); the first that answers is used
+OVERPASS_URLS = [
+    "https://overpass-api.de/api/interpreter",
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+]
+
+# The sky is computed at the FING geodetic point (src/astro/location.js).
+# The landscape is seen from the Rambla Wilson, about 300 m away: for the
+# sky that difference is far below anything visible.
+SKY_POINT = (-34.91973, -56.16687)
+# The Facultad's 8-floor tower: the viewpoint is the rambla point closest to it
+FING_TOWER_WAY = 466983858
+# The Facultad's overall outline: its parts (tower, wings) are used instead
+FING_OUTLINE_WAY = 37355537
+
+BUILDING_RADIUS_M = 900  # farther buildings are too small to matter
+MIN_APPARENT_DEG = 0.4  # ...and so are nearer ones lower than this angle
+FLOOR_HEIGHT_M = 3.2
+# Floors assumed when OpenStreetMap does not say
+DEFAULT_LEVELS = {"apartments": 4, "university": 3, "house": 2}
+FALLBACK_LEVELS = 2
+
+TREE_GRID_M = 20  # one tree (at most) every 20 m in parks
+TREE_HEIGHT_M = (9, 14)
+TREE_DISTANCE_M = (40, 500)  # none on the rambla itself, none too far to see
+
+ROAD_WIDTH_M = {"trunk": 16, "primary": 16, "primary_link": 8, "secondary": 11, "tertiary": 8}
+SAND_WIDTH_M = 45  # beach strip before the water, where the water is near
+NEAR_SAND_M = 250
+
+RING_FIRST_M = 12  # the ground nearer than this is out of view
+RING_GROWTH = 1.08
+RING_LAST_M = 8000
+SECTOR_DEG = 0.5
+GROUND = {"water": 1, "sand": 2, "green": 3, "road": 4}  # land (0) is not stored
+
+QUERY = f"""
+[out:json][timeout:180];
+(
+  way(around:300,{SKY_POINT[0]},{SKY_POINT[1]})[highway][name="Rambla Wilson"];
+  way(id:{FING_TOWER_WAY});
+  way(around:1500,{SKY_POINT[0]},{SKY_POINT[1]})[building];
+  way(around:1500,{SKY_POINT[0]},{SKY_POINT[1]})["building:part"];
+  way(around:1200,{SKY_POINT[0]},{SKY_POINT[1]})[leisure~"^(park|pitch|garden)$"];
+  way(around:1200,{SKY_POINT[0]},{SKY_POINT[1]})[natural=wood];
+  way(around:2500,{SKY_POINT[0]},{SKY_POINT[1]})[natural=coastline];
+  way(around:1000,{SKY_POINT[0]},{SKY_POINT[1]})[highway~"^(trunk|primary|primary_link|secondary|tertiary)$"];
+);
+out tags geom;
+"""
+
+
+def fetch_osm():
+    body = urllib.parse.urlencode({"data": QUERY}).encode()
+    for url in OVERPASS_URLS:
+        try:
+            request = urllib.request.Request(url, data=body, headers=HEADERS)
+            with urllib.request.urlopen(request, timeout=240) as response:
+                return json.load(response)
+        except Exception as error:  # busy server: try the next one
+            print(f"  {url} failed: {error}")
+    raise SystemExit("No Overpass server answered; try again later")
+
+
+class LocalFrame:
+    """Meters east (x) and north (y) of a point; flat Earth is fine for a few km."""
+
+    def __init__(self, lat, lon):
+        self.lat, self.lon = lat, lon
+        self.m_per_deg_lon = 111_320 * math.cos(math.radians(lat))
+
+    def xy(self, lat, lon):
+        return ((lon - self.lon) * self.m_per_deg_lon, (lat - self.lat) * 111_320)
+
+    def latlon(self, x, y):
+        return (self.lat + y / 111_320, self.lon + x / self.m_per_deg_lon)
+
+
+def closest_point(polylines, target):
+    """Closest point to target on a set of polylines (all in meters)."""
+    best, best_d = None, math.inf
+    for line in polylines:
+        for a, b in zip(line, line[1:]):
+            point = nearest_on_segment(target, a, b)
+            d = math.dist(point, target)
+            if d < best_d:
+                best, best_d = point, d
+    return best
+
+
+def nearest_on_segment(p, a, b):
+    (px, py), (ax, ay), (bx, by) = p, a, b
+    dx, dy = bx - ax, by - ay
+    t = max(0, min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy or 1)))
+    return (ax + t * dx, ay + t * dy)
+
+
+def inside(polygon, x, y):
+    """Ray casting: is the point inside the polygon?"""
+    result = False
+    for (ax, ay), (bx, by) in zip(polygon, polygon[1:] + polygon[:1]):
+        if (ay > y) != (by > y) and x < ax + (y - ay) * (bx - ax) / (by - ay):
+            result = not result
+    return result
+
+
+def levels_of(tags):
+    try:
+        return float(tags["building:levels"]) + float(tags.get("roof:levels", 0))
+    except (KeyError, ValueError):
+        return DEFAULT_LEVELS.get(tags.get("building"), FALLBACK_LEVELS)
+
+
+def pseudo_random(x, y, seed):
+    """A number from 0 to 1 that looks random but is always the same for the same spot."""
+    value = math.sin(x * seed[0] + y * seed[1]) * seed[2]
+    return value - math.floor(value)
+
+
+def first_coast_hit(coast, az_deg):
+    """Distance along a ray from the viewpoint to the first coastline crossing (into the river)."""
+    dx, dy = math.sin(math.radians(az_deg)), math.cos(math.radians(az_deg))
+    best = None
+    for line in coast:
+        for (ax, ay), (bx, by) in zip(line, line[1:]):
+            ex, ey = bx - ax, by - ay
+            den = dx * ey - dy * ex
+            if abs(den) < 1e-9:
+                continue
+            t = (ax * ey - ay * ex) / den
+            u = (ax * dy - ay * dx) / den
+            if t > 0 and 0 <= u <= 1 and (best is None or t < best):
+                best = t
+    return best
+
+
+def main():
+    if len(sys.argv) >= 3 and sys.argv[1] == "--osm":
+        # One or more saved Overpass answers, merged
+        elements = []
+        for path in sys.argv[2:]:
+            elements += json.loads(Path(path).read_text(encoding="utf-8"))["elements"]
+        osm_time = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8")).get("osm3s", {}).get(
+            "timestamp_osm_base", ""
+        )
+    else:
+        print("Asking OpenStreetMap (Overpass API)...")
+        data = fetch_osm()
+        elements, osm_time = data["elements"], data.get("osm3s", {}).get("timestamp_osm_base", "")
+
+    # Each element once (merged answers repeat some)
+    unique = {}
+    for e in elements:
+        unique[(e["type"], e["id"])] = e
+    elements = list(unique.values())
+
+    frame = LocalFrame(*SKY_POINT)
+
+    def raw(element):
+        return [frame.xy(p["lat"], p["lon"]) for p in element.get("geometry") or []]
+
+    rambla = [raw(e) for e in elements if e.get("tags", {}).get("name") == "Rambla Wilson"]
+    tower = raw(next(e for e in elements if e["id"] == FING_TOWER_WAY))
+    tower_center = (sum(x for x, _ in tower) / len(tower), sum(y for _, y in tower) / len(tower))
+    vx, vy = closest_point(rambla, tower_center)
+    view_lat, view_lon = frame.latlon(vx, vy)
+    print(f"Viewpoint on the Rambla Wilson: {view_lat:.5f}, {view_lon:.5f}")
+
+    def local(element):
+        """Geometry in meters from the viewpoint, rounded to 10 cm."""
+        return [(round(x - vx, 1), round(y - vy, 1)) for x, y in raw(element)]
+
+    buildings, roads, greens, coast = [], [], [], []
+    for e in elements:
+        tags = e.get("tags", {})
+        points = local(e)
+        if len(points) < 2:
+            continue
+        nearest = min(math.hypot(x, y) for x, y in points)
+        if "building" in tags or "building:part" in tags:
+            if tags.get("building:part") == "roof" or e["id"] == FING_OUTLINE_WAY:
+                continue
+            height = levels_of(tags) * FLOOR_HEIGHT_M
+            base = float(tags.get("min_level", 0)) * FLOOR_HEIGHT_M
+            if nearest > BUILDING_RADIUS_M or math.degrees(math.atan2(height, nearest)) < MIN_APPARENT_DEG:
+                continue
+            if points[0] == points[-1]:
+                points = points[:-1]
+            buildings.append({"h": round(height, 1), "b": base, "p": points})
+        elif tags.get("highway") in ROAD_WIDTH_M:
+            roads.append((ROAD_WIDTH_M[tags["highway"]] / 2, points))
+        elif tags.get("leisure") in ("park", "pitch", "garden") or tags.get("natural") == "wood":
+            greens.append((tags.get("leisure") or "wood", points))
+        elif tags.get("natural") == "coastline":
+            coast.append(points)
+    print(f"{len(buildings)} buildings, {len(roads)} streets, {len(greens)} green areas")
+
+    # Where the river starts, seen along each half-degree
+    sectors = int(360 / SECTOR_DEG)
+    water_from = []
+    for i in range(sectors):
+        hit = first_coast_hit(coast, (i + 0.5) * SECTOR_DEG)
+        water_from.append(hit if hit is not None and hit < 3000 else None)
+
+    # Ground on the polar grid
+    rings = [RING_FIRST_M]
+    while rings[-1] < RING_LAST_M:
+        rings.append(round(rings[-1] * RING_GROWTH, 2))
+
+    def box(points):
+        xs, ys = [x for x, _ in points], [y for _, y in points]
+        return min(xs), min(ys), max(xs), max(ys)
+
+    green_boxes = [(box(points), points) for _, points in greens]
+    road_segments = [(a, b, half) for half, points in roads for a, b in zip(points, points[1:])]
+
+    def ground_at(x, y, r, sector):
+        start = water_from[sector]
+        if start is not None and r >= start:
+            return GROUND["water"]
+        if start is not None and start < NEAR_SAND_M and r >= start - SAND_WIDTH_M:
+            return GROUND["sand"]
+        for a, b, half in road_segments:
+            if min(a[0], b[0]) - half <= x <= max(a[0], b[0]) + half and min(a[1], b[1]) - half <= y <= max(a[1], b[1]) + half:
+                if math.dist(nearest_on_segment((x, y), a, b), (x, y)) <= half:
+                    return GROUND["road"]
+        for (x0, y0, x1, y1), points in green_boxes:
+            if x0 <= x <= x1 and y0 <= y <= y1 and inside(points, x, y):
+                return GROUND["green"]
+        return 0
+
+    ground = []
+    for k in range(len(rings) - 1):
+        r = (rings[k] + rings[k + 1]) / 2
+        runs = []
+        for i in range(sectors):
+            az = math.radians((i + 0.5) * SECTOR_DEG)
+            kind = ground_at(math.sin(az) * r, math.cos(az) * r, r, i)
+            if runs and runs[-1][2] == kind and runs[-1][1] == i:
+                runs[-1][1] = i + 1
+            else:
+                runs.append([i, i + 1, kind])
+        # Sector numbers become degrees
+        ground.append([[a * SECTOR_DEG, b * SECTOR_DEG, kind] for a, b, kind in runs if kind])
+
+    # Trees in parks and woods
+    trees = []
+    for kind, points in greens:
+        if kind not in ("park", "wood"):
+            continue
+        x0, y0, x1, y1 = box(points)
+        y = y0
+        while y < y1:
+            x = x0
+            while x < x1:
+                n1 = pseudo_random(x, y, (12.9898, 78.233, 43758.5453))
+                n2 = pseudo_random(x, y, (39.346, 11.135, 24634.6345))
+                tx, ty = x + (n1 - 0.5) * 14, y + (n2 - 0.5) * 14
+                d = math.hypot(tx, ty)
+                if TREE_DISTANCE_M[0] < d < TREE_DISTANCE_M[1] and n2 > 0.25 and inside(points, tx, ty):
+                    low, high = TREE_HEIGHT_M
+                    trees.append([round(tx, 1), round(ty, 1), round(low + (high - low) * n1, 1)])
+                x += TREE_GRID_M
+            y += TREE_GRID_M
+    print(f"{len(trees)} stylized trees")
+
+    result = {
+        "meta": {
+            "description": "3D landscape seen from the Rambla Wilson, in front of the Facultad de Ingeniería "
+            "(Parque Rodó, Montevideo). Coordinates in meters east (x) and north (y) of the viewpoint.",
+            "generatedBy": "scripts/build_landscape.py",
+            "source": "OpenStreetMap, via the Overpass API",
+            "osmTimestamp": osm_time,
+            "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+            "license": "ODbL 1.0 (Open Database License): https://opendatacommons.org/licenses/odbl/1-0/",
+            "attribution": "© OpenStreetMap contributors, https://www.openstreetmap.org/copyright",
+            "viewpoint": {"latDeg": round(view_lat, 6), "lonDeg": round(view_lon, 6)},
+            "assumptions": f"{FLOOR_HEIGHT_M} m per floor; floors from OpenStreetMap or {DEFAULT_LEVELS} "
+            f"(others {FALLBACK_LEVELS}); stylized park trees {TREE_HEIGHT_M[0]}-{TREE_HEIGHT_M[1]} m; "
+            "ground taken as flat",
+            "ground": "rings: distances in m; ground[k]: runs [fromAzDeg, toAzDeg, kind] between rings k and k+1; "
+            "kinds: 1 water, 2 sand, 3 green, 4 street (land is not listed)",
+        },
+        "rings": rings,
+        "ground": ground,
+        "buildings": buildings,
+        "trees": trees,
+    }
+    OUTPUT.write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    print(f"Wrote {OUTPUT.relative_to(ROOT)} ({OUTPUT.stat().st_size // 1024} KB)")
+
+
+if __name__ == "__main__":
+    main()

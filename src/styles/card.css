@@ -333,6 +333,7 @@
 /* Night mode is a setting, not a layer: a little space above it */
 .layer-row[data-setting] {
   margin-top: 8px;
+  border-bottom: none;
 }
 .layer-row:focus-visible {
   outline: 2px solid var(--color-accent);
@@ -394,6 +395,15 @@
   .switch span {
     transition: none;
   }
+}
+
+/* Credit for the landscape data, at the bottom of the layers panel */
+.layers-credit {
+  margin: 12px 0 0;
+  font-size: 12px;
+}
+.layers-credit a {
+  color: var(--color-text-muted);
 }
 
 /* ---- Night mode (step 19): photos and icons in reds only ---- */
