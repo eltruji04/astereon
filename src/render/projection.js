@@ -77,19 +77,37 @@ export function angleForRadius(radius) {
 }
 
 /**
- * Fits a view to the screen: a given horizontal field of view, looking
- * towards an azimuth, tilted up just enough to leave the horizon at a
- * given height of the screen (like the mockup, with the landscape below).
+ * Pixels per unit of the projection plane, so that `fovDeg` fits across
+ * the screen width.
+ */
+export function screenScale(width, fovDeg) {
+  return width / 2 / radiusForAngle(fovDeg / 2);
+}
+
+/**
+ * The view altitude that leaves the horizon at a given height of the
+ * screen (like the mockup, with the landscape below). Straight below the
+ * center, the horizon is exactly `altDeg` degrees away.
  *
  * @param {{width: number, height: number}} size screen size in CSS pixels
- * @param {{azDeg: number, fovDeg: number, horizonAt: number}} options
- *   horizonAt: 0 = top of the screen, 1 = bottom
+ * @param {number} fovDeg horizontal field of view
+ * @param {number} horizonAt 0 = top of the screen, 1 = bottom
  */
-export function fitView({ width, height }, { azDeg, fovDeg, horizonAt }) {
-  const scale = width / 2 / radiusForAngle(fovDeg / 2);
-  // Straight below the center, the horizon is exactly `altDeg` degrees away
-  const horizonDistance = Math.max(0, (horizonAt - 0.5) * height) / scale;
-  const view = createView({ azDeg, altDeg: Math.min(angleForRadius(horizonDistance), 90) });
+export function altitudeForHorizonAt({ width, height }, fovDeg, horizonAt) {
+  const horizonDistance = Math.max(0, (horizonAt - 0.5) * height) / screenScale(width, fovDeg);
+  return Math.min(angleForRadius(horizonDistance), 90);
+}
+
+/**
+ * Fits a view to the screen: looking at (altDeg, azDeg) with a given
+ * horizontal field of view.
+ *
+ * @param {{width: number, height: number}} size screen size in CSS pixels
+ * @param {{azDeg: number, altDeg: number, fovDeg: number}} viewState
+ */
+export function fitView({ width, height }, { azDeg, altDeg, fovDeg }) {
+  const scale = screenScale(width, fovDeg);
+  const view = createView({ azDeg, altDeg });
 
   return {
     view,

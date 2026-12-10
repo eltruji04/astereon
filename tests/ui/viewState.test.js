@@ -1,0 +1,72 @@
+import { describe, expect, it } from "vitest";
+import { fitView } from "../../src/render/projection.js";
+import {
+  MAX_ALT_DEG,
+  MAX_FOV_DEG,
+  MIN_ALT_DEG,
+  MIN_FOV_DEG,
+  dragView,
+  initialView,
+  zoomView,
+} from "../../src/ui/viewState.js";
+
+const size = { width: 375, height: 812 };
+const start = initialView(size);
+
+describe("initialView", () => {
+  it("faces east-southeast with the horizon at 82% of the height", () => {
+    expect(start.azDeg).toBe(112.5);
+    const horizon = fitView(size, start).toScreen(0, start.azDeg);
+    expect(horizon.y).toBeCloseTo(0.82 * size.height, 6);
+  });
+});
+
+describe("dragView", () => {
+  it("dragging right turns the view left (towards the north-east here)", () => {
+    expect(dragView(start, 100, 0, size.width).azDeg).toBeLessThan(start.azDeg);
+  });
+
+  it("dragging down looks higher", () => {
+    const lower = { ...start, altDeg: 20 };
+    expect(dragView(lower, 0, 100, size.width).altDeg).toBeGreaterThan(20);
+  });
+
+  it("keeps the star at the view center under the finger", () => {
+    // Looking at the horizon, drag 30 px right: the point that was at the
+    // center must now be about 30 px to the right of the center.
+    const level = { azDeg: 112.5, altDeg: 0, fovDeg: 100 };
+    const moved = dragView(level, 30, 0, size.width);
+    const p = fitView(size, moved).toScreen(0, 112.5);
+    expect(p.x - size.width / 2).toBeCloseTo(30, 0);
+  });
+
+  it("wraps the azimuth around north", () => {
+    const facingNorth = { ...start, azDeg: 2 };
+    const turned = dragView(facingNorth, 100, 0, size.width);
+    expect(turned.azDeg).toBeGreaterThan(300);
+    expect(turned.azDeg).toBeLessThan(360);
+  });
+
+  it("does not look past the zenith or too far below the horizon", () => {
+    expect(dragView(start, 0, 100_000, size.width).altDeg).toBe(MAX_ALT_DEG);
+    expect(dragView(start, 0, -100_000, size.width).altDeg).toBe(MIN_ALT_DEG);
+  });
+});
+
+describe("zoomView", () => {
+  it("narrows the field when zooming in and widens it when zooming out", () => {
+    expect(zoomView(start, 2).fovDeg).toBeCloseTo(start.fovDeg / 2, 10);
+    expect(zoomView(start, 0.8).fovDeg).toBeCloseTo(start.fovDeg / 0.8, 10);
+  });
+
+  it("stays within the zoom limits", () => {
+    expect(zoomView(start, 1000).fovDeg).toBe(MIN_FOV_DEG);
+    expect(zoomView(start, 0.001).fovDeg).toBe(MAX_FOV_DEG);
+  });
+
+  it("does not move where we look", () => {
+    const zoomed = zoomView(start, 1.5);
+    expect(zoomed.azDeg).toBe(start.azDeg);
+    expect(zoomed.altDeg).toBe(start.altDeg);
+  });
+});

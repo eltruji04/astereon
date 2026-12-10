@@ -9,27 +9,22 @@ import { fitView } from "./projection.js";
 import { starColor, starRadius } from "./starStyle.js";
 
 /**
- * Default view, like the mockup: looking east-southeast (NE to S on screen),
- * 100° wide, with the horizon at 82% of the screen height.
- */
-export const DEFAULT_VIEW = { azDeg: 112.5, fovDeg: 100, horizonAt: 0.82 };
-
-/**
  * @param {CanvasRenderingContext2D} ctx
  * @param {{width: number, height: number}} size in CSS pixels
  * @param {object} scene
  * @param {Array} scene.stars from stars.json
  * @param {Date} scene.date moment to show
  * @param {{latDeg: number, lonDeg: number}} scene.observer
+ * @param {{azDeg: number, altDeg: number, fovDeg: number}} scene.view where we look
  * @param {object} scene.style colors and sizes (see src/render/theme.js)
  * @param {string[]} scene.cardinals labels from i18n
  */
-export function drawSky(ctx, size, { stars, date, observer, style, cardinals }) {
+export function drawSky(ctx, size, { stars, date, observer, view, style, cardinals }) {
   ctx.fillStyle = style.background;
   ctx.fillRect(0, 0, size.width, size.height);
 
   const sky = createSkyContext(date, observer);
-  const frame = fitView(size, DEFAULT_VIEW);
+  const frame = fitView(size, view);
 
   for (const star of stars) {
     const { altDeg, azDeg } = starToHorizontal(star, sky);

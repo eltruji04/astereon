@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  altitudeForHorizonAt,
   angleForRadius,
   createView,
   fitView,
@@ -60,7 +61,8 @@ describe("stereographic projection", () => {
 
 describe("fitView", () => {
   const size = { width: 375, height: 812 };
-  const frame = fitView(size, { azDeg: 112.5, fovDeg: 100, horizonAt: 0.82 });
+  const altDeg = altitudeForHorizonAt(size, 100, 0.82);
+  const frame = fitView(size, { azDeg: 112.5, altDeg, fovDeg: 100 });
 
   it("leaves the horizon straight ahead at the requested height", () => {
     const p = frame.toScreen(0, 112.5);
@@ -68,11 +70,14 @@ describe("fitView", () => {
     expect(p.y).toBeCloseTo(0.82 * size.height, 6);
   });
 
+  it("puts the horizon in the middle when asked to, by looking level", () => {
+    expect(altitudeForHorizonAt(size, 100, 0.5)).toBeCloseTo(0, 10);
+  });
+
   it("shows the requested field of view across the screen", () => {
-    // Looking straight at the horizon (horizon in the middle), points on the
-    // horizon 50° to each side must land exactly on the left and right edges.
-    const level = fitView(size, { azDeg: 112.5, fovDeg: 100, horizonAt: 0.5 });
-    expect(level.view.center.altDeg).toBeCloseTo(0, 10);
+    // Looking straight at the horizon, points on the horizon 50° to each
+    // side must land exactly on the left and right edges.
+    const level = fitView(size, { azDeg: 112.5, altDeg: 0, fovDeg: 100 });
     expect(level.toScreen(0, 112.5 - 50).x).toBeCloseTo(0, 6);
     expect(level.toScreen(0, 112.5 + 50).x).toBeCloseTo(size.width, 6);
   });
