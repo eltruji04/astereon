@@ -1,0 +1,55 @@
+# Builds the app with Vite and publishes it to GitHub Pages
+# every time something is pushed to main.
+# Based on the sample workflow in Vite's "Deploying a Static Site" guide.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ['main']
+  # Also allows running it by hand from the Actions tab
+  workflow_dispatch:
+
+# Minimum permissions the job needs to publish to Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# If two deploys start at once, keep only the newest one
+concurrency:
+  group: 'pages'
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Set up Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload the built site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: './dist'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
