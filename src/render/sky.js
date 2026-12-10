@@ -1,9 +1,10 @@
 /**
- * Draws the sky: background, stars, ground, horizon and cardinal points,
- * using the stereographic projection.
+ * Draws the sky: background, stars, Sun, Moon and planets, ground, horizon
+ * and cardinal points, using the stereographic projection.
  */
 
 import { createSkyContext, starToHorizontal } from "../astro/coordinates.js";
+import { drawBodies } from "./bodies.js";
 import { drawCardinals, drawGround } from "./horizon.js";
 import { fitView } from "./projection.js";
 import { starColor, starRadius } from "./starStyle.js";
@@ -13,13 +14,14 @@ import { starColor, starRadius } from "./starStyle.js";
  * @param {{width: number, height: number}} size in CSS pixels
  * @param {object} scene
  * @param {Array} scene.stars from stars.json
+ * @param {Array} scene.bodies Sun, Moon and planets from solarSystemPositions()
  * @param {Date} scene.date moment to show
  * @param {{latDeg: number, lonDeg: number}} scene.observer
  * @param {{azDeg: number, altDeg: number, fovDeg: number}} scene.view where we look
  * @param {object} scene.style colors and sizes (see src/render/theme.js)
- * @param {string[]} scene.cardinals labels from i18n
+ * @param {{cardinals: string[], bodies: Record<string, string>}} scene.texts from i18n
  */
-export function drawSky(ctx, size, { stars, date, observer, view, style, cardinals }) {
+export function drawSky(ctx, size, { stars, bodies, date, observer, view, style, texts }) {
   ctx.fillStyle = style.background;
   ctx.fillRect(0, 0, size.width, size.height);
 
@@ -60,6 +62,7 @@ export function drawSky(ctx, size, { stars, date, observer, view, style, cardina
     ctx.fill();
   }
 
+  drawBodies(ctx, size, frame, bodies, style.bodies, texts.bodies);
   drawGround(ctx, size, frame, style.horizon);
-  drawCardinals(ctx, size, frame, cardinals, style.cardinals);
+  drawCardinals(ctx, size, frame, texts.cardinals, style.cardinals);
 }

@@ -1,6 +1,7 @@
 import "./styles/main.css";
 import texts from "./i18n/es.js";
 import { FING } from "./astro/location.js";
+import { solarSystemPositions } from "./astro/solarSystem.js";
 import { setupCanvas } from "./render/canvas.js";
 import { drawSky } from "./render/sky.js";
 import { SKY_STYLE } from "./render/theme.js";
@@ -19,16 +20,30 @@ let view = null; // where we look: { azDeg, altDeg, fovDeg }
 let userMoved = false; // until the first drag or zoom, the view follows the screen size
 let screenSize = { width: 0, height: 0 };
 
+// Sun, Moon and planets move slowly: recompute them at most every 30 s
+// instead of on every frame while dragging.
+let bodies = [];
+let bodiesTime = 0;
+function currentBodies(date) {
+  if (Math.abs(date - bodiesTime) > 30_000) {
+    bodies = solarSystemPositions(date, FING);
+    bodiesTime = date.getTime();
+  }
+  return bodies;
+}
+
 const { redraw } = setupCanvas(canvas, (ctx, size) => {
   screenSize = size;
   if (!userMoved) view = initialView(size);
+  const date = new Date();
   drawSky(ctx, size, {
     stars,
-    date: new Date(),
+    bodies: currentBodies(date),
+    date,
     observer: FING,
     view,
     style: SKY_STYLE,
-    cardinals: texts.cardinals,
+    texts,
   });
 });
 

@@ -26,4 +26,19 @@ export const SKY_STYLE = {
     glow: "rgba(139, 92, 246, 0.12)",
   },
   cardinals: { color: "#a78bfa", font: `600 15px ${FONT}`, offset: 22 },
+  bodies: {
+    // Soft versions of each planet's real tint
+    colors: {
+      Sun: "#ffd66b",
+      Moon: "#e8eaf2",
+      Mercury: "#d9d2c5",
+      Venus: "#fff3d6",
+      Mars: "#ffb08a",
+      Jupiter: "#f3dcc0",
+      Saturn: "#f0dca0",
+    },
+    // The real Sun and Moon are only ~0.5° wide: drawn bigger to be visible
+    minDiskRadius: 8,
+    label: { color: "#9aa0b8", font: `500 12px ${FONT}`, gap: 6 },
+  },
 };

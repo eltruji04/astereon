@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "description": "Apparent altitude/azimuth without refraction, from JPL Horizons",
+    "source": "NASA/JPL Horizons API, https://ssd.jpl.nasa.gov/horizons/",
+    "generatedBy": "scripts/fetch_horizons.py",
+    "site": {
+      "latDeg": -34.91973,
+      "lonDeg": -56.16687,
+      "heightKm": 0.037
+    },
+    "azimuth": "degrees from north towards east"
+  },
+  "positions": [
+    {
+      "body": "Sun",
+      "utc": "2026-12-11T01:30:00Z",
+      "azDeg": 212.389365,
+      "altDeg": -24.659246
+    },
+    {
+      "body": "Sun",
+      "utc": "2027-06-21T02:00:00Z",
+      "azDeg": 250.731503,
+      "altDeg": -64.215817
+    },
+    {
+      "body": "Sun",
+      "utc": "2030-09-15T00:00:00Z",
+      "azDeg": 250.879758,
+      "altDeg": -30.026437
+    },
+    {
+      "body": "Moon",
+      "utc": "2026-12-11T01:30:00Z",
+      "azDeg": 228.922928,
+      "altDeg": -9.815284
+    },
+    {
+      "body": "Moon",
+      "utc": "2027-06-21T02:00:00Z",
+      "azDeg": 89.737493,
+      "altDeg": 43.577833
+    },
+    {
+      "body": "Moon",
+      "utc": "2030-09-15T00:00:00Z",
+      "azDeg": 77.135622,
+      "altDeg": -7.464564
+    },
+    {
+      "body": "Mercury",
+      "utc": "2026-12-11T01:30:00Z",
+      "azDeg": 201.066287,
+      "altDeg": -31.000414
+    },
+    {
+      "body": "Mercury",
+      "utc": "2027-06-21T02:00:00Z",
+      "azDeg": 248.5419,
+      "altDeg": -59.40176
+    },
+    {
+      "body": "Mercury",
+      "utc": "2030-09-15T00:00:00Z",
+      "azDeg": 244.411939,
+      "altDeg": -47.214
+    },
+    {
+      "body": "Venus",
+      "utc": "2026-12-11T01:30:00Z",
+      "azDeg": 162.733738,
+      "altDeg": -42.785707
+    },
+    {
+      "body": "Venus",
+      "utc": "2027-06-21T02:00:00Z",
+      "azDeg": 220.45682,
+      "altDeg": -73.826377
+    },
+    {
+      "body": "Venus",
+      "utc": "2030-09-15T00:00:00Z",
+      "azDeg": 249.298773,
+      "altDeg": -39.387179
+    },
+    {
+      "body": "Mars",
+      "utc": "2026-12-11T01:30:00Z",
+      "azDeg": 92.521863,
+      "altDeg": -24.798486
+    },
+    {
+      "body": "Mars",
+      "utc": "2027-06-21T02:00:00Z",
+      "azDeg": 283.821167,
+      "altDeg": 9.006123
+    },
+    {
+      "body": "Mars",
+      "utc": "2030-09-15T00:00:00Z",
+      "azDeg": 235.178847,
+      "altDeg": -61.460914
+    },
+    {
+      "body": "Jupiter",
+      "utc": "2026-12-11T01:30:00Z",
+      "azDeg": 86.407,
+      "altDeg": -18.462489
+    },
+    {
+      "body": "Jupiter",
+      "utc": "2027-06-21T02:00:00Z",
+      "azDeg": 278.328035,
+      "altDeg": -13.801092
+    },
+    {
+      "body": "Jupiter",
+      "utc": "2030-09-15T00:00:00Z",
+      "azDeg": 267.526383,
+      "altDeg": 28.66312
+    },
+    {
+      "body": "Saturn",
+      "utc": "2026-12-11T01:30:00Z",
+      "azDeg": 307.087376,
+      "altDeg": 39.752894
+    },
+    {
+      "body": "Saturn",
+      "utc": "2027-06-21T02:00:00Z",
+      "azDeg": 118.801965,
+      "altDeg": -45.817105
+    },
+    {
+      "body": "Saturn",
+      "utc": "2030-09-15T00:00:00Z",
+      "azDeg": 95.222776,
+      "altDeg": -43.366711
+    }
+  ]
+}

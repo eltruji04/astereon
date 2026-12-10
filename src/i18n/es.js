@@ -6,4 +6,14 @@ export default {
   },
   // Cardinal points every 45°, starting at north and going east.
   cardinals: ["N", "NE", "E", "SE", "S", "SO", "O", "NO"],
+  // Solar System bodies, by Astronomy Engine id
+  bodies: {
+    Sun: "Sol",
+    Moon: "Luna",
+    Mercury: "Mercurio",
+    Venus: "Venus",
+    Mars: "Marte",
+    Jupiter: "Júpiter",
+    Saturn: "Saturno",
+  },
 };
