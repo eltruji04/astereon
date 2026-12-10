@@ -10,12 +10,13 @@ import { solarSystemPositions } from "./astro/solarSystem.js";
 import { setupCanvas } from "./render/canvas.js";
 import { screenScale } from "./render/projection.js";
 import { drawSky } from "./render/sky.js";
-import { FONT, SKY_STYLE } from "./render/theme.js";
+import { FONT, NIGHT_SKY_STYLE, SKY_STYLE } from "./render/theme.js";
 import { cardKey, loadCards } from "./services/cards.js";
 import { loadStars } from "./services/catalog.js";
 import { createCard } from "./ui/card.js";
 import { isShown, loadLayers, saveLayers } from "./ui/layers.js";
 import { createLayersPanel } from "./ui/layersPanel.js";
+import { applyNightMode, loadNightMode, saveNightMode } from "./ui/nightMode.js";
 import { cardInfo } from "./ui/cardInfo.js";
 import { attachGestures } from "./ui/gestures.js";
 import { pickObject, selectableMagLimit } from "./ui/picking.js";
@@ -48,6 +49,8 @@ function currentBodies(date) {
 
 let hits = []; // where each object was drawn in the last frame, for taps
 let layers = loadLayers(); // what is shown (step 18), remembered between visits
+let night = loadNightMode(); // red night mode (step 19), remembered too
+applyNightMode(night);
 let selected = null; // tapped object: { kind: "star" | "body", id }
 
 const { redraw } = setupCanvas(canvas, (ctx, size) => {
@@ -60,7 +63,7 @@ const { redraw } = setupCanvas(canvas, (ctx, size) => {
     date,
     observer: FING,
     view,
-    style: SKY_STYLE,
+    style: night ? NIGHT_SKY_STYLE : SKY_STYLE,
     texts,
     selected,
     layers,
@@ -111,6 +114,13 @@ const layersPanel = createLayersPanel(
         selected = null;
         if (card.isOpen) card.close();
       }
+      requestRedraw();
+    },
+    getNight: () => night,
+    onNightChange(on) {
+      night = on;
+      saveNightMode(night);
+      applyNightMode(night);
       requestRedraw();
     },
   },

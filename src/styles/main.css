@@ -9,6 +9,17 @@
   --color-text: #e8eaf2;
   --color-text-muted: #9aa0b8;
   --color-border: rgb(255 255 255 / 9%);
+  /* Light fills over the dark surface: tiles, buttons, switches */
+  --color-fill: rgb(255 255 255 / 5%);
+  --color-fill-strong: rgb(255 255 255 / 8%);
+  --color-fill-hover: rgb(255 255 255 / 14%);
+  --color-handle: rgb(255 255 255 / 25%);
+  --color-switch-off: rgb(255 255 255 / 18%);
+  --color-knob: #ffffff;
+  --color-surface-hover: rgb(21 26 46 / 90%);
+  --color-accent-soft: rgb(139 92 246 / 18%);
+  --color-accent-border: rgb(139 92 246 / 45%);
+  --color-accent-hover: rgb(139 92 246 / 28%);
 
   /* Fonts chosen in step 16 (both SIL Open Font License 1.1, served with
      the app through @fontsource, so no requests go to Google) */
@@ -39,4 +50,34 @@ body {
   height: 100%;
   /* The app handles drag and pinch itself (step 12), not the browser */
   touch-action: none;
+}
+
+/*
+ * Night mode (step 19): every color becomes a red on black, so the eyes
+ * keep their adaptation to the dark. Set by src/ui/nightMode.js with
+ * <html data-night>.
+ */
+[data-night] {
+  --color-bg: #000000;
+  --color-surface: rgb(18 0 0 / 82%);
+  --color-surface-hover: rgb(30 0 0 / 92%);
+  --color-accent: rgb(var(--night-red) / 85%);
+  --color-text: rgb(var(--night-red));
+  --color-text-muted: rgb(var(--night-red) / 65%);
+  --color-border: rgb(var(--night-red) / 20%);
+  --color-fill: rgb(var(--night-red) / 7%);
+  --color-fill-strong: rgb(var(--night-red) / 10%);
+  --color-fill-hover: rgb(var(--night-red) / 16%);
+  --color-handle: rgb(var(--night-red) / 35%);
+  --color-switch-off: rgb(var(--night-red) / 18%);
+  --color-knob: #000000;
+  --color-accent-soft: rgb(var(--night-red) / 12%);
+  --color-accent-border: rgb(var(--night-red) / 40%);
+  --color-accent-hover: rgb(var(--night-red) / 20%);
+}
+/* The red chosen in step 19 ("medium"); same as NIGHT_RED in src/render/theme.js */
+[data-night] {
+  --night-red: 255 85 65;
+
+  scrollbar-color: rgb(var(--night-red) / 30%) transparent;
 }

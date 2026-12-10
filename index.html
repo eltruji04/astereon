@@ -7,9 +7,28 @@
     <meta name="theme-color" content="#0B0E1A" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Astereon</title>
+    <!-- Red night mode (step 19): applied before anything is drawn, so the
+         page never flashes blue for someone whose eyes are dark-adapted.
+         The rest is in src/ui/nightMode.js (same storage key). -->
+    <script>
+      try {
+        if (localStorage.getItem("astereon.night.v1") === "on") {
+          document.documentElement.setAttribute("data-night", "");
+          document.querySelector('meta[name="theme-color"]').setAttribute("content", "#000000");
+        }
+      } catch {
+        // Storage blocked: start in normal mode
+      }
+    </script>
   </head>
   <body>
     <canvas id="sky"></canvas>
+    <!-- Night mode filter for photos and icons: brightness shown as red only -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <filter id="night-red" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="0.3 0.59 0.11 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" />
+      </filter>
+    </svg>
     <button id="layers-button" class="fab" type="button"></button>
     <section id="layers-panel" class="card layers-panel"></section>
     <section id="card" class="card"></section>

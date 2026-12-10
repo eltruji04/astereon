@@ -58,7 +58,8 @@ export function drawSky(ctx, size, scene) {
       continue; // off screen
     }
 
-    const color = starColor(star.colorIndex, style.star.saturation);
+    // Night mode gives every star the same red; otherwise, its real tint
+    const color = style.star.color ?? starColor(star.colorIndex, style.star.saturation);
 
     // Soft glow around the brightest stars
     if (style.star.halo && star.mag < 1.5) {

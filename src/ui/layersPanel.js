@@ -3,6 +3,8 @@
  * one switch per layer and a short description under each name.
  * On phones the panel slides up from the bottom, like the object card;
  * on computers it opens below the button.
+ * Since step 19 it also holds the red night mode switch, below the layers
+ * (design "B" of step 19).
  */
 
 import { LAYER_IDS } from "./layers.js";
@@ -20,10 +22,12 @@ const CLOSE_ICON =
  * @param {object} options
  * @param {object} options.texts from i18n
  * @param {() => object} options.getLayers the layers shown now
- * @param {(layers: object) => void} options.onChange a switch was flipped
+ * @param {(layers: object) => void} options.onChange a layer switch was flipped
+ * @param {() => boolean} options.getNight whether night mode is on
+ * @param {(on: boolean) => void} options.onNightChange the night mode switch was flipped
  * @returns {{close: () => void, readonly isOpen: boolean}}
  */
-export function createLayersPanel({ button, panel }, { texts, getLayers, onChange }) {
+export function createLayersPanel({ button, panel }, { texts, getLayers, onChange, getNight, onNightChange }) {
   const t = texts.layers;
   button.innerHTML = `${LAYERS_ICON}<span class="fab-label">${t.button}</span>`;
   button.setAttribute("aria-label", t.button);
@@ -35,19 +39,20 @@ export function createLayersPanel({ button, panel }, { texts, getLayers, onChang
     onClose: () => button.setAttribute("aria-expanded", "false"),
   });
 
+  const row = (attribute, on, { name, description }) => `
+    <button class="layer-row" type="button" role="switch" aria-checked="${on}" ${attribute}>
+      <span class="layer-text">
+        <span class="layer-name">${name}</span>
+        <span class="layer-description">${description}</span>
+      </span>
+      <span class="switch" aria-hidden="true"><span></span></span>
+    </button>`;
+
   function render() {
     const layers = getLayers();
-    const rows = LAYER_IDS.map((id) => {
-      const on = layers[id];
-      return `
-        <button class="layer-row" type="button" role="switch" aria-checked="${on}" data-layer="${id}">
-          <span class="layer-text">
-            <span class="layer-name">${t.items[id].name}</span>
-            <span class="layer-description">${t.items[id].description}</span>
-          </span>
-          <span class="switch" aria-hidden="true"><span></span></span>
-        </button>`;
-    }).join("");
+    const rows =
+      LAYER_IDS.map((id) => row(`data-layer="${id}"`, layers[id], t.items[id])).join("") +
+      row('data-setting="night"', getNight(), t.night);
     panel.innerHTML = `
       <div class="card-handle" aria-hidden="true"><span></span></div>
       <header class="card-header">
@@ -68,12 +73,19 @@ export function createLayersPanel({ button, panel }, { texts, getLayers, onChang
   });
 
   panel.addEventListener("click", (event) => {
-    const row = event.target.closest("[data-layer]");
-    if (!row) return;
-    const id = row.dataset.layer;
-    onChange({ ...getLayers(), [id]: !getLayers()[id] });
+    const target = event.target.closest("[data-layer], [data-setting]");
+    if (!target) return;
+    let selector;
+    if (target.dataset.layer) {
+      const id = target.dataset.layer;
+      onChange({ ...getLayers(), [id]: !getLayers()[id] });
+      selector = `[data-layer="${id}"]`;
+    } else {
+      onNightChange(!getNight());
+      selector = '[data-setting="night"]';
+    }
     render();
-    panel.querySelector(`[data-layer="${id}"]`).focus(); // keep the keyboard where it was
+    panel.querySelector(selector).focus(); // keep the keyboard where it was
   });
 
   return {

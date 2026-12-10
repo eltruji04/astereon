@@ -38,6 +38,7 @@ export const SKY_STYLE = {
       Jupiter: "#f3dcc0",
       Saturn: "#f0dca0",
     },
+    sunGlow: "rgba(255, 214, 107, 0.35)",
     // Dark side of the Moon: faintly visible, like earthshine
     moonDark: "rgba(232, 234, 242, 0.10)",
     // The real Sun and Moon are only ~0.5° wide: drawn bigger to be visible
@@ -60,3 +61,51 @@ export const SKY_STYLE = {
     },
   },
 };
+
+/** The red chosen in step 19 ("medium"); same as --night-red in src/styles/main.css. */
+export const NIGHT_RED = [255, 85, 65];
+
+/**
+ * Night mode (step 19): the same sky in reds only, on black. Red light
+ * disturbs the eyes' adaptation to the dark much less than white or blue
+ * light, which is why observers use red flashlights.
+ *
+ * Every color is a shade of one red, given as [r, g, b]; `alpha` sets how
+ * strong each element is. Stars all get the same red: their sizes still
+ * show which ones are brighter.
+ *
+ * @param {[number, number, number]} red the brightest red used
+ */
+export function nightSkyStyle(red) {
+  const shade = (alpha) => `rgba(${red[0]}, ${red[1]}, ${red[2]}, ${alpha})`;
+  const solid = `rgb(${red[0]}, ${red[1]}, ${red[2]})`;
+  return {
+    background: "#000000",
+    star: { ...SKY_STYLE.star, color: solid },
+    horizon: {
+      ground: "#0a0000",
+      groundBottom: "#000000",
+      line: shade(0.7),
+      lineWidth: 1.5,
+      glow: shade(0.1),
+    },
+    cardinals: { ...SKY_STYLE.cardinals, color: shade(0.85) },
+    bodies: {
+      ...SKY_STYLE.bodies,
+      colors: Object.fromEntries(Object.keys(SKY_STYLE.bodies.colors).map((id) => [id, solid])),
+      sunGlow: shade(0.3),
+      moonDark: shade(0.1),
+      label: { ...SKY_STYLE.bodies.label, color: shade(0.75) },
+    },
+    starNames: { ...SKY_STYLE.starNames, color: shade(0.6) },
+    selection: {
+      ...SKY_STYLE.selection,
+      ring: solid,
+      outerRing: shade(0.35),
+      label: { ...SKY_STYLE.selection.label, color: solid, background: "rgba(30, 0, 0, 0.92)", border: shade(0.6) },
+    },
+  };
+}
+
+/** The sky style for night mode. */
+export const NIGHT_SKY_STYLE = nightSkyStyle(NIGHT_RED);

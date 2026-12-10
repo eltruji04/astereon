@@ -63,7 +63,7 @@ function iconSvg(icon, style) {
   }
   const color =
     icon.kind === "star"
-      ? starColor(icon.colorIndex, style.star.saturation)
+      ? (style.star.color ?? starColor(icon.colorIndex, style.star.saturation))
       : style.bodies.colors[icon.id];
   const radius = icon.kind === "body" && (icon.id === "Sun" || icon.id === "Moon") ? 11 : 6;
   return `<svg viewBox="0 0 56 40" aria-hidden="true"><circle cx="28" cy="20" r="17" fill="${color}" opacity=".16"/><circle cx="28" cy="20" r="${radius}" fill="${color}"/></svg>`;

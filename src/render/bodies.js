@@ -48,8 +48,8 @@ export function drawBodies(ctx, size, frame, bodies, style, names, options = {})
 
     if (body.id === "Sun") {
       const glow = ctx.createRadialGradient(point.x, point.y, radius, point.x, point.y, radius * 3);
-      glow.addColorStop(0, "rgba(255, 214, 107, 0.35)");
-      glow.addColorStop(1, "rgba(255, 214, 107, 0)");
+      glow.addColorStop(0, style.sunGlow);
+      glow.addColorStop(1, "rgba(0, 0, 0, 0)");
       ctx.fillStyle = glow;
       ctx.fillRect(point.x - radius * 3, point.y - radius * 3, radius * 6, radius * 6);
     }

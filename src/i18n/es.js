@@ -49,6 +49,8 @@ export default {
       stars: { name: "Estrellas", description: "Las 1.637 estrellas del catálogo" },
       landscape: { name: "Paisaje", description: "El suelo; sin él se ve lo que está bajo el horizonte" },
     },
+    // Red night mode (step 19), at the end of the same list
+    night: { name: "Modo rojo", description: "Todo en rojo, para cuidar la vista en la oscuridad" },
   },
 
   // Object card (step 16)
