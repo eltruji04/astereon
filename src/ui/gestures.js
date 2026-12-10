@@ -10,10 +10,17 @@
  * @param {object} handlers
  * @param {(dx: number, dy: number) => void} handlers.onDrag movement in CSS pixels
  * @param {(factor: number) => void} handlers.onZoom > 1 zooms in, < 1 zooms out
+ * @param {(point: {x: number, y: number}) => void} handlers.onTap a short touch
+ *   or click that barely moved, in CSS pixels relative to the element
  */
-export function attachGestures(element, { onDrag, onZoom }) {
+export function attachGestures(element, { onDrag, onZoom, onTap }) {
   /** Active pointers: id -> last position */
   const pointers = new Map();
+
+  // A tap is one pointer that goes down and up quickly without moving much.
+  const TAP_MAX_MOVE_PX = 8;
+  const TAP_MAX_MS = 500;
+  let gesture = null; // { startX, startY, startTime, moved, multi }
 
   const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
   const midpoint = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
@@ -22,6 +29,18 @@ export function attachGestures(element, { onDrag, onZoom }) {
     // Keep receiving this pointer's moves even if it leaves the canvas
     element.setPointerCapture(event.pointerId);
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
+    if (pointers.size === 1) {
+      gesture = {
+        startX: event.clientX,
+        startY: event.clientY,
+        startTime: event.timeStamp,
+        moved: 0,
+        multi: false,
+      };
+    } else if (gesture) {
+      gesture.multi = true; // a second finger: this is a pinch, not a tap
+    }
   });
 
   element.addEventListener("pointermove", (event) => {
@@ -29,6 +48,12 @@ export function attachGestures(element, { onDrag, onZoom }) {
     if (!previous) return; // mouse moving without a button pressed
 
     const current = { x: event.clientX, y: event.clientY };
+    if (gesture) {
+      gesture.moved = Math.max(
+        gesture.moved,
+        Math.hypot(current.x - gesture.startX, current.y - gesture.startY),
+      );
+    }
 
     if (pointers.size === 1) {
       onDrag(current.x - previous.x, current.y - previous.y);
@@ -47,9 +72,24 @@ export function attachGestures(element, { onDrag, onZoom }) {
     pointers.set(event.pointerId, current);
   });
 
-  const release = (event) => pointers.delete(event.pointerId);
-  element.addEventListener("pointerup", release);
-  element.addEventListener("pointercancel", release);
+  element.addEventListener("pointerup", (event) => {
+    pointers.delete(event.pointerId);
+    const isTap =
+      gesture &&
+      pointers.size === 0 &&
+      !gesture.multi &&
+      gesture.moved <= TAP_MAX_MOVE_PX &&
+      event.timeStamp - gesture.startTime <= TAP_MAX_MS;
+    if (isTap) {
+      const box = element.getBoundingClientRect();
+      onTap({ x: event.clientX - box.left, y: event.clientY - box.top });
+    }
+    if (pointers.size === 0) gesture = null;
+  });
+  element.addEventListener("pointercancel", (event) => {
+    pointers.delete(event.pointerId);
+    if (pointers.size === 0) gesture = null;
+  });
 
   // Mouse wheel and trackpad pinch (the browser reports a pinch as a wheel
   // event with ctrlKey). passive: false lets us stop the page from zooming.

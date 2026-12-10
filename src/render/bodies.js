@@ -17,9 +17,12 @@ const DISK_RADIUS_DEG = 0.27;
  * @param {Array<{id: string, altDeg: number, azDeg: number, mag: number}>} bodies
  * @param {object} style SKY_STYLE.bodies
  * @param {Record<string, string>} names display names from i18n
+ * @param {string | null} [selectedId] selected body: its name goes in the selection instead
+ * @returns {import("../ui/picking.js").Hit[]} where each body was drawn
  */
-export function drawBodies(ctx, size, frame, bodies, style, names) {
+export function drawBodies(ctx, size, frame, bodies, style, names, selectedId = null) {
   const realDiskRadius = frame.scale * radiusForAngle(DISK_RADIUS_DEG);
+  const hits = [];
   ctx.save();
 
   for (const body of bodies) {
@@ -61,11 +64,24 @@ export function drawBodies(ctx, size, frame, bodies, style, names) {
       ctx.fill();
     }
 
-    ctx.font = style.label.font;
-    ctx.fillStyle = style.label.color;
-    ctx.textBaseline = "middle";
-    ctx.fillText(names[body.id], point.x + radius + style.label.gap, point.y);
+    if (body.id !== selectedId) {
+      ctx.font = style.label.font;
+      ctx.fillStyle = style.label.color;
+      ctx.textBaseline = "middle";
+      ctx.fillText(names[body.id], point.x + radius + style.label.gap, point.y);
+    }
+
+    hits.push({
+      kind: "body",
+      id: body.id,
+      x: point.x,
+      y: point.y,
+      radius,
+      mag: body.mag,
+      name: names[body.id],
+    });
   }
 
   ctx.restore();
+  return hits;
 }

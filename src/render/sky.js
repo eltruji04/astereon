@@ -6,6 +6,7 @@
 import { createSkyContext, starToHorizontal } from "../astro/coordinates.js";
 import { drawBodies } from "./bodies.js";
 import { drawCardinals, drawGround } from "./horizon.js";
+import { drawSelection } from "./selection.js";
 import { fitView } from "./projection.js";
 import { starColor, starRadius } from "./starStyle.js";
 
@@ -19,14 +20,18 @@ import { starColor, starRadius } from "./starStyle.js";
  * @param {{latDeg: number, lonDeg: number}} scene.observer
  * @param {{azDeg: number, altDeg: number, fovDeg: number}} scene.view where we look
  * @param {object} scene.style colors and sizes (see src/render/theme.js)
- * @param {{cardinals: string[], bodies: Record<string, string>}} scene.texts from i18n
+ * @param {object} scene.texts from i18n (cardinals, bodies, selection)
+ * @param {{kind: string, id: string} | null} [scene.selected] object to highlight
+ * @returns {import("../ui/picking.js").Hit[]} where each object was drawn, for taps
  */
-export function drawSky(ctx, size, { stars, bodies, date, observer, view, style, texts }) {
+export function drawSky(ctx, size, scene) {
+  const { stars, bodies, date, observer, view, style, texts, selected = null } = scene;
   ctx.fillStyle = style.background;
   ctx.fillRect(0, 0, size.width, size.height);
 
   const sky = createSkyContext(date, observer);
   const frame = fitView(size, view);
+  const hits = [];
 
   for (const star of stars) {
     const { altDeg, azDeg } = starToHorizontal(star, sky);
@@ -60,9 +65,34 @@ export function drawSky(ctx, size, { stars, bodies, date, observer, view, style,
     ctx.beginPath();
     ctx.arc(point.x, point.y, radius, 0, Math.PI * 2);
     ctx.fill();
+
+    hits.push({
+      kind: "star",
+      id: star.id,
+      x: point.x,
+      y: point.y,
+      radius,
+      mag: star.mag,
+      name: star.name?.es ?? null,
+    });
   }
 
-  drawBodies(ctx, size, frame, bodies, style.bodies, texts.bodies);
+  const selectedBodyId = selected?.kind === "body" ? selected.id : null;
+  hits.push(...drawBodies(ctx, size, frame, bodies, style.bodies, texts.bodies, selectedBodyId));
   drawGround(ctx, size, frame, style.horizon);
   drawCardinals(ctx, size, frame, texts.cardinals, style.cardinals);
+
+  const selectedHit =
+    selected && hits.find((hit) => hit.kind === selected.kind && hit.id === selected.id);
+  if (selectedHit) {
+    drawSelection(ctx, size, selectedHit, style.selection, selectionLabel(selectedHit, texts));
+  }
+
+  return hits;
+}
+
+/** Name shown next to the selection ring. */
+function selectionLabel(hit, texts) {
+  if (hit.name) return hit.name;
+  return texts.selection.unnamedStar(texts.formatNumber(hit.mag, 1));
 }

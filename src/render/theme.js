@@ -43,4 +43,17 @@ export const SKY_STYLE = {
     minDiskRadius: 9,
     label: { color: "#9aa0b8", font: `500 12px ${FONT}`, gap: 6 },
   },
+  // Ring around the tapped object (like the mockup)
+  selection: {
+    ring: "#8b5cf6",
+    outerRing: "rgba(139, 92, 246, 0.35)",
+    gap: 7, // space between the object and the ring
+    minRadius: 14,
+    label: {
+      font: `600 13px ${FONT}`,
+      color: "#e8eaf2",
+      background: "rgba(43, 31, 84, 0.92)",
+      border: "rgba(139, 92, 246, 0.6)",
+    },
+  },
 };

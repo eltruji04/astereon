@@ -7,6 +7,7 @@ import { drawSky } from "./render/sky.js";
 import { SKY_STYLE } from "./render/theme.js";
 import { loadStars } from "./services/catalog.js";
 import { attachGestures } from "./ui/gestures.js";
+import { pickObject, selectableMagLimit } from "./ui/picking.js";
 import { dragView, initialView, zoomView } from "./ui/viewState.js";
 
 const canvas = document.getElementById("sky");
@@ -32,11 +33,14 @@ function currentBodies(date) {
   return bodies;
 }
 
+let hits = []; // where each object was drawn in the last frame, for taps
+let selected = null; // tapped object: { kind: "star" | "body", id }
+
 const { redraw } = setupCanvas(canvas, (ctx, size) => {
   screenSize = size;
   if (!userMoved) view = initialView(size);
   const date = new Date();
-  drawSky(ctx, size, {
+  hits = drawSky(ctx, size, {
     stars,
     bodies: currentBodies(date),
     date,
@@ -44,6 +48,7 @@ const { redraw } = setupCanvas(canvas, (ctx, size) => {
     view,
     style: SKY_STYLE,
     texts,
+    selected,
   });
 });
 
@@ -67,6 +72,12 @@ attachGestures(canvas, {
   onZoom(factor) {
     userMoved = true;
     view = zoomView(view, factor);
+    requestRedraw();
+  },
+  onTap(point) {
+    // Tapping empty sky clears the selection
+    const hit = pickObject(hits, point, { maxStarMag: selectableMagLimit(view.fovDeg) });
+    selected = hit && { kind: hit.kind, id: hit.id };
     requestRedraw();
   },
 });
