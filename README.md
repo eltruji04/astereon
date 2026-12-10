@@ -32,7 +32,8 @@ Everything runs in the browser: there is no backend. Positions are computed on t
 
 - **Built with:** modern JavaScript (ES modules) and [Vite](https://vite.dev/).
 - **Hosting:** GitHub Pages, published automatically by GitHub Actions on every push to `main`.
-- **Planned libraries and data**, each to be checked before it is added: [Astronomy Engine](https://github.com/cosinekitty/astronomy) for the Sun, Moon and planets, [satellite.js](https://github.com/shashwatak/satellite-js) with orbital data from [CelesTrak](https://celestrak.org) for satellites, star and constellation data from [d3-celestial](https://github.com/ofrohn/d3-celestial), and [Open-Meteo](https://open-meteo.com) for the weather.
+- **Star catalog:** the [HYG Database](https://codeberg.org/astronexus/hyg), filtered by a Python script (see [Data](#data)).
+- **Planned libraries and data**, each to be checked before it is added: [Astronomy Engine](https://github.com/cosinekitty/astronomy) for the Sun, Moon and planets, [satellite.js](https://github.com/shashwatak/satellite-js) with orbital data from [CelesTrak](https://celestrak.org) for satellites, constellation data from [d3-celestial](https://github.com/ofrohn/d3-celestial), and [Open-Meteo](https://open-meteo.com) for the weather.
 - **Accuracy goal:** positions within 0.1° of Stellarium or JPL Horizons, checked with automated tests.
 
 ## What this project teaches
@@ -57,9 +58,23 @@ npm run preview  # serve the built site locally
 
 By default the sky is computed for the Faculty of Engineering (Universidad de la República), Parque Rodó, Montevideo: latitude −34.91973°, longitude −56.16687°. Time is shown in the `America/Montevideo` time zone.
 
+## Data
+
+Star data is prepared ahead of time with a Python script (standard library only) and saved as JSON in `public/data/`. The sources are pinned to exact versions and checked by checksum, so the output is reproducible:
+
+```bash
+python3 scripts/build_stars.py               # stars down to magnitude 5 (default)
+python3 scripts/build_stars.py --max-mag 6   # another limit
+```
+
+| File | Contents | Source | License |
+| --- | --- | --- | --- |
+| `public/data/stars.json` | 1,637 stars brighter than magnitude 5: position (J2000), magnitude, color index, constellation and IAU name | [HYG Database v4.4](https://codeberg.org/astronexus/hyg) by David Nash (astronexus) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| | Spanish names for a few stars (e.g. Sirio, Arturo) | [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn | BSD-3-Clause |
+
 ## License
 
-[MIT](LICENSE)
+The code is under the [MIT](LICENSE) license. Data files in `public/data/` keep the license of their sources (see [Data](#data)).
 
 ---
 
