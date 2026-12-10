@@ -60,6 +60,13 @@ export const SKY_STYLE = {
     tree: [18, 38, 34],
     haze: [11, 14, 26], // far things fade toward this
     window: "rgba(255, 210, 140, 0.8)",
+    // The Facultad, drawn in more detail (from photos): light concrete,
+    // a ribbon of windows on each floor, and a ground floor on pilotis
+    fingDark: [44, 46, 62],
+    fingLit: [138, 136, 150],
+    fingGlass: "rgba(14, 20, 40, 0.85)",
+    fingWindow: "rgba(255, 214, 150, 0.85)",
+    fingPilotis: "rgba(6, 8, 16, 0.9)",
   },
   // Names of the brightest stars, when the "names" layer is on (step 18)
   starNames: { maxMag: 1.5, color: "rgba(154, 160, 184, 0.75)" },
@@ -127,6 +134,11 @@ export function nightSkyStyle(red) {
       tree: [40, 6, 4],
       haze: [0, 0, 0],
       window: shade(0.55),
+      fingDark: [40, 4, 2],
+      fingLit: [Math.round(red[0] * 0.55), Math.round(red[1] * 0.33), Math.round(red[2] * 0.3)],
+      fingGlass: "rgba(8, 0, 0, 0.85)",
+      fingWindow: shade(0.6),
+      fingPilotis: "rgba(4, 0, 0, 0.9)",
     },
     selection: {
       ...SKY_STYLE.selection,

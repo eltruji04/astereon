@@ -22,6 +22,9 @@ import { DEG_TO_RAD, RAD_TO_DEG } from "../astro/angles.js";
 /** Eye height of a person standing on the rambla. */
 export const EYE_HEIGHT_M = 1.6;
 
+/** Height of one floor, as in scripts/build_landscape.py. */
+const FLOOR_M = 3.2;
+
 /** The panorama strip: pixels per degree, and the altitudes it covers. */
 export const PANORAMA = {
   pxPerDeg: 16,
@@ -58,7 +61,7 @@ export function groundAltDeg(r) {
  *
  * @param {{buildings: Array<{h: number, b: number, p: number[][]}>, trees: number[][]}} scene
  * @param {number} lightAzDeg direction the light comes from, for the shading
- * @returns {Array<object>} walls {kind, d, a, b, top, base, light} and trees {kind, d, x, y, h}
+ * @returns {Array<object>} walls {kind, d, a, b, top, base, light, fing} and trees {kind, d, x, y, h}
  */
 export function sceneItems(scene, lightAzDeg) {
   const light = [Math.sin(lightAzDeg * DEG_TO_RAD), Math.cos(lightAzDeg * DEG_TO_RAD)];
@@ -94,6 +97,7 @@ export function sceneItems(scene, lightAzDeg) {
         top: building.h,
         base: building.b,
         light: Math.max(0, nx * light[0] + ny * light[1]),
+        fing: building.fing === true,
       });
     }
   }
@@ -198,6 +202,52 @@ export function buildPanorama(scene, items, colors, createCanvas) {
     }
   });
 
+  /** A band of the wall between two heights, as a shape on the strip. */
+  const band = (points, fromZ, toZ) => [
+    ...points.map(([x, y]) => toStrip(x, y, fromZ)),
+    ...points.map(([x, y]) => toStrip(x, y, toZ)).reverse(),
+  ];
+
+  /**
+   * The Facultad's facade, like in the photos: on each floor a concrete
+   * band and a ribbon of windows (some lit), and a ground floor on pilotis
+   * (a dark open space with columns).
+   */
+  function drawFingFacade(item, points) {
+    const floors = Math.round((item.top - item.base) / FLOOR_M);
+    if (floors < 1) return;
+    // Ground floor on pilotis (only on the parts standing on the ground)
+    if (item.base === 0 && floors >= 2) {
+      ctx.fillStyle = colors.fingPilotis;
+      fillShape(band(points, 0, FLOOR_M * 0.9));
+      ctx.strokeStyle = rgb(colors.fingLit);
+      ctx.lineWidth = 1;
+      for (const [x, y] of along(points[0], points.at(-1), 6)) {
+        const [cx, bottom] = toStrip(x, y, 0);
+        const [, top] = toStrip(x, y, FLOOR_M * 0.9);
+        ctx.beginPath();
+        ctx.moveTo(cx, bottom);
+        ctx.lineTo(cx, top);
+        ctx.stroke();
+      }
+    }
+    // A ribbon of windows on each floor above
+    const firstFloor = item.base === 0 && floors >= 2 ? 1 : 0;
+    for (let floor = firstFloor; floor < floors; floor++) {
+      const z = item.base + floor * FLOOR_M;
+      ctx.fillStyle = colors.fingGlass;
+      fillShape(band(points, z + FLOOR_M * 0.3, z + FLOOR_M * 0.8));
+      // Some windows lit along the ribbon (a fixed pattern, not random)
+      ctx.fillStyle = colors.fingWindow;
+      const panes = along(points[0], points.at(-1), 2.5);
+      for (let i = 0; i < panes.length - 1; i++) {
+        const [x, y] = panes[i];
+        if (Math.abs(Math.sin(x * 1.7 + y * 2.9 + floor * 5.3)) > 0.25) continue;
+        fillShape(band([panes[i], panes[i + 1]], z + FLOOR_M * 0.35, z + FLOOR_M * 0.75));
+      }
+    }
+  }
+
   // Walls and trees, farthest first
   for (const item of items) {
     const haze = Math.min(1, item.d / 1800) * 0.75; // far things fade into the night
@@ -207,9 +257,11 @@ export function buildPanorama(scene, items, colors, createCanvas) {
         ...points.map(([x, y]) => toStrip(x, y, item.base)),
         ...points.map(([x, y]) => toStrip(x, y, item.top)).reverse(),
       ];
-      const shade = mix(colors.wallDark, colors.wallLit, 0.1 + 0.9 * item.light ** 0.8);
+      const [dark, lit] = item.fing ? [colors.fingDark, colors.fingLit] : [colors.wallDark, colors.wallLit];
+      const shade = mix(dark, lit, 0.1 + 0.9 * item.light ** 0.8);
       ctx.fillStyle = rgb(mix(shade, colors.haze, haze));
       fillShape(outline);
+      if (item.fing) drawFingFacade(item, points);
 
       // Thin lines on the roof edge and one corner, so each volume reads clearly
       if (item.d < 1200) {
@@ -228,7 +280,7 @@ export function buildPanorama(scene, items, colors, createCanvas) {
       }
 
       // Some lit windows on tall, near walls: one row per floor
-      if (item.d < 700 && item.top > 9) {
+      if (!item.fing && item.d < 700 && item.top > 9) {
         ctx.fillStyle = colors.window;
         const size = Math.max(1.5, Math.min(4, 900 / item.d));
         for (let floor = 1; floor < Math.floor(item.top / 3.2); floor++) {

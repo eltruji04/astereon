@@ -63,6 +63,13 @@ DEFAULT_LEVELS = {"apartments": 4, "university": 3, "house": 2}
 FALLBACK_LEVELS = 2
 
 TREE_GRID_M = 20  # one tree (at most) every 20 m in parks
+# Trees are left out of the line of sight to the Facultad (between us and
+# it, within this margin of its sides), so it can be seen: a design choice
+TREE_CLEAR_MARGIN_DEG = 1.5
+
+# The machine room on the roof of the Facultad's tall block (seen in photos;
+# not in OpenStreetMap): its size and height, centered on the block
+FING_ROOF_ROOM_M = (14, 9, 6.4)
 TREE_HEIGHT_M = (9, 14)
 TREE_DISTANCE_M = (40, 500)  # none on the rambla itself, none too far to see
 
@@ -212,6 +219,24 @@ def main():
         """Geometry in meters from the viewpoint, rounded to 10 cm."""
         return [(round(x - vx, 1), round(y - vy, 1)) for x, y in raw(element)]
 
+    # The Facultad: its parts (tower, wings) and its other buildings are
+    # marked, so the app can draw them in more detail
+    fing_outline = local(next(e for e in elements if e["id"] == FING_OUTLINE_WAY))
+
+    fing_cx = sum(x for x, _ in fing_outline) / len(fing_outline)
+    fing_cy = sum(y for _, y in fing_outline) / len(fing_outline)
+
+    def is_fing(tags, points):
+        cx = sum(x for x, _ in points) / len(points)
+        cy = sum(y for _, y in points) / len(points)
+        # Its outline, its named buildings, and the unnamed university buildings next to it
+        near = math.hypot(cx - fing_cx, cy - fing_cy) < 200
+        return (
+            inside(fing_outline, cx, cy)
+            or "Facultad de Ingenier" in tags.get("name", "")
+            or (tags.get("building") == "university" and near)
+        )
+
     buildings, roads, greens, coast = [], [], [], []
     for e in elements:
         tags = e.get("tags", {})
@@ -228,14 +253,40 @@ def main():
                 continue
             if points[0] == points[-1]:
                 points = points[:-1]
-            buildings.append({"h": round(height, 1), "b": base, "p": points})
+            building = {"h": round(height, 1), "b": base, "p": points}
+            if is_fing(tags, points):
+                building["fing"] = True
+            buildings.append(building)
         elif tags.get("highway") in ROAD_WIDTH_M:
             roads.append((ROAD_WIDTH_M[tags["highway"]] / 2, points))
         elif tags.get("leisure") in ("park", "pitch", "garden") or tags.get("natural") == "wood":
             greens.append((tags.get("leisure") or "wood", points))
         elif tags.get("natural") == "coastline":
             coast.append(points)
-    print(f"{len(buildings)} buildings, {len(roads)} streets, {len(greens)} green areas")
+    # Machine room on the roof of the tall block
+    tower_local = local(next(e for e in elements if e["id"] == FING_TOWER_WAY))
+    tower_top = next(b["h"] for b in buildings if b["p"] == tower_local[:-1] or b["p"] == tower_local)
+    cx = sum(x for x, _ in tower_local) / len(tower_local)
+    cy = sum(y for _, y in tower_local) / len(tower_local)
+    w, d, h = FING_ROOF_ROOM_M
+    buildings.append({
+        "h": round(tower_top + h, 1),
+        "b": tower_top,
+        "p": [(round(cx - w / 2, 1), round(cy - d / 2, 1)), (round(cx + w / 2, 1), round(cy - d / 2, 1)),
+              (round(cx + w / 2, 1), round(cy + d / 2, 1)), (round(cx - w / 2, 1), round(cy + d / 2, 1))],
+        "fing": True,
+    })
+    fing_count = sum(1 for b in buildings if b.get("fing"))
+    print(f"{len(buildings)} buildings ({fing_count} parts of the Facultad), {len(roads)} streets, {len(greens)} green areas")
+
+    # Line of sight to the Facultad: its range of azimuths and its nearest distance
+    fing_points = [p for b in buildings if b.get("fing") for p in b["p"]]
+    fing_az = [math.degrees(math.atan2(x, y)) % 360 for x, y in fing_points]
+    fing_from, fing_to = min(fing_az) - TREE_CLEAR_MARGIN_DEG, max(fing_az) + TREE_CLEAR_MARGIN_DEG
+    fing_near = min(math.hypot(x, y) for x, y in fing_points)
+
+    def hides_fing(x, y):
+        return fing_from <= math.degrees(math.atan2(x, y)) % 360 <= fing_to and math.hypot(x, y) < fing_near
 
     # Where the river starts, seen along each half-degree
     sectors = int(360 / SECTOR_DEG)
@@ -299,12 +350,13 @@ def main():
                 n2 = pseudo_random(x, y, (39.346, 11.135, 24634.6345))
                 tx, ty = x + (n1 - 0.5) * 14, y + (n2 - 0.5) * 14
                 d = math.hypot(tx, ty)
-                if TREE_DISTANCE_M[0] < d < TREE_DISTANCE_M[1] and n2 > 0.25 and inside(points, tx, ty):
+                visible = TREE_DISTANCE_M[0] < d < TREE_DISTANCE_M[1] and n2 > 0.25
+                if visible and not hides_fing(tx, ty) and inside(points, tx, ty):
                     low, high = TREE_HEIGHT_M
                     trees.append([round(tx, 1), round(ty, 1), round(low + (high - low) * n1, 1)])
                 x += TREE_GRID_M
             y += TREE_GRID_M
-    print(f"{len(trees)} stylized trees")
+    print(f"{len(trees)} stylized trees (none in front of the Facultad, {fing_from:.0f}°–{fing_to:.0f}°)")
 
     result = {
         "meta": {
@@ -320,6 +372,8 @@ def main():
             "assumptions": f"{FLOOR_HEIGHT_M} m per floor; floors from OpenStreetMap or {DEFAULT_LEVELS} "
             f"(others {FALLBACK_LEVELS}); stylized park trees {TREE_HEIGHT_M[0]}-{TREE_HEIGHT_M[1]} m; "
             "ground taken as flat",
+            "fing": "buildings with fing: true are parts of the Facultad de Ingeniería; the machine room on "
+            "its tall block is added from photos (not in OpenStreetMap)",
             "ground": "rings: distances in m; ground[k]: runs [fromAzDeg, toAzDeg, kind] between rings k and k+1; "
             "kinds: 1 water, 2 sand, 3 green, 4 street (land is not listed)",
         },
