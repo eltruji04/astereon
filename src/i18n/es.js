@@ -1,0 +1,7 @@
+// User-facing texts in Spanish. Code never contains these strings directly:
+// it reads them from here, so an English file can be added later.
+export default {
+  sky: {
+    label: "Cielo de esta noche visto desde Montevideo",
+  },
+};

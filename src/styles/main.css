@@ -1,0 +1,32 @@
+/*
+ * Colors from the visual guide (initial proposal, to be tuned with screenshots).
+ * The red night mode will later swap these same variables.
+ */
+:root {
+  --color-bg: #0b0e1a;
+  --color-surface: rgb(21 26 46 / 70%);
+  --color-accent: #8b5cf6;
+  --color-text: #e8eaf2;
+  --color-text-muted: #9aa0b8;
+
+  color-scheme: dark;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--color-bg);
+  /* No pull-to-refresh or rubber-band scrolling: the sky never scrolls */
+  overscroll-behavior: none;
+}
+
+#sky {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* The app handles drag and pinch itself (step 12), not the browser */
+  touch-action: none;
+}
