@@ -40,13 +40,21 @@ const HORIZON_MARGIN_PX = 48;
  * @param {number} [coveredBottomPx] height covered at the bottom, in CSS pixels
  */
 export function initialView(size, coveredBottomPx = 0) {
-  const highestFree = (size.height - coveredBottomPx - HORIZON_MARGIN_PX) / size.height;
-  const horizonAt = coveredBottomPx > 0 ? Math.min(INITIAL_VIEW.horizonAt, highestFree) : INITIAL_VIEW.horizonAt;
   return {
     azDeg: INITIAL_VIEW.azDeg,
-    altDeg: altitudeForHorizonAt(size, INITIAL_VIEW.fovDeg, horizonAt),
+    altDeg: horizonViewAltitude(size, INITIAL_VIEW.fovDeg, coveredBottomPx),
     fovDeg: INITIAL_VIEW.fovDeg,
   };
+}
+
+/**
+ * The view altitude that puts the horizon where the starting view has it
+ * (82% of the height, or higher to clear a panel at the bottom), for any zoom.
+ */
+export function horizonViewAltitude(size, fovDeg, coveredBottomPx = 0) {
+  const highestFree = (size.height - coveredBottomPx - HORIZON_MARGIN_PX) / size.height;
+  const horizonAt = coveredBottomPx > 0 ? Math.min(INITIAL_VIEW.horizonAt, highestFree) : INITIAL_VIEW.horizonAt;
+  return altitudeForHorizonAt(size, fovDeg, horizonAt);
 }
 
 /**
@@ -77,4 +85,50 @@ export function dragView(view, dx, dy, width) {
  */
 export function zoomView(view, factor) {
   return { ...view, fovDeg: clamp(view.fovDeg / factor, MIN_FOV_DEG, MAX_FOV_DEG) };
+}
+
+/** How long the view takes to fly to a searched object (step 25), in milliseconds. */
+export const FLY_DURATION_MS = 900;
+
+/**
+ * Where the view should end up to show an object: facing it, with the
+ * zoom as it is. A high object goes to the middle of the screen. A low one
+ * would leave half the screen showing the ground, so the view does not go
+ * below `lowestAltDeg` (pass horizonViewAltitude() to keep the horizon where
+ * the starting view has it): the object then sits between the horizon and
+ * the middle.
+ *
+ * @param {{azDeg: number, altDeg: number, fovDeg: number}} view
+ * @param {{altDeg: number, azDeg: number}} target where the object is
+ * @param {number} [lowestAltDeg]
+ */
+export function viewTowards(view, target, lowestAltDeg = MIN_ALT_DEG) {
+  return {
+    azDeg: normalizeDeg(target.azDeg),
+    altDeg: clamp(Math.max(target.altDeg, lowestAltDeg), MIN_ALT_DEG, MAX_ALT_DEG),
+    fovDeg: view.fovDeg,
+  };
+}
+
+/**
+ * Smooth start and end: slow, fast in the middle, slow again.
+ * @param {number} t from 0 to 1
+ */
+export function easeInOut(t) {
+  return t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+}
+
+/**
+ * The view part of the way from `from` to `to` (t = 0 at the start, 1 at
+ * the end). The azimuth turns the short way round: from 350° to 10° it
+ * goes through north (20°), not back through south (340°).
+ */
+export function flyView(from, to, t) {
+  const k = easeInOut(Math.min(Math.max(t, 0), 1));
+  const turnDeg = ((to.azDeg - from.azDeg + 540) % 360) - 180; // between -180 and 180
+  return {
+    azDeg: normalizeDeg(from.azDeg + turnDeg * k),
+    altDeg: from.altDeg + (to.altDeg - from.altDeg) * k,
+    fovDeg: from.fovDeg + (to.fovDeg - from.fovDeg) * k,
+  };
 }

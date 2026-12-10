@@ -6,6 +6,10 @@ import {
   MIN_ALT_DEG,
   MIN_FOV_DEG,
   dragView,
+  easeInOut,
+  flyView,
+  horizonViewAltitude,
+  viewTowards,
   initialView,
   zoomView,
 } from "../../src/ui/viewState.js";
@@ -80,5 +84,38 @@ describe("zoomView", () => {
     const zoomed = zoomView(start, 1.5);
     expect(zoomed.azDeg).toBe(start.azDeg);
     expect(zoomed.altDeg).toBe(start.altDeg);
+  });
+});
+
+describe("flying to an object (step 25)", () => {
+  const from = { azDeg: 350, altDeg: 20, fovDeg: 100 };
+
+  it("ends centered on the object, keeping the zoom", () => {
+    const to = viewTowards(from, { azDeg: 10, altDeg: 45 });
+    expect(to).toEqual({ azDeg: 10, altDeg: 45, fovDeg: 100 });
+    expect(flyView(from, to, 1)).toEqual(to);
+    expect(flyView(from, to, 0)).toEqual(from);
+  });
+
+  it("turns the short way round, through north", () => {
+    const to = viewTowards(from, { azDeg: 10, altDeg: 20 });
+    expect(flyView(from, to, 0.5).azDeg).toBeCloseTo(0, 6);
+  });
+
+  it("keeps the horizon low on the screen for an object near it", () => {
+    const lowest = horizonViewAltitude(size, 100);
+    expect(lowest).toBeCloseTo(start.altDeg, 6);
+    expect(viewTowards(from, { azDeg: 180, altDeg: 10 }, lowest).altDeg).toBeCloseTo(lowest, 6);
+    expect(viewTowards(from, { azDeg: 180, altDeg: 70 }, lowest).altDeg).toBe(70);
+  });
+
+  it("stops at the lowest view for an object far below the horizon", () => {
+    expect(viewTowards(from, { azDeg: 0, altDeg: -70 }).altDeg).toBe(MIN_ALT_DEG);
+  });
+
+  it("starts and ends slowly", () => {
+    expect(easeInOut(0.1)).toBeLessThan(0.1);
+    expect(easeInOut(0.5)).toBeCloseTo(0.5, 6);
+    expect(easeInOut(0.9)).toBeGreaterThan(0.9);
   });
 });

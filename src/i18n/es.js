@@ -99,6 +99,21 @@ export default {
     night: { name: "Modo rojo", description: "Todo en rojo, para cuidar la vista en la oscuridad" },
   },
 
+  // Search button and panel (step 25)
+  search: {
+    button: "Buscar",
+    title: "Buscar en el cielo",
+    placeholder: "Planeta o estrella, como Júpiter o Sirio",
+    results: "Resultados",
+    noResults: (query) => `No hay nada llamado "${query}". Por ahora se buscan el Sol, la Luna, los planetas y las estrellas con nombre.`,
+    /** Under each star: "Estrella · en el Can Mayor" (bodies use card.bodyTypes) */
+    star: "Estrella",
+    starIn: (constellation) => `Estrella · en ${constellation}`,
+    /** Right side of each result: where it is at the time shown */
+    altitude: (deg) => `${deg}°`,
+    belowHorizon: "bajo el horizonte",
+  },
+
   // Object card (step 16)
   card: {
     label: "Ficha del objeto",

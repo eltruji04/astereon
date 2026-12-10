@@ -4,10 +4,12 @@ import "@fontsource-variable/jetbrains-mono";
 import "./styles/main.css";
 import "./styles/card.css";
 import "./styles/time.css";
+import "./styles/search.css";
 import texts from "./i18n/es.js";
 import { DEG_TO_RAD } from "./astro/angles.js";
 import { FING } from "./astro/location.js";
-import { solarSystemPositions } from "./astro/solarSystem.js";
+import { createSkyContext, starToHorizontal } from "./astro/coordinates.js";
+import { BODY_IDS, solarSystemPositions } from "./astro/solarSystem.js";
 import { setupCanvas } from "./render/canvas.js";
 import { screenScale } from "./render/projection.js";
 import { drawSky } from "./render/sky.js";
@@ -19,13 +21,23 @@ import { buildPanorama, sceneItems, skylineOf } from "./render/landscape3d.js";
 import { createCard } from "./ui/card.js";
 import { isShown, loadLayers, saveLayers } from "./ui/layers.js";
 import { createLayersPanel } from "./ui/layersPanel.js";
+import { buildSearchIndex } from "./ui/search.js";
+import { createSearchPanel } from "./ui/searchPanel.js";
 import { applyNightMode, loadNightMode, saveNightMode } from "./ui/nightMode.js";
 import { cardInfo } from "./ui/cardInfo.js";
 import { attachGestures } from "./ui/gestures.js";
 import { pickObject, selectableMagLimit } from "./ui/picking.js";
 import { createTimePanel } from "./ui/timePanel.js";
 import { currentTime, liveState } from "./ui/timeState.js";
-import { dragView, initialView, zoomView } from "./ui/viewState.js";
+import {
+  FLY_DURATION_MS,
+  dragView,
+  flyView,
+  horizonViewAltitude,
+  initialView,
+  viewTowards,
+  zoomView,
+} from "./ui/viewState.js";
 
 const canvas = document.getElementById("sky");
 
@@ -81,9 +93,12 @@ let selected = null; // tapped object: { kind: "star" | "body", id }
 let timeState = liveState(); // the moment shown (step 23): now, or one the user picked
 const timePanelElement = document.getElementById("time-panel");
 
+/** Height covered by the time control at the bottom of the screen. */
+const coveredBottom = () => screenSize.height - timePanelElement.getBoundingClientRect().top;
+
 const { redraw } = setupCanvas(canvas, (ctx, size) => {
   screenSize = size;
-  if (!userMoved) view = initialView(size, size.height - timePanelElement.getBoundingClientRect().top);
+  if (!userMoved) view = initialView(size, coveredBottom());
   const date = currentTime(timeState);
   hits = drawSky(ctx, size, {
     stars,
@@ -169,13 +184,67 @@ const timePanel = createTimePanel(timePanelElement, {
   },
 });
 
+// Search (step 25): find an object by name and fly the view to it
+let searchIndex = []; // filled when the stars arrive
+let flight = null; // the view flying to a searched object: { from, to, start, target }
+
+/** Where an object is at the time shown. */
+function whereIs({ kind, id, star }) {
+  const date = currentTime(timeState);
+  if (kind === "star") return starToHorizontal(star, createSkyContext(date, FING));
+  return currentBodies(date).find((body) => body.id === id);
+}
+
+/** One frame of the flight; at the end, the object is selected. */
+function flyFrame(now) {
+  if (!flight) return;
+  const t = (now - flight.start) / FLY_DURATION_MS;
+  view = flyView(flight.from, flight.to, t);
+  redraw();
+  if (t < 1) {
+    requestAnimationFrame(flyFrame);
+    return;
+  }
+  // Landed. If the object cannot be seen (below the horizon or behind the
+  // landscape), open its card: it says where it is and when it rises.
+  const { kind, id } = flight.target;
+  flight = null;
+  if (!hits.some((hit) => hit.kind === kind && hit.id === id)) showCard();
+}
+
+const searchPanel = createSearchPanel(
+  { button: document.getElementById("search-button"), panel: document.getElementById("search-panel") },
+  {
+    texts,
+    getIndex: () => searchIndex,
+    whereIs,
+    onChoose(entry) {
+      // A hidden layer would hide the object: show it
+      const layer = entry.kind === "star" ? "stars" : "planets";
+      if (!layers[layer]) {
+        layers = { ...layers, [layer]: true };
+        saveLayers(layers);
+      }
+      selected = { kind: entry.kind, id: entry.id };
+      userMoved = true;
+      const lowest = horizonViewAltitude(screenSize, view.fovDeg, coveredBottom());
+      const to = viewTowards(view, whereIs(entry), lowest);
+      const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      flight = { from: view, to, start: performance.now() - (reduceMotion ? FLY_DURATION_MS : 0), target: selected };
+      requestAnimationFrame(flyFrame);
+    },
+  },
+);
+
 attachGestures(canvas, {
   onDrag(dx, dy) {
+    flight = null; // the user takes over
     userMoved = true;
     view = dragView(view, dx, dy, screenSize.width);
     requestRedraw();
   },
   onZoom(factor) {
+    flight = null;
     userMoved = true;
     view = zoomView(view, factor);
     requestRedraw();
@@ -191,6 +260,7 @@ attachGestures(canvas, {
       // Tapping empty sky closes whatever panel is open; the card's onClose clears the selection
       card.close();
       layersPanel.close();
+      searchPanel.close();
     }
     requestRedraw();
   },
@@ -198,6 +268,7 @@ attachGestures(canvas, {
 
 stars = await loadStars();
 starsById = new Map(stars.map((star) => [star.id, star]));
+searchIndex = buildSearchIndex(stars, BODY_IDS.map((id) => ({ id })), texts);
 redraw();
 
 // The 3D landscape comes after the stars: the sky never waits for it

@@ -274,11 +274,16 @@
 
 /* ---- Round button over the sky (layers, step 18; more to come) ---- */
 
-.fab {
+/* Round buttons in a row at the top right: search (step 25) and layers */
+.fab-bar {
   position: fixed;
   z-index: 11;
   top: calc(16px + env(safe-area-inset-top));
   right: 16px;
+  display: flex;
+  gap: 8px;
+}
+.fab {
   min-width: 48px;
   height: 48px;
   padding: 0 12px;

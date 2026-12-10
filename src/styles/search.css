@@ -1,0 +1,179 @@
+/*
+ * Search panel (step 25). It opens at the top of the screen (on phones the
+ * keyboard covers the bottom), under the buttons, and slides down. On
+ * computers it sits at the top right, like the other panels.
+ */
+
+.search-panel {
+  position: fixed;
+  z-index: 12; /* over the buttons: on phones it covers them while typing */
+  top: 0;
+  left: 0;
+  right: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  max-height: 70vh;
+  max-height: 70dvh;
+  padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border);
+  border-top: none;
+  border-radius: 0 0 24px 24px;
+  /* Closed: just above the screen */
+  transform: translateY(-105%);
+  visibility: hidden;
+  transition:
+    transform 260ms var(--ease-out),
+    visibility 0s 260ms;
+}
+.search-panel.open {
+  transform: none;
+  visibility: visible;
+  transition: transform 260ms var(--ease-out);
+}
+
+.search-field {
+  flex: none;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.search-input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  box-sizing: border-box;
+  padding: 0 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  color: var(--color-text);
+  /* 16 px: smaller text makes phones zoom into the field */
+  font: 500 16px var(--font-sans);
+  background: var(--color-fill-strong);
+  outline: none;
+}
+.search-input::placeholder {
+  color: var(--color-text-muted);
+}
+.search-input:focus {
+  border-color: var(--color-accent-border);
+}
+/* The browser's own clear button does not follow the colors: hide it */
+.search-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search-results {
+  flex: 1;
+  min-height: 0;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-handle) transparent;
+}
+.search-result {
+  display: flex;
+  width: 100%;
+  min-height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 12px;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  background: none;
+  cursor: pointer;
+}
+.search-result:hover {
+  background: var(--color-fill);
+}
+.search-result:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+.search-name {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+}
+.search-subtitle {
+  display: block;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+/* Altitude at the time shown, in monospace like the card's data */
+.search-where {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+.search-result.below .search-where {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+.search-empty {
+  padding: 12px 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+/* Phones: the panel covers the buttons, which would show through it */
+@media (max-width: 899px) {
+  body:has(.search-panel.open) .fab-bar {
+    visibility: hidden;
+  }
+}
+
+@media (min-width: 900px) {
+  .search-panel {
+    top: 80px;
+    left: auto;
+    right: 32px;
+    width: 380px;
+    max-height: calc(100vh - 112px);
+    padding: 12px;
+    border-top: 1px solid var(--color-border);
+    border-radius: 20px;
+    transform: translateX(24px);
+    opacity: 0;
+    transition:
+      transform 240ms var(--ease-out),
+      opacity 200ms ease-out,
+      visibility 0s 240ms;
+  }
+  .search-panel.open {
+    transform: none;
+    opacity: 1;
+    transition:
+      transform 240ms var(--ease-out),
+      opacity 200ms ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-panel,
+  .search-panel.open {
+    transform: none;
+    transition: opacity 120ms linear;
+  }
+  .search-panel {
+    opacity: 0;
+  }
+  .search-panel.open {
+    opacity: 1;
+  }
+}
