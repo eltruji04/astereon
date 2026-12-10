@@ -14,6 +14,7 @@ import {
   nearestCulmination,
   nextRiseSet,
   nightAround,
+  nightsBetween,
   tonight,
 } from "../../src/astro/events.js";
 import { FING } from "../../src/astro/location.js";
@@ -232,5 +233,27 @@ describe("nightAround", () => {
       return night.sunrise - night.sunset;
     };
     expect(length(new Date("2027-06-21T03:00:00Z"))).toBeGreaterThan(length(TONIGHT) + 4 * HOUR_MS);
+  });
+});
+
+describe("nightsBetween", () => {
+  it("gives every night that overlaps a stretch of time, in order", () => {
+    // From noon on Dec 10 to noon on Dec 13: the nights of the 10th, 11th and 12th
+    const nights = nightsBetween(new Date("2026-12-10T15:00:00Z"), new Date("2026-12-13T15:00:00Z"), FING);
+    expect(nights).toHaveLength(3);
+    for (let i = 1; i < nights.length; i++) {
+      const gap = nights[i].sunset - nights[i - 1].sunset;
+      expect(Math.abs(gap - 24 * HOUR_MS)).toBeLessThan(5 * MINUTE_MS);
+    }
+  });
+
+  it("includes the night already under way at the start", () => {
+    const nights = nightsBetween(TONIGHT, new Date(+TONIGHT + HOUR_MS), FING);
+    expect(nights).toHaveLength(1);
+    expect(nights[0].sunset < TONIGHT && TONIGHT < nights[0].sunrise).toBe(true);
+  });
+
+  it("is empty for a stretch of daytime", () => {
+    expect(nightsBetween(new Date("2026-12-10T13:00:00Z"), new Date("2026-12-10T16:00:00Z"), FING)).toEqual([]);
   });
 });

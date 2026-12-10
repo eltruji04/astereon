@@ -59,7 +59,7 @@ export default {
     simulated: "hora simulada",
     previousDay: "Día anterior",
     nextDay: "Día siguiente",
-    slider: "Hora de la noche, de la puesta a la salida del Sol",
+    slider: "Hora del cielo: arrastrá para adelantarla o atrasarla",
     sunset: "puesta",
     dark: "oscuro",
     sunrise: "salida",

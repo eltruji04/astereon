@@ -42,23 +42,32 @@ export function shiftMinutes(state, minutes, now = new Date()) {
 }
 
 /**
- * Where a moment falls along the night, from 0 (sunset) to 1 (sunrise),
- * kept inside the night: the slider's position.
- *
- * @param {Date} time
- * @param {{sunset: Date, sunrise: Date}} night
+ * The time control's bar (step 23) shows 12 hours, 6 on each side of the
+ * moment shown, which always stays at its center: dragging the bar moves
+ * the hours under it.
  */
-export function nightFraction(time, night) {
-  const fraction = (time - night.sunset) / (night.sunrise - night.sunset);
-  return Math.min(1, Math.max(0, fraction));
+export const BAR_SPAN_MS = 12 * 3_600_000;
+
+/**
+ * Where a moment falls on the bar, from 0 (left edge) to 1 (right edge);
+ * the moment shown is at 0.5. Moments outside the bar give values below 0
+ * or above 1.
+ *
+ * @param {Date} date
+ * @param {Date} center the moment shown
+ */
+export function barPosition(date, center, spanMs = BAR_SPAN_MS) {
+  return 0.5 + (date - center) / spanMs;
 }
 
 /**
- * The moment at a point of the night (the inverse of nightFraction). The
- * very ends are avoided: exactly at sunrise the night would already be
- * over, and the slider would jump to the next one.
+ * The moment shown after dragging the bar `dxPx` pixels: dragging to the
+ * left brings later hours to the center, like turning a dial.
+ *
+ * @param {object} state
+ * @param {number} dxPx finger movement (right = positive)
+ * @param {number} widthPx bar width
  */
-export function timeAtFraction(fraction, night) {
-  const f = Math.min(0.995, Math.max(0.005, fraction));
-  return new Date(+night.sunset + f * (night.sunrise - night.sunset));
+export function dragBar(state, dxPx, widthPx, now = new Date(), spanMs = BAR_SPAN_MS) {
+  return pickTime(+currentTime(state, now) - (dxPx / widthPx) * spanMs);
 }

@@ -185,3 +185,24 @@ export function nightAround(date, location) {
   const darkTo = darkFrom ? SearchAltitude(Body.Sun, observer, +1, darkFrom, 1, DARK_SUN_ALT_DEG).date : null;
   return { sunset, sunrise, darkFrom, darkTo };
 }
+
+/**
+ * Every night that overlaps a stretch of time, in order: what the time
+ * control's bar shows when it spans more than one night.
+ *
+ * @param {Date} from
+ * @param {Date} to
+ * @param {{latDeg: number, lonDeg: number}} location
+ * @returns {Array<{sunset: Date, sunrise: Date, darkFrom: Date | null, darkTo: Date | null}>}
+ */
+export function nightsBetween(from, to, location) {
+  const nights = [];
+  // The night around `from` (or the coming one, if the Sun is up)
+  let night = nightAround(from, location);
+  while (night.sunset < to) {
+    if (night.sunrise > from) nights.push(night);
+    // One hour after sunrise the Sun is up: the next call gives the next night
+    night = nightAround(new Date(+night.sunrise + 3_600_000), location);
+  }
+  return nights;
+}

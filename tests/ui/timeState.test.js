@@ -1,17 +1,18 @@
 import { describe, expect, it } from "vitest";
 import {
+  BAR_SPAN_MS,
+  barPosition,
   currentTime,
+  dragBar,
   liveState,
-  nightFraction,
   pickTime,
   shiftDays,
   shiftMinutes,
-  timeAtFraction,
 } from "../../src/ui/timeState.js";
 
 const NOW = new Date("2026-12-11T01:30:00Z");
 const LATER = new Date("2026-12-11T01:45:00Z");
-const night = { sunset: new Date("2026-12-10T22:53:00Z"), sunrise: new Date("2026-12-11T08:24:00Z") };
+const night = { sunrise: new Date("2026-12-11T08:24:00Z") };
 
 describe("time state", () => {
   it("follows the clock while live", () => {
@@ -36,21 +37,24 @@ describe("time state", () => {
   });
 });
 
-describe("slider position along the night", () => {
-  it("goes from 0 at sunset to 1 at sunrise", () => {
-    expect(nightFraction(night.sunset, night)).toBe(0);
-    expect(nightFraction(night.sunrise, night)).toBe(1);
-    expect(nightFraction(new Date("2026-12-11T03:38:30Z"), night)).toBeCloseTo(0.5, 3);
+describe("bar centered on the moment shown", () => {
+  it("shows 12 hours, with the moment shown in the middle", () => {
+    expect(BAR_SPAN_MS).toBe(12 * 3_600_000);
+    expect(barPosition(NOW, NOW)).toBe(0.5);
+    expect(barPosition(new Date("2026-12-11T07:30:00Z"), NOW)).toBe(1); // 6 h later: right edge
+    expect(barPosition(new Date("2026-12-10T19:30:00Z"), NOW)).toBe(0); // 6 h earlier: left edge
+    expect(barPosition(night.sunrise, NOW)).toBeGreaterThan(1); // 08:24 UT, outside
   });
 
-  it("stays inside the night", () => {
-    expect(nightFraction(new Date("2026-12-10T12:00:00Z"), night)).toBe(0);
-    expect(nightFraction(new Date("2026-12-11T12:00:00Z"), night)).toBe(1);
+  it("dragging to the left brings later hours to the center", () => {
+    // A quarter of the bar is 3 hours
+    const later = dragBar(pickTime(NOW), -100, 400);
+    expect(later.live).toBe(false);
+    expect(later.time).toEqual(new Date("2026-12-11T04:30:00Z"));
+    expect(dragBar(pickTime(NOW), 100, 400).time).toEqual(new Date("2026-12-10T22:30:00Z"));
   });
 
-  it("turns a position back into a moment, avoiding the very ends", () => {
-    expect(timeAtFraction(0.5, night)).toEqual(new Date("2026-12-11T03:38:30Z"));
-    expect(+timeAtFraction(1, night)).toBeLessThan(+night.sunrise);
-    expect(+timeAtFraction(0, night)).toBeGreaterThan(+night.sunset);
+  it("starts from the clock when following it", () => {
+    expect(dragBar(liveState(), -100, 400, NOW).time).toEqual(new Date("2026-12-11T04:30:00Z"));
   });
 });

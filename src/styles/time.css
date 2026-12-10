@@ -54,7 +54,7 @@
 }
 .time-day:focus-visible,
 .time-now:focus-visible,
-.night-slider:focus-visible {
+.time-bar:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
@@ -85,59 +85,130 @@
   color: var(--color-text-muted);
 }
 
-.night-slider {
+/* The bar: 12 hours, the moment shown always at the center (the needle) */
+.time-bar {
   position: relative;
-  height: 52px;
-  margin: 8px 4px 0;
+  height: 64px;
+  margin: 6px 0 0;
   touch-action: none; /* the drag is handled in timePanel.js */
-  cursor: pointer;
-  border-radius: 8px;
+  cursor: grab;
+  border-radius: 10px;
 }
-.night-track,
-.night-dark {
+.time-bar:active {
+  cursor: grabbing;
+}
+.bar-scale {
   position: absolute;
-  top: 12px;
+  inset: 0;
+  overflow: hidden;
+  /* The hours fade out at both ends, as they slide in and out */
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+
+.bar-hours i,
+.bar-hours b {
+  position: absolute;
+}
+.bar-hours i {
+  top: 18px;
+  width: 1px;
+  height: 5px;
+  background: var(--color-handle);
+}
+.bar-hours i.major {
+  height: 8px;
+  top: 15px;
+  background: var(--color-text-muted);
+}
+.bar-hours b {
+  top: 0;
+  transform: translateX(-50%);
+  font: 500 10px var(--font-mono);
+  color: var(--color-text-muted);
+}
+
+.bar-track,
+.bar-night,
+.bar-dark {
+  position: absolute;
+  top: 26px;
   height: 6px;
   border-radius: 3px;
 }
-.night-track {
+.bar-track {
   left: 0;
   right: 0;
   background: var(--color-fill-strong);
 }
-.night-dark {
+/* Sunset to sunrise: twilight, softer */
+.bar-night {
+  background: var(--color-accent-soft);
+  outline: 1px solid var(--color-accent-border);
+  outline-offset: -1px;
+}
+/* Fully dark */
+.bar-dark {
   background: var(--color-accent);
-  opacity: 0.75;
+  opacity: 0.8;
 }
-.night-knob {
+
+/* The real "now", when another time is shown */
+.bar-now {
   position: absolute;
-  top: 4px;
-  width: 22px;
-  height: 22px;
-  margin-left: -11px;
-  border-radius: 50%;
+  top: 23px;
+  width: 4px;
+  height: 12px;
+  margin-left: -2px;
+  border-radius: 2px;
   background: var(--color-text);
-  box-shadow: 0 0 0 4px var(--color-accent-border);
 }
-.night-labels span {
+.bar-now span {
   position: absolute;
-  top: 28px;
+  top: 14px;
+  left: 50%;
   transform: translateX(-50%);
-  font: 500 11px var(--font-mono);
+  font: 600 10px var(--font-sans);
+  color: var(--color-text);
+}
+
+.bar-events span {
+  position: absolute;
+  top: 37px;
+  transform: translateX(-50%);
+  font: 500 10px var(--font-mono);
+  line-height: 1.25;
   color: var(--color-text-muted);
   text-align: center;
   white-space: nowrap;
 }
-.night-labels .first {
-  transform: none;
-  text-align: left;
-}
-.night-labels .last {
-  transform: translateX(-100%);
-  text-align: right;
-}
-.night-labels small {
+.bar-events small {
   font: 400 10px var(--font-sans);
+}
+
+/* The center: the moment shown */
+.bar-needle {
+  position: absolute;
+  left: 50%;
+  top: 13px;
+  width: 2px;
+  height: 22px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--color-text);
+  pointer-events: none;
+}
+.bar-needle::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: var(--color-text);
+  box-shadow: 0 0 0 4px var(--color-accent-border);
 }
 
 @media (min-width: 900px) {

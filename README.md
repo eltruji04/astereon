@@ -20,7 +20,7 @@
 
 - **Shows the sky right now** as seen from Montevideo: 1,637 stars with their real colors, the Sun, the Moon with its phase, and the planets, with the cardinal points.
 - **Drag and pinch** to look around and zoom, with a finger or a mouse.
-- **Travel in time:** a slider across the night, from sunset to sunrise, with the fully dark hours marked (Sun more than 18° below the horizon); arrows to change the day, and "Ahora" to come back to the present.
+- **Travel in time:** drag a 12-hour bar whose center is always the time shown, like turning a dial; it marks sunset, sunrise and the fully dark hours (Sun more than 18° below the horizon). Arrows change the day, and "Ahora" comes back to the present.
 - **Tap any object** to open its card: how bright it is, where it is now, when it rises or sets tonight, when it is highest, and, for 29 objects, a photo, a short text and links to learn more.
 - **Feels local:** the horizon is a 3D model of the Rambla del Parque Rodó with the Facultad de Ingeniería behind, built from OpenStreetMap. Buildings and trees hide what is behind them, like in the real sky.
 - **Layers:** show or hide names, planets, stars and the landscape (without it, you can see what is below the horizon).
@@ -107,7 +107,7 @@ The code is under the [MIT](LICENSE) license. Data files in `public/data/` keep 
 
 **Astereon** es una app web para observar el cielo de esta noche desde Montevideo y aprender astronomía, pensada primero para el celular. El nombre mezcla *astro* y *estéreo*.
 
-Muestra el cielo de este momento con 1.637 estrellas, el Sol, la Luna con su fase y los planetas. Si tocás un objeto, se abre su ficha: cuánto brilla, dónde está, cuándo sale o se pone y, para 29 objetos, una foto, un texto corto y enlaces para aprender más. En el horizonte está la rambla del Parque Rodó con la Facultad de Ingeniería en 3D, armada con datos de OpenStreetMap. Tiene capas para mostrar u ocultar cosas, un modo rojo para usar afuera de noche y un deslizador para ver el cielo a cualquier hora de la noche, con las horas de oscuridad total marcadas.
+Muestra el cielo de este momento con 1.637 estrellas, el Sol, la Luna con su fase y los planetas. Si tocás un objeto, se abre su ficha: cuánto brilla, dónde está, cuándo sale o se pone y, para 29 objetos, una foto, un texto corto y enlaces para aprender más. En el horizonte está la rambla del Parque Rodó con la Facultad de Ingeniería en 3D, armada con datos de OpenStreetMap. Tiene capas para mostrar u ocultar cosas, un modo rojo para usar afuera de noche y una barra de horas para ver el cielo en cualquier momento, con la hora siempre en el centro y las horas de oscuridad total marcadas.
 
 **Estado:** versión 1 publicada; la v2 está en camino (ya tiene el control del tiempo). Lo que sigue: constelaciones, buscador, cielo profundo, la ISS y la app instalable.
 
