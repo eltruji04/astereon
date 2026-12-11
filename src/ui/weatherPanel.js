@@ -1,9 +1,11 @@
 /**
  * The weather (step 30), as Santiago chose it: a small summary at the top
  * left (clouds, chance of rain and temperature for the hour the sky shows)
- * that opens the night hour by hour when tapped. The panel opens at the
- * top, like the search, and closes like every panel (sheet.js). Tapping an
- * hour of the table shows the sky at that hour.
+ * and a panel with the night hour by hour. Since step 32, tapping the
+ * summary opens "Tonight in 30 seconds" (tonightScreen.js), and the panel
+ * opens from a link there. The panel opens at the top, like the search,
+ * and closes like every panel (sheet.js). Tapping an hour of the table
+ * shows the sky at that hour.
  *
  * Open-Meteo asks for a link to it wherever its data are shown: it is at the
  * bottom of the panel (the summary only repeats one line of the panel).
@@ -21,6 +23,7 @@ export const ICONS = {
   cloud: svg('<path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.6 1.5A3.3 3.3 0 0 0 7 18z"/>'),
   rain: svg('<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>'),
   temp: svg('<path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/>'),
+  moon: svg('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'),
 };
 
 /**
@@ -30,12 +33,14 @@ export const ICONS = {
  * @param {object} options
  * @param {object} options.texts from i18n
  * @param {{latDeg: number, lonDeg: number, timeZone: string}} options.location
- * @param {() => object | null} options.getForecast from loadWeather(); null until it arrives
+ * @param {() => object | null | undefined} options.getForecast from loadWeather(): undefined
+ *   until it answers, null if there is no forecast at all (no internet the first time)
  * @param {() => Date} options.getTime the moment the sky shows
  * @param {(date: Date) => void} options.onPickTime an hour of the table was tapped
- * @returns {{update: () => void, close: () => void, readonly isOpen: boolean}}
+ * @param {() => void} options.onChip the summary was tapped
+ * @returns {{open: () => void, update: () => void, close: () => void, readonly isOpen: boolean}}
  */
-export function createWeatherPanel({ chip, panel }, { texts, location, getForecast, getTime, onPickTime }) {
+export function createWeatherPanel({ chip, panel }, { texts, location, getForecast, getTime, onPickTime, onChip }) {
   const t = texts.weather;
   const clock = (date) => texts.formatTime(date, location.timeZone);
   const day = (date) => texts.formatDay(date, location.timeZone);
@@ -52,8 +57,14 @@ export function createWeatherPanel({ chip, panel }, { texts, location, getForeca
 
   function renderChip() {
     const forecast = getForecast();
-    chip.hidden = !forecast;
-    if (!forecast) return;
+    chip.hidden = forecast === undefined;
+    if (forecast === undefined) return;
+    if (forecast === null) {
+      // No forecast at all: the summary still opens tonight's screen
+      chip.innerHTML = `${ICONS.moon}<span>${texts.tonight.button}</span>`;
+      chip.setAttribute("aria-label", texts.tonight.button);
+      return;
+    }
     const hour = hourAt(forecast, getTime());
     if (!hour) {
       chip.innerHTML = `${ICONS.cloud}<span>${t.noForecast}</span>`;
@@ -98,7 +109,7 @@ export function createWeatherPanel({ chip, panel }, { texts, location, getForeca
       <header class="weather-header">
         <div>
           <h2 id="weather-title">${t.title(day(night.sunset))}</h2>
-          <p class="weather-subtitle">${t.subtitle(day(forecast.fetchedAt), clock(forecast.fetchedAt))}</p>
+          ${forecast ? `<p class="weather-subtitle">${t.subtitle(day(forecast.fetchedAt), clock(forecast.fetchedAt))}</p>` : ""}
         </div>
         <button class="card-close" type="button" data-action="close" aria-label="${texts.card.close}">${CLOSE_ICON}</button>
       </header>
@@ -113,9 +124,7 @@ export function createWeatherPanel({ chip, panel }, { texts, location, getForeca
       sheet.close();
       return;
     }
-    renderPanel();
-    sheet.open();
-    chip.setAttribute("aria-expanded", "true");
+    onChip();
   });
 
   panel.addEventListener("click", (event) => {
@@ -126,6 +135,12 @@ export function createWeatherPanel({ chip, panel }, { texts, location, getForeca
   });
 
   return {
+    /** Opens the night hour by hour. */
+    open() {
+      renderPanel();
+      sheet.open();
+      chip.setAttribute("aria-expanded", "true");
+    },
     /** Shows the hour the sky shows now (call it when the time or the forecast changes). */
     update() {
       renderChip();

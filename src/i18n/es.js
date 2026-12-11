@@ -182,15 +182,67 @@ export default {
     issPassDetail: (start, end, deg, direction) => `de ${start} a ${end} · hasta ${deg}° · por el ${direction}`,
   },
 
+  // Tonight in 30 seconds (step 32): the night's note and what is worth seeing
+  tonight: {
+    button: "Esta noche",
+    /** "Esta noche · vie 11 dic" (the coming night) or "La noche del sáb 12 dic" (another one) */
+    title: (day) => `Esta noche · ${day}`,
+    titleOther: (day) => `La noche del ${day}`,
+    levels: {
+      great: "Muy buena noche",
+      good: "Buena noche",
+      fair: "Noche regular",
+      poor: "Mala noche para mirar",
+    },
+    noForecast: "Sin pronóstico todavía",
+    /** The note: "Cielo despejado, Luna muy fina y 6 h de oscuridad total (21:38 a 03:38)." */
+    note: (sky, moon, dark) => `${sky ? `${sky}, ` : ""}${moon} y ${dark}.`,
+    skies: {
+      clear: "cielo despejado",
+      few: "pocas nubes",
+      broken: "nubes a ratos",
+      overcast: "cielo cubierto",
+    },
+    rain: (pct) => ` (lluvia ${pct} %)`,
+    moons: {
+      thin: (pct) => `Luna muy fina (${pct} %)`,
+      down: () => "sin Luna en las horas oscuras",
+      setsEarly: (pct, time) => `la Luna (${pct} %) se pone a las ${time}`,
+      risesLate: (pct, time) => `la Luna (${pct} %) sale a las ${time}`,
+      bright: (pct) => `Luna brillante (${pct} %) casi toda la noche`,
+      dim: (pct) => `Luna al ${pct} % buena parte de la noche`,
+    },
+    dark: (hours, from, to) => `${hours} h de oscuridad total (${from} a ${to})`,
+    hours: (hours) => `${hours} h`,
+    best: (from, to) => `Lo mejor: de ${from} a ${to}`,
+    noBest: "Sin horas despejadas y oscuras",
+    // Short facts
+    factDark: "Oscuro",
+    factMoon: "Luna",
+    factClouds: "Nubes",
+    cloudsTitle: "Nubes hora por hora",
+    cloudsLegend: "Nubes hora por hora · resaltadas, las horas de oscuridad total",
+    seeHours: "Ver la noche hora por hora",
+    // What is worth seeing
+    highlightsTitle: "Para ver",
+    nothing: "Esta noche no se ven la Luna ni los planetas.",
+    planetDetail: (from, to, direction, alt) => `de ${from} a ${to} · al ${direction}, hasta ${alt}°`,
+    moonTitle: (waxing, pct) => `Luna ${waxing ? "creciente" : "menguante"} (${pct} %)`,
+    moonDetail: (from, to, direction) => `de ${from} a ${to} · al ${direction}`,
+    moonSets: (time, direction) => `se pone a las ${time}, al ${direction}`,
+    hint: "Tocá algo para verlo en el cielo.",
+    seeSky: "Ver el cielo",
+  },
+
   // Weather (step 30): summary at the top left and the night hour by hour
   weather: {
     percent: (value) => `${value} %`,
     degrees: (value) => `${value}°`,
     /** Read by screen readers on the summary */
     chipLabel: (time, cloud, rain, temp) =>
-      `Tiempo a las ${time}: nubes ${cloud}, lluvia ${rain}, ${temp}. Tocá para ver la noche hora por hora`,
+      `Tiempo a las ${time}: nubes ${cloud}, lluvia ${rain}, ${temp}. Tocá para ver el resumen de la noche`,
     noForecast: "Sin pronóstico",
-    noForecastLabel: "Sin pronóstico para esta hora. Tocá para ver el tiempo",
+    noForecastLabel: "Sin pronóstico para esta hora. Tocá para ver el resumen de la noche",
     noForecastLong: "El pronóstico llega hasta una semana adelante: para esta noche todavía no hay.",
     /** "Tiempo la noche del vie 11 dic" */
     title: (day) => `Tiempo la noche del ${day}`,

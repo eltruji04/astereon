@@ -1,0 +1,237 @@
+/*
+ * Tonight in 30 seconds (step 32): the pieces of the summary (verdict,
+ * note, facts, clouds hour by hour, list). The list reuses the events
+ * panel's rows (events.css). In red mode everything follows the color
+ * variables; the verdict's colors become reds.
+ */
+
+:root {
+  --level-great: #5eead4;
+  --level-good: #a3e635;
+  --level-fair: #fbbf24;
+  --level-poor: #f87171;
+}
+[data-night] {
+  --level-great: rgb(var(--night-red));
+  --level-good: rgb(var(--night-red) / 80%);
+  --level-fair: rgb(var(--night-red) / 60%);
+  --level-poor: rgb(var(--night-red) / 40%);
+}
+
+.tonight-verdict {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 650;
+}
+.tonight-dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+}
+.tonight-dot[data-level="great"] {
+  background: var(--level-great);
+}
+.tonight-dot[data-level="good"] {
+  background: var(--level-good);
+}
+.tonight-dot[data-level="fair"] {
+  background: var(--level-fair);
+}
+.tonight-dot[data-level="poor"] {
+  background: var(--level-poor);
+}
+.tonight-note {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.tonight-best {
+  margin: 4px 0 0;
+  font: 500 13px var(--font-mono);
+  color: var(--color-text-muted);
+}
+
+.tonight-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 14px 0 0;
+}
+.tonight-facts div {
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--color-fill);
+}
+.tonight-facts dt {
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+.tonight-facts dd {
+  margin: 2px 0 0;
+  font: 600 14px var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Clouds hour by hour: one column per hour, its height is the cloud cover */
+.tonight-clouds {
+  display: flex;
+  gap: 3px;
+  align-items: stretch;
+  height: 52px;
+  margin: 14px 0 0;
+  padding-bottom: 16px;
+}
+.tonight-bar {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 4px;
+  background: var(--color-fill);
+}
+.tonight-bar.is-dark {
+  background: var(--color-accent-soft);
+}
+.tonight-bar-fill {
+  width: 100%;
+  border-radius: 4px;
+  background: var(--color-text-muted);
+  opacity: 0.75;
+}
+.tonight-bar-label {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 3px;
+  font: 500 10px var(--font-mono);
+  color: var(--color-text-muted);
+}
+
+.tonight-legend {
+  margin: 4px 0 0;
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+.tonight-section-title {
+  margin: 16px 0 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+.tonight-list .event-item {
+  padding: 8px;
+}
+.tonight-next {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+/* The welcome screen: over the whole sky, a centered column with big letters */
+.tonight-screen {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  overflow-y: auto;
+  color: var(--color-text);
+  background: rgb(11 14 26 / 72%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-handle) transparent;
+  /* Closed: transparent and out of reach */
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 240ms var(--ease-out),
+    visibility 0s 240ms;
+}
+.tonight-screen.open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 240ms var(--ease-out);
+}
+[data-night] .tonight-screen {
+  background: rgb(0 0 0 / 80%);
+}
+.tonight-inner {
+  box-sizing: border-box;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: calc(28px + env(safe-area-inset-top)) 20px calc(16px + env(safe-area-inset-bottom));
+  transform: translateY(12px);
+  transition: transform 240ms var(--ease-out);
+}
+.tonight-screen.open .tonight-inner {
+  transform: none;
+}
+.tonight-kicker {
+  margin: 0 0 10px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.tonight-screen .tonight-verdict {
+  font-size: 30px;
+  line-height: 1.15;
+}
+.tonight-screen .tonight-dot {
+  width: 16px;
+  height: 16px;
+}
+.tonight-screen .tonight-note {
+  font-size: 16px;
+}
+.tonight-link {
+  min-height: 44px;
+  margin-top: 2px;
+  padding: 0;
+  border: none;
+  color: var(--color-text);
+  font: 500 13px var(--font-sans);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent-border);
+  text-underline-offset: 3px;
+  background: none;
+  cursor: pointer;
+}
+.tonight-go {
+  position: sticky;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  width: 100%;
+  height: 48px;
+  margin-top: 18px;
+  border: none;
+  border-radius: 24px;
+  color: #ffffff;
+  font: 600 15px var(--font-sans);
+  background: var(--color-accent);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 50%);
+  cursor: pointer;
+}
+[data-night] .tonight-go {
+  color: #000000;
+}
+.tonight-go:focus-visible,
+.tonight-link:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tonight-screen,
+  .tonight-screen.open,
+  .tonight-inner {
+    transition: none;
+  }
+}

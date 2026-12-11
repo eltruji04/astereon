@@ -7,6 +7,7 @@ import "./styles/time.css";
 import "./styles/search.css";
 import "./styles/weather.css";
 import "./styles/events.css";
+import "./styles/tonight.css";
 import texts from "./i18n/es.js";
 import { DEG_TO_RAD } from "./astro/angles.js";
 import { FING } from "./astro/location.js";
@@ -41,6 +42,10 @@ import { createTimePanel } from "./ui/timePanel.js";
 import { currentTime, liveState, pickTime } from "./ui/timeState.js";
 import { createWeatherPanel } from "./ui/weatherPanel.js";
 import { createEventsPanel } from "./ui/eventsPanel.js";
+import { eventTarget } from "./ui/tonightContent.js";
+import { createTonightScreen } from "./ui/tonightScreen.js";
+import { isNewNight, markNightSeen } from "./ui/tonightSeen.js";
+import { nightAround } from "./astro/events.js";
 import {
   FLY_DURATION_MS,
   dragView,
@@ -229,13 +234,14 @@ const timePanel = createTimePanel(timePanelElement, {
     timeState = state;
     requestRedraw();
     weatherPanel.update();
+    if (settled) tonightScreen.update();
     // While the slider is dragged only the sky follows; the card waits until it is let go
     if (settled && card.isOpen && selected) showCard();
   },
 });
 
 // Weather (step 30): the forecast for the hour shown, and the night hour by hour
-let forecast = null; // from Open-Meteo, kept on the phone for an hour
+let forecast; // from Open-Meteo, kept on the phone for an hour (undefined until it answers, null if none)
 const weatherPanel = createWeatherPanel(
   { chip: document.getElementById("weather-chip"), panel: document.getElementById("weather-panel") },
   {
@@ -250,12 +256,15 @@ const weatherPanel = createWeatherPanel(
       requestRedraw();
       if (card.isOpen && selected) showCard();
     },
+    // Since step 32 the summary opens tonight's screen
+    onChip: () => tonightScreen.open(),
   },
 );
 function refreshWeather() {
-  loadWeather(FING).then((loaded) => {
+  return loadWeather(FING).then((loaded) => {
     forecast = loaded;
     weatherPanel.update();
+    tonightScreen.update();
   });
 }
 
@@ -346,29 +355,44 @@ const eventsPanel = createEventsPanel(
     location: FING,
     getSources: () => ({ showers, issRecord: satellitesById.get("iss")?.record ?? null }),
     onChoose(event) {
-      timeState = pickTime(event.date);
-      timePanel.update();
-      weatherPanel.update();
-      if (card.isOpen) card.close();
-      const date = event.date;
-      if (event.type === "meteors") {
-        // Look toward the radiant, the point the meteors seem to come from
-        const { raDeg, decDeg } = event.shower.radiant;
-        flyTo(starToHorizontal({ raHours: raDeg / 15, decDeg }, createSkyContext(date, FING)), null);
-        return;
-      }
-      const target =
-        event.type === "issPass"
-          ? { kind: "satellite", id: "iss" }
-          : event.type === "solarEclipse"
-            ? { kind: "body", id: "Sun" }
-            : event.type === "conjunction"
-              ? { kind: "body", id: event.bodies[0] }
-              : { kind: "body", id: "Moon" };
-      flyTo(whereIs(target), target);
+      showMoment(event.date, eventTarget(event), event);
     },
   },
 );
+
+/**
+ * Shows the sky at a moment, looking toward an object (selecting it), or
+ * toward a meteor shower's radiant. Used by the events (step 31) and by
+ * tonight's screen (step 32).
+ *
+ * @param {Date} date
+ * @param {{kind: string, id: string} | null} target
+ * @param {object | null} event the event, for a meteor shower (target null)
+ */
+function showMoment(date, target, event) {
+  timeState = pickTime(date);
+  timePanel.update();
+  weatherPanel.update();
+  if (card.isOpen) card.close();
+  if (!target) {
+    // Look toward the radiant, the point the meteors seem to come from
+    const { raDeg, decDeg } = event.shower.radiant;
+    flyTo(starToHorizontal({ raHours: raDeg / 15, decDeg }, createSkyContext(date, FING)), null);
+    return;
+  }
+  flyTo(whereIs(target), target);
+}
+
+// Tonight in 30 seconds (step 32): a welcome screen the first time each
+// night, and again from the weather summary
+const tonightScreen = createTonightScreen(document.getElementById("tonight-screen"), {
+  texts,
+  location: FING,
+  getSources: () => ({ forecast: forecast ?? null, showers, issRecord: satellitesById.get("iss")?.record ?? null }),
+  getTime: () => currentTime(timeState),
+  onChoose: ({ date, target, event }) => showMoment(date, target, event),
+  onShowHours: () => weatherPanel.open(),
+});
 
 attachGestures(canvas, {
   onDrag(dx, dy) {
@@ -428,19 +452,30 @@ loadDeepSky().then((loaded) => {
 });
 
 // The weather (step 30) comes after the stars too; asked again every hour
-refreshWeather();
+const weatherLoaded = refreshWeather();
 
 // Meteor showers for the events panel (step 31)
-loadMeteors().then((loaded) => {
+const meteorsLoaded = loadMeteors().then((loaded) => {
   showers = loaded;
 });
 
 // Satellites (step 27) come after the stars too
-loadSatellites().then((loaded) => {
+const satellitesLoaded = loadSatellites().then((loaded) => {
   satellites = loaded;
   satellitesById = new Map(satellites.map((satellite) => [satellite.id, satellite]));
   rebuildSearch();
   requestRedraw();
+});
+
+// Tonight in 30 seconds (step 32): the first time the app is opened each
+// night, once the forecast, the meteor showers and the ISS have arrived
+// (or failed). Not if the user is already using the sky by then.
+Promise.allSettled([weatherLoaded, meteorsLoaded, satellitesLoaded]).then(() => {
+  const { sunset } = nightAround(new Date(), FING);
+  const busy = userMoved || card.isOpen || layersPanel.isOpen || searchPanel.isOpen || weatherPanel.isOpen || eventsPanel.isOpen;
+  if (busy || !isNewNight(sunset)) return;
+  markNightSeen(sunset);
+  tonightScreen.open();
 });
 
 // The 3D landscape comes after the stars: the sky never waits for it
