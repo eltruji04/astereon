@@ -106,6 +106,43 @@ export const SKY_STYLE = {
     shadowColor: "rgba(134, 239, 172, 0.45)",
     label: { font: `600 12px ${FONT}`, color: "rgba(134, 239, 172, 0.95)", gap: 4 },
   },
+  // The sky's color by the Sun's altitude (step 36, style "A", realistic;
+  // see src/render/skyColor.js). `keys`: [Sun's altitude, color straight
+  // up, at the horizon away from the Sun, glow toward the Sun], from day to
+  // night; below the last one the sky is just `background`.
+  daylight: {
+    keys: [
+      [10, [52, 110, 190], [150, 190, 228], [235, 240, 245]],
+      [2, [70, 105, 170], [175, 172, 192], [250, 182, 112]],
+      [-2, [45, 65, 122], [118, 110, 152], [240, 128, 70]],
+      [-6, [22, 32, 70], [55, 55, 96], [172, 82, 62]],
+      [-12, [13, 18, 40], [22, 25, 50], [58, 36, 62]],
+      [-18, [11, 14, 26], [11, 14, 26], [11, 14, 26]],
+    ],
+    horizonPower: 3, // how fast the horizon's color gives way to the zenith's
+    glowSpread: 3.2, // bigger: a narrower glow around the Sun
+    aureole: { spread: 120, strength: 0.6, untilSunAltDeg: -4 },
+    gridPx: 8, // one computed point every 8 CSS px (see drawSkyBackground)
+    // The landscape by day (mixed with the night's colors at dusk and dawn)
+    landscape: {
+      land: "#3b4049",
+      water: "#4a76a4",
+      sand: "#a99c82",
+      green: "#3f5c43",
+      road: "#585b62",
+      wallDark: [86, 90, 106],
+      wallLit: [196, 198, 206],
+      edge: "rgba(40, 42, 60, 0.35)",
+      tree: [44, 74, 50],
+      haze: [150, 188, 226],
+      window: "rgba(70, 90, 120, 0.6)",
+      fingDark: [112, 112, 120],
+      fingLit: [214, 212, 204],
+      fingGlass: "rgba(60, 80, 110, 0.85)",
+      fingWindow: "rgba(90, 112, 142, 0.8)",
+      fingPilotis: "rgba(40, 40, 50, 0.9)",
+    },
+  },
   // Ring around the tapped object (like the mockup)
   selection: {
     ring: "#8b5cf6",

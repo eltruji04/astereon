@@ -130,6 +130,11 @@ export default {
         name: "Paisaje",
         description: "La rambla en 3D, con sus edificios; sin él se ve lo que está bajo el horizonte",
       },
+      // Step 36: not objects, the sky's color by the Sun's altitude
+      skyColor: {
+        name: "Color del cielo",
+        description: "Celeste de día y naranja al atardecer; apagado, el cielo queda siempre de noche",
+      },
     },
     // The two landscapes (step 28), as buttons under "Paisaje"
     places: { fing: "Parque Rodó", pocitos: "Pocitos" },

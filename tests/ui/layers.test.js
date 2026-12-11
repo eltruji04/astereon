@@ -9,6 +9,7 @@ const ALL = {
   deepsky: true,
   satellites: true,
   landscape: true,
+  skyColor: true,
 };
 
 /** A pretend localStorage, so the tests do not need a browser. */

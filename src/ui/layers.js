@@ -19,7 +19,8 @@ export const LAYER_IDS = Object.keys(ALL_LAYERS);
  *
  * @param {string | null} saved what localStorage returned
  * @returns {{names: boolean, planets: boolean, stars: boolean, constellations: boolean, deepsky: boolean,
- *   satellites: boolean, landscape: boolean}}
+ *   satellites: boolean, landscape: boolean, skyColor: boolean}}
+ *   (`skyColor`, step 36, is the sky's color by the Sun: saved with the layers)
  */
 export function parseLayers(saved) {
   const layers = { ...ALL_LAYERS };

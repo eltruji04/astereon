@@ -18,6 +18,7 @@ import { setupCanvas } from "./render/canvas.js";
 import { screenScale } from "./render/projection.js";
 import { drawSky } from "./render/sky.js";
 import { FONT, NIGHT_SKY_STYLE, SKY_STYLE } from "./render/theme.js";
+import { landscapeDaylight, mixLandscape } from "./render/skyColor.js";
 import { cardKey, loadCards } from "./services/cards.js";
 import { loadStars } from "./services/catalog.js";
 import { loadConstellations } from "./services/constellations.js";
@@ -96,9 +97,10 @@ let satellites = []; // the ISS, Tiangong and Hubble (step 27), loaded after the
 let satellitesById = new Map();
 // 3D landscapes (steps 20 and 28): Parque Rodó or Pocitos, the one chosen
 // in the layers panel. Each one, once loaded: its model, its skyline, and
-// one panorama per color style, drawn the first time it is needed
+// one panorama per color style and amount of daylight (step 36: six steps
+// from night to day), drawn the first time it is needed
 let landscapeId = loadLandscapeChoice();
-const landscapes = new Map(); // id -> { scene, items, skyline, layout, panoramas: Map(style -> strip) }
+const landscapes = new Map(); // id -> { scene, items, skyline, layout, panoramas: Map(style -> Map(daylight -> strip)) }
 
 /** Loads a landscape the first time it is chosen; the sky never waits for it. */
 function prepareLandscape(id) {
@@ -112,17 +114,25 @@ function prepareLandscape(id) {
   });
 }
 
-/** The chosen landscape for the current style (drawing its panorama the first time), or null while it loads. */
-function currentLandscape(style) {
+/**
+ * The chosen landscape for the current style and daylight (drawing its
+ * panorama the first time), or null while it loads.
+ *
+ * @param {number} day from landscapeDaylight(): 0 at night, 1 by day
+ */
+function currentLandscape(style, day) {
   if (!hasLandscape(place)) return null; // far from Montevideo: a flat ground (step 35)
   const landscape = landscapes.get(landscapeId);
   if (!landscape) return null;
   const { scene, items, skyline, layout, panoramas } = landscape;
-  if (!panoramas.has(style)) {
+  if (!panoramas.has(style)) panoramas.set(style, new Map());
+  const byDaylight = panoramas.get(style);
+  if (!byDaylight.has(day)) {
     const createCanvas = (width, height) => Object.assign(document.createElement("canvas"), { width, height });
-    panoramas.set(style, buildPanorama(scene, items, style.landscape, createCanvas, layout));
+    const colors = day > 0 ? mixLandscape(style.landscape, style.daylight.landscape, day) : style.landscape;
+    byDaylight.set(day, buildPanorama(scene, items, colors, createCanvas, layout));
   }
-  return { skyline, panorama: panoramas.get(style) };
+  return { skyline, panorama: byDaylight.get(day) };
 }
 let cards = {}; // photos, texts and links for some objects (step 17), loaded after the sky
 let view = null; // where we look: { azDeg, altDeg, fovDeg }
@@ -159,9 +169,13 @@ const { redraw } = setupCanvas(canvas, (ctx, size) => {
   screenSize = size;
   if (!userMoved) view = initialView(size, coveredBottom());
   const date = currentTime(timeState);
+  const bodiesNow = currentBodies(date);
+  // How lit the landscape is (step 36); always night with the switch off or in night mode
+  const sun = bodiesNow.find((body) => body.id === "Sun");
+  const day = layers.skyColor && skyStyle().daylight && sun ? landscapeDaylight(sun.altDeg) : 0;
   hits = drawSky(ctx, size, {
     stars,
-    bodies: currentBodies(date),
+    bodies: bodiesNow,
     date,
     observer: place,
     view,
@@ -173,7 +187,7 @@ const { redraw } = setupCanvas(canvas, (ctx, size) => {
     constellations,
     deepSky,
     satellites,
-    landscape: layers.landscape ? currentLandscape(skyStyle()) : null,
+    landscape: layers.landscape ? currentLandscape(skyStyle(), day) : null,
   });
 });
 

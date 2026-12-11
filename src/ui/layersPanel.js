@@ -11,6 +11,8 @@
  * Montevideo or "Mi ubicación" (the GPS), with the coordinates and an
  * "Actualizar" button under them. Far from Montevideo the landscape is a
  * flat ground: the two landscape buttons go away and its description says so.
+ * Since step 36, a "Color del cielo" switch after the landscape (it is
+ * saved with the layers): the sky's color by the Sun's altitude.
  */
 
 import { FING, distanceKm } from "../astro/location.js";

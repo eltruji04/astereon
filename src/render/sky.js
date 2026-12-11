@@ -12,6 +12,15 @@ import { drawPanorama } from "./landscape3d.js";
 import { drawSatellites, satellitesAt } from "./satellites.js";
 import { drawLabel, drawSelection } from "./selection.js";
 import { fitView } from "./projection.js";
+import {
+  drawSkyBackground,
+  landscapeDaylight,
+  mixGround,
+  mixLandscape,
+  nightFrom,
+  starFade,
+  starLimitMag,
+} from "./skyColor.js";
 import { starColor, starRadius } from "./starStyle.js";
 
 /** Layers shown when nothing else is said: all of them, in the order the layers panel lists them. */
@@ -23,6 +32,8 @@ export const ALL_LAYERS = {
   deepsky: true,
   satellites: true,
   landscape: true,
+  // Not a layer of objects: the sky's color by the Sun's altitude (step 36)
+  skyColor: true,
 };
 
 /**
@@ -50,9 +61,12 @@ export const ALL_LAYERS = {
  *   [scene.landscape] the 3D landscape (step 20): its panorama is drawn on the horizon, and
  *   whatever is behind its skyline is hidden, like in the real sky
  * @param {{names: boolean, planets: boolean, stars: boolean, constellations: boolean, deepsky: boolean,
- *   satellites: boolean, landscape: boolean}} [scene.layers]
+ *   satellites: boolean, landscape: boolean, skyColor: boolean}} [scene.layers]
  *   what to show (step 18); everything by default. Without the landscape,
- *   objects below the horizon are drawn too.
+ *   objects below the horizon are drawn too. With `skyColor` (step 36) the
+ *   sky takes its color from the Sun's altitude and only the objects bright
+ *   enough for that sky are drawn (night mode's style has no day colors:
+ *   its sky stays black)
  * @returns {import("../ui/picking.js").Hit[]} where each object was drawn, for taps
  */
 export function drawSky(ctx, size, scene) {
@@ -61,12 +75,30 @@ export function drawSky(ctx, size, scene) {
   // With the landscape layer on, objects behind the ground or a building are hidden
   const landscape = layers.landscape ? (scene.landscape ?? null) : null;
   const hidden = (altDeg, azDeg) => layers.landscape && altDeg < skylineAltDeg(landscape?.skyline, azDeg);
-  ctx.fillStyle = style.background;
-  ctx.fillRect(0, 0, size.width, size.height);
-
   const sky = createSkyContext(date, observer);
   const frame = fitView(size, view);
   const hits = [];
+
+  // The sky's color by the Sun's altitude (step 36): with the Sun up or in
+  // twilight, a lighter sky where fainter objects fade away
+  const sun = layers.skyColor && style.daylight ? bodies.find((body) => body.id === "Sun") : null;
+  const daySky = sun && sun.altDeg > nightFrom(style.daylight.keys) ? sun : null;
+  if (daySky) {
+    drawSkyBackground(ctx, size, frame, daySky, style.daylight);
+  } else {
+    ctx.fillStyle = style.background;
+    ctx.fillRect(0, 0, size.width, size.height);
+  }
+  const limitMag = daySky ? starLimitMag(daySky.altDeg) : Infinity;
+  const isSelected = (kind, id) => selected?.kind === kind && selected.id === id;
+  // Galaxies, clusters and nebulae are faint patches: they need a darker
+  // sky than stars of the same magnitude (fully shown from magnitude 5.5 on)
+  const deepSkyAlpha = Math.min(1, Math.max(0, (limitMag - 4) / 1.5));
+  const landscapeDay = daySky ? landscapeDaylight(daySky.altDeg) : 0;
+  const horizonStyle =
+    landscapeDay > 0
+      ? mixGround(style.horizon, mixLandscape(style.landscape, style.daylight.landscape, landscapeDay))
+      : style.horizon;
 
   // Constellation lines go under the stars; the ground drawn later covers
   // whatever part is below the horizon
@@ -77,16 +109,26 @@ export function drawSky(ctx, size, scene) {
   }
 
   // Galaxies, clusters and nebulae are patches of sky: under the stars too
-  const deepSkyHits =
+  // (by day only the selected one, if any)
+  const deepSkyShown =
     layers.deepsky && scene.deepSky?.length
-      ? drawDeepSky(ctx, size, frame, scene.deepSky, sky, style.deepSky, { pick: texts.pick, isHidden: hidden })
+      ? scene.deepSky.filter((object) => deepSkyAlpha > 0 || isSelected("deepsky", object.id))
       : [];
+  ctx.save();
+  ctx.globalAlpha = deepSkyAlpha > 0 ? deepSkyAlpha : 1; // by day, only the selected one, fully
+  const deepSkyHits = deepSkyShown.length
+    ? drawDeepSky(ctx, size, frame, deepSkyShown, sky, style.deepSky, { pick: texts.pick, isHidden: hidden })
+    : [];
+  ctx.restore();
   hits.push(...deepSkyHits);
 
   const starLabels = [];
   for (const star of layers.stars ? stars : []) {
     const { altDeg, azDeg } = starToHorizontal(star, sky);
     if (hidden(altDeg, azDeg)) continue; // behind the ground or the landscape
+    // Too faint for this sky (step 36), unless it is the selected one
+    const fade = isSelected("star", star.id) ? 1 : starFade(star.mag, limitMag);
+    if (fade <= 0) continue;
 
     const point = frame.toScreen(altDeg, azDeg);
     if (!point) continue;
@@ -103,6 +145,7 @@ export function drawSky(ctx, size, scene) {
 
     // Night mode gives every star the same red; otherwise, its real tint
     const color = style.star.color ?? starColor(star.colorIndex, style.star.saturation);
+    ctx.globalAlpha = fade;
 
     // Soft glow around the brightest stars
     if (style.star.halo && star.mag < 1.5) {
@@ -117,8 +160,9 @@ export function drawSky(ctx, size, scene) {
     ctx.beginPath();
     ctx.arc(point.x, point.y, radius, 0, Math.PI * 2);
     ctx.fill();
+    ctx.globalAlpha = 1;
 
-    if (layers.names && star.name && star.mag < style.starNames.maxMag) {
+    if (layers.names && star.name && star.mag < style.starNames.maxMag && fade > 0.5) {
       starLabels.push({ x: point.x, y: point.y, radius, id: star.id, text: texts.pick(star.name) });
     }
 
@@ -136,7 +180,10 @@ export function drawSky(ctx, size, scene) {
   const selectedBodyId = selected?.kind === "body" ? selected.id : null;
   if (layers.planets) {
     hits.push(
-      ...drawBodies(ctx, size, frame, bodies, style.bodies, texts.bodies, {
+      ...drawBodies(ctx, size, frame, bodies.filter(
+        // The Sun and the Moon always; planets once the sky is dark enough for them (step 36)
+        (body) => body.id === "Sun" || body.id === "Moon" || body.mag < limitMag || isSelected("body", body.id),
+      ), style.bodies, texts.bodies, {
         selectedId: selectedBodyId,
         showNames: layers.names,
         belowHorizon: !layers.landscape,
@@ -172,13 +219,16 @@ export function drawSky(ctx, size, scene) {
 
   // Deep-sky names under their shapes, where there is room (the selected one
   // gets its name in the selection)
+  ctx.save();
+  ctx.globalAlpha = deepSkyAlpha > 0 ? deepSkyAlpha : 1; // by day, only the selected one, fully
   const deepSkyNameBoxes = drawDeepSkyNames(
     ctx,
     size,
-    deepSkyHits.filter((hit) => !(selected?.kind === "deepsky" && selected.id === hit.id)),
+    deepSkyHits.filter((hit) => deepSkyAlpha > 0 && !isSelected("deepsky", hit.id)),
     style.deepSky,
     starNameBoxes,
   );
+  ctx.restore();
 
   // Constellation names go where there is no bright star, planet or star name
   if (showConstellations) {
@@ -201,7 +251,7 @@ export function drawSky(ctx, size, scene) {
   }
 
   if (layers.landscape) {
-    drawGround(ctx, size, frame, style.horizon);
+    drawGround(ctx, size, frame, horizonStyle);
     if (landscape?.panorama) drawPanorama(ctx, size, frame, landscape.panorama);
   } else {
     drawHorizonLine(ctx, frame, style.horizon);
