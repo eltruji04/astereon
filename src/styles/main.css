@@ -4,7 +4,7 @@
  */
 :root {
   --color-bg: #0b0e1a;
-  --color-surface: rgb(21 26 46 / 70%);
+  --color-surface: rgb(21 26 46 / 86%);
   --color-accent: #8b5cf6;
   --color-text: #e8eaf2;
   --color-text-muted: #9aa0b8;
@@ -16,7 +16,7 @@
   --color-handle: rgb(255 255 255 / 25%);
   --color-switch-off: rgb(255 255 255 / 18%);
   --color-knob: #ffffff;
-  --color-surface-hover: rgb(21 26 46 / 90%);
+  --color-surface-hover: rgb(21 26 46 / 95%);
   --color-accent-soft: rgb(139 92 246 / 18%);
   --color-accent-border: rgb(139 92 246 / 45%);
   --color-accent-hover: rgb(139 92 246 / 28%);
@@ -59,8 +59,8 @@ body {
  */
 [data-night] {
   --color-bg: #000000;
-  --color-surface: rgb(18 0 0 / 82%);
-  --color-surface-hover: rgb(30 0 0 / 92%);
+  --color-surface: rgb(18 0 0 / 90%);
+  --color-surface-hover: rgb(30 0 0 / 96%);
   --color-accent: rgb(var(--night-red) / 85%);
   --color-text: rgb(var(--night-red));
   --color-text-muted: rgb(var(--night-red) / 65%);

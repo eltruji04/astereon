@@ -143,7 +143,7 @@
   inset: 0;
   overflow-y: auto;
   color: var(--color-text);
-  background: rgb(11 14 26 / 72%);
+  background: rgb(11 14 26 / 84%);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   scrollbar-width: thin;
@@ -161,7 +161,7 @@
   transition: opacity 240ms var(--ease-out);
 }
 [data-night] .tonight-screen {
-  background: rgb(0 0 0 / 80%);
+  background: rgb(0 0 0 / 88%);
 }
 .tonight-inner {
   box-sizing: border-box;
