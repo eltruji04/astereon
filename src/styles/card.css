@@ -153,6 +153,20 @@
   line-height: 1.5;
 }
 
+/* A satellite's next passes (step 27): one full-width tile per pass */
+.card-passes {
+  grid-template-columns: 1fr;
+}
+.card-passes dd {
+  font-size: 14px;
+}
+.card-note {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
 @media (min-width: 900px) {
   .card {
     left: auto;

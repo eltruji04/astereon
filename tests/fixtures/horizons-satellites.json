@@ -1,0 +1,198 @@
+{
+  "meta": {
+    "description": "Satellite azimuth and altitude (no refraction) seen from the FING, from JPL Horizons",
+    "source": "NASA/JPL Horizons API, https://ssd.jpl.nasa.gov/horizons/ (TLE-based trajectories, revised 2026-12-10)",
+    "generatedBy": "scripts/fetch_horizons_satellites.py",
+    "site": {
+      "latDeg": -34.91973,
+      "lonDeg": -56.16687,
+      "heightKm": 0.037
+    }
+  },
+  "positions": [
+    {
+      "id": "iss",
+      "catnr": 25544,
+      "utc": "2026-12-11T04:21:00Z",
+      "azDeg": 212.370443218,
+      "altDeg": 1.532747639,
+      "rangeKm": 2241.4
+    },
+    {
+      "id": "iss",
+      "catnr": 25544,
+      "utc": "2026-12-11T04:22:00Z",
+      "azDeg": 205.467088381,
+      "altDeg": 5.126998049,
+      "rangeKm": 1901.5
+    },
+    {
+      "id": "iss",
+      "catnr": 25544,
+      "utc": "2026-12-11T04:23:00Z",
+      "azDeg": 195.717533295,
+      "altDeg": 9.11663993,
+      "rangeKm": 1596.7
+    },
+    {
+      "id": "iss",
+      "catnr": 25544,
+      "utc": "2026-12-11T04:24:00Z",
+      "azDeg": 181.712820301,
+      "altDeg": 13.194541036,
+      "rangeKm": 1352.8
+    },
+    {
+      "id": "iss",
+      "catnr": 25544,
+      "utc": "2026-12-11T04:25:00Z",
+      "azDeg": 162.594514714,
+      "altDeg": 16.193828492,
+      "rangeKm": 1208.6
+    },
+    {
+      "id": "iss",
+      "catnr": 25544,
+      "utc": "2026-12-11T04:26:00Z",
+      "azDeg": 140.650141455,
+      "altDeg": 16.324355322,
+      "rangeKm": 1201.3
+    },
+    {
+      "id": "iss",
+      "catnr": 25544,
+      "utc": "2026-12-11T04:27:00Z",
+      "azDeg": 121.087648189,
+      "altDeg": 13.468093104,
+      "rangeKm": 1333.3
+    },
+    {
+      "id": "tiangong",
+      "catnr": 48274,
+      "utc": "2026-12-15T07:51:00Z",
+      "azDeg": 351.91828076,
+      "altDeg": 3.335848808,
+      "rangeKm": 1930.1
+    },
+    {
+      "id": "tiangong",
+      "catnr": 48274,
+      "utc": "2026-12-15T07:52:00Z",
+      "azDeg": 2.390717169,
+      "altDeg": 6.638634574,
+      "rangeKm": 1654.1
+    },
+    {
+      "id": "tiangong",
+      "catnr": 48274,
+      "utc": "2026-12-15T07:53:00Z",
+      "azDeg": 16.607632805,
+      "altDeg": 9.622063909,
+      "rangeKm": 1449.7
+    },
+    {
+      "id": "tiangong",
+      "catnr": 48274,
+      "utc": "2026-12-15T07:54:00Z",
+      "azDeg": 34.373162683,
+      "altDeg": 11.328979164,
+      "rangeKm": 1350.7
+    },
+    {
+      "id": "tiangong",
+      "catnr": 48274,
+      "utc": "2026-12-15T07:55:00Z",
+      "azDeg": 53.143667843,
+      "altDeg": 10.863347593,
+      "rangeKm": 1380.5
+    },
+    {
+      "id": "tiangong",
+      "catnr": 48274,
+      "utc": "2026-12-15T07:56:00Z",
+      "azDeg": 69.468481113,
+      "altDeg": 8.518406471,
+      "rangeKm": 1531.5
+    },
+    {
+      "id": "tiangong",
+      "catnr": 48274,
+      "utc": "2026-12-15T07:57:00Z",
+      "azDeg": 81.90706956,
+      "altDeg": 5.357727881,
+      "rangeKm": 1772.6
+    },
+    {
+      "id": "hubble",
+      "catnr": 20580,
+      "utc": "2026-12-18T07:34:00Z",
+      "azDeg": 312.122511184,
+      "altDeg": 5.123742957,
+      "rangeKm": 1994.2
+    },
+    {
+      "id": "hubble",
+      "catnr": 20580,
+      "utc": "2026-12-18T07:35:00Z",
+      "azDeg": 319.680422005,
+      "altDeg": 9.482246982,
+      "rangeKm": 1661.9
+    },
+    {
+      "id": "hubble",
+      "catnr": 20580,
+      "utc": "2026-12-18T07:36:00Z",
+      "azDeg": 331.062278665,
+      "altDeg": 14.455235756,
+      "rangeKm": 1373.3
+    },
+    {
+      "id": "hubble",
+      "catnr": 20580,
+      "utc": "2026-12-18T07:37:00Z",
+      "azDeg": 348.256547628,
+      "altDeg": 19.323547777,
+      "rangeKm": 1163.3
+    },
+    {
+      "id": "hubble",
+      "catnr": 20580,
+      "utc": "2026-12-18T07:38:00Z",
+      "azDeg": 11.37840949,
+      "altDeg": 21.745240691,
+      "rangeKm": 1079.6
+    },
+    {
+      "id": "hubble",
+      "catnr": 20580,
+      "utc": "2026-12-18T07:39:00Z",
+      "azDeg": 34.831811258,
+      "altDeg": 19.701525796,
+      "rangeKm": 1150.5
+    },
+    {
+      "id": "hubble",
+      "catnr": 20580,
+      "utc": "2026-12-18T07:40:00Z",
+      "azDeg": 52.596449726,
+      "altDeg": 14.947643677,
+      "rangeKm": 1351.6
+    },
+    {
+      "id": "hubble",
+      "catnr": 20580,
+      "utc": "2026-12-18T07:41:00Z",
+      "azDeg": 64.396494449,
+      "altDeg": 9.948300305,
+      "rangeKm": 1635.1
+    },
+    {
+      "id": "hubble",
+      "catnr": 20580,
+      "utc": "2026-12-18T07:42:00Z",
+      "azDeg": 72.204253431,
+      "altDeg": 5.538735821,
+      "rangeKm": 1964.7
+    }
+  ]
+}

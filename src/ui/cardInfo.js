@@ -7,14 +7,17 @@
 import { compassIndex } from "../astro/angles.js";
 import { createSkyContext, starToHorizontal } from "../astro/coordinates.js";
 import { constellationOf, nearestCulmination, tonight } from "../astro/events.js";
+import { MAX_ELEMENTS_AGE_DAYS, elementsAgeDays, findPasses, satellitePosition } from "../astro/satellites.js";
 import { bodyPosition, toObserver } from "../astro/solarSystem.js";
 
 const KM_PER_AU = 149_597_870.7;
 
 /**
- * @param {{kind: "star", star: object} | {kind: "body", id: string} | {kind: "deepsky", object: object}} object
- *   a star from stars.json, a Solar System body by Astronomy Engine id, or a
- *   galaxy, cluster or nebula from deepsky.json (step 26)
+ * @param {{kind: "star", star: object} | {kind: "body", id: string} | {kind: "deepsky", object: object}
+ *   | {kind: "satellite", id: string, record: object}} object
+ *   a star from stars.json, a Solar System body by Astronomy Engine id, a
+ *   galaxy, cluster or nebula from deepsky.json (step 26), or a satellite
+ *   ready for SGP4 (step 27, see src/astro/satellites.js)
  * @param {Date} date
  * @param {{latDeg: number, lonDeg: number, timeZone: string}} location
  * @param {object} texts from i18n
@@ -23,15 +26,18 @@ const KM_PER_AU = 149_597_870.7;
  * @returns {{
  *   title: string,
  *   subtitle: string,
- *   icon: {kind: "star", colorIndex: number} | {kind: "body", id: string} | {kind: "deepsky", type: string},
+ *   icon: {kind: "star", colorIndex: number} | {kind: "body", id: string} | {kind: "deepsky", type: string}
+ *     | {kind: "satellite", lit: boolean},
  *   facts: Array<{label: string, value: string}>,
  *   howTo: string[],
+ *   passes?: {title: string, items: Array<{day: string, text: string}>, empty: string | null, note: string},
  * }}
  */
 export function cardInfo(object, date, location, texts, { simulated = false } = {}) {
   const t = texts.card;
   const number = (value, digits = 0) => texts.formatNumber(value, digits);
   const clock = (moment) => texts.formatTime(moment, location.timeZone);
+  if (object.kind === "satellite") return satelliteCardInfo(object, date, location, texts, simulated);
 
   // A deep-sky object stays still among the stars: it rises and sets like one
   const fixed = object.kind === "star" ? object.star : object.kind === "deepsky" ? object.object : null;
@@ -143,4 +149,87 @@ export function sizeText([majorArcmin, minorArcmin], t, number) {
 function distanceText(id, distAu, t, number) {
   if (id === "Moon") return t.km(number(Math.round((distAu * KM_PER_AU) / 100) * 100));
   return t.au(number(distAu, 2));
+}
+
+/** Passes computed recently, so the card can refresh every few seconds without recomputing them. */
+const passCache = new Map();
+
+/**
+ * The next visible passes, computed at most once a minute for each satellite
+ * (finding them takes some tens of milliseconds).
+ */
+function nextPasses(object, date, location) {
+  const key = `${object.id}|${object.record.epoch.getTime()}|${Math.floor(date / 60_000)}`;
+  if (!passCache.has(key)) {
+    if (passCache.size > 20) passCache.clear();
+    passCache.set(key, findPasses(object.record, date, location, { days: 10, maxPasses: 3 }));
+  }
+  return passCache.get(key);
+}
+
+/**
+ * The card of a satellite (step 27): where it is, whether the Sun lights
+ * it, how high and fast it goes, how recent its orbit data is, and its next
+ * visible passes over Montevideo.
+ */
+function satelliteCardInfo(object, date, location, texts, simulated) {
+  const t = texts.card;
+  const s = t.satellite;
+  const number = (value, digits = 0) => texts.formatNumber(value, digits);
+  const clock = (moment) => texts.formatTime(moment, location.timeZone);
+  const day = (moment) => texts.formatDay(moment, location.timeZone);
+  const type = t.satelliteTypes[object.id];
+  const base = { title: texts.satellites.names[object.id], icon: { kind: "satellite", lit: false } };
+  const elementsFact = {
+    label: t.facts.elements,
+    value: s.elementsDate(day(object.record.epoch), clock(object.record.epoch)),
+  };
+
+  const position =
+    Math.abs(elementsAgeDays(object.record, date)) <= MAX_ELEMENTS_AGE_DAYS
+      ? satellitePosition(object.record, date, location, { shadow: true })
+      : null;
+  if (!position) {
+    return { ...base, subtitle: type, facts: [elementsFact], howTo: [s.tooOld] };
+  }
+
+  const up = position.altDeg >= 0;
+  const lit = position.shadow < 0.5;
+  const altDeg = Math.round(position.altDeg);
+  const direction = texts.directions[compassIndex(position.azDeg)];
+  const altitudeLabel = simulated ? t.facts.altitudeAt(clock(date)) : t.facts.altitudeNow;
+  const facts = [
+    { label: altitudeLabel, value: up ? t.altitudeDirection(number(altDeg), direction) : s.belowHorizon },
+    { label: t.facts.sunlight, value: lit ? s.sunlit : s.inShadow },
+    { label: t.facts.heightKm, value: t.km(number(Math.round(position.heightKm))) },
+    // km/s to km/h, to the nearest 100 km/h
+    { label: t.facts.speed, value: s.speed(number(Math.round((position.speedKmS * 3600) / 100) * 100)) },
+    elementsFact,
+  ];
+
+  const when = t.when(simulated ? clock(date) : null);
+  const howTo = [
+    !up ? s.howToDown(when) : lit ? s.howToLit(when, direction, number(altDeg)) : s.howToShadow(when, direction, number(altDeg)),
+    s.whyTwilight,
+  ];
+
+  const compass = (azDeg) => texts.directions[compassIndex(azDeg)];
+  const items = nextPasses(object, date, location).map(({ visible }) => {
+    const times = s.passTimes(clock(visible.start.date), clock(visible.end.date));
+    const deg = number(Math.round(visible.highest.altDeg));
+    const [from, to] = [compass(visible.start.azDeg), compass(visible.end.azDeg)];
+    return {
+      day: day(visible.start.date),
+      text: from === to ? s.passOneSide(times, deg, from) : s.pass(times, deg, from, to),
+    };
+  });
+
+  return {
+    ...base,
+    subtitle: t.satelliteSubtitle(type, number(Math.round(position.heightKm))),
+    icon: { kind: "satellite", lit },
+    facts,
+    howTo,
+    passes: { title: s.passesTitle, items, empty: items.length ? null : s.noPasses, note: s.passesNote },
+  };
 }

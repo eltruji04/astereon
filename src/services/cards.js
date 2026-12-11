@@ -19,10 +19,11 @@ export function loadCards() {
 }
 
 /**
- * The key of an object in cards.json: the star id ("canopus") or the
- * Astronomy Engine body id in lowercase ("saturn").
+ * The key of an object in cards.json: the star, deep-sky object or
+ * satellite id ("canopus", "iss") or the Astronomy Engine body id in
+ * lowercase ("saturn").
  *
- * @param {{kind: "star" | "body", id: string}} selected
+ * @param {{kind: "star" | "body" | "deepsky" | "satellite", id: string}} selected
  */
 export function cardKey(selected) {
   return selected.kind === "body" ? selected.id.toLowerCase() : selected.id;

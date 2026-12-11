@@ -110,3 +110,31 @@ describe("searching the deep sky (step 26)", () => {
     expect(found.some((entry) => entry.id === "andromeda-galaxy")).toBe(true);
   });
 });
+
+describe("satellites in the search (step 27)", () => {
+  const { satellites } = read("../../public/data/satellites.json");
+  const withSatellites = buildSearchIndex(
+    stars,
+    BODY_IDS.map((id) => ({ id })),
+    texts,
+    constellations,
+    deepSky,
+    satellites,
+  );
+  const first = (query) => searchObjects(withSatellites, query)[0];
+
+  it("finds each one by its name, short name or English name", () => {
+    expect(first("ISS")).toMatchObject({ kind: "satellite", id: "iss", name: "Estación Espacial Internacional" });
+    expect(first("estacion espacial internacional").id).toBe("iss");
+    expect(first("International Space Station").id).toBe("iss");
+    expect(first("tiangong").id).toBe("tiangong");
+    expect(first("estación china").id).toBe("tiangong");
+    expect(first("hubble").id).toBe("hubble");
+    expect(first("HST").id).toBe("hubble");
+  });
+
+  it("lists both space stations for 'estación'", () => {
+    const ids = searchObjects(withSatellites, "estacion").map((entry) => entry.id);
+    expect(ids).toEqual(expect.arrayContaining(["iss", "tiangong"]));
+  });
+});

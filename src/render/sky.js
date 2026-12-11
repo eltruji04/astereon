@@ -9,6 +9,7 @@ import { drawConstellationLines, drawConstellationNames } from "./constellations
 import { drawDeepSky, drawDeepSkyNames } from "./deepsky.js";
 import { drawCardinals, drawGround, drawHorizonLine, skylineAltDeg } from "./horizon.js";
 import { drawPanorama } from "./landscape3d.js";
+import { drawSatellites, satellitesAt } from "./satellites.js";
 import { drawSelection } from "./selection.js";
 import { fitView } from "./projection.js";
 import { starColor, starRadius } from "./starStyle.js";
@@ -20,6 +21,7 @@ export const ALL_LAYERS = {
   stars: true,
   constellations: true,
   deepsky: true,
+  satellites: true,
   landscape: true,
 };
 
@@ -38,11 +40,13 @@ export const ALL_LAYERS = {
  *   (a constellation chosen in the search is highlighted by drawing it stronger)
  * @param {Array} [scene.constellations] from constellations.json (step 24); none until it loads
  * @param {Array} [scene.deepSky] from deepsky.json (step 26): galaxies, clusters and nebulae
+ * @param {Array<{id: string, record: object}>} [scene.satellites] the ISS, Tiangong and Hubble (step 27),
+ *   ready for SGP4 (see src/astro/satellites.js)
  * @param {{skyline: {stepDeg: number, altDeg: number[]}, panorama: HTMLCanvasElement | null} | null}
  *   [scene.landscape] the 3D landscape (step 20): its panorama is drawn on the horizon, and
  *   whatever is behind its skyline is hidden, like in the real sky
  * @param {{names: boolean, planets: boolean, stars: boolean, constellations: boolean, deepsky: boolean,
- *   landscape: boolean}} [scene.layers]
+ *   satellites: boolean, landscape: boolean}} [scene.layers]
  *   what to show (step 18); everything by default. Without the landscape,
  *   objects below the horizon are drawn too.
  * @returns {import("../ui/picking.js").Hit[]} where each object was drawn, for taps
@@ -130,6 +134,18 @@ export function drawSky(ctx, size, scene) {
     hits.push(
       ...drawBodies(ctx, size, frame, bodies, style.bodies, texts.bodies, {
         selectedId: selectedBodyId,
+        showNames: layers.names,
+        belowHorizon: !layers.landscape,
+        isHidden: hidden,
+      }),
+    );
+  }
+
+  // Satellites go over everything else in the sky: they are much closer
+  if (layers.satellites && scene.satellites?.length) {
+    hits.push(
+      ...drawSatellites(ctx, size, frame, satellitesAt(scene.satellites, date, observer), style.satellites, texts.satellites.short, {
+        selectedId: selected?.kind === "satellite" ? selected.id : null,
         showNames: layers.names,
         belowHorizon: !layers.landscape,
         isHidden: hidden,

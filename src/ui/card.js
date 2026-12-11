@@ -67,9 +67,17 @@ function deepSkyIconSvg(type, color) {
   return `<svg viewBox="0 0 56 40" aria-hidden="true">${shapes[type]}</svg>`;
 }
 
+/** The satellite drawing used on the sky (src/render/satellites.js), bigger; empty in the Earth's shadow. */
+function satelliteIconSvg(lit, color) {
+  const body = lit ? `fill="${color}"` : `fill="none" stroke="${color}" stroke-width="1.6"`;
+  const stroke = `fill="none" stroke="${color}" stroke-width="1.6"`;
+  return `<svg viewBox="0 0 56 40" aria-hidden="true"><rect x="23" y="13" width="10" height="14" rx="1" ${body}/><rect x="4" y="15" width="14" height="10" ${stroke}/><rect x="38" y="15" width="14" height="10" ${stroke}/><path d="M18 20h5M33 20h5" ${stroke}/></svg>`;
+}
+
 /** A small picture of the object: Saturn with its rings, a glowing dot for stars and the rest. */
 function iconSvg(icon, style) {
   if (icon.kind === "deepsky") return deepSkyIconSvg(icon.type, style.deepSky.color);
+  if (icon.kind === "satellite") return satelliteIconSvg(icon.lit, style.satellites.color);
   if (icon.kind === "body" && icon.id === "Saturn") {
     const color = style.bodies.colors.Saturn;
     return `<svg viewBox="0 0 56 40" aria-hidden="true"><ellipse cx="28" cy="20" rx="25" ry="7" fill="none" stroke="${color}" stroke-width="2.5" opacity=".8"/><circle cx="28" cy="20" r="11" fill="${color}"/><path d="M3 20a25 7 0 0 0 50 0" fill="none" stroke="${color}" stroke-width="2.5"/></svg>`;
@@ -112,6 +120,17 @@ function linksHtml(links, texts) {
   return `<h3>${escapeHtml(texts.card.learnMore)}</h3><ul class="card-links">${items}</ul>`;
 }
 
+/** A satellite's next visible passes (step 27): one line per pass, under its day. */
+function passesHtml({ title, items, empty, note }) {
+  const list = items
+    .map(({ day, text }) => `<div class="card-fact"><dt>${escapeHtml(day)}</dt><dd>${escapeHtml(text)}</dd></div>`)
+    .join("");
+  return `
+      <h3>${escapeHtml(title)}</h3>
+      ${empty ? `<p class="card-text">${escapeHtml(empty)}</p>` : `<dl class="card-facts card-passes">${list}</dl>`}
+      <p class="card-note">${escapeHtml(note)}</p>`;
+}
+
 function template(info, content, texts, style) {
   const facts = info.facts
     .map(
@@ -135,6 +154,7 @@ function template(info, content, texts, style) {
       <dl class="card-facts">${facts}</dl>
       <h3>${escapeHtml(texts.card.howToTitle)}</h3>
       <p class="card-text">${info.howTo.map(escapeHtml).join(" ")}</p>
+      ${info.passes ? passesHtml(info.passes) : ""}
       ${content?.links?.length ? linksHtml(content.links, texts) : ""}
     </div>`;
 }

@@ -13,6 +13,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { nearestCulmination, nextRiseSet } from "../../src/astro/events.js";
 import { FING } from "../../src/astro/location.js";
+import { findPasses, satelliteRecord } from "../../src/astro/satellites.js";
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../../public/${path}`, import.meta.url), "utf-8"));
 const { cards } = read("data/cards.json");
@@ -100,5 +101,47 @@ describe("Montevideo facts in the deep-sky card texts (step 26)", () => {
     expect(month[1]).toBe(midnightMonth(object));
 
     expect(text).toMatch(/Montevideo/);
+  });
+});
+
+describe("Montevideo facts in the satellite card texts (step 27)", () => {
+  // The elements the texts were written with (the app's file changes every 6 hours)
+  const { satellites } = JSON.parse(
+    readFileSync(new URL("../fixtures/celestrak-gp-2026-12-10.json", import.meta.url), "utf-8"),
+  );
+  /** Every pass over the FING in 20 days, visible or not. */
+  const passesOf = (id) =>
+    findPasses(satelliteRecord(satellites.find((s) => s.id === id).omm), new Date("2026-12-10T12:00:00Z"), FING, {
+      days: 20,
+      maxPasses: 500,
+      onlyVisible: false,
+    });
+  const highestOf = (passes) => Math.max(...passes.map((p) => p.highest.altDeg));
+
+  it.each(["iss", "tiangong", "hubble"])("%s: the inclination in the text is the orbit's", (id) => {
+    // "llega hasta los 51,6° de latitud": a satellite never goes farther from
+    // the equator than its orbit's inclination
+    const inclination = satellites.find((s) => s.id === id).omm.INCLINATION;
+    const said = cards[id].summary.es.match(/hasta los (\d+,\d)° de latitud/);
+    expect(Number(said[1].replace(",", "."))).toBeCloseTo(inclination, 1);
+  });
+
+  it("the ISS and Tiangong can pass almost overhead", () => {
+    // Their orbits reach farther south than Montevideo (34.9°)
+    expect(highestOf(passesOf("iss"))).toBeGreaterThan(80);
+    expect(highestOf(passesOf("tiangong"))).toBeGreaterThan(80);
+    expect(cards.iss.summary.es).toMatch(/justo por encima/);
+    expect(cards.tiangong.summary.es).toMatch(/justo por encima/);
+  });
+
+  it("Hubble is always seen to the north, at most 30° high", () => {
+    const passes = passesOf("hubble");
+    expect(highestOf(passes)).toBeLessThan(30.5);
+    for (const pass of passes) {
+      // Highest point between northwest and northeast
+      const fromNorth = Math.min(pass.highest.azDeg, 360 - pass.highest.azDeg);
+      expect(fromNorth).toBeLessThan(45);
+    }
+    expect(cards.hubble.summary.es).toMatch(/hacia el norte, a 30° de altura como mucho/);
   });
 });

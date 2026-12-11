@@ -8,7 +8,8 @@
  * proper name, by any of its names (Spanish or English, like "Sirio" or
  * "Sirius"), the 88 constellations (step 24), by their Spanish or
  * Latin name ("Cruz del Sur" or "Crux"), and the galaxies, clusters and
- * nebulae of step 26, by name or catalog number ("Laguna", "M8", "NGC 6523").
+ * nebulae of step 26, by name or catalog number ("Laguna", "M8", "NGC 6523"),
+ * and the satellites of step 27 ("ISS", "Estación Espacial Internacional").
  */
 
 /** Most results shown at once: they fit on a phone screen above the keyboard. */
@@ -35,10 +36,11 @@ export function normalize(text) {
  * @param {object} texts from i18n
  * @param {Array<{id: string, latin: string, rank: number}>} [constellations] from constellations.json
  * @param {Array<{id: string, name: object, designations: string[], mag: number | null}>} [deepSky] from deepsky.json
- * @returns {Array<{kind: "star" | "body" | "constellation" | "deepsky", id: string, name: string, keys: string[],
- *   mag: number, star?: object, constellation?: object, object?: object}>}
+ * @param {Array<{id: string, record: object}>} [satellites] from satellites.json (step 27)
+ * @returns {Array<{kind: "star" | "body" | "constellation" | "deepsky" | "satellite", id: string, name: string,
+ *   keys: string[], mag: number, star?: object, constellation?: object, object?: object, satellite?: object}>}
  */
-export function buildSearchIndex(stars, bodies, texts, constellations = [], deepSky = []) {
+export function buildSearchIndex(stars, bodies, texts, constellations = [], deepSky = [], satellites = []) {
   const entries = bodies.map(({ id }, order) => ({
     kind: "body",
     id,
@@ -66,6 +68,12 @@ export function buildSearchIndex(stars, bodies, texts, constellations = [], deep
     const keys = [...new Set([...names, ...names.map((key) => key.replace(/ (?=\d)/g, ""))])];
     // Without a magnitude in the catalog, sorted like a faint star
     entries.push({ kind: "deepsky", id: object.id, name: texts.pick(object.name), keys, mag: object.mag ?? 6, object });
+  }
+  for (const satellite of satellites) {
+    const name = texts.satellites.names[satellite.id];
+    const keys = [...new Set([name, ...texts.satellites.aliases[satellite.id]].map(normalize))];
+    // On a tie, after the bodies and the brightest stars
+    entries.push({ kind: "satellite", id: satellite.id, name, keys, mag: 0.5, satellite });
   }
   return entries;
 }

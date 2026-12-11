@@ -9,6 +9,7 @@ import texts from "./i18n/es.js";
 import { DEG_TO_RAD } from "./astro/angles.js";
 import { FING } from "./astro/location.js";
 import { createSkyContext, starToHorizontal } from "./astro/coordinates.js";
+import { satellitePosition } from "./astro/satellites.js";
 import { BODY_IDS, solarSystemPositions } from "./astro/solarSystem.js";
 import { setupCanvas } from "./render/canvas.js";
 import { screenScale } from "./render/projection.js";
@@ -19,6 +20,7 @@ import { loadStars } from "./services/catalog.js";
 import { loadConstellations } from "./services/constellations.js";
 import { loadDeepSky } from "./services/deepsky.js";
 import { loadLandscape } from "./services/landscape.js";
+import { loadSatellites } from "./services/satellites.js";
 import { buildPanorama, sceneItems, skylineOf } from "./render/landscape3d.js";
 import { createCard } from "./ui/card.js";
 import { isShown, layerOf, loadLayers, saveLayers } from "./ui/layers.js";
@@ -55,6 +57,8 @@ let starsById = new Map();
 let constellations = []; // lines and names (step 24), loaded after the stars
 let deepSky = []; // galaxies, clusters and nebulae (step 26), loaded after the stars too
 let deepSkyById = new Map();
+let satellites = []; // the ISS, Tiangong and Hubble (step 27), loaded after the stars too
+let satellitesById = new Map();
 // 3D landscape (step 20): the model, its skyline, and one panorama per color style
 let landscapeScene = null;
 let landscapeItems = null;
@@ -94,7 +98,7 @@ let hits = []; // where each object was drawn in the last frame, for taps
 let layers = loadLayers(); // what is shown (step 18), remembered between visits
 let night = loadNightMode(); // red night mode (step 19), remembered too
 applyNightMode(night);
-let selected = null; // tapped object: { kind: "star" | "body" | "deepsky", id }, or a constellation chosen in the search
+let selected = null; // tapped object: { kind: "star" | "body" | "deepsky" | "satellite", id }, or a constellation chosen in the search
 let timeState = liveState(); // the moment shown (step 23): now, or one the user picked
 const timePanelElement = document.getElementById("time-panel");
 
@@ -117,6 +121,7 @@ const { redraw } = setupCanvas(canvas, (ctx, size) => {
     layers,
     constellations,
     deepSky,
+    satellites,
     landscape: layers.landscape ? currentLandscape(skyStyle()) : null,
   });
 });
@@ -149,7 +154,9 @@ function showCard() {
       ? { kind: "star", star: starsById.get(selected.id) }
       : selected.kind === "deepsky"
         ? { kind: "deepsky", object: deepSkyById.get(selected.id) }
-        : { kind: "body", id: selected.id };
+        : selected.kind === "satellite"
+          ? { kind: "satellite", id: selected.id, record: satellitesById.get(selected.id).record }
+          : { kind: "body", id: selected.id };
   const info = cardInfo(object, currentTime(timeState), FING, texts, { simulated: !timeState.live });
   card.show(info, cards[cardKey(selected)] ?? null);
 }
@@ -205,6 +212,10 @@ function whereIs({ kind, id, star, constellation, object }) {
   if (kind === "constellation") {
     const [raHours, decDeg] = constellation.center;
     return starToHorizontal({ raHours, decDeg }, createSkyContext(date, FING));
+  }
+  if (kind === "satellite") {
+    // SGP4 can fail (very old orbit data): then it counts as below the horizon
+    return satellitePosition(satellitesById.get(id).record, date, FING) ?? { altDeg: -90, azDeg: 0 };
   }
   return currentBodies(date).find((body) => body.id === id);
 }
@@ -292,7 +303,7 @@ redraw();
 // Constellations (step 24) and deep-sky objects (step 26) come after the
 // stars: the sky never waits for them
 const rebuildSearch = () => {
-  searchIndex = buildSearchIndex(stars, bodyIds, texts, constellations, deepSky);
+  searchIndex = buildSearchIndex(stars, bodyIds, texts, constellations, deepSky, satellites);
 };
 loadConstellations().then((loaded) => {
   constellations = loaded;
@@ -302,6 +313,14 @@ loadConstellations().then((loaded) => {
 loadDeepSky().then((loaded) => {
   deepSky = loaded;
   deepSkyById = new Map(deepSky.map((object) => [object.id, object]));
+  rebuildSearch();
+  requestRedraw();
+});
+
+// Satellites (step 27) come after the stars too
+loadSatellites().then((loaded) => {
+  satellites = loaded;
+  satellitesById = new Map(satellites.map((satellite) => [satellite.id, satellite]));
   rebuildSearch();
   requestRedraw();
 });
@@ -333,3 +352,17 @@ setInterval(() => {
   timePanel.update();
   if (card.isOpen && selected) showCard();
 }, 60_000);
+
+// A satellite crosses the whole sky in a few minutes (the ISS moves about
+// half a degree per second): while one is above the horizon and the sky
+// shows "now", redraw every second so it moves smoothly, and refresh its
+// card every 5 seconds.
+let satelliteTicks = 0;
+setInterval(() => {
+  if (!timeState.live || !layers.satellites || satellites.length === 0) return;
+  const now = new Date();
+  const anyUp = satellites.some(({ record }) => (satellitePosition(record, now, FING)?.altDeg ?? -90) > -1);
+  if (anyUp) requestRedraw();
+  satelliteTicks += 1;
+  if (satelliteTicks % 5 === 0 && card.isOpen && selected?.kind === "satellite") showCard();
+}, 1_000);

@@ -19,7 +19,7 @@ export const LAYER_IDS = Object.keys(ALL_LAYERS);
  *
  * @param {string | null} saved what localStorage returned
  * @returns {{names: boolean, planets: boolean, stars: boolean, constellations: boolean, deepsky: boolean,
- *   landscape: boolean}}
+ *   satellites: boolean, landscape: boolean}}
  */
 export function parseLayers(saved) {
   const layers = { ...ALL_LAYERS };
@@ -54,18 +54,24 @@ export function saveLayers(layers, storage = globalThis.localStorage) {
 /**
  * The layer that shows each kind of object: stars need the "stars" layer;
  * the Sun, Moon and planets, "planets"; constellations, "constellations";
- * galaxies, clusters and nebulae, "deepsky".
+ * galaxies, clusters and nebulae, "deepsky"; the ISS and other satellites, "satellites".
  *
- * @param {"star" | "body" | "constellation" | "deepsky"} kind
+ * @param {"star" | "body" | "constellation" | "deepsky" | "satellite"} kind
  */
 export function layerOf(kind) {
-  return { star: "stars", body: "planets", constellation: "constellations", deepsky: "deepsky" }[kind];
+  return {
+    star: "stars",
+    body: "planets",
+    constellation: "constellations",
+    deepsky: "deepsky",
+    satellite: "satellites",
+  }[kind];
 }
 
 /**
  * Whether the selected object is still on screen with these layers.
  *
- * @param {{kind: "star" | "body" | "constellation" | "deepsky"} | null} selected
+ * @param {{kind: "star" | "body" | "constellation" | "deepsky" | "satellite"} | null} selected
  */
 export function isShown(selected, layers) {
   if (!selected) return false;

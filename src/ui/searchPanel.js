@@ -64,6 +64,7 @@ export function createSearchPanel({ button, panel }, { texts, getIndex, whereIs,
     if (entry.kind === "body") return texts.card.bodyTypes[entry.id];
     if (entry.kind === "constellation") return t.constellation;
     if (entry.kind === "deepsky") return texts.card.deepSkyTypes[entry.object.type];
+    if (entry.kind === "satellite") return texts.card.satelliteTypes[entry.id];
     const constellation = texts.constellations[entry.star.constellation];
     return constellation ? t.starIn(constellation) : t.star;
   }

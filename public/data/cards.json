@@ -1,7 +1,7 @@
 {
   "meta": {
     "description": "Object card content: short texts written for Astereon from the sources listed in each card, links to learn more and (added by scripts/fetch_images.py) photos with credit and license.",
-    "texts": "Written for Astereon (MIT, like the code). Facts come from NASA Science fact pages and English Wikipedia (pinned revisions), as listed in each card's sources; Montevideo-specific facts are computed by the app.",
+    "texts": "Written for Astereon (MIT, like the code). Facts come from NASA and NASA Science fact pages and English Wikipedia (pinned revisions), as listed in each card's sources; Montevideo-specific facts are computed by the app.",
     "photos": "Each photo keeps its own license, shown in its card; see image.license and image.sourceUrl."
   },
   "cards": {
@@ -1450,6 +1450,110 @@
         "license": "CC BY 4.0",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lagoon_Nebula_(ESO).jpg"
       }
+    },
+    "iss": {
+      "type": "satellite",
+      "summary": {
+        "es": "La Estación Espacial Internacional es lo más grande que la humanidad puso en órbita: mide 109 metros de punta a punta, casi lo mismo que una cancha de fútbol americano, y pesa unas 420 toneladas. Da una vuelta a la Tierra cada 90 minutos, unas 16 por día, a 8 kilómetros por segundo. Hay gente viviendo a bordo sin interrupción desde noviembre de 2000, y la mantienen cinco agencias espaciales de 15 países. Su órbita llega hasta los 51,6° de latitud, más al sur que Montevideo: por eso a veces pasa casi justo por encima de nuestras cabezas."
+      },
+      "sources": [
+        {
+          "label": "NASA, «Space Station Facts and Figures»",
+          "url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"
+        },
+        {
+          "label": "CelesTrak, elementos orbitales del 10/12/2026 (inclinación y altura de la órbita)",
+          "url": "https://celestrak.org/NORAD/elements/"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING con esos elementos (pasadas en 20 días)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "NASA · Estación Espacial Internacional"
+          },
+          "url": "https://www.nasa.gov/international-space-station/"
+        },
+        {
+          "label": {
+            "es": "Wikipedia · Estación Espacial Internacional"
+          },
+          "url": "https://es.wikipedia.org/wiki/Estaci%C3%B3n_Espacial_Internacional"
+        }
+      ]
+    },
+    "tiangong": {
+      "type": "satellite",
+      "summary": {
+        "es": "Tiangong es la estación espacial de China, operada por la Agencia Espacial Tripulada de China. Su primer módulo, Tianhe, despegó el 29 de abril de 2021, y en 2022 se le sumaron los módulos Wentian y Mengtian. Pesa unas 100 toneladas, la cuarta parte que la ISS, y viven a bordo tres astronautas que se turnan cada seis meses. Vuela a unos 390 km de altura y su órbita llega hasta los 41,5° de latitud, más al sur que Montevideo: también puede pasar justo por encima de nosotros."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «Tiangong space station»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Tiangong_space_station&oldid=1390740171"
+        },
+        {
+          "label": "NASA, «Space Station Facts and Figures» (masa de la ISS, para comparar)",
+          "url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"
+        },
+        {
+          "label": "CelesTrak, elementos orbitales del 10/12/2026 (inclinación y altura de la órbita)",
+          "url": "https://celestrak.org/NORAD/elements/"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING con esos elementos (pasadas en 20 días)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · Estación espacial Tiangong"
+          },
+          "url": "https://es.wikipedia.org/wiki/Estaci%C3%B3n_espacial_Tiangong"
+        }
+      ]
+    },
+    "hubble": {
+      "type": "satellite",
+      "summary": {
+        "es": "El telescopio espacial Hubble subió al espacio en 1990 a bordo del transbordador Discovery. Mide 13,2 metros de largo y su espejo principal, 2,4 metros. Da una vuelta a la Tierra cada 95 minutos, a unos 480 km de altura, y cinco tripulaciones de astronautas viajaron hasta él para repararlo y mejorarlo. Sus observaciones ayudaron a medir lo rápido que se expande el universo. Como su órbita solo llega hasta los 28,5° de latitud, desde Montevideo nunca pasa por encima: se ve siempre hacia el norte, a 30° de altura como mucho."
+      },
+      "sources": [
+        {
+          "label": "NASA Science, «Hubble Space Telescope: Overview»",
+          "url": "https://science.nasa.gov/mission/hubble/overview/"
+        },
+        {
+          "label": "Wikipedia (en), «Hubble Space Telescope»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Hubble_Space_Telescope&oldid=1390693490"
+        },
+        {
+          "label": "CelesTrak, elementos orbitales del 10/12/2026 (inclinación y altura de la órbita)",
+          "url": "https://celestrak.org/NORAD/elements/"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING con esos elementos (pasadas en 20 días)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "NASA · Hubble"
+          },
+          "url": "https://science.nasa.gov/mission/hubble/"
+        },
+        {
+          "label": {
+            "es": "Wikipedia · Telescopio espacial Hubble"
+          },
+          "url": "https://es.wikipedia.org/wiki/Telescopio_espacial_Hubble"
+        }
+      ]
     }
   }
 }

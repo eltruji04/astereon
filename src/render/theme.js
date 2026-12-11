@@ -98,6 +98,14 @@ export const SKY_STYLE = {
     tapRadius: 14, // taps count this close to the middle, even on a big object
     label: { font: `500 11px ${FONT}`, color: "rgba(125, 211, 252, 0.6)" },
   },
+  // Satellites (step 27, style "B"): a small satellite drawing in mint
+  // green, a color nothing else in the sky uses; dimmer and empty in the
+  // Earth's shadow (see src/render/satellites.js)
+  satellites: {
+    color: "rgb(134, 239, 172)",
+    shadowColor: "rgba(134, 239, 172, 0.45)",
+    label: { font: `600 12px ${FONT}`, color: "rgba(134, 239, 172, 0.95)", gap: 4 },
+  },
   // Ring around the tapped object (like the mockup)
   selection: {
     ring: "#8b5cf6",
@@ -161,6 +169,11 @@ export function nightSkyStyle(red) {
       ...SKY_STYLE.deepSky,
       color: shade(0.4),
       label: { ...SKY_STYLE.deepSky.label, color: shade(0.5) },
+    },
+    satellites: {
+      color: solid,
+      shadowColor: shade(0.45),
+      label: { ...SKY_STYLE.satellites.label, color: shade(0.95) },
     },
     landscape: {
       ...SKY_STYLE.landscape,

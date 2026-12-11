@@ -1,7 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { STORAGE_KEY, isShown, layerOf, loadLayers, parseLayers, saveLayers } from "../../src/ui/layers.js";
 
-const ALL = { names: true, planets: true, stars: true, constellations: true, deepsky: true, landscape: true };
+const ALL = {
+  names: true,
+  planets: true,
+  stars: true,
+  constellations: true,
+  deepsky: true,
+  satellites: true,
+  landscape: true,
+};
 
 /** A pretend localStorage, so the tests do not need a browser. */
 function memoryStorage() {
@@ -62,5 +70,11 @@ describe("isShown", () => {
     expect(isShown({ kind: "constellation" }, { ...ALL, constellations: false })).toBe(false);
     expect(isShown({ kind: "constellation" }, { ...ALL, stars: false })).toBe(true);
     expect(layerOf("constellation")).toBe("constellations");
+  });
+
+  it("hides a satellite with the satellites layer (step 27)", () => {
+    expect(isShown({ kind: "satellite" }, { ...ALL, satellites: false })).toBe(false);
+    expect(isShown({ kind: "satellite" }, { ...ALL, planets: false })).toBe(true);
+    expect(layerOf("satellite")).toBe("satellites");
   });
 });

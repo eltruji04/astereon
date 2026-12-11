@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { FING } from "../../src/astro/location.js";
 import texts from "../../src/i18n/es.js";
+import { satelliteRecord } from "../../src/astro/satellites.js";
 import { cardInfo, sizeText } from "../../src/ui/cardInfo.js";
 
 const { stars } = JSON.parse(
@@ -130,5 +131,67 @@ describe("sizeText", () => {
     expect(sizeText([150, 150], texts.card, number)).toBe("2,5°");
     expect(sizeText([31.8, 31.8], texts.card, number)).toBe("32′");
     expect(sizeText([45, 30], texts.card, number)).toBe("45′ × 30′");
+  });
+});
+
+describe("cardInfo for satellites (step 27)", () => {
+  const { satellites } = JSON.parse(
+    readFileSync(new URL("../fixtures/celestrak-gp-2026-12-10.json", import.meta.url), "utf-8"),
+  );
+  const satellite = (id) => ({
+    kind: "satellite",
+    id,
+    record: satelliteRecord(satellites.find((s) => s.id === id).omm),
+  });
+
+  it("describes the ISS during a visible pass", () => {
+    // 2026-12-17 at 22:59:40 in Montevideo: the ISS is low in the south, still in sunlight
+    const info = cardInfo(satellite("iss"), new Date("2026-12-18T01:59:40Z"), FING, texts, { simulated: true });
+    expect(info.title).toBe("Estación Espacial Internacional");
+    expect(info.subtitle).toMatch(/^Estación espacial · en órbita a 4\d\d km$/);
+    expect(info.icon).toEqual({ kind: "satellite", lit: true });
+    const facts = factsOf(info);
+    expect(facts["Altura a las 22:59"]).toBe("17° · sur");
+    expect(facts["Luz del Sol"]).toBe("le da el Sol");
+    expect(facts.Velocidad).toBe("27.500 km/h"); // 7,64 km/s around the Earth
+    expect(facts["Datos de la órbita"]).toBe("jue 10 dic · 10:12");
+    expect(info.howTo[0]).toBe(
+      "A las 22:59 está al sur, a 17° sobre el horizonte, y le da el Sol: se ve como un punto que se mueve sin titilar.",
+    );
+    // The pass under way comes first (Heavens-Above: 22:58:27 to 23:00:24, 20° high)
+    expect(info.passes.items[0]).toEqual({ day: "jue 17 dic", text: "22:58 → 23:00 · hasta 20° · al sur" });
+    expect(info.passes.empty).toBeNull();
+  });
+
+  it("says when it is in the Earth's shadow", () => {
+    const info = cardInfo(satellite("iss"), new Date("2026-12-18T02:01:00Z"), FING, texts);
+    expect(factsOf(info)["Luz del Sol"]).toBe("en la sombra de la Tierra");
+    expect(info.icon.lit).toBe(false);
+    expect(info.howTo[0]).toMatch(/pero en la sombra de la Tierra: no se ve\.$/);
+  });
+
+  it("lists the next visible passes of Hubble, low in the north", () => {
+    const info = cardInfo(satellite("hubble"), new Date("2026-12-11T01:30:00Z"), FING, texts);
+    expect(factsOf(info)["Altura ahora"]).toBe("bajo el horizonte");
+    expect(info.passes.items.map((p) => p.day)).toEqual(["vie 18 dic", "sáb 19 dic", "dom 20 dic"]);
+    expect(info.passes.items[0].text).toBe("04:35 → 04:41 · hasta 22° · del noroeste al noreste");
+  });
+
+  it("does not guess a position from orbit data more than 30 days old", () => {
+    const info = cardInfo(satellite("tiangong"), new Date("2027-02-01T00:00:00Z"), FING, texts);
+    expect(info.howTo).toEqual([texts.card.satellite.tooOld]);
+    expect(info.passes).toBeUndefined();
+  });
+});
+
+describe("cardInfo: a very short pass", () => {
+  it("shows one time when the whole visible part fits in a minute", () => {
+    const { satellites } = JSON.parse(
+      readFileSync(new URL("../fixtures/celestrak-gp-2026-12-10.json", import.meta.url), "utf-8"),
+    );
+    const iss = { kind: "satellite", id: "iss", record: satelliteRecord(satellites.find((s) => s.id === "iss").omm) };
+    // Heavens-Above: 2026-12-19 02:46:23 to 02:46:30 UTC (23:46 in Montevideo), 11° high
+    const info = cardInfo(iss, new Date("2026-12-19T02:30:00Z"), FING, texts);
+    expect(info.passes.items[0]).toEqual({ day: "vie 18 dic", text: "23:46 · hasta 11° · al suroeste" });
   });
 });

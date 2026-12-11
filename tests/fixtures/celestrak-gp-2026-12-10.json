@@ -1,0 +1,80 @@
+{
+  "meta": {
+    "description": "Orbital elements (OMM, mean elements for SGP4) of the app's satellites",
+    "source": "CelesTrak, https://celestrak.org (data from the US Space Force, space-track.org)",
+    "url": "https://celestrak.org/NORAD/elements/gp.php?CATNR=<number>&FORMAT=JSON",
+    "fetchedUtc": "2026-12-11T02:05:00Z",
+    "generatedBy": "scripts/fetch_satellites.py"
+  },
+  "satellites": [
+    {
+      "id": "iss",
+      "catnr": 25544,
+      "omm": {
+        "OBJECT_NAME": "ISS (ZARYA)",
+        "OBJECT_ID": "1998-067A",
+        "EPOCH": "2026-12-10T13:12:38.179296",
+        "MEAN_MOTION": 15.49820634,
+        "ECCENTRICITY": 0.00071983,
+        "INCLINATION": 51.63,
+        "RA_OF_ASC_NODE": 147.2492,
+        "ARG_OF_PERICENTER": 114.5231,
+        "MEAN_ANOMALY": 245.6509,
+        "EPHEMERIS_TYPE": 0,
+        "CLASSIFICATION_TYPE": "U",
+        "NORAD_CAT_ID": 25544,
+        "ELEMENT_SET_NO": 999,
+        "REV_AT_EPOCH": 59909,
+        "BSTAR": 0.00013702797,
+        "MEAN_MOTION_DOT": 7.326e-05,
+        "MEAN_MOTION_DDOT": 0
+      }
+    },
+    {
+      "id": "tiangong",
+      "catnr": 48274,
+      "omm": {
+        "OBJECT_NAME": "CSS (TIANHE)",
+        "OBJECT_ID": "2021-035A",
+        "EPOCH": "2026-12-10T10:12:59.750784",
+        "MEAN_MOTION": 15.6024362,
+        "ECCENTRICITY": 0.00071136,
+        "INCLINATION": 41.4712,
+        "RA_OF_ASC_NODE": 330.9212,
+        "ARG_OF_PERICENTER": 40.0532,
+        "MEAN_ANOMALY": 320.083,
+        "EPHEMERIS_TYPE": 0,
+        "CLASSIFICATION_TYPE": "U",
+        "NORAD_CAT_ID": 48274,
+        "ELEMENT_SET_NO": 999,
+        "REV_AT_EPOCH": 32069,
+        "BSTAR": 0.00023524221,
+        "MEAN_MOTION_DOT": 0.00019479,
+        "MEAN_MOTION_DDOT": 0
+      }
+    },
+    {
+      "id": "hubble",
+      "catnr": 20580,
+      "omm": {
+        "OBJECT_NAME": "HST",
+        "OBJECT_ID": "1990-037B",
+        "EPOCH": "2026-12-10T14:08:38.485248",
+        "MEAN_MOTION": 15.32584313,
+        "ECCENTRICITY": 0.00018307,
+        "INCLINATION": 28.4747,
+        "RA_OF_ASC_NODE": 313.2811,
+        "ARG_OF_PERICENTER": 312.7816,
+        "MEAN_ANOMALY": 47.2626,
+        "EPHEMERIS_TYPE": 0,
+        "CLASSIFICATION_TYPE": "U",
+        "NORAD_CAT_ID": 20580,
+        "ELEMENT_SET_NO": 999,
+        "REV_AT_EPOCH": 81564,
+        "BSTAR": 0.00018548503,
+        "MEAN_MOTION_DOT": 6.247e-05,
+        "MEAN_MOTION_DDOT": 0
+      }
+    }
+  ]
+}

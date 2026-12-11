@@ -71,6 +71,23 @@ export default {
     /** Label for a star without a proper name, e.g. "Estrella · 4,2 mag". */
     unnamedStar: (mag) => `Estrella · ${mag} mag`,
   },
+  // Satellites (step 27), by the ids in satellites.json
+  satellites: {
+    /** Written next to each one on the sky */
+    short: { iss: "ISS", tiangong: "Tiangong", hubble: "Hubble" },
+    /** Card title and search result */
+    names: {
+      iss: "Estación Espacial Internacional",
+      tiangong: "Estación espacial Tiangong",
+      hubble: "Telescopio espacial Hubble",
+    },
+    /** Other names the search also finds (in Spanish and English) */
+    aliases: {
+      iss: ["ISS", "EEI", "International Space Station"],
+      tiangong: ["Tiangong", "CSS", "Tianhe", "estación china", "estación espacial china", "Chinese Space Station"],
+      hubble: ["Hubble", "HST", "Hubble Space Telescope"],
+    },
+  },
   // Constellation names by IAU abbreviation, e.g. Car -> "la Quilla"
   constellations,
   /** The name on its own, without the article, to write it on the sky or list it: Car -> "Quilla". */
@@ -88,6 +105,7 @@ export default {
       stars: { name: "Estrellas", description: "Las 1.637 estrellas del catálogo" },
       constellations: { name: "Constelaciones", description: "Líneas y nombres de las 88" },
       deepsky: { name: "Cielo profundo", description: "Galaxias, cúmulos de estrellas y nebulosas" },
+      satellites: { name: "Satélites", description: "La ISS, la estación china Tiangong y el telescopio Hubble" },
       landscape: {
         name: "Paisaje",
         description: "La rambla del Parque Rodó con la Facultad detrás; sin él se ve lo que está bajo el horizonte",
@@ -107,10 +125,10 @@ export default {
   search: {
     button: "Buscar",
     title: "Buscar en el cielo",
-    placeholder: "Planeta, estrella, constelación o nebulosa",
+    placeholder: "Planeta, estrella, constelación, nebulosa o satélite",
     results: "Resultados",
     noResults: (query) =>
-      `No hay nada llamado "${query}". Se buscan el Sol, la Luna, los planetas, las estrellas con nombre, las constelaciones y algunas galaxias, cúmulos y nebulosas.`,
+      `No hay nada llamado "${query}". Se buscan el Sol, la Luna, los planetas, las estrellas con nombre, las constelaciones, algunas galaxias, cúmulos y nebulosas, y la ISS, Tiangong y Hubble.`,
     /** Under each star: "Estrella · en el Can Mayor" (bodies use card.bodyTypes) */
     star: "Estrella",
     starIn: (constellation) => `Estrella · en ${constellation}`,
@@ -144,6 +162,38 @@ export default {
       open: "Cúmulo abierto",
       nebula: "Nebulosa",
     },
+    // Satellites (step 27)
+    satelliteTypes: { iss: "Estación espacial", tiangong: "Estación espacial", hubble: "Telescopio espacial" },
+    /** "Estación espacial · en órbita a 415 km" */
+    satelliteSubtitle: (type, km) => `${type} · en órbita a ${km} km`,
+    satellite: {
+      sunlit: "le da el Sol",
+      inShadow: "en la sombra de la Tierra",
+      belowHorizon: "bajo el horizonte",
+      /** Speed, e.g. "27.600 km/h" */
+      speed: (value) => `${value} km/h`,
+      /** When the orbit data was made, e.g. "jue 10 dic · 10:13" */
+      elementsDate: (day, time) => `${day} · ${time}`,
+      passesTitle: "Próximas pasadas visibles",
+      /** One pass: "22:58 → 23:00 · hasta 20° · del suroeste al sureste" */
+      pass: (times, deg, from, to) => `${times} · hasta ${deg}° · del ${from} al ${to}`,
+      /** A short pass that stays on one side: "22:58 → 23:00 · hasta 20° · al sur" */
+      passOneSide: (times, deg, direction) => `${times} · hasta ${deg}° · al ${direction}`,
+      /** When it can be seen: "22:58 → 23:00", or one time if it lasts less than a minute */
+      passTimes: (start, end) => (start === end ? start : `${start} → ${end}`),
+      noPasses: "No pasa a la vista desde Montevideo en los próximos 10 días.",
+      passesNote:
+        "Una pasada visible: más de 10° sobre el horizonte, con el cielo oscuro y el satélite iluminado por el Sol. Cruza el cielo en pocos minutos, como una estrella que no titila.",
+      tooOld: "Los datos de su órbita tienen más de 30 días: no se puede saber bien dónde está.",
+      // How to observe it
+      howToLit: (when, direction, deg) =>
+        `${when} está al ${direction}, a ${deg}° sobre el horizonte, y le da el Sol: se ve como un punto que se mueve sin titilar.`,
+      howToShadow: (when, direction, deg) =>
+        `${when} está al ${direction}, a ${deg}° sobre el horizonte, pero en la sombra de la Tierra: no se ve.`,
+      howToDown: (when) => `${when} está debajo del horizonte.`,
+      whyTwilight:
+        "Se ve mejor un rato después de la puesta del Sol o antes de la salida: el cielo ya está oscuro, pero allá arriba todavía le da el Sol. A medianoche suele estar en la sombra de la Tierra.",
+    },
     facts: {
       brightness: "Brillo",
       lit: "Iluminada",
@@ -155,6 +205,10 @@ export default {
       highest: "Punto más alto",
       distance: "Distancia",
       size: "Tamaño",
+      sunlight: "Luz del Sol",
+      heightKm: "Altura sobre la Tierra",
+      speed: "Velocidad",
+      elements: "Datos de la órbita",
     },
     allNight: "toda la noche",
     notTonight: "no esta noche",
