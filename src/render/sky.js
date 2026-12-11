@@ -6,6 +6,7 @@
 import { createSkyContext, starToHorizontal } from "../astro/coordinates.js";
 import { drawBodies } from "./bodies.js";
 import { drawConstellationLines, drawConstellationNames } from "./constellations.js";
+import { drawDeepSky, drawDeepSkyNames } from "./deepsky.js";
 import { drawCardinals, drawGround, drawHorizonLine, skylineAltDeg } from "./horizon.js";
 import { drawPanorama } from "./landscape3d.js";
 import { drawSelection } from "./selection.js";
@@ -13,7 +14,14 @@ import { fitView } from "./projection.js";
 import { starColor, starRadius } from "./starStyle.js";
 
 /** Layers shown when nothing else is said: all of them, in the order the layers panel lists them. */
-export const ALL_LAYERS = { names: true, planets: true, stars: true, constellations: true, landscape: true };
+export const ALL_LAYERS = {
+  names: true,
+  planets: true,
+  stars: true,
+  constellations: true,
+  deepsky: true,
+  landscape: true,
+};
 
 /**
  * @param {CanvasRenderingContext2D} ctx
@@ -29,10 +37,12 @@ export const ALL_LAYERS = { names: true, planets: true, stars: true, constellati
  * @param {{kind: string, id: string} | null} [scene.selected] object to highlight
  *   (a constellation chosen in the search is highlighted by drawing it stronger)
  * @param {Array} [scene.constellations] from constellations.json (step 24); none until it loads
+ * @param {Array} [scene.deepSky] from deepsky.json (step 26): galaxies, clusters and nebulae
  * @param {{skyline: {stepDeg: number, altDeg: number[]}, panorama: HTMLCanvasElement | null} | null}
  *   [scene.landscape] the 3D landscape (step 20): its panorama is drawn on the horizon, and
  *   whatever is behind its skyline is hidden, like in the real sky
- * @param {{names: boolean, planets: boolean, stars: boolean, constellations: boolean, landscape: boolean}} [scene.layers]
+ * @param {{names: boolean, planets: boolean, stars: boolean, constellations: boolean, deepsky: boolean,
+ *   landscape: boolean}} [scene.layers]
  *   what to show (step 18); everything by default. Without the landscape,
  *   objects below the horizon are drawn too.
  * @returns {import("../ui/picking.js").Hit[]} where each object was drawn, for taps
@@ -57,6 +67,13 @@ export function drawSky(ctx, size, scene) {
   if (showConstellations) {
     drawConstellationLines(ctx, size, frame, scene.constellations, sky, style.constellations, selectedConstellation);
   }
+
+  // Galaxies, clusters and nebulae are patches of sky: under the stars too
+  const deepSkyHits =
+    layers.deepsky && scene.deepSky?.length
+      ? drawDeepSky(ctx, size, frame, scene.deepSky, sky, style.deepSky, { pick: texts.pick, isHidden: hidden })
+      : [];
+  hits.push(...deepSkyHits);
 
   const starLabels = [];
   for (const star of layers.stars ? stars : []) {
@@ -133,6 +150,16 @@ export function drawSky(ctx, size, scene) {
   }
   ctx.restore();
 
+  // Deep-sky names under their shapes, where there is room (the selected one
+  // gets its name in the selection)
+  const deepSkyNameBoxes = drawDeepSkyNames(
+    ctx,
+    size,
+    deepSkyHits.filter((hit) => !(selected?.kind === "deepsky" && selected.id === hit.id)),
+    style.deepSky,
+    starNameBoxes,
+  );
+
   // Constellation names go where there is no bright star, planet or star name
   if (showConstellations) {
     // Planets' names are written to their right (see bodies.js)
@@ -140,7 +167,7 @@ export function drawSky(ctx, size, scene) {
     const nameWidth = (hit) =>
       hit.kind === "body" && layers.names ? style.bodies.label.gap + ctx.measureText(hit.name).width : 0;
     const objects = hits
-      .filter((hit) => hit.kind === "body" || hit.mag < 2.5)
+      .filter((hit) => hit.kind === "body" || (hit.kind === "star" && hit.mag < 2.5))
       .map((hit) => {
         const { x, y, radius } = hit;
         return { x: x - radius - 2, y: y - radius - 2, w: 2 * radius + 4 + nameWidth(hit), h: 2 * radius + 4 };
@@ -149,7 +176,7 @@ export function drawSky(ctx, size, scene) {
       name: texts.constellationName,
       selectedId: selectedConstellation,
       isHidden: hidden,
-      taken: [...objects, ...starNameBoxes],
+      taken: [...objects, ...starNameBoxes, ...deepSkyNameBoxes],
     });
   }
 

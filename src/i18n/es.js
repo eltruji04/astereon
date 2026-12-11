@@ -87,6 +87,7 @@ export default {
       planets: { name: "Planetas", description: "Sol, Luna y planetas" },
       stars: { name: "Estrellas", description: "Las 1.637 estrellas del catálogo" },
       constellations: { name: "Constelaciones", description: "Líneas y nombres de las 88" },
+      deepsky: { name: "Cielo profundo", description: "Galaxias, cúmulos de estrellas y nebulosas" },
       landscape: {
         name: "Paisaje",
         description: "La rambla del Parque Rodó con la Facultad detrás; sin él se ve lo que está bajo el horizonte",
@@ -106,10 +107,10 @@ export default {
   search: {
     button: "Buscar",
     title: "Buscar en el cielo",
-    placeholder: "Planeta, estrella o constelación",
+    placeholder: "Planeta, estrella, constelación o nebulosa",
     results: "Resultados",
     noResults: (query) =>
-      `No hay nada llamado "${query}". Se buscan el Sol, la Luna, los planetas, las estrellas con nombre y las constelaciones.`,
+      `No hay nada llamado "${query}". Se buscan el Sol, la Luna, los planetas, las estrellas con nombre, las constelaciones y algunas galaxias, cúmulos y nebulosas.`,
     /** Under each star: "Estrella · en el Can Mayor" (bodies use card.bodyTypes) */
     star: "Estrella",
     starIn: (constellation) => `Estrella · en ${constellation}`,
@@ -136,6 +137,13 @@ export default {
       Jupiter: "Planeta",
       Saturn: "Planeta",
     },
+    // Deep-sky objects (step 26), by the type in deepsky.json
+    deepSkyTypes: {
+      galaxy: "Galaxia",
+      globular: "Cúmulo globular",
+      open: "Cúmulo abierto",
+      nebula: "Nebulosa",
+    },
     facts: {
       brightness: "Brillo",
       lit: "Iluminada",
@@ -146,6 +154,7 @@ export default {
       visible: "Visible",
       highest: "Punto más alto",
       distance: "Distancia",
+      size: "Tamaño",
     },
     allNight: "toda la noche",
     notTonight: "no esta noche",
@@ -154,6 +163,11 @@ export default {
     percent: (value) => `${value} %`,
     au: (value) => `${value} UA`,
     km: (value) => `${value} km`,
+    /** Apparent sizes: "2,5°", "10,8° × 9,2°", "32′", "45′ × 30′" */
+    sizeDegrees: (value) => `${value}°`,
+    sizeDegrees2: (long, short) => `${long}° × ${short}°`,
+    sizeArcmin: (value) => `${value}′`,
+    sizeArcmin2: (long, short) => `${long}′ × ${short}′`,
     /** "51° · sureste" */
     altitudeDirection: (deg, direction) => `${deg}° · ${direction}`,
     /** "01:49 · 72°" */

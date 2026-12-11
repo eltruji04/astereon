@@ -88,6 +88,15 @@ export const SKY_STYLE = {
       label: { color: "#e8eaf2", font: `600 11.5px ${FONT}` },
     },
   },
+  // Galaxies, clusters and nebulae (step 26, style "A"): a light blue
+  // outline at each one's real size, shaped by type (see src/render/deepsky.js)
+  deepSky: {
+    color: "rgb(125, 211, 252)",
+    lineWidth: 1.1,
+    minRadius: 5, // smallest radius drawn, in CSS px
+    tapRadius: 14, // taps count this close to the middle, even on a big object
+    label: { font: `500 11px ${FONT}`, color: "rgba(125, 211, 252, 0.8)" },
+  },
   // Ring around the tapped object (like the mockup)
   selection: {
     ring: "#8b5cf6",
@@ -146,6 +155,11 @@ export function nightSkyStyle(red) {
         line: { ...SKY_STYLE.constellations.selected.line, color: shade(0.85) },
         label: { ...SKY_STYLE.constellations.selected.label, color: solid },
       },
+    },
+    deepSky: {
+      ...SKY_STYLE.deepSky,
+      color: shade(0.6),
+      label: { ...SKY_STYLE.deepSky.label, color: shade(0.6) },
     },
     landscape: {
       ...SKY_STYLE.landscape,

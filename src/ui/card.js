@@ -55,8 +55,21 @@ function escapeHtml(text) {
 const CLOSE_ICON =
   '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 
-/** A small picture of the object: Saturn with its rings, a glowing dot for the rest. */
+/** The outline of a deep-sky object, like on the sky (src/render/deepsky.js). */
+function deepSkyIconSvg(type, color) {
+  const stroke = `fill="none" stroke="${color}" stroke-width="2"`;
+  const shapes = {
+    galaxy: `<ellipse cx="28" cy="20" rx="21" ry="9" transform="rotate(-20 28 20)" ${stroke}/>`,
+    globular: `<circle cx="28" cy="20" r="14" ${stroke}/><path d="M14 20h28M28 6v28" ${stroke}/>`,
+    open: `<circle cx="28" cy="20" r="14" ${stroke} stroke-dasharray="4 3.5"/>`,
+    nebula: `<rect x="12" y="7" width="32" height="26" rx="7" ${stroke}/>`,
+  };
+  return `<svg viewBox="0 0 56 40" aria-hidden="true">${shapes[type]}</svg>`;
+}
+
+/** A small picture of the object: Saturn with its rings, a glowing dot for stars and the rest. */
 function iconSvg(icon, style) {
+  if (icon.kind === "deepsky") return deepSkyIconSvg(icon.type, style.deepSky.color);
   if (icon.kind === "body" && icon.id === "Saturn") {
     const color = style.bodies.colors.Saturn;
     return `<svg viewBox="0 0 56 40" aria-hidden="true"><ellipse cx="28" cy="20" rx="25" ry="7" fill="none" stroke="${color}" stroke-width="2.5" opacity=".8"/><circle cx="28" cy="20" r="11" fill="${color}"/><path d="M3 20a25 7 0 0 0 50 0" fill="none" stroke="${color}" stroke-width="2.5"/></svg>`;

@@ -11,7 +11,7 @@
  */
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { nextRiseSet } from "../../src/astro/events.js";
+import { nearestCulmination, nextRiseSet } from "../../src/astro/events.js";
 import { FING } from "../../src/astro/location.js";
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../../public/${path}`, import.meta.url), "utf-8"));
@@ -23,6 +23,27 @@ const highestDeg = (star) => 90 - Math.abs(FING.latDeg - star.decDeg);
 const neverSets = (star) => star.decDeg < -(90 - POLE_ALT_DEG);
 
 const starCards = Object.entries(cards).filter(([key]) => starsById.has(key));
+const deepSkyById = new Map(read("data/deepsky.json").objects.map((o) => [o.id, o]));
+const deepSkyCards = Object.entries(cards).filter(([key]) => deepSkyById.has(key));
+
+const MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+
+/**
+ * The month in which an object is highest at midnight (00:00 in Montevideo):
+ * the day of 2026 when its crossing of the meridian is closest to midnight.
+ * Checked day by day: near the end of a month, a step of a few days could
+ * land on the wrong side of it (the Ptolemy Cluster is highest at midnight on 2 July).
+ */
+function midnightMonth(object) {
+  const target = { kind: "star", raHours: object.raHours, decDeg: object.decDeg };
+  let best = null;
+  for (let day = 0; day < 365; day++) {
+    const midnight = new Date(Date.UTC(2026, 0, 1 + day, 3, 0));
+    const offMs = Math.abs(nearestCulmination(target, midnight, FING).date - midnight);
+    if (!best || offMs < best.offMs) best = { offMs, month: midnight.getUTCMonth() };
+  }
+  return MONTHS[best.month];
+}
 
 describe("Montevideo facts in the card texts", () => {
   it.each(starCards)("%s", (key, card) => {
@@ -55,5 +76,29 @@ describe("Montevideo facts in the card texts", () => {
   it("Canopus never rises from Madrid (40.4° N)", () => {
     // From latitude +40.4°, its highest altitude is 90° − (40.4° + 52.7°) < 0
     expect(90 - (40.4 - starsById.get("canopus").decDeg)).toBeLessThan(0);
+  });
+});
+
+describe("Montevideo facts in the deep-sky card texts (step 26)", () => {
+  it("has the 12 deep-sky cards", () => {
+    expect(deepSkyCards).toHaveLength(12);
+  });
+
+  it.each(deepSkyCards)("%s", (key, card) => {
+    const object = deepSkyById.get(key);
+    const text = card.summary.es;
+
+    // "llega a 77° de altura", "suben hasta 31°", "sube como mucho 14°"
+    const highest = text.match(/(?:llega a|suben? hasta|sube como mucho) (\d+)°/);
+    if (highest) expect(Math.abs(Number(highest[1]) - highestDeg(object))).toBeLessThan(0.6);
+
+    expect(text.includes("nunca se pone")).toBe(neverSets(object));
+
+    // "pasa por lo más alto a medianoche en octubre"
+    const month = text.match(/a medianoche en (\p{L}+)/u);
+    expect(month, "says when it is highest at midnight").not.toBeNull();
+    expect(month[1]).toBe(midnightMonth(object));
+
+    expect(text).toMatch(/Montevideo/);
   });
 });

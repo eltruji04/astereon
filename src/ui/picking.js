@@ -36,7 +36,7 @@ export function selectableMagLimit(pxPerDeg) {
 
 /**
  * @typedef {object} Hit
- * @property {"star" | "body"} kind
+ * @property {"star" | "body" | "deepsky"} kind
  * @property {string} id
  * @property {number} x screen position in CSS pixels
  * @property {number} y

@@ -6,8 +6,9 @@
  *
  * What can be found: the Sun, the Moon, the planets, every star with a
  * proper name, by any of its names (Spanish or English, like "Sirio" or
- * "Sirius"), and the 88 constellations (step 24), by their Spanish or
- * Latin name ("Cruz del Sur" or "Crux").
+ * "Sirius"), the 88 constellations (step 24), by their Spanish or
+ * Latin name ("Cruz del Sur" or "Crux"), and the galaxies, clusters and
+ * nebulae of step 26, by name or catalog number ("Laguna", "M8", "NGC 6523").
  */
 
 /** Most results shown at once: they fit on a phone screen above the keyboard. */
@@ -33,10 +34,11 @@ export function normalize(text) {
  * @param {Array<{id: string}>} bodies Sun, Moon and planets (only their ids are used)
  * @param {object} texts from i18n
  * @param {Array<{id: string, latin: string, rank: number}>} [constellations] from constellations.json
- * @returns {Array<{kind: "star" | "body" | "constellation", id: string, name: string, keys: string[], mag: number,
- *   star?: object, constellation?: object}>}
+ * @param {Array<{id: string, name: object, designations: string[], mag: number | null}>} [deepSky] from deepsky.json
+ * @returns {Array<{kind: "star" | "body" | "constellation" | "deepsky", id: string, name: string, keys: string[],
+ *   mag: number, star?: object, constellation?: object, object?: object}>}
  */
-export function buildSearchIndex(stars, bodies, texts, constellations = []) {
+export function buildSearchIndex(stars, bodies, texts, constellations = [], deepSky = []) {
   const entries = bodies.map(({ id }, order) => ({
     kind: "body",
     id,
@@ -57,6 +59,13 @@ export function buildSearchIndex(stars, bodies, texts, constellations = []) {
     // On a tie, a constellation goes after the stars brighter than magnitude
     // 1 and before the rest; the best known ones (rank 1) first
     entries.push({ kind: "constellation", id: constellation.id, name, keys, mag: constellation.rank, constellation });
+  }
+  for (const object of deepSky) {
+    const names = [...Object.values(object.name), ...object.designations].filter(Boolean).map(normalize);
+    // "NGC 6523" can also be typed "ngc6523"
+    const keys = [...new Set([...names, ...names.map((key) => key.replace(/ (?=\d)/g, ""))])];
+    // Without a magnitude in the catalog, sorted like a faint star
+    entries.push({ kind: "deepsky", id: object.id, name: texts.pick(object.name), keys, mag: object.mag ?? 6, object });
   }
   return entries;
 }

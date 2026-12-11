@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { STORAGE_KEY, isShown, layerOf, loadLayers, parseLayers, saveLayers } from "../../src/ui/layers.js";
 
-const ALL = { names: true, planets: true, stars: true, constellations: true, landscape: true };
+const ALL = { names: true, planets: true, stars: true, constellations: true, deepsky: true, landscape: true };
 
 /** A pretend localStorage, so the tests do not need a browser. */
 function memoryStorage() {

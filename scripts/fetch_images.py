@@ -9,9 +9,11 @@ For each photo listed in PHOTOS below, this script:
 Only the Python standard library is used. Run it again only if PHOTOS
 changes (from the repository root):
 
-    python3 scripts/fetch_images.py
+    python3 scripts/fetch_images.py              # every photo
+    python3 scripts/fetch_images.py --only lmc   # only some (comma-separated)
 """
 
+import argparse
 import hashlib
 import json
 import struct
@@ -194,6 +196,91 @@ PHOTOS = {
         "fit": "contain",
         "alt": "Ilustración que compara el tamaño del Sol, chico, con el de Arturo, mucho más grande",
     },
+    # Deep-sky objects (step 26). None of these uses Digitized Sky Survey data.
+    "lmc": {
+        "file": "File:Large Magellanic Cloud (noao-2123).jpg",
+        "commonsLicense": "CC BY 4.0", "license": "CC BY 4.0",
+        "credit": "NOIRLab / AURA / NSF",
+        "fit": "cover",
+        "alt": "La Gran Nube de Magallanes: una nube de millones de estrellas con manchas rosadas de gas",
+    },
+    "smc": {
+        "file": "File:SMC - Noirlab2030b.jpg",
+        "commonsLicense": "CC BY 4.0", "license": "CC BY 4.0",
+        "credit": "CTIO / NOIRLab / NSF / AURA / SMASH / D. Nidever; procesamiento: T. Rector, M. Zamani y D. de Martin",
+        "fit": "cover",
+        "alt": "La Pequeña Nube de Magallanes: una nube azulada de estrellas con manchas rosadas de gas",
+    },
+    "omega-centauri": {
+        "file": "File:Omega Centauri by ESO.jpg",
+        "commonsLicense": "CC BY 4.0", "license": "CC BY 4.0",
+        "credit": "ESO",
+        "fit": "cover",
+        "alt": "Omega Centauri: una bola enorme de estrellas, más apretadas hacia el centro",
+    },
+    "47-tucanae": {
+        "file": "File:The globular star cluster 47 Tucanae.jpg",
+        "commonsLicense": "CC BY 4.0", "license": "CC BY 4.0",
+        "credit": "ESO / M.-R. Cioni / VISTA Magellanic Cloud survey",
+        "fit": "cover",
+        "alt": "47 Tucanae: un cúmulo redondo de estrellas, muy brillante en el centro",
+    },
+    "orion-nebula": {
+        "file": "File:Orion Nebula - Hubble 2006 mosaic.jpg",
+        "commonsLicense": "Public domain", "license": "public-domain",
+        "credit": "NASA, ESA, M. Robberto (STScI/ESA) y el equipo del Hubble Orion Treasury Project",
+        "fit": "cover",
+        "alt": "La Nebulosa de Orión vista por el Hubble: nubes de gas rojizas y anaranjadas con estrellas jóvenes",
+    },
+    "carina-nebula": {
+        "file": "File:Carina Nebula by ESO.jpg",
+        "commonsLicense": "CC BY 4.0", "license": "CC BY 4.0",
+        "credit": "ESO",
+        "fit": "cover",
+        "alt": "La Nebulosa de la Quilla: nubes de gas brillantes cruzadas por franjas oscuras de polvo",
+    },
+    "pleiades": {
+        "file": "File:M45-Les Pléiades Hamois le 28-12-2024-Luc Viatour.jpg",
+        "commonsLicense": "CC BY-SA 4.0", "license": "CC BY-SA 4.0",
+        "credit": "Luc Viatour (www.lucnix.be)",
+        "fit": "cover",
+        "alt": "Las Pléyades: estrellas azules rodeadas de un resplandor de polvo",
+    },
+    "southern-pleiades": {
+        "file": "File:The Southern Pleiades (IC 2602).jpg",
+        "commonsLicense": "CC BY 2.0", "license": "CC BY 2.0",
+        "credit": "Tel Lekatsas",
+        "fit": "cover",
+        "alt": "Las Pléyades del Sur: un grupo de estrellas brillantes sobre muchas estrellas débiles",
+    },
+    "jewel-box": {
+        "file": "File:A Snapshot of the Jewel Box cluster with the ESO VLT.jpg",
+        "commonsLicense": "CC BY 4.0", "license": "CC BY 4.0",
+        "credit": "ESO / Y. Beletsky",
+        "fit": "cover",
+        "alt": "El Joyero: estrellas brillantes azules y una anaranjada, juntas como en un collar",
+    },
+    "andromeda-galaxy": {
+        "file": "File:Andromeda Galaxy 560mm FL.jpg",
+        "commonsLicense": "CC BY-SA 4.0", "license": "CC BY-SA 4.0",
+        "credit": "David (Deddy) Dayag",
+        "fit": "contain",
+        "alt": "La Galaxia de Andrómeda, un óvalo alargado de luz con brazos de polvo, y dos galaxias chicas al lado",
+    },
+    "ptolemy-cluster": {
+        "file": "File:M7, NGC 6475 (noao-m7).jpg",
+        "commonsLicense": "CC BY 4.0", "license": "CC BY 4.0",
+        "credit": "N. A. Sharp, programa REU / NOIRLab / NSF / AURA",
+        "fit": "cover",
+        "alt": "El Cúmulo de Ptolomeo: estrellas brillantes sobre el fondo lleno de estrellas de la Vía Láctea",
+    },
+    "lagoon-nebula": {
+        "file": "File:Lagoon Nebula (ESO).jpg",
+        "commonsLicense": "CC BY 4.0", "license": "CC BY 4.0",
+        "credit": "ESO / S. Guisard",
+        "fit": "cover",
+        "alt": "La Nebulosa de la Laguna: una nube rosada de gas con una franja oscura y estrellas jóvenes",
+    },
 }
 
 # Not used: "Antares anf Rho Ophiuchi region (34197635065).jpg" is marked
@@ -245,10 +332,22 @@ def image_size(data):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument(
+        "--only",
+        help="comma-separated card keys: download only these photos (e.g. lmc,smc)",
+    )
+    args = parser.parse_args()
+    keys = args.only.split(",") if args.only else list(PHOTOS)
+    unknown = [key for key in keys if key not in PHOTOS]
+    if unknown:
+        raise SystemExit(f"No photo listed for: {', '.join(unknown)}")
+
     cards_data = json.loads(CARDS.read_text(encoding="utf-8"))
     IMAGES_DIR.mkdir(parents=True, exist_ok=True)
 
-    for key, photo in PHOTOS.items():
+    for key in keys:
+        photo = PHOTOS[key]
         print(f"{key}: {photo['file']}")
         info = commons_info(photo["file"])
         if info["license"] != photo["commonsLicense"]:

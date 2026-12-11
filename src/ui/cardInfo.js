@@ -12,8 +12,9 @@ import { bodyPosition, toObserver } from "../astro/solarSystem.js";
 const KM_PER_AU = 149_597_870.7;
 
 /**
- * @param {{kind: "star", star: object} | {kind: "body", id: string}} object
- *   a star from stars.json, or a Solar System body by Astronomy Engine id
+ * @param {{kind: "star", star: object} | {kind: "body", id: string} | {kind: "deepsky", object: object}} object
+ *   a star from stars.json, a Solar System body by Astronomy Engine id, or a
+ *   galaxy, cluster or nebula from deepsky.json (step 26)
  * @param {Date} date
  * @param {{latDeg: number, lonDeg: number, timeZone: string}} location
  * @param {object} texts from i18n
@@ -22,7 +23,7 @@ const KM_PER_AU = 149_597_870.7;
  * @returns {{
  *   title: string,
  *   subtitle: string,
- *   icon: {kind: "star", colorIndex: number} | {kind: "body", id: string},
+ *   icon: {kind: "star", colorIndex: number} | {kind: "body", id: string} | {kind: "deepsky", type: string},
  *   facts: Array<{label: string, value: string}>,
  *   howTo: string[],
  * }}
@@ -32,10 +33,9 @@ export function cardInfo(object, date, location, texts, { simulated = false } = 
   const number = (value, digits = 0) => texts.formatNumber(value, digits);
   const clock = (moment) => texts.formatTime(moment, location.timeZone);
 
-  const target =
-    object.kind === "star"
-      ? { kind: "star", raHours: object.star.raHours, decDeg: object.star.decDeg }
-      : { kind: "body", id: object.id };
+  // A deep-sky object stays still among the stars: it rises and sets like one
+  const fixed = object.kind === "star" ? object.star : object.kind === "deepsky" ? object.object : null;
+  const target = fixed ? { kind: "star", raHours: fixed.raHours, decDeg: fixed.decDeg } : { kind: "body", id: object.id };
   const { symbol, name: latinName } = constellationOf(target, date, location);
   const constellation = texts.constellations[symbol] ?? latinName;
 
@@ -48,6 +48,15 @@ export function cardInfo(object, date, location, texts, { simulated = false } = 
       icon: { kind: "star", colorIndex: star.colorIndex },
       position: starToHorizontal(star, createSkyContext(date, location)),
       mag: star.mag,
+    };
+  } else if (object.kind === "deepsky") {
+    const dso = object.object;
+    info = {
+      title: texts.pick(dso.name),
+      subtitle: t.bodySubtitle(t.deepSkyTypes[dso.type], constellation),
+      icon: { kind: "deepsky", type: dso.type },
+      position: starToHorizontal(dso, createSkyContext(date, location)),
+      mag: dso.mag,
     };
   } else {
     const body = bodyPosition(object.id, date, toObserver(location));
@@ -70,13 +79,17 @@ export function cardInfo(object, date, location, texts, { simulated = false } = 
   // For the Moon, how much of it is lit says more than its magnitude
   if (object.kind === "body" && object.id === "Moon") {
     facts.push({ label: t.facts.lit, value: t.percent(number(Math.round(info.body.phaseFraction * 100))) });
-  } else {
+  } else if (info.mag !== null) {
+    // Some deep-sky objects have no magnitude in the catalog: no brightness then
     facts.push({ label: t.facts.brightness, value: t.magnitude(number(info.mag, 1)) });
+  }
+  if (object.kind === "deepsky") {
+    facts.push({ label: t.facts.size, value: sizeText(object.object.sizeArcmin, t, number) });
   }
   const altitudeLabel = simulated ? t.facts.altitudeAt(clock(date)) : t.facts.altitudeNow;
   facts.push({ label: altitudeLabel, value: t.altitudeDirection(number(altDeg), direction) });
   facts.push(riseSetFact(event, t, clock));
-  if (object.kind === "star") {
+  if (fixed) {
     facts.push({
       label: t.facts.highest,
       value: t.timeAltitude(clock(culmination.date), number(Math.round(culmination.altDeg))),
@@ -108,6 +121,22 @@ function riseSetFact(event, t, clock) {
     default:
       return { label: t.facts.visible, value: t.notTonight };
   }
+}
+
+/**
+ * How big an object looks: in degrees from 1° (60′) up, like "10,8° × 9,2°";
+ * in arcminutes below, like "32′". One number if it is round.
+ *
+ * @param {[number, number]} sizeArcmin long and short side
+ */
+export function sizeText([majorArcmin, minorArcmin], t, number) {
+  const round = Math.abs(majorArcmin - minorArcmin) < 0.5;
+  if (majorArcmin >= 60) {
+    const major = number(majorArcmin / 60, 1);
+    return round ? t.sizeDegrees(major) : t.sizeDegrees2(major, number(minorArcmin / 60, 1));
+  }
+  const major = number(Math.round(majorArcmin));
+  return round ? t.sizeArcmin(major) : t.sizeArcmin2(major, number(Math.round(minorArcmin)));
 }
 
 /** The Moon in km (to the nearest 100 km); everything else in astronomical units. */

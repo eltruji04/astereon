@@ -17,6 +17,7 @@ import { FONT, NIGHT_SKY_STYLE, SKY_STYLE } from "./render/theme.js";
 import { cardKey, loadCards } from "./services/cards.js";
 import { loadStars } from "./services/catalog.js";
 import { loadConstellations } from "./services/constellations.js";
+import { loadDeepSky } from "./services/deepsky.js";
 import { loadLandscape } from "./services/landscape.js";
 import { buildPanorama, sceneItems, skylineOf } from "./render/landscape3d.js";
 import { createCard } from "./ui/card.js";
@@ -52,6 +53,8 @@ canvas.setAttribute("aria-label", texts.sky.label);
 let stars = [];
 let starsById = new Map();
 let constellations = []; // lines and names (step 24), loaded after the stars
+let deepSky = []; // galaxies, clusters and nebulae (step 26), loaded after the stars too
+let deepSkyById = new Map();
 // 3D landscape (step 20): the model, its skyline, and one panorama per color style
 let landscapeScene = null;
 let landscapeItems = null;
@@ -91,7 +94,7 @@ let hits = []; // where each object was drawn in the last frame, for taps
 let layers = loadLayers(); // what is shown (step 18), remembered between visits
 let night = loadNightMode(); // red night mode (step 19), remembered too
 applyNightMode(night);
-let selected = null; // tapped object: { kind: "star" | "body", id }, or a constellation chosen in the search
+let selected = null; // tapped object: { kind: "star" | "body" | "deepsky", id }, or a constellation chosen in the search
 let timeState = liveState(); // the moment shown (step 23): now, or one the user picked
 const timePanelElement = document.getElementById("time-panel");
 
@@ -113,6 +116,7 @@ const { redraw } = setupCanvas(canvas, (ctx, size) => {
     selected,
     layers,
     constellations,
+    deepSky,
     landscape: layers.landscape ? currentLandscape(skyStyle()) : null,
   });
 });
@@ -143,7 +147,9 @@ function showCard() {
   const object =
     selected.kind === "star"
       ? { kind: "star", star: starsById.get(selected.id) }
-      : { kind: "body", id: selected.id };
+      : selected.kind === "deepsky"
+        ? { kind: "deepsky", object: deepSkyById.get(selected.id) }
+        : { kind: "body", id: selected.id };
   const info = cardInfo(object, currentTime(timeState), FING, texts, { simulated: !timeState.live });
   card.show(info, cards[cardKey(selected)] ?? null);
 }
@@ -192,9 +198,10 @@ let searchIndex = []; // filled when the stars arrive
 let flight = null; // the view flying to a searched object: { from, to, start, target }
 
 /** Where an object is at the time shown (for a constellation, its center). */
-function whereIs({ kind, id, star, constellation }) {
+function whereIs({ kind, id, star, constellation, object }) {
   const date = currentTime(timeState);
   if (kind === "star") return starToHorizontal(star, createSkyContext(date, FING));
+  if (kind === "deepsky") return starToHorizontal(object, createSkyContext(date, FING));
   if (kind === "constellation") {
     const [raHours, decDeg] = constellation.center;
     return starToHorizontal({ raHours, decDeg }, createSkyContext(date, FING));
@@ -282,10 +289,20 @@ const bodyIds = BODY_IDS.map((id) => ({ id }));
 searchIndex = buildSearchIndex(stars, bodyIds, texts);
 redraw();
 
-// Constellations (step 24) come after the stars: the sky never waits for them
+// Constellations (step 24) and deep-sky objects (step 26) come after the
+// stars: the sky never waits for them
+const rebuildSearch = () => {
+  searchIndex = buildSearchIndex(stars, bodyIds, texts, constellations, deepSky);
+};
 loadConstellations().then((loaded) => {
   constellations = loaded;
-  searchIndex = buildSearchIndex(stars, bodyIds, texts, constellations);
+  rebuildSearch();
+  requestRedraw();
+});
+loadDeepSky().then((loaded) => {
+  deepSky = loaded;
+  deepSkyById = new Map(deepSky.map((object) => [object.id, object]));
+  rebuildSearch();
   requestRedraw();
 });
 

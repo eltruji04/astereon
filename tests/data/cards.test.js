@@ -11,8 +11,13 @@ import texts from "../../src/i18n/es.js";
 const read = (path) => JSON.parse(readFileSync(new URL(`../../public/${path}`, import.meta.url), "utf-8"));
 const { meta, cards } = read("data/cards.json");
 const { stars } = read("data/stars.json");
+const { objects: deepSky } = read("data/deepsky.json");
 
-const knownKeys = new Set([...stars.map((s) => s.id), ...BODY_IDS.map((id) => id.toLowerCase())]);
+const knownKeys = new Set([
+  ...stars.map((s) => s.id),
+  ...BODY_IDS.map((id) => id.toLowerCase()),
+  ...deepSky.map((o) => o.id),
+]);
 const entries = Object.entries(cards);
 const isHttps = (url) => new URL(url).protocol === "https:";
 
@@ -23,6 +28,10 @@ describe("cards.json", () => {
 
   it("has a card for every Solar System body", () => {
     for (const id of BODY_IDS) expect(cards[id.toLowerCase()]).toBeDefined();
+  });
+
+  it("has a card with a photo for every deep-sky object (step 26)", () => {
+    for (const object of deepSky) expect(cards[object.id]?.image, object.id).toBeDefined();
   });
 
   it.each(entries)("%s belongs to an object in the sky", (key) => {

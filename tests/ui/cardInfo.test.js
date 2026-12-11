@@ -3,12 +3,16 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { FING } from "../../src/astro/location.js";
 import texts from "../../src/i18n/es.js";
-import { cardInfo } from "../../src/ui/cardInfo.js";
+import { cardInfo, sizeText } from "../../src/ui/cardInfo.js";
 
 const { stars } = JSON.parse(
   readFileSync(new URL("../../public/data/stars.json", import.meta.url), "utf-8"),
 );
+const { objects: deepSky } = JSON.parse(
+  readFileSync(new URL("../../public/data/deepsky.json", import.meta.url), "utf-8"),
+);
 const star = (id) => ({ kind: "star", star: stars.find((s) => s.id === id) });
+const dso = (id) => ({ kind: "deepsky", object: deepSky.find((o) => o.id === id) });
 const body = (id) => ({ kind: "body", id });
 
 /** Tonight at 22:30 in Montevideo. */
@@ -91,5 +95,40 @@ describe("cardInfo", () => {
     expect(cardInfo({ kind: "star", star: unnamed }, TONIGHT, FING, texts).title).toBe(
       "Estrella sin nombre",
     );
+  });
+});
+
+describe("cardInfo for deep-sky objects (step 26)", () => {
+  it("describes the Orion Nebula, with its size", () => {
+    const info = cardInfo(dso("orion-nebula"), TONIGHT, FING, texts);
+    expect(info.title).toBe("Nebulosa de Orión");
+    expect(info.subtitle).toBe("Nebulosa · en Orión");
+    expect(info.icon).toEqual({ kind: "deepsky", type: "nebula" });
+    // It sits still among the stars: highest when it crosses the meridian,
+    // 90° − |−34.9° − (−5.4°)| = 60°
+    expect(factsOf(info)).toEqual({
+      Brillo: "4,0 mag",
+      Tamaño: "1,5° × 1,0°",
+      "Altura ahora": "44° · noreste",
+      Visible: "toda la noche",
+      "Punto más alto": "01:01 · 60°",
+    });
+  });
+
+  it("leaves out the brightness when the catalog has none (the Jewel Box)", () => {
+    const facts = factsOf(cardInfo(dso("jewel-box"), TONIGHT, FING, texts));
+    expect(facts.Brillo).toBeUndefined();
+    expect(facts["Tamaño"]).toBe("8′");
+    expect(cardInfo(dso("jewel-box"), TONIGHT, FING, texts).subtitle).toBe("Cúmulo abierto · en la Cruz del Sur");
+  });
+});
+
+describe("sizeText", () => {
+  const number = (value, digits = 0) => texts.formatNumber(value, digits);
+  it("uses degrees from 1° up, and arcminutes below", () => {
+    expect(sizeText([646, 550], texts.card, number)).toBe("10,8° × 9,2°");
+    expect(sizeText([150, 150], texts.card, number)).toBe("2,5°");
+    expect(sizeText([31.8, 31.8], texts.card, number)).toBe("32′");
+    expect(sizeText([45, 30], texts.card, number)).toBe("45′ × 30′");
   });
 });

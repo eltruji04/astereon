@@ -7,7 +7,8 @@ import { MAX_RESULTS, buildSearchIndex, matchRank, normalize, searchObjects } fr
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf-8"));
 const { stars } = read("../../public/data/stars.json");
 const { constellations } = read("../../public/data/constellations.json");
-const index = buildSearchIndex(stars, BODY_IDS.map((id) => ({ id })), texts, constellations);
+const { objects: deepSky } = read("../../public/data/deepsky.json");
+const index = buildSearchIndex(stars, BODY_IDS.map((id) => ({ id })), texts, constellations, deepSky);
 const names = (query) => searchObjects(index, query).map((entry) => entry.name);
 
 describe("normalize", () => {
@@ -28,9 +29,9 @@ describe("matchRank", () => {
 });
 
 describe("searchObjects", () => {
-  it("indexes the Sun, the Moon, the planets, every named star and the 88 constellations", () => {
+  it("indexes the Sun, the Moon, the planets, every named star, the 88 constellations and the deep sky", () => {
     const named = stars.filter((star) => texts.pick(star.name)).length;
-    expect(index).toHaveLength(BODY_IDS.length + named + 88);
+    expect(index).toHaveLength(BODY_IDS.length + named + 88 + deepSky.length);
   });
 
   it("works before the constellations load", () => {
@@ -80,5 +81,32 @@ describe("searchObjects", () => {
 
   it("finds nothing for a name that is not there", () => {
     expect(searchObjects(index, "zzzz")).toEqual([]);
+  });
+});
+
+describe("searching the deep sky (step 26)", () => {
+  const first = (query) => searchObjects(index, query)[0];
+
+  it("finds an object by its Spanish or English name", () => {
+    expect(first("laguna")).toMatchObject({ kind: "deepsky", id: "lagoon-nebula", name: "Nebulosa de la Laguna" });
+    expect(first("Lagoon Nebula").id).toBe("lagoon-nebula");
+    expect(first("andromeda galaxy").id).toBe("andromeda-galaxy");
+  });
+
+  it("finds an object by its catalog number, with or without the space", () => {
+    expect(first("M42").id).toBe("orion-nebula");
+    expect(first("NGC 6523").id).toBe("lagoon-nebula");
+    expect(first("ngc6523").id).toBe("lagoon-nebula");
+    expect(first("IC 2602").id).toBe("southern-pleiades");
+  });
+
+  it("lists both Pleiades, the northern ones first", () => {
+    expect(names("pleyades").slice(0, 2)).toEqual(["Pléyades", "Pléyades del Sur"]);
+  });
+
+  it("keeps the constellation first when it has the same name (Andrómeda)", () => {
+    const found = searchObjects(index, "andromeda");
+    expect(found[0]).toMatchObject({ kind: "constellation", id: "And" });
+    expect(found.some((entry) => entry.id === "andromeda-galaxy")).toBe(true);
   });
 });

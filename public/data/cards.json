@@ -1018,6 +1018,438 @@
         "license": "CC0",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Regulus_and_Leo_I_dwarf_-_Flickr_-_gjdonatiello.jpg"
       }
+    },
+    "lmc": {
+      "type": "deepsky",
+      "summary": {
+        "es": "La Gran Nube de Magallanes es una galaxia enana que gira alrededor de la nuestra, la Vía Láctea. Está a unos 163.000 años luz y mide unos 32.000 años luz de punta a punta. A simple vista parece un pedazo suelto de la Vía Láctea de unos 10° de largo, veinte veces la Luna llena, pero solo se ve lejos de las luces de la ciudad. Desde Montevideo nunca se pone, y pasa por lo más alto a medianoche en diciembre. Dentro de unos 2.400 millones de años se va a fusionar con la Vía Láctea."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «Large Magellanic Cloud»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Large_Magellanic_Cloud&oldid=1387572897"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima, si se pone y cuándo pasa por lo más alto a medianoche)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · Gran Nube de Magallanes"
+          },
+          "url": "https://es.wikipedia.org/wiki/Gran_Nube_de_Magallanes"
+        }
+      ],
+      "image": {
+        "file": "images/lmc.jpg",
+        "width": 960,
+        "height": 635,
+        "fit": "cover",
+        "alt": {
+          "es": "La Gran Nube de Magallanes: una nube de millones de estrellas con manchas rosadas de gas"
+        },
+        "credit": "NOIRLab / AURA / NSF",
+        "license": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Large_Magellanic_Cloud_(noao-2123).jpg"
+      }
+    },
+    "smc": {
+      "type": "deepsky",
+      "summary": {
+        "es": "La Pequeña Nube de Magallanes es otra galaxia enana vecina, con varios cientos de millones de estrellas. Está a unos 200.000 años luz: es uno de los objetos más lejanos que se pueden ver a simple vista. En el cielo mide unos 4°, ocho veces la Luna, y forma pareja con la Gran Nube, que está a unos 20°. Brilla muy poco, así que se ve mejor en noches sin Luna y lejos de la ciudad. Desde Montevideo nunca se pone, y pasa por lo más alto a medianoche en octubre."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «Small Magellanic Cloud»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Small_Magellanic_Cloud&oldid=1388348295"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima, si se pone y cuándo pasa por lo más alto a medianoche)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · Pequeña Nube de Magallanes"
+          },
+          "url": "https://es.wikipedia.org/wiki/Peque%C3%B1a_Nube_de_Magallanes"
+        }
+      ],
+      "image": {
+        "file": "images/smc.jpg",
+        "width": 960,
+        "height": 800,
+        "fit": "cover",
+        "alt": {
+          "es": "La Pequeña Nube de Magallanes: una nube azulada de estrellas con manchas rosadas de gas"
+        },
+        "credit": "CTIO / NOIRLab / NSF / AURA / SMASH / D. Nidever; procesamiento: T. Rector, M. Zamani y D. de Martin",
+        "license": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:SMC_-_Noirlab2030b.jpg"
+      }
+    },
+    "omega-centauri": {
+      "type": "deepsky",
+      "summary": {
+        "es": "Omega Centauri es el cúmulo globular más grande de la Vía Láctea: una bola de unos 10 millones de estrellas, de 150 años luz de diámetro, a unos 17.000 años luz. A simple vista parece una estrella borrosa, y por eso tiene nombre de estrella, la letra griega omega. Edmond Halley fue el primero en darse cuenta, en 1677, de que no era una estrella. Puede ser lo que queda del centro de una galaxia enana que la Vía Láctea deshizo. Desde Montevideo llega a 77° de altura, casi encima de nuestras cabezas, y pasa por ahí a medianoche en abril."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «Omega Centauri»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Omega_Centauri&oldid=1384674071"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima, si se pone y cuándo pasa por lo más alto a medianoche)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · Omega Centauri"
+          },
+          "url": "https://es.wikipedia.org/wiki/Omega_Centauri"
+        }
+      ],
+      "image": {
+        "file": "images/omega-centauri.jpg",
+        "width": 960,
+        "height": 903,
+        "fit": "cover",
+        "alt": {
+          "es": "Omega Centauri: una bola enorme de estrellas, más apretadas hacia el centro"
+        },
+        "credit": "ESO",
+        "license": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Omega_Centauri_by_ESO.jpg"
+      }
+    },
+    "47-tucanae": {
+      "type": "deepsky",
+      "summary": {
+        "es": "47 Tucanae es el segundo cúmulo globular más brillante del cielo, después de Omega Centauri. Está a unos 14.500 años luz, mide 120 años luz y un telescopio muestra unas diez mil estrellas, muy apretadas en el centro. Está tan al sur que los astrónomos europeos recién lo anotaron en la década de 1750, cuando Lacaille lo observó desde Sudáfrica. Desde Montevideo nunca se pone: se lo encuentra al lado de la Pequeña Nube de Magallanes, como una estrella borrosa, y pasa por lo más alto a medianoche en octubre."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «47 Tucanae»",
+          "url": "https://en.wikipedia.org/w/index.php?title=47_Tucanae&oldid=1379797357"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima, si se pone y cuándo pasa por lo más alto a medianoche)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · 47 Tucanae"
+          },
+          "url": "https://es.wikipedia.org/wiki/47_Tucanae"
+        }
+      ],
+      "image": {
+        "file": "images/47-tucanae.jpg",
+        "width": 960,
+        "height": 600,
+        "fit": "cover",
+        "alt": {
+          "es": "47 Tucanae: un cúmulo redondo de estrellas, muy brillante en el centro"
+        },
+        "credit": "ESO / M.-R. Cioni / VISTA Magellanic Cloud survey",
+        "license": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_globular_star_cluster_47_Tucanae.jpg"
+      }
+    },
+    "orion-nebula": {
+      "type": "deepsky",
+      "summary": {
+        "es": "La Nebulosa de Orión es una nube enorme de gas y polvo donde están naciendo estrellas, la más cercana de su tipo: está a unos 1.300 años luz. A simple vista es la «estrella» borrosa del medio de la espada de Orión. Mide unos 25 años luz, y en el cielo ocupa más o menos un grado, el doble de la Luna llena. Allí los astrónomos vieron discos de gas alrededor de estrellas jóvenes, donde se forman planetas. Desde Montevideo la espada queda arriba de las Tres Marías, y la nebulosa llega a 60° de altura a medianoche en diciembre."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «Orion Nebula»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Orion_Nebula&oldid=1389205955"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima, si se pone y cuándo pasa por lo más alto a medianoche)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · Nebulosa de Orión"
+          },
+          "url": "https://es.wikipedia.org/wiki/Nebulosa_de_Ori%C3%B3n"
+        }
+      ],
+      "image": {
+        "file": "images/orion-nebula.jpg",
+        "width": 960,
+        "height": 960,
+        "fit": "cover",
+        "alt": {
+          "es": "La Nebulosa de Orión vista por el Hubble: nubes de gas rojizas y anaranjadas con estrellas jóvenes"
+        },
+        "credit": "NASA, ESA, M. Robberto (STScI/ESA) y el equipo del Hubble Orion Treasury Project",
+        "license": "public-domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Orion_Nebula_-_Hubble_2006_mosaic.jpg"
+      }
+    },
+    "carina-nebula": {
+      "type": "deepsky",
+      "summary": {
+        "es": "La Nebulosa de la Quilla es una de las nebulosas más grandes del cielo: cuatro veces más grande que la de Orión, y más brillante. Está a unos 8.500 años luz, y adentro tiene algunas de las estrellas más luminosas que se conocen, como Eta Carinae. Es menos famosa que la de Orión porque está en el cielo del sur: Lacaille la descubrió en 1752 desde el Cabo de Buena Esperanza. Desde Montevideo nunca se pone, y pasa por lo más alto a medianoche en marzo, en medio de la Vía Láctea, al oeste de la Cruz del Sur."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «Carina Nebula»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Carina_Nebula&oldid=1390516862"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima, si se pone y cuándo pasa por lo más alto a medianoche)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · Nebulosa de la Quilla"
+          },
+          "url": "https://es.wikipedia.org/wiki/Nebulosa_de_la_Quilla"
+        }
+      ],
+      "image": {
+        "file": "images/carina-nebula.jpg",
+        "width": 960,
+        "height": 952,
+        "fit": "cover",
+        "alt": {
+          "es": "La Nebulosa de la Quilla: nubes de gas brillantes cruzadas por franjas oscuras de polvo"
+        },
+        "credit": "ESO",
+        "license": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carina_Nebula_by_ESO.jpg"
+      }
+    },
+    "pleiades": {
+      "type": "deepsky",
+      "summary": {
+        "es": "Las Pléyades, también llamadas las Siete Hermanas, son el cúmulo de estrellas más fácil de ver a simple vista, incluso desde la ciudad. Están a unos 444 años luz y tienen más de mil estrellas, pero a simple vista se distinguen seis o siete. Son estrellas jóvenes, calientes y azules, que se formaron en los últimos 100 millones de años. Dentro de unos 250 millones de años el grupo se va a dispersar. Desde Montevideo quedan hacia el norte: suben hasta 31° de altura y pasan por ahí a medianoche en noviembre."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «Pleiades»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Pleiades&oldid=1389946114"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima, si se pone y cuándo pasa por lo más alto a medianoche)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · Pléyades"
+          },
+          "url": "https://es.wikipedia.org/wiki/Pl%C3%A9yades"
+        }
+      ],
+      "image": {
+        "file": "images/pleiades.jpg",
+        "width": 960,
+        "height": 642,
+        "fit": "cover",
+        "alt": {
+          "es": "Las Pléyades: estrellas azules rodeadas de un resplandor de polvo"
+        },
+        "credit": "Luc Viatour (www.lucnix.be)",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:M45-Les_Pl%C3%A9iades_Hamois_le_28-12-2024-Luc_Viatour.jpg"
+      }
+    },
+    "southern-pleiades": {
+      "type": "deepsky",
+      "summary": {
+        "es": "Las Pléyades del Sur, o IC 2602, son un cúmulo abierto en la Quilla, alrededor de la estrella Theta Carinae. Es uno de los cúmulos más cercanos: está a unos 486 años luz. Se ve fácilmente a simple vista, y Lacaille lo descubrió en 1751 desde Sudáfrica. Desde Montevideo nunca se pone, y pasa por lo más alto a medianoche en marzo, cerca de la Nebulosa de la Quilla."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «IC 2602»",
+          "url": "https://en.wikipedia.org/w/index.php?title=IC_2602&oldid=1373100469"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima, si se pone y cuándo pasa por lo más alto a medianoche)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · IC 2602"
+          },
+          "url": "https://es.wikipedia.org/wiki/IC_2602"
+        }
+      ],
+      "image": {
+        "file": "images/southern-pleiades.jpg",
+        "width": 960,
+        "height": 733,
+        "fit": "cover",
+        "alt": {
+          "es": "Las Pléyades del Sur: un grupo de estrellas brillantes sobre muchas estrellas débiles"
+        },
+        "credit": "Tel Lekatsas",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Southern_Pleiades_(IC_2602).jpg"
+      }
+    },
+    "jewel-box": {
+      "type": "deepsky",
+      "summary": {
+        "es": "El Joyero es un cúmulo abierto de más de mil estrellas, uno de los más jóvenes que se conocen: tiene unos 14 millones de años. Está a unos 6.500 años luz. A simple vista se ve como una estrella borrosa a 1° de Mimosa, una de las estrellas de la Cruz del Sur. El nombre se lo puso John Herschel, que al verlo con su telescopio lo comparó con una joya espléndida. Desde Montevideo nunca se pone, y pasa por lo más alto a medianoche en abril."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «Jewel Box (star cluster)»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Jewel_Box_%28star_cluster%29&oldid=1388524353"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima, si se pone y cuándo pasa por lo más alto a medianoche)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · El Joyero"
+          },
+          "url": "https://es.wikipedia.org/wiki/El_joyero"
+        }
+      ],
+      "image": {
+        "file": "images/jewel-box.jpg",
+        "width": 960,
+        "height": 962,
+        "fit": "cover",
+        "alt": {
+          "es": "El Joyero: estrellas brillantes azules y una anaranjada, juntas como en un collar"
+        },
+        "credit": "ESO / Y. Beletsky",
+        "license": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_Snapshot_of_the_Jewel_Box_cluster_with_the_ESO_VLT.jpg"
+      }
+    },
+    "andromeda-galaxy": {
+      "type": "deepsky",
+      "summary": {
+        "es": "La Galaxia de Andrómeda es la galaxia grande más cercana a la nuestra: está a unos 2,5 millones de años luz. Mide unos 152.000 años luz y es la más grande del Grupo Local, el grupo de galaxias al que pertenece la Vía Láctea. En noches sin Luna se ve a simple vista como una manchita alargada. Las dos galaxias tienen un 50 % de chances de chocar en los próximos 10.000 millones de años. Desde Montevideo se ve baja, hacia el norte: sube como mucho 14° y pasa por ahí a medianoche en octubre."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «Andromeda Galaxy»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Andromeda_Galaxy&oldid=1388888639"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima, si se pone y cuándo pasa por lo más alto a medianoche)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · Galaxia de Andrómeda"
+          },
+          "url": "https://es.wikipedia.org/wiki/Galaxia_de_Andr%C3%B3meda"
+        }
+      ],
+      "image": {
+        "file": "images/andromeda-galaxy.jpg",
+        "width": 960,
+        "height": 648,
+        "fit": "contain",
+        "alt": {
+          "es": "La Galaxia de Andrómeda, un óvalo alargado de luz con brazos de polvo, y dos galaxias chicas al lado"
+        },
+        "credit": "David (Deddy) Dayag",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andromeda_Galaxy_560mm_FL.jpg"
+      }
+    },
+    "ptolemy-cluster": {
+      "type": "deepsky",
+      "summary": {
+        "es": "El Cúmulo de Ptolomeo, o M7, es un cúmulo abierto en Escorpio, cerca del aguijón del escorpión, que se ve fácilmente a simple vista. Se conoce desde la Antigüedad: el astrónomo Ptolomeo lo anotó como una nebulosa en el año 130. Está a unos 980 años luz y tiene unos 200 millones de años. Es el objeto más al sur del catálogo de Messier, y desde Montevideo pasa casi justo por encima de nuestras cabezas: llega a 90° de altura a medianoche en julio."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «Messier 7»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Messier_7&oldid=1370815152"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima, si se pone y cuándo pasa por lo más alto a medianoche)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · Cúmulo de Ptolomeo"
+          },
+          "url": "https://es.wikipedia.org/wiki/C%C3%BAmulo_de_Ptolomeo"
+        }
+      ],
+      "image": {
+        "file": "images/ptolemy-cluster.jpg",
+        "width": 960,
+        "height": 960,
+        "fit": "cover",
+        "alt": {
+          "es": "El Cúmulo de Ptolomeo: estrellas brillantes sobre el fondo lleno de estrellas de la Vía Láctea"
+        },
+        "credit": "N. A. Sharp, programa REU / NOIRLab / NSF / AURA",
+        "license": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:M7,_NGC_6475_(noao-m7).jpg"
+      }
+    },
+    "lagoon-nebula": {
+      "type": "deepsky",
+      "summary": {
+        "es": "La Nebulosa de la Laguna, o M8, es una nube gigante de gas en Sagitario donde están naciendo estrellas. Está a entre 4.000 y 6.000 años luz, mide 110 por 50 años luz y en el cielo es tres veces más larga que la Luna llena. En las fotos se ve rosada, pero con binoculares o telescopio parece gris, porque de noche el ojo casi no distingue colores. La descubrió Giovanni Hodierna en 1654. Desde Montevideo llega a 79° de altura a medianoche en julio."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia (en), «Lagoon Nebula»",
+          "url": "https://en.wikipedia.org/w/index.php?title=Lagoon_Nebula&oldid=1388650227"
+        },
+        {
+          "label": "Cálculo propio de Astereon desde la FING (altura máxima, si se pone y cuándo pasa por lo más alto a medianoche)",
+          "url": "https://github.com/eltruji04/astereon"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Wikipedia · Nebulosa de la Laguna"
+          },
+          "url": "https://es.wikipedia.org/wiki/Nebulosa_de_la_Laguna"
+        }
+      ],
+      "image": {
+        "file": "images/lagoon-nebula.jpg",
+        "width": 960,
+        "height": 643,
+        "fit": "cover",
+        "alt": {
+          "es": "La Nebulosa de la Laguna: una nube rosada de gas con una franja oscura y estrellas jóvenes"
+        },
+        "credit": "ESO / S. Guisard",
+        "license": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lagoon_Nebula_(ESO).jpg"
+      }
     }
   }
 }
