@@ -393,9 +393,14 @@ setInterval(() => {
 // app is built) keeps the app on the phone. Only in the published app:
 // while developing, files change all the time and must not be kept.
 if ("serviceWorker" in navigator && import.meta.env.PROD) {
-  window.addEventListener("load", () => {
+  const register = () =>
     navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {
       // Not available (for example, private browsing): the app works online as before
     });
-  });
+  // This code runs after the stars have loaded (the "await" above): with a
+  // slow connection the page has usually finished loading by then, and its
+  // "load" event will not come again. Waiting for it only if it has not
+  // happened yet keeps the worker's downloads from slowing the first sky.
+  if (document.readyState === "complete") register();
+  else window.addEventListener("load", register);
 }
