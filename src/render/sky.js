@@ -10,7 +10,7 @@ import { drawDeepSky, drawDeepSkyNames } from "./deepsky.js";
 import { drawCardinals, drawGround, drawHorizonLine, skylineAltDeg } from "./horizon.js";
 import { drawPanorama } from "./landscape3d.js";
 import { drawSatellites, satellitesAt } from "./satellites.js";
-import { drawSelection } from "./selection.js";
+import { drawLabel, drawSelection } from "./selection.js";
 import { fitView } from "./projection.js";
 import { starColor, starRadius } from "./starStyle.js";
 
@@ -37,6 +37,10 @@ export const ALL_LAYERS = {
  * @param {object} scene.style colors and sizes (see src/render/theme.js)
  * @param {object} scene.texts from i18n (cardinals, bodies, selection)
  * @param {{kind: string, id: string} | null} [scene.selected] object to highlight
+ * @param {{altDeg: number, azDeg: number, name: string} | null} [scene.selectedPosition]
+ *   where the selected object is and its name: if the landscape hides it, a
+ *   dashed ring is drawn there on top of the landscape (for a constellation,
+ *   its lines)
  *   (a constellation chosen in the search is highlighted by drawing it stronger)
  * @param {Array} [scene.constellations] from constellations.json (step 24); none until it loads
  * @param {Array} [scene.deepSky] from deepsky.json (step 26): galaxies, clusters and nebulae
@@ -208,6 +212,12 @@ export function drawSky(ctx, size, scene) {
     selected && hits.find((hit) => hit.kind === selected.kind && hit.id === selected.id);
   if (selectedHit) {
     drawSelection(ctx, size, selectedHit, style.selection, selectionLabel(selectedHit, texts));
+  } else if (
+    selected &&
+    scene.selectedPosition &&
+    hidden(scene.selectedPosition.altDeg, scene.selectedPosition.azDeg)
+  ) {
+    drawHiddenSelection(ctx, size, frame, sky, scene, style);
   }
 
   return hits;
@@ -248,6 +258,31 @@ export function placeLabels(labels, measure, gap) {
 
 const box = (x, y, w, h) => ({ x, y, w, h });
 const overlaps = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+
+/**
+ * The selected object is behind the ground or the landscape (found with
+ * the search, or the time changed): where it is, drawn on top of the
+ * landscape. A dashed ring and its name; for a constellation, its lines,
+ * dashed.
+ */
+function drawHiddenSelection(ctx, size, frame, sky, scene, style) {
+  const { selected, selectedPosition } = scene;
+  if (selected.kind === "constellation") {
+    const constellation = scene.constellations?.find((c) => c.id === selected.id);
+    if (!constellation) return;
+    const look = { ...style.constellations.line, ...style.constellations.selected.line, dash: [5, 5] };
+    drawConstellationLines(ctx, size, frame, [constellation], sky, { ...style.constellations, line: look }, null);
+    const center = frame.toScreen(selectedPosition.altDeg, selectedPosition.azDeg);
+    if (center) drawLabel(ctx, size, center.x, center.y, null, style.selection, selectedPosition.name);
+    return;
+  }
+  const point = frame.toScreen(selectedPosition.altDeg, selectedPosition.azDeg);
+  const onScreen = point && point.x > 0 && point.y > 0 && point.x < size.width && point.y < size.height;
+  if (!onScreen) return;
+  drawSelection(ctx, size, { x: point.x, y: point.y, radius: 3 }, style.selection, selectedPosition.name, {
+    hidden: true,
+  });
+}
 
 /** Name shown next to the selection ring. */
 function selectionLabel(hit, texts) {

@@ -22,8 +22,12 @@ export const INITIAL_VIEW = { azDeg: 112.5, fovDeg: 100, horizonAt: 0.82 };
 export const MIN_FOV_DEG = 5;
 export const MAX_FOV_DEG = 150;
 
-/** Altitude limits: a bit below the horizon (to see the landscape) up to the zenith. */
-export const MIN_ALT_DEG = -30;
+/**
+ * Altitude limits: from straight down (the nadir, to look at what is below
+ * the horizon) up to straight up (the zenith). Until Santiago asked for it,
+ * the view stopped 30° below the horizon.
+ */
+export const MIN_ALT_DEG = -90;
 export const MAX_ALT_DEG = 90;
 
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);

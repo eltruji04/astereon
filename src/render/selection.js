@@ -9,34 +9,61 @@
  * @param {import("../ui/picking.js").Hit} hit the selected object, where it was drawn
  * @param {object} style SKY_STYLE.selection
  * @param {string} label text next to the ring
+ * @param {{hidden?: boolean}} [options] hidden: the object is behind the
+ *   ground or the landscape, so it is not drawn; a dashed ring shows where
+ *   it is, on top of the landscape
  */
-export function drawSelection(ctx, size, hit, style, label) {
+export function drawSelection(ctx, size, hit, style, label, { hidden = false } = {}) {
   const ring = Math.max(hit.radius + style.gap, style.minRadius);
   ctx.save();
 
   ctx.lineWidth = 2;
   ctx.strokeStyle = style.ring;
+  ctx.setLineDash(hidden ? [4, 4] : []);
   ctx.beginPath();
   ctx.arc(hit.x, hit.y, ring, 0, Math.PI * 2);
   ctx.stroke();
+  ctx.setLineDash([]);
 
-  ctx.lineWidth = 1;
-  ctx.strokeStyle = style.outerRing;
-  ctx.beginPath();
-  ctx.arc(hit.x, hit.y, ring + 5, 0, Math.PI * 2);
-  ctx.stroke();
+  if (hidden) {
+    // A small dot where the object is
+    ctx.fillStyle = style.ring;
+    ctx.beginPath();
+    ctx.arc(hit.x, hit.y, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+  } else {
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = style.outerRing;
+    ctx.beginPath();
+    ctx.arc(hit.x, hit.y, ring + 5, 0, Math.PI * 2);
+    ctx.stroke();
+  }
 
-  // Name in a rounded pill to the right of the ring, or to the left if it
-  // would not fit on the screen
+  drawLabel(ctx, size, hit.x, hit.y, ring, style, label);
+  ctx.restore();
+}
+
+/**
+ * A name in a rounded pill, to the right of a point (leaving `gapPx` free
+ * around it), or to the left if it would not fit on the screen. With
+ * gapPx = null, centered on the point (a constellation's name).
+ */
+export function drawLabel(ctx, size, px, py, gapPx, style, label) {
+  ctx.save();
   ctx.font = style.label.font;
   ctx.textBaseline = "middle";
   const paddingX = 10;
   const margin = 8;
   const height = 26;
   const width = ctx.measureText(label).width + paddingX * 2;
-  let x = hit.x + ring + 12;
-  if (x + width > size.width - margin) x = hit.x - ring - 12 - width;
-  const y = Math.min(Math.max(hit.y - height / 2, margin), size.height - height - margin);
+  let x;
+  if (gapPx === null) {
+    x = Math.min(Math.max(px - width / 2, margin), size.width - width - margin);
+  } else {
+    x = px + gapPx + 12;
+    if (x + width > size.width - margin) x = px - gapPx - 12 - width;
+  }
+  const y = Math.min(Math.max(py - height / 2, margin), size.height - height - margin);
 
   ctx.fillStyle = style.label.background;
   ctx.strokeStyle = style.label.border;

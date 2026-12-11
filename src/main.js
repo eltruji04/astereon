@@ -45,12 +45,14 @@ import { currentTime, liveState, pickTime } from "./ui/timeState.js";
 import { createWeatherPanel } from "./ui/weatherPanel.js";
 import { createEventsPanel } from "./ui/eventsPanel.js";
 import { createNoticeBar } from "./ui/noticeBar.js";
+import { createToast } from "./ui/toast.js";
 import { eventTarget } from "./ui/tonightContent.js";
 import { createTonightScreen } from "./ui/tonightScreen.js";
 import { isNewNight, markNightSeen } from "./ui/tonightSeen.js";
 import { nightAround } from "./astro/events.js";
 import {
   FLY_DURATION_MS,
+  MIN_ALT_DEG,
   dragView,
   flyView,
   horizonViewAltitude,
@@ -148,6 +150,7 @@ const { redraw } = setupCanvas(canvas, (ctx, size) => {
     style: skyStyle(),
     texts,
     selected,
+    selectedPosition: selected ? { ...whereIs(selected), name: nameOf(selected) } : null,
     layers,
     constellations,
     deepSky,
@@ -275,9 +278,16 @@ function refreshWeather() {
 let searchIndex = []; // filled when the stars arrive
 let flight = null; // the view flying to a searched object: { from, to, start, target }
 
-/** Where an object is at the time shown (for a constellation, its center). */
+/**
+ * Where an object is at the time shown (for a constellation, its center).
+ * A search entry brings the star, object or constellation; a bare
+ * {kind, id} (the selection) finds it by id.
+ */
 function whereIs({ kind, id, star, constellation, object }) {
   const date = currentTime(timeState);
+  star ??= kind === "star" ? starsById.get(id) : undefined;
+  object ??= kind === "deepsky" ? deepSkyById.get(id) : undefined;
+  constellation ??= kind === "constellation" ? constellations.find((c) => c.id === id) : undefined;
   if (kind === "star") return starToHorizontal(star, createSkyContext(date, FING));
   if (kind === "deepsky") return starToHorizontal(object, createSkyContext(date, FING));
   if (kind === "constellation") {
@@ -291,6 +301,17 @@ function whereIs({ kind, id, star, constellation, object }) {
   return currentBodies(date).find((body) => body.id === id);
 }
 
+/** An object's name, as the search lists it. */
+function nameOf({ kind, id }) {
+  return searchIndex.find((entry) => entry.kind === kind && entry.id === id)?.name ?? "";
+}
+
+// Short message after the search (like "Saturno está bajo el horizonte")
+const toast = createToast(document.getElementById("toast"), {
+  closeLabel: texts.search.closeMessage,
+  coveredBottom,
+});
+
 /** One frame of the flight; at the end, the object is selected. */
 function flyFrame(now) {
   if (!flight) return;
@@ -301,15 +322,22 @@ function flyFrame(now) {
     requestAnimationFrame(flyFrame);
     return;
   }
-  // Landed. If the object cannot be seen (below the horizon or behind the
-  // landscape), open its card: it says where it is and when it rises.
-  // Constellations have no card: their lines are drawn stronger instead.
+  // Landed. If the landscape hides the object (below the horizon or behind
+  // a building), a dashed ring shows where it is and a message says so, with
+  // a button for its card (constellations have none). With the landscape
+  // layer off, everything is drawn, so there is nothing to say.
   // A meteor shower's radiant (step 31) is just a direction: no target.
   const target = flight.target;
   flight = null;
-  if (!target) return;
+  if (!target || !layers.landscape) return;
   const { kind, id } = target;
-  if (kind !== "constellation" && !hits.some((hit) => hit.kind === kind && hit.id === id)) showCard();
+  const position = whereIs(target);
+  const hidden = kind === "constellation" ? position.altDeg < 0 : !hits.some((hit) => hit.kind === kind && hit.id === id);
+  if (!hidden) return;
+  const words = texts.search;
+  const name = nameOf(target);
+  const message = position.altDeg < 0 ? words.hiddenBelow(name) : words.hiddenBehind(name);
+  toast.show(message, kind === "constellation" ? null : { label: words.openCard, run: showCard });
 }
 
 const searchPanel = createSearchPanel(
@@ -342,7 +370,10 @@ function flyTo(position, target) {
   }
   selected = target;
   userMoved = true;
-  const lowest = horizonViewAltitude(screenSize, view.fovDeg, coveredBottom());
+  toast.hide();
+  // Below the horizon: look straight at it. Higher: keep the horizon where
+  // the starting view has it, so a low object sits above the ground.
+  const lowest = position.altDeg < 0 ? MIN_ALT_DEG : horizonViewAltitude(screenSize, view.fovDeg, coveredBottom());
   const to = viewTowards(view, position, lowest);
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   flight = { from: view, to, start: performance.now() - (reduceMotion ? FLY_DURATION_MS : 0), target };

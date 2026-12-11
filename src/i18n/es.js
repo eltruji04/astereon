@@ -148,6 +148,11 @@ export default {
     /** Right side of each result: where it is at the time shown */
     altitude: (deg) => `${deg}°`,
     belowHorizon: "bajo el horizonte",
+    /** After flying to an object the landscape hides (the dashed ring shows where it is) */
+    hiddenBelow: (name) => `${name} está bajo el horizonte`,
+    hiddenBehind: (name) => `${name} está detrás del paisaje`,
+    openCard: "Ver ficha",
+    closeMessage: "Cerrar el mensaje",
   },
 
   // Events (step 31): the next 3 months seen from Montevideo. Since step 33

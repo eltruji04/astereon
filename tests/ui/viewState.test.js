@@ -63,7 +63,9 @@ describe("dragView", () => {
     expect(turned.azDeg).toBeLessThan(360);
   });
 
-  it("does not look past the zenith or too far below the horizon", () => {
+  it("looks from straight down to straight up, and no further", () => {
+    expect(MIN_ALT_DEG).toBe(-90);
+    expect(MAX_ALT_DEG).toBe(90);
     expect(dragView(start, 0, 100_000, size.width).altDeg).toBe(MAX_ALT_DEG);
     expect(dragView(start, 0, -100_000, size.width).altDeg).toBe(MIN_ALT_DEG);
   });
@@ -109,8 +111,9 @@ describe("flying to an object (step 25)", () => {
     expect(viewTowards(from, { azDeg: 180, altDeg: 70 }, lowest).altDeg).toBe(70);
   });
 
-  it("stops at the lowest view for an object far below the horizon", () => {
-    expect(viewTowards(from, { azDeg: 0, altDeg: -70 }).altDeg).toBe(MIN_ALT_DEG);
+  it("looks straight at an object below the horizon, even far below", () => {
+    expect(viewTowards(from, { azDeg: 0, altDeg: -70 }).altDeg).toBe(-70);
+    expect(viewTowards(from, { azDeg: 0, altDeg: -90 }).altDeg).toBe(-90);
   });
 
   it("starts and ends slowly", () => {
