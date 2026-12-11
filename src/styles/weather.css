@@ -1,0 +1,203 @@
+/*
+ * Weather (step 30): a summary at the top left, across from the round
+ * buttons, and a panel with the night hour by hour that opens at the top,
+ * like the search. In red mode everything follows the color variables.
+ */
+
+.weather-chip {
+  position: fixed;
+  z-index: 11;
+  top: calc(16px + env(safe-area-inset-top));
+  left: 16px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  color: var(--color-text);
+  font: 500 13px var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  background: var(--color-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  cursor: pointer;
+}
+.weather-chip[hidden] {
+  display: none;
+}
+.weather-chip span {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+.weather-chip svg {
+  color: var(--color-text-muted);
+}
+.weather-chip:hover {
+  background: var(--color-surface-hover);
+}
+.weather-chip:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.weather-panel {
+  position: fixed;
+  z-index: 12;
+  top: 0;
+  left: 0;
+  right: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  max-height: 80vh;
+  max-height: 80dvh;
+  padding: calc(14px + env(safe-area-inset-top)) 16px 12px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border);
+  border-top: none;
+  border-radius: 0 0 24px 24px;
+  /* Closed: just above the screen */
+  transform: translateY(-105%);
+  visibility: hidden;
+  transition:
+    transform 260ms var(--ease-out),
+    visibility 0s 260ms;
+}
+.weather-panel.open {
+  transform: none;
+  visibility: visible;
+  transition: transform 260ms var(--ease-out);
+}
+
+.weather-header {
+  flex: none;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.weather-header h2 {
+  margin: 4px 0 2px;
+  font-size: 19px;
+}
+.weather-subtitle {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+.weather-body {
+  min-height: 0;
+  overflow-y: auto;
+  margin-top: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-handle) transparent;
+}
+
+.weather-table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 500 13px var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.weather-table thead th {
+  padding: 4px 6px;
+  text-align: left;
+  font: 500 11px var(--font-sans);
+  color: var(--color-text-muted);
+}
+.weather-table td,
+.weather-table tbody th {
+  padding: 0 6px;
+  height: 36px;
+  text-align: left;
+  font-weight: 500;
+}
+.weather-table tbody tr + tr {
+  border-top: 1px solid var(--color-border);
+}
+/* The hour the sky shows */
+.weather-table tr.is-current {
+  background: var(--color-accent-soft);
+}
+.weather-table tbody th button {
+  min-width: 52px;
+  min-height: 36px;
+  padding: 0;
+  border: none;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent-border);
+  text-underline-offset: 3px;
+  background: none;
+  cursor: pointer;
+}
+.cloud-bar {
+  display: inline-block;
+  width: 36px;
+  height: 6px;
+  margin-right: 6px;
+  vertical-align: middle;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--color-fill-strong);
+}
+.cloud-bar span {
+  display: block;
+  height: 100%;
+  background: var(--color-text-muted);
+}
+.weather-hint {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+.weather-credit {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+.weather-credit a {
+  color: var(--color-text-muted);
+}
+
+/* Computers: a card under the buttons, at the top left */
+@media (min-width: 900px) {
+  .weather-panel {
+    top: 76px;
+    left: 16px;
+    right: auto;
+    width: 420px;
+    max-height: calc(100vh - 220px);
+    padding-top: 14px;
+    border-top: 1px solid var(--color-border);
+    border-radius: 20px;
+    transform: translateY(-8px);
+    opacity: 0;
+    transition:
+      transform 200ms var(--ease-out),
+      opacity 200ms var(--ease-out),
+      visibility 0s 200ms;
+  }
+  .weather-panel.open {
+    transform: none;
+    opacity: 1;
+    transition:
+      transform 200ms var(--ease-out),
+      opacity 200ms var(--ease-out);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weather-panel,
+  .weather-panel.open {
+    transition: none;
+  }
+}

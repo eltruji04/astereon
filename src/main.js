@@ -5,6 +5,7 @@ import "./styles/main.css";
 import "./styles/card.css";
 import "./styles/time.css";
 import "./styles/search.css";
+import "./styles/weather.css";
 import texts from "./i18n/es.js";
 import { DEG_TO_RAD } from "./astro/angles.js";
 import { FING } from "./astro/location.js";
@@ -21,6 +22,7 @@ import { loadConstellations } from "./services/constellations.js";
 import { loadDeepSky } from "./services/deepsky.js";
 import { loadLandscape } from "./services/landscape.js";
 import { loadSatellites } from "./services/satellites.js";
+import { REFRESH_MS, loadWeather } from "./services/weather.js";
 import { buildPanorama, panoramaLayout, sceneItems, skylineOf } from "./render/landscape3d.js";
 import { createCard } from "./ui/card.js";
 import { isShown, layerOf, loadLayers, saveLayers } from "./ui/layers.js";
@@ -34,7 +36,8 @@ import { cardInfo } from "./ui/cardInfo.js";
 import { attachGestures } from "./ui/gestures.js";
 import { pickObject, selectableMagLimit } from "./ui/picking.js";
 import { createTimePanel } from "./ui/timePanel.js";
-import { currentTime, liveState } from "./ui/timeState.js";
+import { currentTime, liveState, pickTime } from "./ui/timeState.js";
+import { createWeatherPanel } from "./ui/weatherPanel.js";
 import {
   FLY_DURATION_MS,
   dragView,
@@ -222,10 +225,36 @@ const timePanel = createTimePanel(timePanelElement, {
   onChange(state, settled) {
     timeState = state;
     requestRedraw();
+    weatherPanel.update();
     // While the slider is dragged only the sky follows; the card waits until it is let go
     if (settled && card.isOpen && selected) showCard();
   },
 });
+
+// Weather (step 30): the forecast for the hour shown, and the night hour by hour
+let forecast = null; // from Open-Meteo, kept on the phone for an hour
+const weatherPanel = createWeatherPanel(
+  { chip: document.getElementById("weather-chip"), panel: document.getElementById("weather-panel") },
+  {
+    texts,
+    location: FING,
+    getForecast: () => forecast,
+    getTime: () => currentTime(timeState),
+    onPickTime(date) {
+      timeState = pickTime(date);
+      timePanel.update();
+      weatherPanel.update();
+      requestRedraw();
+      if (card.isOpen && selected) showCard();
+    },
+  },
+);
+function refreshWeather() {
+  loadWeather(FING).then((loaded) => {
+    forecast = loaded;
+    weatherPanel.update();
+  });
+}
 
 // Search (step 25): find an object by name and fly the view to it
 let searchIndex = []; // filled when the stars arrive
@@ -316,6 +345,7 @@ attachGestures(canvas, {
       card.close();
       layersPanel.close();
       searchPanel.close();
+      weatherPanel.close();
     }
     requestRedraw();
   },
@@ -344,6 +374,9 @@ loadDeepSky().then((loaded) => {
   requestRedraw();
 });
 
+// The weather (step 30) comes after the stars too; asked again every hour
+refreshWeather();
+
 // Satellites (step 27) come after the stars too
 loadSatellites().then((loaded) => {
   satellites = loaded;
@@ -369,9 +402,11 @@ document.fonts.load(`600 15px ${FONT}`).then(requestRedraw);
 // The sky turns about 0.25° per minute: while showing "now", redraw once a
 // minute to follow it, and update the clock and the card's facts ("altitude now").
 setInterval(() => {
+  if (forecast && Date.now() - forecast.fetchedAt > REFRESH_MS) refreshWeather();
   if (!timeState.live) return;
   requestRedraw();
   timePanel.update();
+  weatherPanel.update();
   if (card.isOpen && selected) showCard();
 }, 60_000);
 

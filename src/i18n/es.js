@@ -143,6 +143,29 @@ export default {
     belowHorizon: "bajo el horizonte",
   },
 
+  // Weather (step 30): summary at the top left and the night hour by hour
+  weather: {
+    percent: (value) => `${value} %`,
+    degrees: (value) => `${value}°`,
+    /** Read by screen readers on the summary */
+    chipLabel: (time, cloud, rain, temp) =>
+      `Tiempo a las ${time}: nubes ${cloud}, lluvia ${rain}, ${temp}. Tocá para ver la noche hora por hora`,
+    noForecast: "Sin pronóstico",
+    noForecastLabel: "Sin pronóstico para esta hora. Tocá para ver el tiempo",
+    noForecastLong: "El pronóstico llega hasta una semana adelante: para esta noche todavía no hay.",
+    /** "Tiempo la noche del vie 11 dic" */
+    title: (day) => `Tiempo la noche del ${day}`,
+    subtitle: (day, time) => `Pronóstico para la FING · actualizado el ${day} a las ${time}`,
+    columns: { hour: "Hora", cloud: "Nubes", rain: "Lluvia", temp: "Temp.", wind: "Viento km/h" },
+    pickHour: (time) => `Ver el cielo a las ${time}`,
+    pickHint: "Tocá una hora para ver el cielo en ese momento.",
+    // Required by Open-Meteo's license (CC BY 4.0): a link next to its data
+    credit: "Datos del tiempo: Open-Meteo.com",
+    creditUrl: "https://open-meteo.com/",
+    license: "CC BY 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+  },
+
   // Object card (step 16)
   card: {
     label: "Ficha del objeto",
