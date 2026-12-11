@@ -24,6 +24,7 @@ const SITE = {
   "assets/index-abc.js": "console.log(1)",
   "data/stars.json": "{}",
   "data/satellites.json": '{"a": 1}',
+  "data/news.json": '{"items": []}',
   "images/jupiter.jpg": "jpg",
   "og-image.jpg": "jpg",
 };
@@ -35,7 +36,7 @@ describe("serviceWorkerCode", () => {
 
   it("keeps everything but the photos", () => {
     const { precache } = serviceWorkerCode(fakeSite(SITE), "/astereon/");
-    expect(precache).toEqual(["assets/index-abc.js", "data/satellites.json", "data/stars.json", "index.html"]);
+    expect(precache).toEqual(["assets/index-abc.js", "data/news.json", "data/satellites.json", "data/stars.json", "index.html"]);
   });
 
   it("makes a worker that runs, with its values and rules", () => {
@@ -52,11 +53,13 @@ describe("serviceWorkerCode", () => {
     expect(Object.keys(listeners).sort()).toEqual(["activate", "fetch", "install"]);
   });
 
-  it("changes its version when a kept file changes, but not with new satellite orbits", () => {
+  it("changes its version when a kept file changes, but not with new satellite orbits or news", () => {
     const { version } = serviceWorkerCode(fakeSite(SITE), "/astereon/");
     const newStars = serviceWorkerCode(fakeSite({ ...SITE, "data/stars.json": '{"new": true}' }), "/astereon/");
     const newOrbits = serviceWorkerCode(fakeSite({ ...SITE, "data/satellites.json": '{"a": 2}' }), "/astereon/");
     expect(newStars.version).not.toBe(version);
     expect(newOrbits.version).toBe(version);
+    const newNews = serviceWorkerCode(fakeSite({ ...SITE, "data/news.json": '{"items": [1]}' }), "/astereon/");
+    expect(newNews.version).toBe(version);
   });
 });

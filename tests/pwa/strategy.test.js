@@ -22,10 +22,11 @@ describe("isPrecached", () => {
 });
 
 describe("strategyFor", () => {
-  it("asks the internet first for the page and the satellites' orbits", () => {
+  it("asks the internet first for the page, the satellites' orbits and the news", () => {
     expect(strategyFor("/astereon/", BASE)).toBe("network-first");
     expect(strategyFor("/astereon/index.html", BASE)).toBe("network-first");
     expect(strategyFor("/astereon/data/satellites.json", BASE)).toBe("network-first");
+    expect(strategyFor("/astereon/data/news.json", BASE)).toBe("network-first");
   });
 
   it("answers the rest of the app from the phone", () => {

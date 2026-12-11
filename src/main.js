@@ -24,6 +24,7 @@ import { loadConstellations } from "./services/constellations.js";
 import { loadDeepSky } from "./services/deepsky.js";
 import { loadLandscape } from "./services/landscape.js";
 import { loadSatellites } from "./services/satellites.js";
+import { loadNews } from "./services/news.js";
 import { loadMeteors } from "./services/meteors.js";
 import { REFRESH_MS, loadWeather } from "./services/weather.js";
 import { buildPanorama, panoramaLayout, sceneItems, skylineOf } from "./render/landscape3d.js";
@@ -346,14 +347,17 @@ function flyTo(position, target) {
   requestAnimationFrame(flyFrame);
 }
 
-// Events (step 31): the next 3 months; tapping one shows the sky at that moment
+// Events (step 31): the next 3 months; tapping one shows the sky at that moment.
+// Their panel also has the news (step 33), in a second tab.
 let showers = []; // meteor showers from the IMO calendar, loaded after the stars
+let news = null; // latest news from NASA Ciencia, ESO and NOIRLab; [] if they could not load
 const eventsPanel = createEventsPanel(
   { button: document.getElementById("events-button"), panel: document.getElementById("events-panel") },
   {
     texts,
     location: FING,
     getSources: () => ({ showers, issRecord: satellitesById.get("iss")?.record ?? null }),
+    getNews: () => news,
     onChoose(event) {
       showMoment(event.date, eventTarget(event), event);
     },
@@ -458,6 +462,14 @@ const weatherLoaded = refreshWeather();
 const meteorsLoaded = loadMeteors().then((loaded) => {
   showers = loaded;
 });
+
+// News for the events panel (step 33)
+loadNews()
+  .catch(() => [])
+  .then((loaded) => {
+    news = loaded;
+    eventsPanel.refresh();
+  });
 
 // Satellites (step 27) come after the stars too
 const satellitesLoaded = loadSatellites().then((loaded) => {

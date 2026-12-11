@@ -76,3 +76,99 @@
     width: 460px;
   }
 }
+
+/* ---- Tabs (step 33): "Eventos" and "Novedades" ---- */
+
+.events-tabs {
+  flex: none;
+  display: flex;
+  gap: 4px;
+  margin-top: 12px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--color-fill-strong);
+}
+.events-tab {
+  flex: 1;
+  min-height: 36px;
+  border: none;
+  border-radius: 9px;
+  color: var(--color-text-muted);
+  font: 600 14px var(--font-sans);
+  background: none;
+  cursor: pointer;
+  transition: background 150ms var(--ease-out);
+}
+.events-tab:hover {
+  color: var(--color-text);
+}
+.events-tab[aria-selected="true"] {
+  color: #fff;
+  background: var(--color-accent);
+}
+.events-tab:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+/* Red mode: dark letters on the red tab, like the landscape buttons */
+[data-night] .events-tab[aria-selected="true"] {
+  color: #000;
+}
+
+/* ---- News (step 33) ---- */
+
+.news-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px 8px;
+  border-radius: 12px;
+  color: var(--color-text);
+  text-decoration: none;
+}
+.news-item:hover {
+  background: var(--color-fill);
+}
+.news-item:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+.news-item .event-title {
+  font-size: 14.5px;
+  line-height: 1.3;
+}
+.news-image {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: var(--color-fill-strong);
+}
+.news-no-image {
+  display: grid;
+  place-items: center;
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+/* About two lines of the summary; the rest is on the source's site */
+.news-summary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+/* Red mode: pictures in reds only, like the card photos */
+[data-night] img.news-image {
+  filter: url("#night-red");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .events-tab {
+    transition: none;
+  }
+}

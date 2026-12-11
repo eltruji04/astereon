@@ -1,0 +1,224 @@
+{
+  "meta": {
+    "description": "Latest astronomy news in Spanish for the app's news tab",
+    "fetchedUtc": "2026-12-11T18:33:28Z",
+    "generatedBy": "scripts/fetch_news.py",
+    "sources": [
+      {
+        "id": "nasa",
+        "name": "NASA Ciencia",
+        "feed": "https://ciencia.nasa.gov/feed/",
+        "site": "https://ciencia.nasa.gov",
+        "license": "Dominio público"
+      },
+      {
+        "id": "eso",
+        "name": "ESO",
+        "feed": "https://www.eso.org/public/spain/news/feed/",
+        "site": "https://www.eso.org/public/spain/",
+        "license": "CC BY 4.0"
+      },
+      {
+        "id": "noirlab",
+        "name": "NOIRLab",
+        "feed": "https://noirlab.edu/public/es/news/feed/",
+        "site": "https://noirlab.edu/public/es/",
+        "license": "CC BY 4.0"
+      }
+    ]
+  },
+  "items": [
+    {
+      "source": "eso",
+      "title": "Aumenta un misterio cósmico debido al gas encontrado en la galaxia \"muerta\" más joven",
+      "summary": "La comunidad astronómica ha descubierto que una galaxia que se apagó cuando el universo aún era joven podría haberse mantenido en funcionamiento. Utilizando ALMA (Atacama Large Millimeter/Submillimeter Array), el equipo descubrió un gran depósito de gas en esta galaxia. El gas…",
+      "url": "https://www.eso.org/public/spain/news/eso2615/",
+      "date": "2026-12-10T08:00:00Z",
+      "image": "https://cdn.eso.org/images/thumb300y/eso2615a.jpg"
+    },
+    {
+      "source": "nasa",
+      "title": "La NASA publica las primeras imágenes del telescopio espacial Nancy Grace Roman",
+      "summary": "Siete nuevas vistas captadas por el telescopio espacial Nancy Grace Roman de la NASA demuestran su capacidad de hacer rápidos sondeos del universo en alta resolución, y validan nuevas tecnologías que, más adelante, serán utilizadas para obtener imágenes directas de planetas…",
+      "url": "https://ciencia.nasa.gov/universo/primeras-imagenes-telescopio-roman-nasa/",
+      "date": "2026-12-07T20:37:58Z",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/rst/science/first-images/Roman%20First%207.jpg?w=320&h=320&fit=clip"
+    },
+    {
+      "source": "nasa",
+      "title": "Lentes Visión de Roman",
+      "summary": "Visión de Roman son unos lentes diseñados para ofrecer una idea de lo distinta que será la vista del universo que captará el telescopio espacial Nancy Grace Roman de la NASA. Con ellos tendrás una idea tangible de la gran extensión del cielo que Roman podrá abarcar en una sola…",
+      "url": "https://ciencia.nasa.gov/universo/lentes-vision-de-roman/",
+      "date": "2026-12-04T17:00:00Z",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/rst/education/roman%20vision.jpg?w=320&h=320&fit=clip"
+    },
+    {
+      "source": "nasa",
+      "title": "Consejos de la NASA para observar el cielo en diciembre de 2026",
+      "summary": "Una nave espacial con destino a Júpiter pasa cerca de la Tierra, una de las mejores lluvias de meteoros del año ilumina la noche y una superluna concluye el 2026 con broche de oro. Eventos descatados: Europa Clipper sobrevuela la Tierra En su ruta hacia Europa, la luna helada de…",
+      "url": "https://ciencia.nasa.gov/ciencias-terrestres/consejos-de-la-nasa-para-observar-el-cielo-en-diciembre-de-2026/",
+      "date": "2026-12-01T22:00:01Z",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar-system/skywatching/2026/december/Geminids_Composite_Kevin%20Key%20via%20Flickr_CC%20BY-NC-SA.jpg?w=320&h=320&fit=clip"
+    },
+    {
+      "source": "noirlab",
+      "title": "Más allá de la luz visible: Explorando el Universo oculto",
+      "summary": "El cielo nocturno esconde mucho más de lo que podemos ver a simple vista. Las estrellas nacen en medio de nubes de polvo, las explosiones estelares dejan fascinantes remanentes y las galaxias en colisión desencadenan la formación de nuevas estrellas. A partir de imágenes…",
+      "url": "https://noirlab.edu/public/es/news/noirlab2630/",
+      "date": "2026-12-01T21:30:00Z",
+      "image": "https://storage.noirlab.edu/media/archives/images/thumb300y/exploring-the-hidden-universe.jpg"
+    },
+    {
+      "source": "eso",
+      "title": "Declaración de ESO sobre la aprobación para poner más de un millón de centros de datos en el espacio",
+      "summary": "El 25 de noviembre, la Comisión Federal de Comunicaciones (FCC), una agencia federal de Estados Unidos, anunció que había autorizado a SpaceX a desplegar una constelación de un millón de satélites destinados a centros de datos en el espacio.",
+      "url": "https://www.eso.org/public/spain/news/eso2614/",
+      "date": "2026-11-26T17:00:00Z",
+      "image": "https://cdn.eso.org/images/thumb300y/eso2607a.jpg"
+    },
+    {
+      "source": "nasa",
+      "title": "Europa Clipper de la NASA pasará cerca de la Tierra en su camino hacia una luna helada de Júpiter",
+      "summary": "La nave espacial de la misión Europa Clipper de la NASA pasará pronto cerca de la Tierra antes de emprender un viaje directo de varios años de duración hacia Júpiter, donde este orbitador investigará si el océano que se encuentra debajo de la corteza de hielo de la luna …",
+      "url": "https://ciencia.nasa.gov/sistema-solar/europa-clipper-nasa-asistencia-gravitatoria-tierra/",
+      "date": "2026-11-25T16:06:25Z",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/europa-clipper/images/1-Clipper_EGA_still.jpg?w=320&h=320&fit=clip"
+    },
+    {
+      "source": "noirlab",
+      "title": "Cerro Tololo captura la nebulosa del Pez Betta nadando por el espacio",
+      "summary": "Delgadas cintas azules de materia estelar flotan en las profundidades del cosmos, evocando las ondulantes colas de los peces betta. Esta impresionante imagen ofrece la vista más nítida y detallada hasta ahora del remanente de supernova SNR G295.5+09.7. La imagen fue captada por…",
+      "url": "https://noirlab.edu/public/es/news/noirlab2629/",
+      "date": "2026-11-23T16:00:00Z",
+      "image": "https://storage.noirlab.edu/media/archives/images/thumb300y/noirlab2629a.jpg"
+    },
+    {
+      "source": "nasa",
+      "title": "Voyager 1: Un día luz",
+      "summary": "Descarga, imprime y comparte el póster conmemorativo del récord de distancia de Voyager 1. La NASA espera una señal de confirmación de Voyager 1 después de que la sonda alcanzara una distancia de un día luz de la Tierra el 18 de noviembre.",
+      "url": "https://ciencia.nasa.gov/multimedia/voyager-1-un-dia-luz/",
+      "date": "2026-11-18T20:42:39Z",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/ciencia/sistema-solar/2026/v50_1LD_Poster_Spanish_12x18-1_cover.jpg?w=320&h=320&fit=clip"
+    },
+    {
+      "source": "nasa",
+      "title": "Calendario de Ciencia de la NASA 2027",
+      "summary": "La edad de oro de LA CIENCIA",
+      "url": "https://ciencia.nasa.gov/multimedia/calendario-de-ciencia-de-la-nasa-2027/",
+      "date": "2026-11-13T20:30:09Z",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/ciencia/multimedia/2026/nasa-2027-gallery-thumbnail-spanish.jpg?w=320&h=320&fit=clip"
+    },
+    {
+      "source": "noirlab",
+      "title": "Telescopios de NOIRLab registran el aumento de brillo de una supernova cercana",
+      "summary": "Nuevas y espectaculares imágenes obtenidas con la Cámara de Energía Oscura (DECam) y el Observatorio Internacional Gemini muestran a SN 2026ahvu, una supernova descubierta recientemente en la cercana galaxia espiral NGC 1433. Detectada en una etapa temprana y aún en camino hacia…",
+      "url": "https://noirlab.edu/public/es/news/noirlab2628/",
+      "date": "2026-11-12T21:23:32Z",
+      "image": "https://storage.noirlab.edu/media/archives/images/thumb300y/noirlab2628a.jpg"
+    },
+    {
+      "source": "noirlab",
+      "title": "Astrónomos descubren Nāpōwawāʻenakaulua, el par de cuásares más antiguo del Universo",
+      "summary": "Astrónomos descubrieron el par de cuásares compactos más antiguo jamás observado, tan sólo 900 millones de años después del Big Bang. Según los científicos, aún no existe una explicación teórica que permita entender cómo estos dos agujeros negros, en plena fase de alimentación…",
+      "url": "https://noirlab.edu/public/es/news/noirlab2627/",
+      "date": "2026-11-10T18:00:00Z",
+      "image": "https://storage.noirlab.edu/media/archives/images/thumb300y/noirlab2627a.jpg"
+    },
+    {
+      "source": "nasa",
+      "title": "Deslumbrados: Investigaciones de la NASA muestran cómo la historia antigua del Sol dio forma a la Tierra",
+      "summary": "Situado en el centro de nuestro sistema solar, el Sol ejerce su influencia sobre todos los planetas que lo orbitan. En dos estudios recientes financiados por la NASA, los científicos han revelado cómo algunos acontecimientos en el pasado remoto de la historia del Sol pudieron…",
+      "url": "https://ciencia.nasa.gov/uncategorized/deslumbrados-investigaciones-de-la-nasa-muestran-como-la-historia-antigua-del-sol-dio-forma-a-la-tierra/",
+      "date": "2026-11-04T18:27:55Z",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/2023/07/Sun_Features_Four_Solar_Flares-800x600-1.jpg?w=320&h=320&fit=clip"
+    },
+    {
+      "source": "nasa",
+      "title": "Consejos para observar el cielo en noviembre de 2026",
+      "summary": "Un mes de lluvias de meteoros, un acercamiento entre Marte y Júpiter ¡y una superluna! Eventos destacados: Un mes de lluvias de meteoros ¡Noviembre ofrece una gran variedad de oportunidades para ver meteoros surcando el cielo! La máxima actividad de las táuridas del sur se…",
+      "url": "https://ciencia.nasa.gov/ciencias-terrestres/consejos-para-observar-el-cielo-en-noviembre-de-2026/",
+      "date": "2026-11-02T19:29:15Z",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/svs/a010000/a013500/a013575/Supermoon_searchweb.png?w=320&h=320&fit=clip"
+    },
+    {
+      "source": "noirlab",
+      "title": "El Observatorio Rubin de NSF-DOE en Chile descubre su primer candidato a planeta enano en nuestro Sistema Solar",
+      "summary": "En los confines de nuestro Sistema Solar, más allá de la órbita de Plutón, el Observatorio Vera C. Rubin de NSF–DOE ha detectado a 2026 ED138, un objeto transneptuniano grande y brillante que los científicos han identificado como candidato a planeta enano. El Centro de Planetas…",
+      "url": "https://noirlab.edu/public/es/news/noirlab2626/",
+      "date": "2026-10-27T18:45:00Z",
+      "image": "https://storage.noirlab.edu/media/archives/images/thumb300y/noirlab2626a.jpg"
+    },
+    {
+      "source": "eso",
+      "title": "Estrellas muertas y cuerpos planetarios: se detecta un disco único de escombros que predice el futuro del Sistema Solar",
+      "summary": "Utilizando el VLT (Very Large Telescope) del Observatorio Europeo Austral (ESO, por sus siglas en ingles), un equipo de astrónomos ha encontrado un disco de escombros poco usual alrededor de una estrella muerta que ofrece una visión de lo que podría ocurrir en nuestro Sistema…",
+      "url": "https://www.eso.org/public/spain/news/eso2613/",
+      "date": "2026-10-27T13:00:00Z",
+      "image": "https://cdn.eso.org/images/thumb300y/eso2613a.jpg"
+    },
+    {
+      "source": "noirlab",
+      "title": "Desde los cielos de Chile: la Nebulosa de la Gaviota vista por el Observatorio Rubin",
+      "summary": "En octubre de 2024, la cámara de pruebas de ingeniería del Observatorio Vera C. Rubin de NSF–DOE, conocida como la Cámara de Puesta en Servicio de LSST (ComCam), comenzó a capturar imágenes del cielo como parte de los preparativos para la revolucionaria Investigación del…",
+      "url": "https://noirlab.edu/public/es/news/noirlab2625/",
+      "date": "2026-10-22T16:00:00Z",
+      "image": "https://storage.noirlab.edu/media/archives/images/thumb300y/noirlab2625a.jpg"
+    },
+    {
+      "source": "noirlab",
+      "title": "Gemini Norte revela los “nudos de perlas” ocultos en los restos de una supernova observada en 1181",
+      "summary": "El telescopio Gemini Norte, ubicado en Maunakea (Hawai‘i), ha obtenido la imagen más detallada hasta la fecha de Pa 30, el probable remanente de la histórica supernova observada en el año 1181. Las nuevas observaciones revelan que sus famosos filamentos con forma de “fuegos…",
+      "url": "https://noirlab.edu/public/es/news/noirlab2624/",
+      "date": "2026-10-06T16:00:00Z",
+      "image": "https://storage.noirlab.edu/media/archives/images/thumb300y/noirlab2624a.jpg"
+    },
+    {
+      "source": "noirlab",
+      "title": "Chile aporta a un descubrimiento récord: un gigantesco proto-supercúmulo de galaxias",
+      "summary": "Un equipo internacional de astrónomos descubrió el progenitor más lejano de un supercúmulo de galaxias jamás observado. Este hallazgo respalda las teorías existentes sobre la evolución de los cúmulos de galaxias y revela cómo están conectados con la red cósmica más amplia. El…",
+      "url": "https://noirlab.edu/public/es/news/noirlab2622/",
+      "date": "2026-09-08T17:00:00Z",
+      "image": "https://storage.noirlab.edu/media/archives/images/thumb300y/noirlab2622b.jpg"
+    },
+    {
+      "source": "eso",
+      "title": "La estrella más rápida de la Vía Láctea orbita tan cerca de nuestro agujero negro supermasivo que siente su giro",
+      "summary": "Un equipo de astrónomos y astrónomas ha descubierto la estrella más rápida conocida de nuestra galaxia (la Vía Láctea), orbitando el agujero negro que hay en su centro. La estrella, llamada S301, fue detectada con el VLTI (Interferómetro del VLT, Very Large Telescope) del…",
+      "url": "https://www.eso.org/public/spain/news/eso2612/",
+      "date": "2026-08-19T15:00:00Z",
+      "image": "https://cdn.eso.org/images/thumb300y/eso2612a.jpg"
+    },
+    {
+      "source": "eso",
+      "title": "Descubierta la evidencia más sólida hasta ahora de que Betelgeuse tiene una compañera",
+      "summary": "Por fin, la comunidad astronómica tiene pruebas firmes de que Betelgeuse, una de las estrellas más famosas del cielo nocturno, no está sola. Utilizando el VLT (Very Large Telescope) del Observatorio Europeo Austral (ESO), un equipo liderado por el investigador francés, Miguel…",
+      "url": "https://www.eso.org/public/spain/news/eso2611/",
+      "date": "2026-07-28T12:00:00Z",
+      "image": "https://cdn.eso.org/images/thumb300y/eso2611a.jpg"
+    },
+    {
+      "source": "eso",
+      "title": "La detección de una nueva 'exoluna' desafía las etiquetas cósmicas",
+      "summary": "Observaciones realizadas con el VLT (Very Large Telescope) de ESO (Observatorio Europeo Austral) han revelado pruebas de la presencia de un objeto similar a la luna en el sistema CD-35 2722. A diferencia de las lunas de nuestro Sistema Solar, el objeto recién descubierto no…",
+      "url": "https://www.eso.org/public/spain/news/eso2610/",
+      "date": "2026-07-22T15:00:00Z",
+      "image": "https://cdn.eso.org/images/thumb300y/eso2610a.jpg"
+    },
+    {
+      "source": "eso",
+      "title": "Tras más de diez años jugando al escondite, se ha obtenido la imagen del planeta más débil jamás detectado desde la Tierra",
+      "summary": "Un equipo de astrónomos y astrónomas ha descubierto un tercer planeta orbitando la estrella Beta Pictoris. El nuevo planeta, Beta Pictoris d, es 100 veces más débil que Beta Pictoris b (el primer planeta descubierto en el mismo sistema) y es uno de los exoplanetas más ligeros…",
+      "url": "https://www.eso.org/public/spain/news/eso2609/",
+      "date": "2026-07-15T12:00:00Z",
+      "image": "https://cdn.eso.org/images/thumb300y/eso2609a.jpg"
+    },
+    {
+      "source": "eso",
+      "title": "Más antiguo que el Sol: se hallan nuevas pistas sobre el origen del cometa interestelar 3I/ATLAS",
+      "summary": "Un equipo de astrónomas y astrónomos ha utilizado el Very Large Telescope del Observatorio Europeo Austral (VLT de ESO) para estudiar en detalle la composición de 3I/ATLAS, el objeto interestelar más brillante jamás visto. Midiendo huellas químicas específicas —las primeras…",
+      "url": "https://www.eso.org/public/spain/news/eso2608/",
+      "date": "2026-07-06T09:00:00Z",
+      "image": "https://cdn.eso.org/images/thumb300y/eso2608a.jpg"
+    }
+  ]
+}

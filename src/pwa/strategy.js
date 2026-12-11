@@ -16,6 +16,12 @@ const SHELL_CACHE_PREFIX = "astereon-shell-";
 const IMAGE_CACHE = "astereon-images-v1";
 
 /**
+ * Data refreshed every 6 hours by GitHub Actions, without a new version of
+ * the app: the satellites' orbits (step 27) and the news (step 33).
+ */
+const CHANGING_FILES = ["data/satellites.json", "data/news.json"];
+
+/**
  * Whether a built file is kept on the phone when the app is installed.
  * Left out: the card photos (kept when first seen), the picture used when
  * the link is shared, and the service worker itself.
@@ -31,8 +37,9 @@ function isPrecached(file) {
 
 /**
  * How to answer a request for a file of the app.
- * - "network-first": the page and the satellites' orbits (refreshed every
- *   6 hours): from the internet when there is one, the kept copy otherwise.
+ * - "network-first": the page, the satellites' orbits and the news (both
+ *   refreshed every 6 hours): from the internet when there is one, the kept
+ *   copy otherwise.
  * - "cache-first": everything else of the app (code, styles, fonts, star
  *   and landscape data): it only changes with a new version, which keeps
  *   new copies.
@@ -46,10 +53,10 @@ function isPrecached(file) {
 function strategyFor(pathname, base) {
   if (!pathname.startsWith(base)) return "none";
   const file = pathname.slice(base.length);
-  if (file === "" || file === "index.html" || file === "data/satellites.json") return "network-first";
+  if (CHANGING_FILES.includes(file) || file === "" || file === "index.html") return "network-first";
   if (file.startsWith("images/")) return "image";
   if (file === "sw.js") return "none";
   return "cache-first";
 }
 
-export { IMAGE_CACHE, SHELL_CACHE_PREFIX, isPrecached, strategyFor };
+export { CHANGING_FILES, IMAGE_CACHE, SHELL_CACHE_PREFIX, isPrecached, strategyFor };

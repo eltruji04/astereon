@@ -1,6 +1,6 @@
 # Builds the app with Vite and publishes it to GitHub Pages
 # every time something is pushed to main, and every 6 hours on its own so
-# the satellites' orbits (step 27) stay fresh.
+# the satellites' orbits (step 27) and the news (step 33) stay fresh.
 # Based on the sample workflow in Vite's "Deploying a Static Site" guide.
 name: Deploy to GitHub Pages
 
@@ -10,7 +10,7 @@ on:
   # Also allows running it by hand from the Actions tab
   workflow_dispatch:
   # Every 6 hours (at minute 17, a quiet time for GitHub's servers), to
-  # download new satellite orbits from CelesTrak. GitHub pauses scheduled
+  # download new satellite orbits from CelesTrak and the latest news. GitHub pauses scheduled
   # runs if the repository has no activity for 60 days.
   schedule:
     - cron: '17 */6 * * *'
@@ -54,6 +54,12 @@ jobs:
       # If CelesTrak does not answer, the copy in the repository is used.
       - name: Update satellite orbits
         run: python3 scripts/fetch_satellites.py
+
+      # Latest news from NASA Ciencia, ESO and NOIRLab (in Spanish), into
+      # public/data/news.json (only for this build: nothing is committed).
+      # A source that does not answer keeps its news from the repository's copy.
+      - name: Update news
+        run: python3 scripts/fetch_news.py
 
       - name: Build
         run: npm run build

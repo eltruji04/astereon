@@ -50,6 +50,13 @@ export default {
       .toLocaleDateString(LOCALE, { timeZone, weekday: "short", day: "numeric", month: "short" })
       .replace(/[.,]/g, ""),
 
+  /** Date without weekday, like "10 dic", or "10 dic 2025" with the year. */
+  formatDate: (date, timeZone, withYear = false) =>
+    date
+      .toLocaleDateString(LOCALE, { timeZone, day: "numeric", month: "short", ...(withYear ? { year: "numeric" } : {}) })
+      .replace(/[.,]/g, "")
+      .replace(/ de /g, " "),
+
   // Time control (step 23)
   time: {
     panel: "Control del tiempo",
@@ -143,10 +150,14 @@ export default {
     belowHorizon: "bajo el horizonte",
   },
 
-  // Events (step 31): the next 3 months seen from Montevideo
+  // Events (step 31): the next 3 months seen from Montevideo. Since step 33
+  // the panel also has the news, in a second tab.
   events: {
     button: "Eventos",
-    title: "Próximos eventos",
+    /** For screen readers: the button opens both tabs */
+    buttonLabel: "Eventos y novedades",
+    title: "Eventos y novedades",
+    tabs: { events: "Eventos", news: "Novedades" },
     subtitle: "Los próximos 3 meses, vistos desde Montevideo",
     none: "No hay eventos en los próximos 3 meses.",
     hint: "Tocá un evento para ver el cielo en ese momento.",
@@ -180,6 +191,16 @@ export default {
     // ISS
     issPass: "Pasa la ISS",
     issPassDetail: (start, end, deg, direction) => `de ${start} a ${end} · hasta ${deg}° · por el ${direction}`,
+  },
+
+  // News (step 33): the second tab of the events panel
+  news: {
+    subtitle: "Lo último de la NASA, ESO y NOIRLab, en español",
+    loading: "Cargando novedades…",
+    none: "No se pudieron cargar las novedades. Probá de nuevo con conexión a internet.",
+    hint: "Tocá una noticia para leerla completa en su sitio.",
+    sources:
+      "Fuentes: NASA Ciencia (dominio público), ESO y NOIRLab (CC BY 4.0). Cada foto es la que su sitio publica con la noticia.",
   },
 
   // Tonight in 30 seconds (step 32): the night's note and what is worth seeing

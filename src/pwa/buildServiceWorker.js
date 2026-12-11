@@ -8,14 +8,14 @@
  *
  * VERSION is a fingerprint of every kept file: if any of them changes, so
  * does sw.js, and the phone downloads the new version. The satellites'
- * orbits are left out of it: they change every 6 hours, and the worker
- * always asks the internet for them first anyway.
+ * orbits and the news are left out of it: they change every 6 hours, and
+ * the worker always asks the internet for them first anyway.
  */
 
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
-import { isPrecached } from "./strategy.js";
+import { CHANGING_FILES, isPrecached } from "./strategy.js";
 
 const here = (file) => new URL(file, import.meta.url);
 
@@ -46,7 +46,7 @@ export function serviceWorkerCode(outDir, base) {
   const worker = readFileSync(here("./serviceWorker.js"), "utf-8");
   const hash = createHash("sha256").update(rules).update(worker);
   for (const file of precache) {
-    if (file === "data/satellites.json") continue;
+    if (CHANGING_FILES.includes(file)) continue;
     hash.update(file).update(readFileSync(join(outDir, file)));
   }
   const version = hash.digest("hex").slice(0, 12);
