@@ -4,9 +4,10 @@
  * Pure functions, tested without a screen. The panel (searchPanel.js)
  * shows what searchObjects() returns.
  *
- * What can be found: the Sun, the Moon, the planets and every star with a
+ * What can be found: the Sun, the Moon, the planets, every star with a
  * proper name, by any of its names (Spanish or English, like "Sirio" or
- * "Sirius"). Constellations join in step 24.
+ * "Sirius"), and the 88 constellations (step 24), by their Spanish or
+ * Latin name ("Cruz del Sur" or "Crux").
  */
 
 /** Most results shown at once: they fit on a phone screen above the keyboard. */
@@ -31,9 +32,11 @@ export function normalize(text) {
  * @param {Array<{id: string, name: object | null, mag: number, constellation: string}>} stars
  * @param {Array<{id: string}>} bodies Sun, Moon and planets (only their ids are used)
  * @param {object} texts from i18n
- * @returns {Array<{kind: "star" | "body", id: string, name: string, keys: string[], mag: number, star?: object}>}
+ * @param {Array<{id: string, latin: string, rank: number}>} [constellations] from constellations.json
+ * @returns {Array<{kind: "star" | "body" | "constellation", id: string, name: string, keys: string[], mag: number,
+ *   star?: object, constellation?: object}>}
  */
-export function buildSearchIndex(stars, bodies, texts) {
+export function buildSearchIndex(stars, bodies, texts, constellations = []) {
   const entries = bodies.map(({ id }, order) => ({
     kind: "body",
     id,
@@ -47,6 +50,13 @@ export function buildSearchIndex(stars, bodies, texts) {
     if (!name) continue;
     const keys = [...new Set(Object.values(star.name).filter(Boolean).map(normalize))];
     entries.push({ kind: "star", id: star.id, name, keys, mag: star.mag, star });
+  }
+  for (const constellation of constellations) {
+    const name = texts.constellationName(constellation.id);
+    const keys = [...new Set([normalize(name), normalize(constellation.latin)])];
+    // On a tie, a constellation goes after the stars brighter than magnitude
+    // 1 and before the rest; the best known ones (rank 1) first
+    entries.push({ kind: "constellation", id: constellation.id, name, keys, mag: constellation.rank, constellation });
   }
   return entries;
 }

@@ -70,6 +70,24 @@ export const SKY_STYLE = {
   },
   // Names of the brightest stars, when the "names" layer is on (step 18)
   starNames: { maxMag: 1.5, color: "rgba(154, 160, 184, 0.75)" },
+  // Constellation lines and names (step 24). `gap` leaves a few pixels
+  // between a line and its stars; names of the less prominent
+  // constellations only appear when zoomed in (see showsName())
+  constellations: {
+    line: { color: "rgba(139, 92, 246, 0.42)", width: 1, gap: 4 },
+    label: {
+      font: `500 10.5px ${FONT}`,
+      color: "rgba(167, 139, 250, 0.62)",
+      uppercase: true,
+      letterSpacing: "1.5px",
+      minPxPerDeg: { 2: 4, 3: 7 },
+    },
+    // The constellation chosen in the search
+    selected: {
+      line: { color: "rgba(167, 139, 250, 0.95)", width: 1.8 },
+      label: { color: "#e8eaf2", font: `600 11.5px ${FONT}` },
+    },
+  },
   // Ring around the tapped object (like the mockup)
   selection: {
     ring: "#8b5cf6",
@@ -121,6 +139,14 @@ export function nightSkyStyle(red) {
       label: { ...SKY_STYLE.bodies.label, color: shade(0.75) },
     },
     starNames: { ...SKY_STYLE.starNames, color: shade(0.6) },
+    constellations: {
+      line: { ...SKY_STYLE.constellations.line, color: shade(0.32) },
+      label: { ...SKY_STYLE.constellations.label, color: shade(0.55) },
+      selected: {
+        line: { ...SKY_STYLE.constellations.selected.line, color: shade(0.85) },
+        label: { ...SKY_STYLE.constellations.selected.label, color: solid },
+      },
+    },
     landscape: {
       ...SKY_STYLE.landscape,
       land: "#0a0000",

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { STORAGE_KEY, isShown, loadLayers, parseLayers, saveLayers } from "../../src/ui/layers.js";
+import { STORAGE_KEY, isShown, layerOf, loadLayers, parseLayers, saveLayers } from "../../src/ui/layers.js";
 
-const ALL = { names: true, planets: true, stars: true, landscape: true };
+const ALL = { names: true, planets: true, stars: true, constellations: true, landscape: true };
 
 /** A pretend localStorage, so the tests do not need a browser. */
 function memoryStorage() {
@@ -16,6 +16,10 @@ describe("parseLayers", () => {
 
   it("keeps what was saved", () => {
     expect(parseLayers('{"names":false,"landscape":false}')).toEqual({ ...ALL, names: false, landscape: false });
+  });
+
+  it("shows the constellations to someone who saved their layers before step 24", () => {
+    expect(parseLayers('{"names":true,"planets":true,"stars":false,"landscape":true}')).toEqual({ ...ALL, stars: false });
   });
 
   it("ignores anything unexpected", () => {
@@ -52,5 +56,11 @@ describe("isShown", () => {
     expect(isShown({ kind: "star" }, { ...ALL, planets: false })).toBe(true);
     expect(isShown({ kind: "body" }, { ...ALL, planets: false })).toBe(false);
     expect(isShown(null, ALL)).toBe(false);
+  });
+
+  it("hides a constellation chosen in the search with the constellations layer", () => {
+    expect(isShown({ kind: "constellation" }, { ...ALL, constellations: false })).toBe(false);
+    expect(isShown({ kind: "constellation" }, { ...ALL, stars: false })).toBe(true);
+    expect(layerOf("constellation")).toBe("constellations");
   });
 });

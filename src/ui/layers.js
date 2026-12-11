@@ -18,7 +18,7 @@ export const LAYER_IDS = Object.keys(ALL_LAYERS);
  * unexpected in storage (an old format, a typo) is ignored.
  *
  * @param {string | null} saved what localStorage returned
- * @returns {{names: boolean, planets: boolean, stars: boolean, landscape: boolean}}
+ * @returns {{names: boolean, planets: boolean, stars: boolean, constellations: boolean, landscape: boolean}}
  */
 export function parseLayers(saved) {
   const layers = { ...ALL_LAYERS };
@@ -51,12 +51,21 @@ export function saveLayers(layers, storage = globalThis.localStorage) {
 }
 
 /**
- * Whether the selected object is still on screen with these layers:
- * stars need the "stars" layer; the Sun, Moon and planets need "planets".
+ * The layer that shows each kind of object: stars need the "stars" layer;
+ * the Sun, Moon and planets, "planets"; constellations, "constellations".
  *
- * @param {{kind: "star" | "body"} | null} selected
+ * @param {"star" | "body" | "constellation"} kind
+ */
+export function layerOf(kind) {
+  return { star: "stars", body: "planets", constellation: "constellations" }[kind];
+}
+
+/**
+ * Whether the selected object is still on screen with these layers.
+ *
+ * @param {{kind: "star" | "body" | "constellation"} | null} selected
  */
 export function isShown(selected, layers) {
   if (!selected) return false;
-  return selected.kind === "star" ? layers.stars : layers.planets;
+  return layers[layerOf(selected.kind)];
 }

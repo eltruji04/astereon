@@ -5,14 +5,15 @@
 
 import { createSkyContext, starToHorizontal } from "../astro/coordinates.js";
 import { drawBodies } from "./bodies.js";
+import { drawConstellationLines, drawConstellationNames } from "./constellations.js";
 import { drawCardinals, drawGround, drawHorizonLine, skylineAltDeg } from "./horizon.js";
 import { drawPanorama } from "./landscape3d.js";
 import { drawSelection } from "./selection.js";
 import { fitView } from "./projection.js";
 import { starColor, starRadius } from "./starStyle.js";
 
-/** Layers shown when nothing else is said: all of them. */
-export const ALL_LAYERS = { names: true, planets: true, stars: true, landscape: true };
+/** Layers shown when nothing else is said: all of them, in the order the layers panel lists them. */
+export const ALL_LAYERS = { names: true, planets: true, stars: true, constellations: true, landscape: true };
 
 /**
  * @param {CanvasRenderingContext2D} ctx
@@ -26,10 +27,12 @@ export const ALL_LAYERS = { names: true, planets: true, stars: true, landscape: 
  * @param {object} scene.style colors and sizes (see src/render/theme.js)
  * @param {object} scene.texts from i18n (cardinals, bodies, selection)
  * @param {{kind: string, id: string} | null} [scene.selected] object to highlight
+ *   (a constellation chosen in the search is highlighted by drawing it stronger)
+ * @param {Array} [scene.constellations] from constellations.json (step 24); none until it loads
  * @param {{skyline: {stepDeg: number, altDeg: number[]}, panorama: HTMLCanvasElement | null} | null}
  *   [scene.landscape] the 3D landscape (step 20): its panorama is drawn on the horizon, and
  *   whatever is behind its skyline is hidden, like in the real sky
- * @param {{names: boolean, planets: boolean, stars: boolean, landscape: boolean}} [scene.layers]
+ * @param {{names: boolean, planets: boolean, stars: boolean, constellations: boolean, landscape: boolean}} [scene.layers]
  *   what to show (step 18); everything by default. Without the landscape,
  *   objects below the horizon are drawn too.
  * @returns {import("../ui/picking.js").Hit[]} where each object was drawn, for taps
@@ -46,6 +49,14 @@ export function drawSky(ctx, size, scene) {
   const sky = createSkyContext(date, observer);
   const frame = fitView(size, view);
   const hits = [];
+
+  // Constellation lines go under the stars; the ground drawn later covers
+  // whatever part is below the horizon
+  const showConstellations = layers.constellations && scene.constellations?.length > 0;
+  const selectedConstellation = selected?.kind === "constellation" ? selected.id : null;
+  if (showConstellations) {
+    drawConstellationLines(ctx, size, frame, scene.constellations, sky, style.constellations, selectedConstellation);
+  }
 
   const starLabels = [];
   for (const star of layers.stars ? stars : []) {
@@ -115,10 +126,32 @@ export function drawSky(ctx, size, scene) {
   ctx.fillStyle = style.starNames.color;
   ctx.textBaseline = "middle";
   const unselected = starLabels.filter((l) => !(selected?.kind === "star" && selected.id === l.id));
+  const starNameBoxes = [];
   for (const label of placeLabels(unselected, (text) => ctx.measureText(text).width, style.bodies.label.gap)) {
     ctx.fillText(label.text, label.x, label.y);
+    starNameBoxes.push({ x: label.x, y: label.y - 8, w: ctx.measureText(label.text).width, h: 16 });
   }
   ctx.restore();
+
+  // Constellation names go where there is no bright star, planet or star name
+  if (showConstellations) {
+    // Planets' names are written to their right (see bodies.js)
+    ctx.font = style.bodies.label.font;
+    const nameWidth = (hit) =>
+      hit.kind === "body" && layers.names ? style.bodies.label.gap + ctx.measureText(hit.name).width : 0;
+    const objects = hits
+      .filter((hit) => hit.kind === "body" || hit.mag < 2.5)
+      .map((hit) => {
+        const { x, y, radius } = hit;
+        return { x: x - radius - 2, y: y - radius - 2, w: 2 * radius + 4 + nameWidth(hit), h: 2 * radius + 4 };
+      });
+    drawConstellationNames(ctx, size, frame, scene.constellations, sky, style.constellations, {
+      name: texts.constellationName,
+      selectedId: selectedConstellation,
+      isHidden: hidden,
+      taken: [...objects, ...starNameBoxes],
+    });
+  }
 
   if (layers.landscape) {
     drawGround(ctx, size, frame, style.horizon);

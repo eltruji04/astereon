@@ -44,8 +44,9 @@ Everything runs in the browser: there is no backend. Positions are computed on t
 - **Sun, Moon and planets:** [Astronomy Engine](https://github.com/cosinekitty/astronomy) (MIT). It also gives rise, set and culmination times for the object card.
 - **Fonts:** [Inter](https://github.com/rsms/inter) and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), both under the [SIL Open Font License 1.1](https://openfontlicense.org), served with the app through [Fontsource](https://fontsource.org) (no requests to third-party font servers).
 - **3D landscape:** `scripts/build_landscape.py` turns OpenStreetMap data (building outlines and floors, coast, parks, streets) into a small model; the app draws it once as a 360° panorama and then only places columns of it on the sky, so dragging stays smooth on a phone.
-- **Tests:** 575 automated tests with [Vitest](https://vitest.dev/), run before every publication.
-- **Planned libraries and data**, each to be checked before it is added: [satellite.js](https://github.com/shashwatak/satellite-js) with orbital data from [CelesTrak](https://celestrak.org) for satellites, constellation data from [d3-celestial](https://github.com/ofrohn/d3-celestial), and [Open-Meteo](https://open-meteo.com) for the weather.
+- **Constellations:** stick figures and names for the 88 constellations, from [d3-celestial](https://github.com/ofrohn/d3-celestial), placed on the sky with the same code as the stars. Names of the less prominent ones appear when zooming in, and they move aside so they never cover a bright star or another name.
+- **Tests:** 639 automated tests with [Vitest](https://vitest.dev/), run before every publication.
+- **Planned libraries and data**, each to be checked before it is added: [satellite.js](https://github.com/shashwatak/satellite-js) with orbital data from [CelesTrak](https://celestrak.org) for satellites, and [Open-Meteo](https://open-meteo.com) for the weather.
 - **Accuracy:** the goal is 0.1°. Automated tests compare the app with the worked examples in Meeus' *Astronomical Algorithms* and with [Astropy](https://www.astropy.org) (IAU SOFA/ERFA algorithms): 22 bright stars at 5 dates from Montevideo agree within **0.008°**. The Sun, Moon and planets are compared with NASA's [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) and agree within **0.005°**. Rise, transit and set times agree with Horizons within 2 minutes (Horizons gives whole minutes), and star times with the classic formulas in Meeus within 30 seconds. The start and end of full darkness (astronomical twilight) agree with Horizons within 1 second.
 
 ## What this project teaches
@@ -86,12 +87,14 @@ Star data is prepared ahead of time with a Python script (standard library only)
 ```bash
 python3 scripts/build_stars.py               # stars down to magnitude 5 (default)
 python3 scripts/build_stars.py --max-mag 6   # another limit
+python3 scripts/build_constellations.py      # constellation lines and names
 ```
 
 | File | Contents | Source | License |
 | --- | --- | --- | --- |
 | `public/data/stars.json` | 1,637 stars brighter than magnitude 5: position (J2000), magnitude, color index, constellation and IAU name | [HYG Database v4.4](https://codeberg.org/astronexus/hyg) by David Nash (astronexus) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | | Spanish names for a few stars (e.g. Sirio, Arturo) | [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn | BSD-3-Clause |
+| `public/data/constellations.json` | Lines, name positions, centers and Latin names of the 88 constellations (J2000) | [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn, `constellations.lines.json` and `constellations.json` | BSD-3-Clause, Copyright (c) 2015, Olaf Frohn |
 | `public/data/cards.json` | Object cards for the Sun, Moon, planets and 22 bright stars: short texts written for Astereon, links to learn more, and photo credits | Facts from [NASA Science](https://science.nasa.gov) fact pages and English Wikipedia (pinned revisions), listed per card; Montevideo facts computed by the app | Texts: MIT, like the code |
 | `public/images/` | 23 photos, reduced to at most 960 px wide by `scripts/fetch_images.py` | [Wikimedia Commons](https://commons.wikimedia.org) (NASA, ESA, ESO and others) | Each photo keeps its own license (public domain, CC0, CC BY or CC BY-SA), shown in its card with its author and a link to its source |
 | `public/data/landscape-fing.json` | 3D landscape seen from the Rambla Wilson, with the Facultad de Ingeniería behind: building outlines and heights, ground (water, sand, green areas, streets) and stylized park trees, made by `scripts/build_landscape.py` | [OpenStreetMap](https://www.openstreetmap.org), via the Overpass API | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), © OpenStreetMap contributors |
@@ -107,8 +110,8 @@ The code is under the [MIT](LICENSE) license. Data files in `public/data/` keep 
 
 **Astereon** es una app web para observar el cielo de esta noche desde Montevideo y aprender astronomía, pensada primero para el celular. El nombre mezcla *astro* y *estéreo*.
 
-Muestra el cielo de este momento con 1.637 estrellas, el Sol, la Luna con su fase y los planetas. Si tocás un objeto, se abre su ficha: cuánto brilla, dónde está, cuándo sale o se pone y, para 29 objetos, una foto, un texto corto y enlaces para aprender más. En el horizonte está la rambla del Parque Rodó con la Facultad de Ingeniería en 3D, armada con datos de OpenStreetMap. Tiene capas para mostrar u ocultar cosas, un modo rojo para usar afuera de noche y una barra de horas para ver el cielo en cualquier momento, con la hora siempre en el centro y las horas de oscuridad total marcadas.
+Muestra el cielo de este momento con 1.637 estrellas, el Sol, la Luna con su fase y los planetas. Si tocás un objeto, se abre su ficha: cuánto brilla, dónde está, cuándo sale o se pone y, para 29 objetos, una foto, un texto corto y enlaces para aprender más. En el horizonte está la rambla del Parque Rodó con la Facultad de Ingeniería en 3D, armada con datos de OpenStreetMap. Dibuja las figuras y los nombres de las 88 constelaciones, tiene un buscador que lleva la vista hasta cualquier objeto o constelación, capas para mostrar u ocultar cosas, un modo rojo para usar afuera de noche y una barra de horas para ver el cielo en cualquier momento, con la hora siempre en el centro y las horas de oscuridad total marcadas.
 
-**Estado:** versión 1 publicada; la v2 está en camino (ya tiene el control del tiempo). Lo que sigue: constelaciones, buscador, cielo profundo, la ISS y la app instalable.
+**Estado:** versión 1 publicada; la v2 está en camino (ya tiene el control del tiempo, el buscador y las constelaciones). Lo que sigue: cielo profundo, la ISS y la app instalable.
 
 Todo corre en el navegador, sin servidor propio, y se publica gratis en GitHub Pages. Cada función está pensada para aprender un concepto real de astronomía o de programación.

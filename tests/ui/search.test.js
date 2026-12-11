@@ -4,8 +4,10 @@ import texts from "../../src/i18n/es.js";
 import { BODY_IDS } from "../../src/astro/solarSystem.js";
 import { MAX_RESULTS, buildSearchIndex, matchRank, normalize, searchObjects } from "../../src/ui/search.js";
 
-const { stars } = JSON.parse(readFileSync(new URL("../../public/data/stars.json", import.meta.url), "utf-8"));
-const index = buildSearchIndex(stars, BODY_IDS.map((id) => ({ id })), texts);
+const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf-8"));
+const { stars } = read("../../public/data/stars.json");
+const { constellations } = read("../../public/data/constellations.json");
+const index = buildSearchIndex(stars, BODY_IDS.map((id) => ({ id })), texts, constellations);
 const names = (query) => searchObjects(index, query).map((entry) => entry.name);
 
 describe("normalize", () => {
@@ -26,9 +28,32 @@ describe("matchRank", () => {
 });
 
 describe("searchObjects", () => {
-  it("indexes the Sun, the Moon, the planets and every named star", () => {
+  it("indexes the Sun, the Moon, the planets, every named star and the 88 constellations", () => {
     const named = stars.filter((star) => texts.pick(star.name)).length;
-    expect(index).toHaveLength(BODY_IDS.length + named);
+    expect(index).toHaveLength(BODY_IDS.length + named + 88);
+  });
+
+  it("works before the constellations load", () => {
+    const early = buildSearchIndex(stars, BODY_IDS.map((id) => ({ id })), texts);
+    expect(early.some((entry) => entry.kind === "constellation")).toBe(false);
+  });
+
+  it("finds a constellation by its Spanish name, without accents or article", () => {
+    const [cross] = searchObjects(index, "cruz del sur");
+    expect(cross).toMatchObject({ kind: "constellation", id: "Cru", name: "Cruz del Sur" });
+    expect(names("orion")[0]).toBe("Orión");
+    expect(names("escorpio")[0]).toBe("Escorpio");
+  });
+
+  it("finds a constellation by its Latin name", () => {
+    expect(searchObjects(index, "Crux")[0].id).toBe("Cru"); // before the star Ácrux
+    expect(searchObjects(index, "scorpius")[0].id).toBe("Sco");
+    expect(searchObjects(index, "Canis Major")[0].id).toBe("CMa");
+  });
+
+  it("keeps the constellation's center, where the view flies to", () => {
+    const [cross] = searchObjects(index, "cruz");
+    expect(cross.constellation.center).toEqual([expect.any(Number), expect.any(Number)]);
   });
 
   it("finds a planet without its accent", () => {

@@ -16,10 +16,11 @@ import { drawSky } from "./render/sky.js";
 import { FONT, NIGHT_SKY_STYLE, SKY_STYLE } from "./render/theme.js";
 import { cardKey, loadCards } from "./services/cards.js";
 import { loadStars } from "./services/catalog.js";
+import { loadConstellations } from "./services/constellations.js";
 import { loadLandscape } from "./services/landscape.js";
 import { buildPanorama, sceneItems, skylineOf } from "./render/landscape3d.js";
 import { createCard } from "./ui/card.js";
-import { isShown, loadLayers, saveLayers } from "./ui/layers.js";
+import { isShown, layerOf, loadLayers, saveLayers } from "./ui/layers.js";
 import { createLayersPanel } from "./ui/layersPanel.js";
 import { buildSearchIndex } from "./ui/search.js";
 import { createSearchPanel } from "./ui/searchPanel.js";
@@ -50,6 +51,7 @@ canvas.setAttribute("aria-label", texts.sky.label);
 
 let stars = [];
 let starsById = new Map();
+let constellations = []; // lines and names (step 24), loaded after the stars
 // 3D landscape (step 20): the model, its skyline, and one panorama per color style
 let landscapeScene = null;
 let landscapeItems = null;
@@ -89,7 +91,7 @@ let hits = []; // where each object was drawn in the last frame, for taps
 let layers = loadLayers(); // what is shown (step 18), remembered between visits
 let night = loadNightMode(); // red night mode (step 19), remembered too
 applyNightMode(night);
-let selected = null; // tapped object: { kind: "star" | "body", id }
+let selected = null; // tapped object: { kind: "star" | "body", id }, or a constellation chosen in the search
 let timeState = liveState(); // the moment shown (step 23): now, or one the user picked
 const timePanelElement = document.getElementById("time-panel");
 
@@ -110,6 +112,7 @@ const { redraw } = setupCanvas(canvas, (ctx, size) => {
     texts,
     selected,
     layers,
+    constellations,
     landscape: layers.landscape ? currentLandscape(skyStyle()) : null,
   });
 });
@@ -188,10 +191,14 @@ const timePanel = createTimePanel(timePanelElement, {
 let searchIndex = []; // filled when the stars arrive
 let flight = null; // the view flying to a searched object: { from, to, start, target }
 
-/** Where an object is at the time shown. */
-function whereIs({ kind, id, star }) {
+/** Where an object is at the time shown (for a constellation, its center). */
+function whereIs({ kind, id, star, constellation }) {
   const date = currentTime(timeState);
   if (kind === "star") return starToHorizontal(star, createSkyContext(date, FING));
+  if (kind === "constellation") {
+    const [raHours, decDeg] = constellation.center;
+    return starToHorizontal({ raHours, decDeg }, createSkyContext(date, FING));
+  }
   return currentBodies(date).find((body) => body.id === id);
 }
 
@@ -207,9 +214,10 @@ function flyFrame(now) {
   }
   // Landed. If the object cannot be seen (below the horizon or behind the
   // landscape), open its card: it says where it is and when it rises.
+  // Constellations have no card: their lines are drawn stronger instead.
   const { kind, id } = flight.target;
   flight = null;
-  if (!hits.some((hit) => hit.kind === kind && hit.id === id)) showCard();
+  if (kind !== "constellation" && !hits.some((hit) => hit.kind === kind && hit.id === id)) showCard();
 }
 
 const searchPanel = createSearchPanel(
@@ -220,7 +228,7 @@ const searchPanel = createSearchPanel(
     whereIs,
     onChoose(entry) {
       // A hidden layer would hide the object: show it
-      const layer = entry.kind === "star" ? "stars" : "planets";
+      const layer = layerOf(entry.kind);
       if (!layers[layer]) {
         layers = { ...layers, [layer]: true };
         saveLayers(layers);
@@ -258,6 +266,8 @@ attachGestures(canvas, {
       showCard();
     } else {
       // Tapping empty sky closes whatever panel is open; the card's onClose clears the selection
+      // (a constellation chosen in the search has no card: clear it here)
+      if (selected?.kind === "constellation") selected = null;
       card.close();
       layersPanel.close();
       searchPanel.close();
@@ -268,8 +278,16 @@ attachGestures(canvas, {
 
 stars = await loadStars();
 starsById = new Map(stars.map((star) => [star.id, star]));
-searchIndex = buildSearchIndex(stars, BODY_IDS.map((id) => ({ id })), texts);
+const bodyIds = BODY_IDS.map((id) => ({ id }));
+searchIndex = buildSearchIndex(stars, bodyIds, texts);
 redraw();
+
+// Constellations (step 24) come after the stars: the sky never waits for them
+loadConstellations().then((loaded) => {
+  constellations = loaded;
+  searchIndex = buildSearchIndex(stars, bodyIds, texts, constellations);
+  requestRedraw();
+});
 
 // The 3D landscape comes after the stars: the sky never waits for it
 loadLandscape().then((scene) => {

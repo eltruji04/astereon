@@ -73,6 +73,8 @@ export default {
   },
   // Constellation names by IAU abbreviation, e.g. Car -> "la Quilla"
   constellations,
+  /** The name on its own, without the article, to write it on the sky or list it: Car -> "Quilla". */
+  constellationName: (abbreviation) => constellations[abbreviation].replace(/^(el|la|los|las) /, ""),
   // Compass directions every 45°, starting at north and going east
   directions: ["norte", "noreste", "este", "sureste", "sur", "suroeste", "oeste", "noroeste"],
 
@@ -84,6 +86,7 @@ export default {
       names: { name: "Nombres", description: "Planetas y estrellas más brillantes" },
       planets: { name: "Planetas", description: "Sol, Luna y planetas" },
       stars: { name: "Estrellas", description: "Las 1.637 estrellas del catálogo" },
+      constellations: { name: "Constelaciones", description: "Líneas y nombres de las 88" },
       landscape: {
         name: "Paisaje",
         description: "La rambla del Parque Rodó con la Facultad detrás; sin él se ve lo que está bajo el horizonte",
@@ -103,12 +106,14 @@ export default {
   search: {
     button: "Buscar",
     title: "Buscar en el cielo",
-    placeholder: "Planeta o estrella, como Júpiter o Sirio",
+    placeholder: "Planeta, estrella o constelación",
     results: "Resultados",
-    noResults: (query) => `No hay nada llamado "${query}". Por ahora se buscan el Sol, la Luna, los planetas y las estrellas con nombre.`,
+    noResults: (query) =>
+      `No hay nada llamado "${query}". Se buscan el Sol, la Luna, los planetas, las estrellas con nombre y las constelaciones.`,
     /** Under each star: "Estrella · en el Can Mayor" (bodies use card.bodyTypes) */
     star: "Estrella",
     starIn: (constellation) => `Estrella · en ${constellation}`,
+    constellation: "Constelación",
     /** Right side of each result: where it is at the time shown */
     altitude: (deg) => `${deg}°`,
     belowHorizon: "bajo el horizonte",
