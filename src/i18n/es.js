@@ -143,6 +143,45 @@ export default {
     belowHorizon: "bajo el horizonte",
   },
 
+  // Events (step 31): the next 3 months seen from Montevideo
+  events: {
+    button: "Eventos",
+    title: "Próximos eventos",
+    subtitle: "Los próximos 3 meses, vistos desde Montevideo",
+    none: "No hay eventos en los próximos 3 meses.",
+    hint: "Tocá un evento para ver el cielo en ese momento.",
+    sources:
+      "Lluvias: calendario de la International Meteor Organization. Eclipses, fases de la Luna y conjunciones: calculados por la app y comparados con la NASA y el Observatorio Naval de EE. UU.",
+    // Meteor showers
+    meteors: (name) => `Lluvia de meteoros: ${name}`,
+    rate: (count) => `hasta unos ${count} por hora con cielo muy oscuro (en la ciudad, muchos menos)`,
+    variable: "actividad variable, difícil de prever",
+    radiant: (deg) => `radiante a ${deg}°`,
+    moonBright: (pct) => `Luna al ${pct} %: molesta`,
+    moonDark: "sin Luna que moleste",
+    // Moon phases
+    fullMoon: "Luna llena",
+    fullMoonDetail: "La Luna ilumina toda la noche: se ven menos estrellas",
+    newMoon: "Luna nueva",
+    newMoonDetail: "Noche sin Luna: la mejor para ver objetos débiles",
+    // Eclipses
+    solarEclipse: (kind) => `Eclipse ${kind} de Sol`,
+    solarKinds: { partial: "parcial", annular: "anular", total: "total" },
+    solarEclipseDetail: (begin, end, pct) =>
+      `de ${begin} a ${end} · se tapa hasta el ${pct} % del Sol · nunca mirarlo sin filtro para eclipses`,
+    lunarEclipse: (kind) => `Eclipse ${kind} de Luna`,
+    lunarKinds: { penumbral: "penumbral", partial: "parcial", total: "total" },
+    lunarEclipseDetail: (begin, end, penumbral) =>
+      `de ${begin} a ${end}${penumbral ? " · la Luna apenas se oscurece" : ""}`,
+    // Conjunctions
+    conjunction: (a, b) => `${a} y ${b}, muy juntos`,
+    conjunctionDetail: (deg, direction, alt) => `a ${deg}° uno del otro · al ${direction}, a ${alt}° de altura`,
+    bodyNames: { Moon: "La Luna", Mercury: "Mercurio", Venus: "Venus", Mars: "Marte", Jupiter: "Júpiter", Saturn: "Saturno" },
+    // ISS
+    issPass: "Pasa la ISS",
+    issPassDetail: (start, end, deg, direction) => `de ${start} a ${end} · hasta ${deg}° · por el ${direction}`,
+  },
+
   // Weather (step 30): summary at the top left and the night hour by hour
   weather: {
     percent: (value) => `${value} %`,

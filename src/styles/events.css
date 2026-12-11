@@ -1,0 +1,78 @@
+/*
+ * Events panel (step 31). It uses the weather panel's frame (weather.css:
+ * opens at the top, header, scrolling body); here, only the list.
+ */
+
+.events-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.events-month h3 {
+  margin: 14px 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+.events-month:first-child h3 {
+  margin-top: 2px;
+}
+.event-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  width: 100%;
+  padding: 10px 8px;
+  border: none;
+  border-radius: 12px;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  background: none;
+  cursor: pointer;
+}
+.event-item:hover {
+  background: var(--color-fill);
+}
+.event-item:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+.event-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+.event-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.event-when {
+  font: 500 12px var(--font-mono);
+  color: var(--color-text-muted);
+}
+.event-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+.event-detail {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+/* Computers: a little wider than the weather card */
+@media (min-width: 900px) {
+  .events-panel {
+    left: auto;
+    right: 16px;
+    width: 460px;
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "description": "Eclipse references from NASA (Fred Espenak, eclipse.gsfc.nasa.gov), copied by hand on 2026-12-11",
+    "localSolar": "JavaScript Solar Eclipse Explorer, South America, city 'Montevideo, URUGUAY' (34°53'S, 56°11'W, 21.9 m), times in UT: https://eclipse.gsfc.nasa.gov/JSEX/JSEX-SA.html",
+    "globalSolar": "https://eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2027Feb06Apath.html",
+    "lunar": "https://eclipse.gsfc.nasa.gov/LEcat5/LE2001-2100.html and https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade2021.html (greatest eclipse in TD; ΔT = 76 s)"
+  },
+  "site": {
+    "latDeg": -34.88333333333333,
+    "lonDeg": -56.18333333333333,
+    "heightM": 21.9
+  },
+  "localSolar": [
+    {
+      "date": "2027-02-06",
+      "type": "partial",
+      "beginUtc": "2027-02-06T13:50:21Z",
+      "beginSunAltDeg": 55,
+      "maximumUtc": "2027-02-06T15:36:04Z",
+      "maximumSunAltDeg": 70,
+      "maximumSunAzDeg": 16,
+      "endUtc": "2027-02-06T17:19:04Z",
+      "endSunAltDeg": 64,
+      "magnitude": 0.918,
+      "obscuration": 0.856
+    },
+    {
+      "date": "2028-01-26",
+      "type": "partial",
+      "beginUtc": "2028-01-26T13:37:26Z",
+      "beginSunAltDeg": 55,
+      "maximumUtc": "2028-01-26T14:05:03Z",
+      "maximumSunAltDeg": 60,
+      "maximumSunAzDeg": 64,
+      "endUtc": "2028-01-26T14:33:05Z",
+      "endSunAltDeg": 65,
+      "magnitude": 0.037,
+      "obscuration": 0.008
+    },
+    {
+      "date": "2032-05-09",
+      "type": "partial",
+      "beginUtc": "2032-05-09T11:15:06Z",
+      "beginSunAltDeg": 8,
+      "maximumUtc": "2032-05-09T12:07:41Z",
+      "maximumSunAltDeg": 17,
+      "maximumSunAzDeg": 53,
+      "endUtc": "2032-05-09T13:05:12Z",
+      "endSunAltDeg": 26,
+      "magnitude": 0.307,
+      "obscuration": 0.194
+    },
+    {
+      "date": "2033-09-23",
+      "type": "partial",
+      "beginUtc": "2033-09-23T12:19:23Z",
+      "beginSunAltDeg": 32,
+      "maximumUtc": "2033-09-23T13:09:13Z",
+      "maximumSunAltDeg": 41,
+      "maximumSunAzDeg": 53,
+      "endUtc": "2033-09-23T14:02:40Z",
+      "endSunAltDeg": 49,
+      "magnitude": 0.155,
+      "obscuration": 0.07
+    },
+    {
+      "date": "2034-09-12",
+      "type": "partial",
+      "beginUtc": "2034-09-12T15:40:30Z",
+      "beginSunAltDeg": 51,
+      "maximumUtc": "2034-09-12T17:17:56Z",
+      "maximumSunAltDeg": 45,
+      "maximumSunAzDeg": 325,
+      "endUtc": "2034-09-12T18:46:43Z",
+      "endSunAltDeg": 32,
+      "magnitude": 0.811,
+      "obscuration": 0.753
+    }
+  ],
+  "globalSolar": [
+    {
+      "date": "2027-02-06",
+      "kind": "annular",
+      "greatestUtc": "2027-02-06T15:59:35.7Z",
+      "latDeg": -31.303333333333335,
+      "lonDeg": -48.468333333333334
+    }
+  ],
+  "lunar": [
+    {
+      "date": "2027-02-20",
+      "kind": "penumbral",
+      "greatestTd": "2027-02-20T23:14:06Z",
+      "deltaTSeconds": 76,
+      "penumbralMagnitude": 0.9266,
+      "penumbralDurationMinutes": 241.0
+    },
+    {
+      "date": "2027-08-17",
+      "kind": "penumbral",
+      "greatestTd": "2027-08-17T07:14:59Z",
+      "deltaTSeconds": 76,
+      "penumbralMagnitude": 0.5456,
+      "penumbralDurationMinutes": 218.6
+    }
+  ]
+}

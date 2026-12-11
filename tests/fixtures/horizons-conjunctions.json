@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "description": "Apparent RA/Dec (of date, airless) of pairs of bodies seen from the FING, from JPL Horizons",
+    "source": "NASA/JPL Horizons API, https://ssd.jpl.nasa.gov/horizons/",
+    "generatedBy": "scripts/fetch_horizons_conjunctions.py",
+    "site": {
+      "latDeg": -34.91973,
+      "lonDeg": -56.16687,
+      "heightKm": 0.037
+    }
+  },
+  "conjunctions": [
+    {
+      "bodies": [
+        "Moon",
+        "Jupiter"
+      ],
+      "utc": "2027-01-24T01:00:00Z",
+      "positions": [
+        {
+          "raDeg": 148.135049665,
+          "decDeg": 13.341171694
+        },
+        {
+          "raDeg": 146.982040653,
+          "decDeg": 14.364909467
+        }
+      ]
+    },
+    {
+      "bodies": [
+        "Moon",
+        "Jupiter"
+      ],
+      "utc": "2027-02-20T06:00:00Z",
+      "positions": [
+        {
+          "raDeg": 143.176056388,
+          "decDeg": 15.023037215
+        },
+        {
+          "raDeg": 143.573684257,
+          "decDeg": 15.561439369
+        }
+      ]
+    },
+    {
+      "bodies": [
+        "Moon",
+        "Mercury"
+      ],
+      "utc": "2027-03-06T08:45:00Z",
+      "positions": [
+        {
+          "raDeg": 325.615692006,
+          "decDeg": -13.321623581
+        },
+        {
+          "raDeg": 323.3402623,
+          "decDeg": -13.280473917
+        }
+      ]
+    }
+  ]
+}

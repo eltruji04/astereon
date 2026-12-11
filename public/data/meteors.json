@@ -1,0 +1,452 @@
+{
+  "meta": {
+    "description": "Main meteor showers: activity, maximum (solar longitude, J2000.0), radiant, speed, ZHR",
+    "source": "International Meteor Organization, 2027 Meteor Shower Calendar (J. Rendtel, ed.), IMO INFO(3-26), Table 5: https://www.imo.net/files/meteor-shower/cal2027.pdf",
+    "notes": "ZHR null = variable activity. Puppid-Velids: the maximum is only a reference date for the radiant. ZHR = meteors per hour for an ideal observer, limiting magnitude +6.5, radiant overhead.",
+    "generatedBy": "scripts/build_meteors.py"
+  },
+  "showers": [
+    {
+      "id": "qua",
+      "iau": "010 QUA",
+      "name": {
+        "es": "Cuadrántidas",
+        "en": "Quadrantids"
+      },
+      "active": {
+        "from": [
+          12,
+          28
+        ],
+        "to": [
+          1,
+          12
+        ]
+      },
+      "peakSolarLonDeg": 283.15,
+      "radiant": {
+        "raDeg": 230,
+        "decDeg": 49
+      },
+      "speedKmS": 41,
+      "populationIndex": 2.1,
+      "zhr": 80
+    },
+    {
+      "id": "ace",
+      "iau": "102 ACE",
+      "name": {
+        "es": "α-Centáuridas",
+        "en": "α-Centaurids"
+      },
+      "active": {
+        "from": [
+          1,
+          31
+        ],
+        "to": [
+          2,
+          20
+        ]
+      },
+      "peakSolarLonDeg": 319.4,
+      "radiant": {
+        "raDeg": 211,
+        "decDeg": -58
+      },
+      "speedKmS": 58,
+      "populationIndex": 2.0,
+      "zhr": 6
+    },
+    {
+      "id": "lyr",
+      "iau": "006 LYR",
+      "name": {
+        "es": "Líridas",
+        "en": "April Lyrids"
+      },
+      "active": {
+        "from": [
+          4,
+          14
+        ],
+        "to": [
+          4,
+          30
+        ]
+      },
+      "peakSolarLonDeg": 32.32,
+      "radiant": {
+        "raDeg": 271,
+        "decDeg": 34
+      },
+      "speedKmS": 49,
+      "populationIndex": 2.1,
+      "zhr": 18
+    },
+    {
+      "id": "ppu",
+      "iau": "137 PPU",
+      "name": {
+        "es": "π-Púppidas",
+        "en": "π-Puppids"
+      },
+      "active": {
+        "from": [
+          4,
+          15
+        ],
+        "to": [
+          4,
+          28
+        ]
+      },
+      "peakSolarLonDeg": 33.5,
+      "radiant": {
+        "raDeg": 110,
+        "decDeg": -45
+      },
+      "speedKmS": 18,
+      "populationIndex": 2.0,
+      "zhr": null
+    },
+    {
+      "id": "eta",
+      "iau": "031 ETA",
+      "name": {
+        "es": "η-Acuáridas",
+        "en": "η-Aquariids"
+      },
+      "active": {
+        "from": [
+          4,
+          19
+        ],
+        "to": [
+          5,
+          28
+        ]
+      },
+      "peakSolarLonDeg": 45.5,
+      "radiant": {
+        "raDeg": 338,
+        "decDeg": -1
+      },
+      "speedKmS": 66,
+      "populationIndex": 2.4,
+      "zhr": 50
+    },
+    {
+      "id": "cap",
+      "iau": "001 CAP",
+      "name": {
+        "es": "α-Capricórnidas",
+        "en": "α-Capricornids"
+      },
+      "active": {
+        "from": [
+          7,
+          3
+        ],
+        "to": [
+          8,
+          15
+        ]
+      },
+      "peakSolarLonDeg": 128,
+      "radiant": {
+        "raDeg": 307,
+        "decDeg": -10
+      },
+      "speedKmS": 23,
+      "populationIndex": 2.5,
+      "zhr": 5
+    },
+    {
+      "id": "sda",
+      "iau": "005 SDA",
+      "name": {
+        "es": "δ-Acuáridas del Sur",
+        "en": "Southern δ-Aquariids"
+      },
+      "active": {
+        "from": [
+          7,
+          12
+        ],
+        "to": [
+          8,
+          23
+        ]
+      },
+      "peakSolarLonDeg": 128,
+      "radiant": {
+        "raDeg": 340,
+        "decDeg": -16
+      },
+      "speedKmS": 41,
+      "populationIndex": 2.5,
+      "zhr": 25
+    },
+    {
+      "id": "per",
+      "iau": "007 PER",
+      "name": {
+        "es": "Perseidas",
+        "en": "Perseids"
+      },
+      "active": {
+        "from": [
+          7,
+          17
+        ],
+        "to": [
+          8,
+          24
+        ]
+      },
+      "peakSolarLonDeg": 140.0,
+      "radiant": {
+        "raDeg": 48,
+        "decDeg": 58
+      },
+      "speedKmS": 59,
+      "populationIndex": 2.2,
+      "zhr": 110
+    },
+    {
+      "id": "ori",
+      "iau": "008 ORI",
+      "name": {
+        "es": "Oriónidas",
+        "en": "Orionids"
+      },
+      "active": {
+        "from": [
+          10,
+          2
+        ],
+        "to": [
+          11,
+          7
+        ]
+      },
+      "peakSolarLonDeg": 208,
+      "radiant": {
+        "raDeg": 95,
+        "decDeg": 16
+      },
+      "speedKmS": 66,
+      "populationIndex": 2.5,
+      "zhr": 20
+    },
+    {
+      "id": "sta",
+      "iau": "002 STA",
+      "name": {
+        "es": "Táuridas del Sur",
+        "en": "Southern Taurids"
+      },
+      "active": {
+        "from": [
+          9,
+          20
+        ],
+        "to": [
+          11,
+          20
+        ]
+      },
+      "peakSolarLonDeg": 223,
+      "radiant": {
+        "raDeg": 52,
+        "decDeg": 15
+      },
+      "speedKmS": 27,
+      "populationIndex": 2.3,
+      "zhr": 7
+    },
+    {
+      "id": "nta",
+      "iau": "017 NTA",
+      "name": {
+        "es": "Táuridas del Norte",
+        "en": "Northern Taurids"
+      },
+      "active": {
+        "from": [
+          10,
+          20
+        ],
+        "to": [
+          12,
+          10
+        ]
+      },
+      "peakSolarLonDeg": 230,
+      "radiant": {
+        "raDeg": 58,
+        "decDeg": 22
+      },
+      "speedKmS": 29,
+      "populationIndex": 2.3,
+      "zhr": 5
+    },
+    {
+      "id": "leo",
+      "iau": "013 LEO",
+      "name": {
+        "es": "Leónidas",
+        "en": "Leonids"
+      },
+      "active": {
+        "from": [
+          11,
+          6
+        ],
+        "to": [
+          11,
+          30
+        ]
+      },
+      "peakSolarLonDeg": 235.27,
+      "radiant": {
+        "raDeg": 152,
+        "decDeg": 22
+      },
+      "speedKmS": 71,
+      "populationIndex": 2.5,
+      "zhr": 15
+    },
+    {
+      "id": "pho",
+      "iau": "254 PHO",
+      "name": {
+        "es": "Fenícidas",
+        "en": "Phoenicids"
+      },
+      "active": {
+        "from": [
+          11,
+          20
+        ],
+        "to": [
+          12,
+          5
+        ]
+      },
+      "peakSolarLonDeg": 249.5,
+      "radiant": {
+        "raDeg": 8,
+        "decDeg": -27
+      },
+      "speedKmS": 15,
+      "populationIndex": 2.8,
+      "zhr": null
+    },
+    {
+      "id": "pup",
+      "iau": "301 PUP",
+      "name": {
+        "es": "Púppidas-Vélidas",
+        "en": "Puppid-Velids"
+      },
+      "active": {
+        "from": [
+          12,
+          1
+        ],
+        "to": [
+          12,
+          15
+        ]
+      },
+      "peakSolarLonDeg": 255,
+      "radiant": {
+        "raDeg": 123,
+        "decDeg": -45
+      },
+      "speedKmS": 44,
+      "populationIndex": 2.9,
+      "zhr": 10
+    },
+    {
+      "id": "hyd",
+      "iau": "016 HYD",
+      "name": {
+        "es": "σ-Hídridas",
+        "en": "σ-Hydrids"
+      },
+      "active": {
+        "from": [
+          12,
+          3
+        ],
+        "to": [
+          12,
+          20
+        ]
+      },
+      "peakSolarLonDeg": 257,
+      "radiant": {
+        "raDeg": 125,
+        "decDeg": 2
+      },
+      "speedKmS": 58,
+      "populationIndex": 3.0,
+      "zhr": 7
+    },
+    {
+      "id": "gem",
+      "iau": "004 GEM",
+      "name": {
+        "es": "Gemínidas",
+        "en": "Geminids"
+      },
+      "active": {
+        "from": [
+          12,
+          4
+        ],
+        "to": [
+          12,
+          20
+        ]
+      },
+      "peakSolarLonDeg": 262.2,
+      "radiant": {
+        "raDeg": 112,
+        "decDeg": 33
+      },
+      "speedKmS": 35,
+      "populationIndex": 2.6,
+      "zhr": 150
+    },
+    {
+      "id": "urs",
+      "iau": "015 URS",
+      "name": {
+        "es": "Úrsidas",
+        "en": "Ursids"
+      },
+      "active": {
+        "from": [
+          12,
+          17
+        ],
+        "to": [
+          12,
+          26
+        ]
+      },
+      "peakSolarLonDeg": 270.7,
+      "radiant": {
+        "raDeg": 217,
+        "decDeg": 76
+      },
+      "speedKmS": 33,
+      "populationIndex": 2.8,
+      "zhr": 10
+    }
+  ]
+}

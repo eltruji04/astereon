@@ -6,6 +6,7 @@ import "./styles/card.css";
 import "./styles/time.css";
 import "./styles/search.css";
 import "./styles/weather.css";
+import "./styles/events.css";
 import texts from "./i18n/es.js";
 import { DEG_TO_RAD } from "./astro/angles.js";
 import { FING } from "./astro/location.js";
@@ -22,6 +23,7 @@ import { loadConstellations } from "./services/constellations.js";
 import { loadDeepSky } from "./services/deepsky.js";
 import { loadLandscape } from "./services/landscape.js";
 import { loadSatellites } from "./services/satellites.js";
+import { loadMeteors } from "./services/meteors.js";
 import { REFRESH_MS, loadWeather } from "./services/weather.js";
 import { buildPanorama, panoramaLayout, sceneItems, skylineOf } from "./render/landscape3d.js";
 import { createCard } from "./ui/card.js";
@@ -38,6 +40,7 @@ import { pickObject, selectableMagLimit } from "./ui/picking.js";
 import { createTimePanel } from "./ui/timePanel.js";
 import { currentTime, liveState, pickTime } from "./ui/timeState.js";
 import { createWeatherPanel } from "./ui/weatherPanel.js";
+import { createEventsPanel } from "./ui/eventsPanel.js";
 import {
   FLY_DURATION_MS,
   dragView,
@@ -289,8 +292,11 @@ function flyFrame(now) {
   // Landed. If the object cannot be seen (below the horizon or behind the
   // landscape), open its card: it says where it is and when it rises.
   // Constellations have no card: their lines are drawn stronger instead.
-  const { kind, id } = flight.target;
+  // A meteor shower's radiant (step 31) is just a direction: no target.
+  const target = flight.target;
   flight = null;
+  if (!target) return;
+  const { kind, id } = target;
   if (kind !== "constellation" && !hits.some((hit) => hit.kind === kind && hit.id === id)) showCard();
 }
 
@@ -301,19 +307,65 @@ const searchPanel = createSearchPanel(
     getIndex: () => searchIndex,
     whereIs,
     onChoose(entry) {
-      // A hidden layer would hide the object: show it
-      const layer = layerOf(entry.kind);
-      if (!layers[layer]) {
-        layers = { ...layers, [layer]: true };
-        saveLayers(layers);
+      flyTo(whereIs(entry), { kind: entry.kind, id: entry.id });
+    },
+  },
+);
+
+/**
+ * Turns the view toward a position and, if there is a target, selects it
+ * (showing its layer if it was hidden). Used by the search and the events.
+ *
+ * @param {{altDeg: number, azDeg: number}} position where to look
+ * @param {{kind: string, id: string} | null} target the object to select, if any
+ */
+function flyTo(position, target) {
+  if (target) {
+    // A hidden layer would hide the object: show it
+    const layer = layerOf(target.kind);
+    if (!layers[layer]) {
+      layers = { ...layers, [layer]: true };
+      saveLayers(layers);
+    }
+  }
+  selected = target;
+  userMoved = true;
+  const lowest = horizonViewAltitude(screenSize, view.fovDeg, coveredBottom());
+  const to = viewTowards(view, position, lowest);
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  flight = { from: view, to, start: performance.now() - (reduceMotion ? FLY_DURATION_MS : 0), target };
+  requestAnimationFrame(flyFrame);
+}
+
+// Events (step 31): the next 3 months; tapping one shows the sky at that moment
+let showers = []; // meteor showers from the IMO calendar, loaded after the stars
+const eventsPanel = createEventsPanel(
+  { button: document.getElementById("events-button"), panel: document.getElementById("events-panel") },
+  {
+    texts,
+    location: FING,
+    getSources: () => ({ showers, issRecord: satellitesById.get("iss")?.record ?? null }),
+    onChoose(event) {
+      timeState = pickTime(event.date);
+      timePanel.update();
+      weatherPanel.update();
+      if (card.isOpen) card.close();
+      const date = event.date;
+      if (event.type === "meteors") {
+        // Look toward the radiant, the point the meteors seem to come from
+        const { raDeg, decDeg } = event.shower.radiant;
+        flyTo(starToHorizontal({ raHours: raDeg / 15, decDeg }, createSkyContext(date, FING)), null);
+        return;
       }
-      selected = { kind: entry.kind, id: entry.id };
-      userMoved = true;
-      const lowest = horizonViewAltitude(screenSize, view.fovDeg, coveredBottom());
-      const to = viewTowards(view, whereIs(entry), lowest);
-      const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      flight = { from: view, to, start: performance.now() - (reduceMotion ? FLY_DURATION_MS : 0), target: selected };
-      requestAnimationFrame(flyFrame);
+      const target =
+        event.type === "issPass"
+          ? { kind: "satellite", id: "iss" }
+          : event.type === "solarEclipse"
+            ? { kind: "body", id: "Sun" }
+            : event.type === "conjunction"
+              ? { kind: "body", id: event.bodies[0] }
+              : { kind: "body", id: "Moon" };
+      flyTo(whereIs(target), target);
     },
   },
 );
@@ -346,6 +398,7 @@ attachGestures(canvas, {
       layersPanel.close();
       searchPanel.close();
       weatherPanel.close();
+      eventsPanel.close();
     }
     requestRedraw();
   },
@@ -376,6 +429,11 @@ loadDeepSky().then((loaded) => {
 
 // The weather (step 30) comes after the stars too; asked again every hour
 refreshWeather();
+
+// Meteor showers for the events panel (step 31)
+loadMeteors().then((loaded) => {
+  showers = loaded;
+});
 
 // Satellites (step 27) come after the stars too
 loadSatellites().then((loaded) => {
