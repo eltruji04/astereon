@@ -7,10 +7,16 @@
  * (design "B" of step 19), and since step 28 two buttons under "Paisaje"
  * to choose the place: Parque Rodó or Pocitos. Since step 29, a last row
  * "Instalar Astereon" when the browser can install the app.
+ * Since step 35, a "Lugar" row after the night mode: two buttons,
+ * Montevideo or "Mi ubicación" (the GPS), with the coordinates and an
+ * "Actualizar" button under them. Far from Montevideo the landscape is a
+ * flat ground: the two landscape buttons go away and its description says so.
  */
 
+import { FING, distanceKm } from "../astro/location.js";
 import { LANDSCAPE_IDS } from "./landscapeChoice.js";
 import { LAYER_IDS } from "./layers.js";
+import { hasLandscape } from "./placeChoice.js";
 import { createSheet } from "./sheet.js";
 
 const LAYERS_ICON =
@@ -33,11 +39,28 @@ const CLOSE_ICON =
  * @param {ReturnType<import("./install.js").createInstaller>} [options.installer] installing the app
  * @param {() => boolean} options.getNight whether night mode is on
  * @param {(on: boolean) => void} options.onNightChange the night mode switch was flipped
+ * @param {() => {location: object, status: null | "searching" | string}} options.getPlace
+ *   where the sky is computed from now (src/ui/placeChoice.js), and what the GPS is doing:
+ *   searching, an error reason (texts.layers.place.errors) or nothing
+ * @param {(id: "montevideo" | "gps") => void} options.onPlaceChoose a place button was tapped
+ * @param {() => void} options.onPlaceRefresh "Actualizar" was tapped (ask the GPS again)
  * @returns {{close: () => void, readonly isOpen: boolean}}
  */
 export function createLayersPanel(
   { button, panel },
-  { texts, getLayers, onChange, getLandscape, onLandscapeChange, installer, getNight, onNightChange },
+  {
+    texts,
+    getLayers,
+    onChange,
+    getLandscape,
+    onLandscapeChange,
+    installer,
+    getNight,
+    onNightChange,
+    getPlace,
+    onPlaceChoose,
+    onPlaceRefresh,
+  },
 ) {
   const t = texts.layers;
   button.innerHTML = `${LAYERS_ICON}<span class="fab-label">${t.button}</span>`;
@@ -61,12 +84,44 @@ export function createLayersPanel(
 
   /** Two buttons under "Paisaje": one per place, the chosen one highlighted. */
   const places = () => {
+    // Far from Montevideo there is no rambla to choose: a flat ground (step 35)
+    if (!hasLandscape(getPlace().location)) return "";
     const chosen = getLandscape();
     const buttons = LANDSCAPE_IDS.map(
       (id) =>
         `<button class="place-option" type="button" role="radio" aria-checked="${id === chosen}" data-place="${id}">${t.places[id]}</button>`,
     ).join("");
     return `<div class="place-choice" role="radiogroup" aria-label="${t.placesLabel}">${buttons}</div>`;
+  };
+
+  /** "Lugar" (step 35): where the sky is computed from, and what the GPS says. */
+  const placeRows = () => {
+    const p = t.place;
+    const { location, status } = getPlace();
+    const chosen = location.id ?? "montevideo";
+    const buttons = ["montevideo", "gps"]
+      .map(
+        (id) =>
+          `<button class="place-option" type="button" role="radio" aria-checked="${id === chosen}" data-location="${id}">${p.options[id]}</button>`,
+      )
+      .join("");
+    let line;
+    if (status === "searching") line = p.searching;
+    else if (status) line = p.errors[status];
+    else if (chosen === "gps") {
+      const km = Math.round(distanceKm(location, FING));
+      line = `${p.here(texts.place.coords(location.latDeg, location.lonDeg), km)}
+        <button class="place-refresh" type="button" data-action="refresh-place" aria-label="${p.refreshLabel}">${p.refresh}</button>`;
+    } else line = p.montevideo;
+    return `
+      <div class="layer-row place-row">
+        <span class="layer-text">
+          <span class="layer-name" id="place-name">${p.name}</span>
+          <span class="layer-description">${p.description}</span>
+        </span>
+      </div>
+      <div class="place-choice" role="radiogroup" aria-labelledby="place-name">${buttons}</div>
+      <p class="place-status${status && status !== "searching" ? " place-error" : ""}" aria-live="polite">${line}</p>`;
   };
 
   /** "Instalar Astereon": a button with an arrow, not a switch. */
@@ -81,11 +136,13 @@ export function createLayersPanel(
 
   function render() {
     const layers = getLayers();
+    // Far from Montevideo the landscape is a flat ground (step 35): its description says so
+    const flat = !hasLandscape(getPlace().location);
+    const item = (id) => (id === "landscape" && flat ? { ...t.items.landscape, description: t.flatGround } : t.items[id]);
     const rows =
-      LAYER_IDS.map((id) => row(`data-layer="${id}"`, layers[id], t.items[id]) + (id === "landscape" ? places() : "")).join(
-        "",
-      ) +
+      LAYER_IDS.map((id) => row(`data-layer="${id}"`, layers[id], item(id)) + (id === "landscape" ? places() : "")).join("") +
       row('data-setting="night"', getNight(), t.night) +
+      placeRows() +
       (installer?.available ? installRow() : "");
     panel.innerHTML = `
       <div class="card-handle" aria-hidden="true"><span></span></div>
@@ -119,10 +176,18 @@ export function createLayersPanel(
       installer.install();
       return;
     }
-    const target = event.target.closest("[data-layer], [data-setting], [data-place]");
+    if (event.target.closest('[data-action="refresh-place"]')) {
+      onPlaceRefresh();
+      return;
+    }
+    const target = event.target.closest("[data-layer], [data-setting], [data-place], [data-location]");
     if (!target) return;
     let selector;
-    if (target.dataset.place) {
+    if (target.dataset.location) {
+      const id = target.dataset.location;
+      onPlaceChoose(id);
+      selector = `[data-location="${id}"]`;
+    } else if (target.dataset.place) {
       const id = target.dataset.place;
       if (id !== getLandscape()) onLandscapeChange(id);
       selector = `[data-place="${id}"]`;
@@ -140,6 +205,13 @@ export function createLayersPanel(
 
   return {
     close: sheet.close,
+    /** Draws the panel again if it is open (the GPS answered, step 35). */
+    refresh() {
+      if (!sheet.isOpen) return;
+      const focused = document.activeElement?.closest?.("[data-location]")?.dataset.location;
+      render();
+      if (focused) panel.querySelector(`[data-location="${focused}"]`)?.focus();
+    },
     get isOpen() {
       return sheet.isOpen;
     },

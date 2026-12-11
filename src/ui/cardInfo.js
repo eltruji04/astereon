@@ -9,6 +9,7 @@ import { createSkyContext, starToHorizontal } from "../astro/coordinates.js";
 import { constellationOf, nearestCulmination, tonight } from "../astro/events.js";
 import { MAX_ELEMENTS_AGE_DAYS, elementsAgeDays, findPasses, satellitePosition } from "../astro/satellites.js";
 import { bodyPosition, toObserver } from "../astro/solarSystem.js";
+import { placeName } from "./placeChoice.js";
 
 const KM_PER_AU = 149_597_870.7;
 
@@ -159,7 +160,7 @@ const passCache = new Map();
  * (finding them takes some tens of milliseconds).
  */
 function nextPasses(object, date, location) {
-  const key = `${object.id}|${object.record.epoch.getTime()}|${Math.floor(date / 60_000)}`;
+  const key = `${object.id}|${object.record.epoch.getTime()}|${Math.floor(date / 60_000)}|${location.latDeg},${location.lonDeg}`;
   if (!passCache.has(key)) {
     if (passCache.size > 20) passCache.clear();
     passCache.set(key, findPasses(object.record, date, location, { days: 10, maxPasses: 3 }));
@@ -230,6 +231,6 @@ function satelliteCardInfo(object, date, location, texts, simulated) {
     icon: { kind: "satellite", lit },
     facts,
     howTo,
-    passes: { title: s.passesTitle, items, empty: items.length ? null : s.noPasses, note: s.passesNote },
+    passes: { title: s.passesTitle, items, empty: items.length ? null : s.noPasses(placeName(texts, location)), note: s.passesNote },
   };
 }

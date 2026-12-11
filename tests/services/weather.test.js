@@ -113,4 +113,30 @@ describe("loadWeather", () => {
     expect(later.fetchedAt.getTime()).toBe(FETCHED);
     expect(await loadWeather(FING, { storage: memoryStorage(), fetchFn: offline, now: FETCHED })).toBeNull();
   });
+
+  // Step 35: the place can change (the GPS)
+  const MADRID = { latDeg: 40.42, lonDeg: -3.7 };
+
+  it("asks again for another place, even within the hour, and never shows another place's forecast", async () => {
+    const storage = memoryStorage();
+    await loadWeather(FING, { storage, fetchFn: fakeFetch(data), now: FETCHED });
+    const fetchFn = fakeFetch(data);
+    await loadWeather(MADRID, { storage, fetchFn, now: FETCHED + 1000 });
+    expect(fetchFn.calls).toHaveLength(1);
+    expect(new URL(fetchFn.calls[0]).searchParams.get("latitude")).toBe("40.42");
+    expect(JSON.parse(storage.getItem(WEATHER_STORAGE_KEY)).place).toBe("40.42,-3.7");
+    // Back at the FING without internet: Madrid's forecast is not shown
+    const offline = fakeFetch(new Error("offline"));
+    expect(await loadWeather(FING, { storage, fetchFn: offline, now: FETCHED + 2000 })).toBeNull();
+  });
+
+  it("a forecast kept before step 35 (without a place) is the FING's", async () => {
+    const storage = memoryStorage();
+    storage.setItem(WEATHER_STORAGE_KEY, JSON.stringify({ fetchedAt: FETCHED, data }));
+    const fetchFn = fakeFetch(data);
+    expect((await loadWeather(FING, { storage, fetchFn, now: FETCHED + 1000 })).fetchedAt.getTime()).toBe(FETCHED);
+    expect(fetchFn.calls).toHaveLength(0);
+    await loadWeather(MADRID, { storage, fetchFn, now: FETCHED + 1000 });
+    expect(fetchFn.calls).toHaveLength(1);
+  });
 });

@@ -10,6 +10,7 @@
  */
 
 import { nightsBetween } from "../astro/events.js";
+import { placeKey } from "./placeChoice.js";
 import { BAR_SPAN_MS, barPosition, currentTime, dragBar, liveState, shiftDays, shiftMinutes } from "./timeState.js";
 
 const HOUR_MS = 3_600_000;
@@ -34,13 +35,14 @@ export function createTimePanel(element, { texts, location, getState, onChange }
 
   // Finding sunsets takes a moment: keep the nights around the bar, and look
   // for more only when the bar moves past them
-  let cache = { from: 0, to: 0, nights: [] };
+  // (or when the place changes, step 35)
+  let cache = { from: 0, to: 0, place: "", nights: [] };
   function nightsNear(center) {
     const from = +center - BAR_SPAN_MS;
     const to = +center + BAR_SPAN_MS;
-    if (from < cache.from || to > cache.to) {
+    if (from < cache.from || to > cache.to || cache.place !== placeKey(location)) {
       const margin = 12 * HOUR_MS;
-      cache = { from: from - margin, to: to + margin };
+      cache = { from: from - margin, to: to + margin, place: placeKey(location) };
       cache.nights = nightsBetween(new Date(cache.from), new Date(cache.to), location);
     }
     return cache.nights;

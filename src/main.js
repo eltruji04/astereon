@@ -11,7 +11,6 @@ import "./styles/tonight.css";
 import "./styles/notice.css";
 import texts from "./i18n/es.js";
 import { DEG_TO_RAD } from "./astro/angles.js";
-import { FING } from "./astro/location.js";
 import { createSkyContext, starToHorizontal } from "./astro/coordinates.js";
 import { satellitePosition } from "./astro/satellites.js";
 import { BODY_IDS, solarSystemPositions } from "./astro/solarSystem.js";
@@ -32,6 +31,16 @@ import { buildPanorama, panoramaLayout, sceneItems, skylineOf } from "./render/l
 import { createCard } from "./ui/card.js";
 import { isShown, layerOf, loadLayers, saveLayers } from "./ui/layers.js";
 import { loadLandscapeChoice, saveLandscapeChoice } from "./ui/landscapeChoice.js";
+import {
+  askPosition,
+  gpsAlreadyAllowed,
+  hasLandscape,
+  loadPlaceChoice,
+  placeKey,
+  placeLocation,
+  placeName,
+  savePlaceChoice,
+} from "./ui/placeChoice.js";
 import { createLayersPanel } from "./ui/layersPanel.js";
 import { createInstaller } from "./ui/install.js";
 import { buildSearchIndex } from "./ui/search.js";
@@ -66,9 +75,17 @@ const canvas = document.getElementById("sky");
 // The page's language, from the texts file (screen readers use it)
 document.documentElement.lang = texts.lang;
 
+// Where the sky is computed from (step 35): Montevideo (the FING) or the
+// phone's GPS. One object, passed to every panel: when the place changes its
+// fields are replaced, so everyone reads the new place.
+let placeChoice = loadPlaceChoice();
+const place = { ...placeLocation(placeChoice) };
+let placeStatus = null; // what the GPS is doing: "searching", an error reason, or null
+let placeRequest = 0; // counts GPS requests, so a late answer to an old one is ignored
+
 // Screen readers announce the canvas as an image with this description.
 canvas.setAttribute("role", "img");
-canvas.setAttribute("aria-label", texts.sky.label);
+canvas.setAttribute("aria-label", texts.sky.label(placeName(texts, place)));
 
 let stars = [];
 let starsById = new Map();
@@ -85,7 +102,7 @@ const landscapes = new Map(); // id -> { scene, items, skyline, layout, panorama
 
 /** Loads a landscape the first time it is chosen; the sky never waits for it. */
 function prepareLandscape(id) {
-  if (landscapes.has(id)) return;
+  if (landscapes.has(id) || !hasLandscape(place)) return; // far from Montevideo: a flat ground
   landscapes.set(id, null); // loading
   loadLandscape(id).then((scene) => {
     const items = sceneItems(scene, SKY_STYLE.landscape.lightFromAzDeg);
@@ -97,6 +114,7 @@ function prepareLandscape(id) {
 
 /** The chosen landscape for the current style (drawing its panorama the first time), or null while it loads. */
 function currentLandscape(style) {
+  if (!hasLandscape(place)) return null; // far from Montevideo: a flat ground (step 35)
   const landscape = landscapes.get(landscapeId);
   if (!landscape) return null;
   const { scene, items, skyline, layout, panoramas } = landscape;
@@ -117,7 +135,7 @@ let bodies = [];
 let bodiesTime = 0;
 function currentBodies(date) {
   if (Math.abs(date - bodiesTime) > 30_000) {
-    bodies = solarSystemPositions(date, FING);
+    bodies = solarSystemPositions(date, place);
     bodiesTime = date.getTime();
   }
   return bodies;
@@ -145,7 +163,7 @@ const { redraw } = setupCanvas(canvas, (ctx, size) => {
     stars,
     bodies: currentBodies(date),
     date,
-    observer: FING,
+    observer: place,
     view,
     style: skyStyle(),
     texts,
@@ -190,7 +208,7 @@ function showCard() {
         : selected.kind === "satellite"
           ? { kind: "satellite", id: selected.id, record: satellitesById.get(selected.id).record }
           : { kind: "body", id: selected.id };
-  const info = cardInfo(object, currentTime(timeState), FING, texts, { simulated: !timeState.live });
+  const info = cardInfo(object, currentTime(timeState), place, texts, { simulated: !timeState.live });
   card.show(info, cards[cardKey(selected)] ?? null);
 }
 
@@ -228,13 +246,66 @@ const layersPanel = createLayersPanel(
       applyNightMode(night);
       requestRedraw();
     },
+    getPlace: () => ({ location: place, status: placeStatus }),
+    onPlaceChoose(id) {
+      if (id === "gps") {
+        if (placeChoice.mode !== "gps") askGps();
+        return;
+      }
+      placeRequest += 1; // a GPS answer still on the way is not wanted any more
+      placeStatus = null;
+      if (placeChoice.mode !== "montevideo") applyPlace({ mode: "montevideo" });
+    },
+    onPlaceRefresh: () => askGps(),
   },
 );
+
+/**
+ * Computes everything again for another place (step 35): the sky, the
+ * weather, the time bar's nights, the events, tonight's screen and the
+ * open card. Far from Montevideo the landscape becomes a flat ground.
+ */
+function applyPlace(choice) {
+  placeChoice = choice;
+  savePlaceChoice(choice);
+  Object.assign(place, placeLocation(choice));
+  bodiesTime = 0; // the Sun, Moon and planets, computed again
+  canvas.setAttribute("aria-label", texts.sky.label(placeName(texts, place)));
+  prepareLandscape(landscapeId);
+  forecast = undefined;
+  refreshWeather();
+  timePanel.update();
+  weatherPanel.update();
+  tonightScreen.update();
+  eventsPanel.refresh();
+  noticeBar.update();
+  if (card.isOpen && selected) showCard();
+  requestRedraw();
+}
+
+/**
+ * Asks the GPS where the phone is, and uses it if it answers. "quiet":
+ * when the app opens, with the permission already given; nothing is shown
+ * while it searches or if it fails, and the place kept last time stays.
+ */
+function askGps({ quiet = false } = {}) {
+  const request = ++placeRequest;
+  if (!quiet) {
+    placeStatus = "searching";
+    layersPanel.refresh();
+  }
+  askPosition().then((answer) => {
+    if (request !== placeRequest) return; // Montevideo was chosen meanwhile
+    placeStatus = answer.ok || quiet ? null : answer.reason;
+    if (answer.ok && placeKey(placeLocation(answer.choice)) !== placeKey(place)) applyPlace(answer.choice);
+    layersPanel.refresh();
+  });
+}
 
 // Time control (step 23): a slider across the night, day arrows and "Ahora"
 const timePanel = createTimePanel(timePanelElement, {
   texts,
-  location: FING,
+  location: place,
   getState: () => timeState,
   onChange(state, settled) {
     timeState = state;
@@ -252,7 +323,7 @@ const weatherPanel = createWeatherPanel(
   { chip: document.getElementById("weather-chip"), panel: document.getElementById("weather-panel") },
   {
     texts,
-    location: FING,
+    location: place,
     getForecast: () => forecast,
     getTime: () => currentTime(timeState),
     onPickTime(date) {
@@ -267,7 +338,9 @@ const weatherPanel = createWeatherPanel(
   },
 );
 function refreshWeather() {
-  return loadWeather(FING).then((loaded) => {
+  const asked = placeKey(place);
+  return loadWeather({ ...place }).then((loaded) => {
+    if (placeKey(place) !== asked) return; // the place changed meanwhile: its own request is on the way
     forecast = loaded;
     weatherPanel.update();
     tonightScreen.update();
@@ -288,15 +361,15 @@ function whereIs({ kind, id, star, constellation, object }) {
   star ??= kind === "star" ? starsById.get(id) : undefined;
   object ??= kind === "deepsky" ? deepSkyById.get(id) : undefined;
   constellation ??= kind === "constellation" ? constellations.find((c) => c.id === id) : undefined;
-  if (kind === "star") return starToHorizontal(star, createSkyContext(date, FING));
-  if (kind === "deepsky") return starToHorizontal(object, createSkyContext(date, FING));
+  if (kind === "star") return starToHorizontal(star, createSkyContext(date, place));
+  if (kind === "deepsky") return starToHorizontal(object, createSkyContext(date, place));
   if (kind === "constellation") {
     const [raHours, decDeg] = constellation.center;
-    return starToHorizontal({ raHours, decDeg }, createSkyContext(date, FING));
+    return starToHorizontal({ raHours, decDeg }, createSkyContext(date, place));
   }
   if (kind === "satellite") {
     // SGP4 can fail (very old orbit data): then it counts as below the horizon
-    return satellitePosition(satellitesById.get(id).record, date, FING) ?? { altDeg: -90, azDeg: 0 };
+    return satellitePosition(satellitesById.get(id).record, date, place) ?? { altDeg: -90, azDeg: 0 };
   }
   return currentBodies(date).find((body) => body.id === id);
 }
@@ -388,7 +461,7 @@ const eventsPanel = createEventsPanel(
   { button: document.getElementById("events-button"), panel: document.getElementById("events-panel") },
   {
     texts,
-    location: FING,
+    location: place,
     getSources: () => ({ showers, issRecord: satellitesById.get("iss")?.record ?? null }),
     getNews: () => news,
     onChoose(event) {
@@ -414,7 +487,7 @@ function showMoment(date, target, event) {
   if (!target) {
     // Look toward the radiant, the point the meteors seem to come from
     const { raDeg, decDeg } = event.shower.radiant;
-    flyTo(starToHorizontal({ raHours: raDeg / 15, decDeg }, createSkyContext(date, FING)), null);
+    flyTo(starToHorizontal({ raHours: raDeg / 15, decDeg }, createSkyContext(date, place)), null);
     return;
   }
   flyTo(whereIs(target), target);
@@ -435,7 +508,7 @@ function showLive(target) {
 // Notices while the app is open (step 34): "En 12 min pasa la ISS"...
 const noticeBar = createNoticeBar(document.getElementById("notice"), {
   texts,
-  location: FING,
+  location: place,
   getSources: () => ({ showers, issRecord: satellitesById.get("iss")?.record ?? null }),
   onShow({ kind, event }) {
     if (kind === "now") showLive(eventTarget(event));
@@ -447,7 +520,7 @@ const noticeBar = createNoticeBar(document.getElementById("notice"), {
 // night, and again from the weather summary
 const tonightScreen = createTonightScreen(document.getElementById("tonight-screen"), {
   texts,
-  location: FING,
+  location: place,
   getSources: () => ({ forecast: forecast ?? null, showers, issRecord: satellitesById.get("iss")?.record ?? null }),
   getTime: () => currentTime(timeState),
   onChoose: ({ date, target, event }) => showMoment(date, target, event),
@@ -540,7 +613,7 @@ const satellitesLoaded = loadSatellites().then((loaded) => {
 // (or failed). Not if the user is already using the sky by then.
 Promise.allSettled([weatherLoaded, meteorsLoaded, satellitesLoaded]).then(() => {
   noticeBar.update(); // the ISS and the meteor showers have arrived
-  const { sunset } = nightAround(new Date(), FING);
+  const { sunset } = nightAround(new Date(), place);
   const busy = userMoved || card.isOpen || layersPanel.isOpen || searchPanel.isOpen || weatherPanel.isOpen || eventsPanel.isOpen;
   if (busy || !isNewNight(sunset)) return;
   markNightSeen(sunset);
@@ -549,6 +622,15 @@ Promise.allSettled([weatherLoaded, meteorsLoaded, satellitesLoaded]).then(() => 
 
 // The 3D landscape comes after the stars: the sky never waits for it
 prepareLandscape(landscapeId);
+
+// "Mi ubicación" (step 35): the place kept last time is used right away; if
+// the browser already allows the GPS, ask it again quietly (the phone may have
+// traveled since). Without the permission, nothing is asked when opening.
+if (placeChoice.mode === "gps") {
+  gpsAlreadyAllowed().then((allowed) => {
+    if (allowed) askGps({ quiet: true });
+  });
+}
 
 // Card content is not needed to draw the sky: load it afterwards, and
 // refresh the card if one was opened before it arrived.
@@ -580,7 +662,7 @@ let satelliteTicks = 0;
 setInterval(() => {
   if (!timeState.live || !layers.satellites || satellites.length === 0) return;
   const now = new Date();
-  const anyUp = satellites.some(({ record }) => (satellitePosition(record, now, FING)?.altDeg ?? -90) > -1);
+  const anyUp = satellites.some(({ record }) => (satellitePosition(record, now, place)?.altDeg ?? -90) > -1);
   if (anyUp) requestRedraw();
   satelliteTicks += 1;
   if (satelliteTicks % 5 === 0 && card.isOpen && selected?.kind === "satellite") showCard();

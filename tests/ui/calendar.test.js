@@ -50,6 +50,15 @@ describe("calendarEntry", () => {
     expect(entry.place).toBe("Montevideo");
   });
 
+  it("from the GPS (step 35): the coordinates as the place, in the phone's time zone", () => {
+    const madrid = { id: "gps", latDeg: 40.42, lonDeg: -3.7, heightM: 0, timeZone: "Europe/Madrid" };
+    const entry = calendarEntry(ISS, texts, madrid, APP);
+    expect(entry.place).toBe("40,42° N · 3,70° O");
+    // 01:28 UTC is already the 24th in Madrid
+    expect(calendarEntry(FULL_MOON, texts, madrid, APP).day).toBe("2026-12-24");
+    expect(calendarEntry(CONJUNCTION, texts, madrid, APP).details).toContain("Visto desde tu ubicación");
+  });
+
   it("a full Moon: all day, on Montevideo's date, without an alarm", () => {
     const entry = calendarEntry(FULL_MOON, texts, FING, APP);
     expect(entry.allDay).toBe(true);

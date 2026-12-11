@@ -109,7 +109,7 @@ export function createWeatherPanel({ chip, panel }, { texts, location, getForeca
       <header class="weather-header">
         <div>
           <h2 id="weather-title">${t.title(day(night.sunset))}</h2>
-          ${forecast ? `<p class="weather-subtitle">${t.subtitle(day(forecast.fetchedAt), clock(forecast.fetchedAt))}</p>` : ""}
+          ${forecast ? `<p class="weather-subtitle">${t.subtitle(texts.place.forecastFor[location.id ?? "montevideo"], day(forecast.fetchedAt), clock(forecast.fetchedAt))}</p>` : ""}
         </div>
         <button class="card-close" type="button" data-action="close" aria-label="${texts.card.close}">${CLOSE_ICON}</button>
       </header>

@@ -12,6 +12,7 @@ import { compassIndex } from "../astro/angles.js";
 import { issPassEvents, skyEvents } from "../astro/skyEvents.js";
 import { EVENT_ICONS, describeEvent } from "./eventText.js";
 import { currentNotice } from "./notices.js";
+import { placeKey } from "./placeChoice.js";
 
 const STORAGE_KEY = "astereon.notices.v1";
 const CHECK_EVERY_MS = 20_000;
@@ -64,7 +65,7 @@ export function createNoticeBar(element, { texts, location, getSources, onShow }
   function eventsNow(now) {
     const sources = getSources();
     const bucket = Math.floor(now / (10 * MINUTE_MS));
-    const key = `${bucket}|${sources.showers.length}|${sources.issRecord ? 1 : 0}`;
+    const key = `${bucket}|${sources.showers.length}|${sources.issRecord ? 1 : 0}|${placeKey(location)}`;
     if (cache.key !== key) {
       const from = new Date(bucket * 10 * MINUTE_MS);
       cache = {

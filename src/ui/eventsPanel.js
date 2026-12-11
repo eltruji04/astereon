@@ -24,6 +24,7 @@
 import { skyEvents } from "../astro/skyEvents.js";
 import { calendarEntry, googleCalendarUrl, icsFile, icsFileName } from "./calendar.js";
 import { EVENT_ICONS, describeEvent, svg } from "./eventText.js";
+import { placeKey, placeName } from "./placeChoice.js";
 import { createSheet } from "./sheet.js";
 
 const CALENDAR_ICON = svg('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>', 22);
@@ -82,7 +83,8 @@ export function createEventsPanel({ button, panel }, { texts, location, getSourc
   function currentEvents() {
     const now = new Date();
     const sources = getSources();
-    const key = `${Math.floor(now / 3_600_000)}|${sources.showers.length}|${sources.issRecord ? 1 : 0}`;
+    // The place can change (step 35): it is part of the key, and the object is read each time
+    const key = `${Math.floor(now / 3_600_000)}|${sources.showers.length}|${sources.issRecord ? 1 : 0}|${placeKey(location)}`;
     if (cache.key !== key) cache = { key, events: skyEvents(now, location, sources) };
     return cache.events;
   }
@@ -158,7 +160,7 @@ export function createEventsPanel({ button, panel }, { texts, location, getSourc
       <header class="weather-header">
         <div>
           <h2 id="events-title">${t.title}</h2>
-          <p class="weather-subtitle">${tab === "events" ? t.subtitle : n.subtitle}</p>
+          <p class="weather-subtitle">${tab === "events" ? t.subtitle(placeName(texts, location)) : n.subtitle}</p>
         </div>
         <button class="card-close" type="button" data-action="close" aria-label="${texts.card.close}">${CLOSE_ICON}</button>
       </header>

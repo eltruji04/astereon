@@ -10,6 +10,8 @@
  * time zone math is needed here.
  */
 
+import { FING } from "../astro/location.js";
+
 /** The localStorage key. The "v1" allows changing the format later. */
 export const WEATHER_STORAGE_KEY = "astereon.weather.v1";
 
@@ -87,10 +89,14 @@ function readKept(storage) {
   }
 }
 
+/** Which place a kept forecast is for (step 35). Forecasts kept before step 35 are the FING's. */
+const placeOf = ({ latDeg, lonDeg }) => `${latDeg},${lonDeg}`;
+
 /**
  * The forecast: the kept one if it is less than an hour old, a new one
  * from Open-Meteo otherwise, or the kept one again if there is no
- * internet. Null if there is none at all.
+ * internet. Null if there is none at all. A forecast kept for another
+ * place (since step 35 the place can change) does not count.
  *
  * @param {{latDeg: number, lonDeg: number}} location
  * @param {object} [options] for the tests: storage, fetch and the clock
@@ -99,14 +105,16 @@ export async function loadWeather(
   location,
   { storage = globalThis.localStorage, fetchFn = globalThis.fetch, now = Date.now() } = {},
 ) {
-  const kept = readKept(storage);
+  const place = placeOf(location);
+  const saved = readKept(storage);
+  const kept = saved && (saved.place ?? placeOf(FING)) === place ? saved : null;
   if (kept && now - kept.fetchedAt < REFRESH_MS) return parseForecast(kept.data, kept.fetchedAt);
   try {
     const response = await fetchFn(forecastUrl(location));
     if (!response.ok) throw new Error(`Open-Meteo answered HTTP ${response.status}`);
     const data = await response.json();
     try {
-      storage.setItem(WEATHER_STORAGE_KEY, JSON.stringify({ fetchedAt: now, data }));
+      storage.setItem(WEATHER_STORAGE_KEY, JSON.stringify({ fetchedAt: now, place, data }));
     } catch {
       // Storage full or blocked: it is just not kept
     }

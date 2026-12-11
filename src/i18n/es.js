@@ -26,7 +26,20 @@ export default {
     value.toLocaleString(LOCALE, { minimumFractionDigits: digits, maximumFractionDigits: digits }),
 
   sky: {
-    label: "Cielo de esta noche visto desde Montevideo",
+    /** "Cielo de esta noche visto desde Montevideo" (place from place.names) */
+    label: (place) => `Cielo de esta noche visto desde ${place}`,
+  },
+
+  // Where the sky is computed from (step 35): Montevideo or the phone's GPS
+  place: {
+    /** By location id (src/ui/placeChoice.js) */
+    names: { montevideo: "Montevideo", gps: "tu ubicación" },
+    /** The weather panel says where its forecast is for */
+    forecastFor: { montevideo: "la FING", gps: "tu ubicación" },
+    /** Coordinates with 2 decimals, like "34,92° S · 56,17° O" */
+    coords: (latDeg, lonDeg) =>
+      `${Math.abs(latDeg).toLocaleString(LOCALE, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}° ${latDeg < 0 ? "S" : "N"} · ` +
+      `${Math.abs(lonDeg).toLocaleString(LOCALE, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}° ${lonDeg < 0 ? "O" : "E"}`,
   },
   // Cardinal points every 45°, starting at north and going east.
   cardinals: ["N", "NE", "E", "SE", "S", "SO", "O", "NO"],
@@ -129,6 +142,27 @@ export default {
     allCreditsUrl: "https://github.com/eltruji04/astereon#data",
     // Red night mode (step 19), at the end of the same list
     night: { name: "Modo rojo", description: "Todo en rojo, para cuidar la vista en la oscuridad" },
+    // Where the sky is computed from (step 35): a row with two buttons
+    place: {
+      name: "Lugar",
+      description: "Desde dónde se calcula el cielo",
+      label: "Lugar desde donde se calcula el cielo",
+      options: { montevideo: "Montevideo", gps: "Mi ubicación" },
+      montevideo: "Facultad de Ingeniería, Parque Rodó",
+      /** Under the buttons with "Mi ubicación": "34,92° S · 56,17° O · a 3 km de la FING" */
+      here: (coords, km) => `${coords} · ${km < 1 ? "a menos de 1 km" : `a ${km.toLocaleString(LOCALE)} km`} de la FING`,
+      refresh: "Actualizar",
+      refreshLabel: "Volver a pedir la ubicación al GPS",
+      searching: "Buscando tu ubicación…",
+      errors: {
+        unsupported: "Este navegador no puede dar la ubicación.",
+        denied: "No hay permiso para usar la ubicación. Se puede dar en los ajustes del navegador.",
+        unavailable: "No se pudo saber dónde estás. Probá de nuevo, mejor al aire libre.",
+        polar: "Astereon todavía no funciona tan cerca de los polos (más de 65° de latitud).",
+      },
+    },
+    /** "Paisaje" description far from Montevideo (step 35), where the two landscape buttons go away */
+    flatGround: "Lejos de Montevideo, un suelo liso; sin él se ve lo que está bajo el horizonte",
     // Installing the app (step 29): only when the browser allows it
     install: { name: "Instalar Astereon", description: "Se abre como una app y el cielo funciona sin internet" },
   },
@@ -155,7 +189,7 @@ export default {
     closeMessage: "Cerrar el mensaje",
   },
 
-  // Events (step 31): the next 3 months seen from Montevideo. Since step 33
+  // Events (step 31): the next 3 months seen from the chosen place. Since step 33
   // the panel also has the news, in a second tab.
   events: {
     button: "Eventos",
@@ -163,7 +197,7 @@ export default {
     buttonLabel: "Eventos y novedades",
     title: "Eventos y novedades",
     tabs: { events: "Eventos", news: "Novedades" },
-    subtitle: "Los próximos 3 meses, vistos desde Montevideo",
+    subtitle: (place) => `Los próximos 3 meses, vistos desde ${place}`,
     none: "No hay eventos en los próximos 3 meses.",
     hint: "Tocá un evento para ver el cielo en ese momento.",
     sources:
@@ -217,8 +251,7 @@ export default {
         ? `Con el archivo .ics, el calendario te avisa ${alarm}. Google Calendar usa tu aviso de siempre.`
         : "Se agrega como evento de todo el día, sin alarma.",
     /** Inside the calendar entry */
-    place: "Montevideo",
-    entryNote: "Visto desde Montevideo, calculado por Astereon:",
+    entryNote: (place) => `Visto desde ${place}, calculado por Astereon:`,
     issNote: "Revisá la hora en Astereon el mismo día: la órbita de la ISS puede cambiar un poco.",
   },
 
@@ -310,7 +343,7 @@ export default {
     noForecastLong: "El pronóstico llega hasta una semana adelante: para esta noche todavía no hay.",
     /** "Tiempo la noche del vie 11 dic" */
     title: (day) => `Tiempo la noche del ${day}`,
-    subtitle: (day, time) => `Pronóstico para la FING · actualizado el ${day} a las ${time}`,
+    subtitle: (place, day, time) => `Pronóstico para ${place} · actualizado el ${day} a las ${time}`,
     columns: { hour: "Hora", cloud: "Nubes", rain: "Lluvia", temp: "Temp.", wind: "Viento km/h" },
     pickHour: (time) => `Ver el cielo a las ${time}`,
     pickHint: "Tocá una hora para ver el cielo en ese momento.",
@@ -364,7 +397,7 @@ export default {
       passOneSide: (times, deg, direction) => `${times} · hasta ${deg}° · al ${direction}`,
       /** When it can be seen: "22:58 → 23:00", or one time if it lasts less than a minute */
       passTimes: (start, end) => (start === end ? start : `${start} → ${end}`),
-      noPasses: "No pasa a la vista desde Montevideo en los próximos 10 días.",
+      noPasses: (place) => `No pasa a la vista desde ${place} en los próximos 10 días.`,
       passesNote:
         "Una pasada visible: más de 10° sobre el horizonte, con el cielo oscuro y el satélite iluminado por el Sol. Cruza el cielo en pocos minutos, como una estrella que no titila.",
       tooOld: "Los datos de su órbita tienen más de 30 días: no se puede saber bien dónde está.",

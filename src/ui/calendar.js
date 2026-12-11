@@ -20,6 +20,7 @@
 
 import { nightAround } from "../astro/events.js";
 import { describeEvent } from "./eventText.js";
+import { placeLabel, placeName } from "./placeChoice.js";
 
 const MINUTE_MS = 60_000;
 const HOUR_MS = 3_600_000;
@@ -33,7 +34,7 @@ const HOUR_MS = 3_600_000;
  * @param {string} appUrl the app's address, added to the description
  * @returns {{uid: string, title: string, details: string, place: string, allDay: boolean,
  *   start: Date, end: Date, day: string | null, alarmMinutes: number | null}}
- *   day: "2026-12-23" for all-day entries (in Montevideo's time zone)
+ *   day: "2026-12-23" for all-day entries (in the place's time zone)
  */
 export function calendarEntry(event, texts, location, appUrl) {
   const t = texts.calendar;
@@ -45,7 +46,7 @@ export function calendarEntry(event, texts, location, appUrl) {
   let start;
   let end;
   let alarmMinutes = null;
-  let note = t.entryNote;
+  let note = t.entryNote(placeName(texts, location));
   switch (event.type) {
     case "issPass":
       start = event.pass.visible.start.date;
@@ -79,7 +80,7 @@ export function calendarEntry(event, texts, location, appUrl) {
     uid: `${event.type}-${compactUtc(event.date)}@astereon`,
     title,
     details: `${detail}\n\n${note}\n${appUrl}`,
-    place: t.place,
+    place: placeLabel(texts, location),
     allDay,
     start,
     end,

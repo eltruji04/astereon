@@ -15,6 +15,7 @@
 import { nightAround } from "../astro/events.js";
 import { tonightSky } from "../astro/tonightSky.js";
 import { nightNote } from "./nightNote.js";
+import { placeKey } from "./placeChoice.js";
 import { createSheet } from "./sheet.js";
 import { tonightContent } from "./tonightContent.js";
 
@@ -42,7 +43,7 @@ export function createTonightScreen(element, { texts, location, getSources, getT
     const { forecast, showers, issRecord } = getSources();
     const time = getTime();
     const night = nightAround(time, location);
-    const key = [Math.round(night.sunset / 3_600_000), forecast?.fetchedAt.getTime(), showers.length, issRecord ? 1 : 0].join("|");
+    const key = [Math.round(night.sunset / 3_600_000), forecast?.fetchedAt.getTime(), showers.length, issRecord ? 1 : 0, placeKey(location)].join("|");
     if (cache.key !== key) {
       const sky = tonightSky(time, location, { showers, issRecord });
       const note = nightNote(sky, forecast);

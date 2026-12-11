@@ -1,0 +1,1053 @@
+{
+  "meta": {
+    "description": "Positions (refracted azimuth and altitude) and rise/transit/set times (UTC, whole minutes) for places far from Montevideo, from JPL Horizons",
+    "source": "NASA/JPL Horizons API, https://ssd.jpl.nasa.gov/horizons/",
+    "generatedBy": "scripts/fetch_horizons_places.py",
+    "places": {
+      "madrid": {
+        "latDeg": 40.42,
+        "lonDeg": -3.7
+      },
+      "sydney": {
+        "latDeg": -33.87,
+        "lonDeg": 151.21
+      },
+      "reykjavik": {
+        "latDeg": 64.15,
+        "lonDeg": -21.94
+      }
+    },
+    "heightKm": 0,
+    "horizon": "true visual horizon with refraction (R_T_S_ONLY = TVH)"
+  },
+  "positions": [
+    {
+      "place": "madrid",
+      "body": "Sun",
+      "utc": "2026-12-11T00:00:00Z",
+      "azDeg": 354.02523,
+      "altDeg": -71.834061
+    },
+    {
+      "place": "madrid",
+      "body": "Sun",
+      "utc": "2026-12-11T06:00:00Z",
+      "azDeg": 106.747304,
+      "altDeg": -15.468609
+    },
+    {
+      "place": "madrid",
+      "body": "Sun",
+      "utc": "2026-12-11T12:00:00Z",
+      "azDeg": 177.934071,
+      "altDeg": 26.565279
+    },
+    {
+      "place": "madrid",
+      "body": "Sun",
+      "utc": "2026-12-11T18:00:00Z",
+      "azDeg": 250.861828,
+      "altDeg": -12.584689
+    },
+    {
+      "place": "madrid",
+      "body": "Sun",
+      "utc": "2026-12-12T00:00:00Z",
+      "azDeg": 353.649002,
+      "altDeg": -71.904714
+    },
+    {
+      "place": "madrid",
+      "body": "Moon",
+      "utc": "2026-12-11T00:00:00Z",
+      "azDeg": 295.7197,
+      "altDeg": -64.433105
+    },
+    {
+      "place": "madrid",
+      "body": "Moon",
+      "utc": "2026-12-11T06:00:00Z",
+      "azDeg": 94.007341,
+      "altDeg": -37.658107
+    },
+    {
+      "place": "madrid",
+      "body": "Moon",
+      "utc": "2026-12-11T12:00:00Z",
+      "azDeg": 150.311083,
+      "altDeg": 17.145224
+    },
+    {
+      "place": "madrid",
+      "body": "Moon",
+      "utc": "2026-12-11T18:00:00Z",
+      "azDeg": 228.959875,
+      "altDeg": 6.031279
+    },
+    {
+      "place": "madrid",
+      "body": "Moon",
+      "utc": "2026-12-12T00:00:00Z",
+      "azDeg": 286.056367,
+      "altDeg": -54.731676
+    },
+    {
+      "place": "madrid",
+      "body": "Jupiter",
+      "utc": "2026-12-11T00:00:00Z",
+      "azDeg": 90.251766,
+      "altDeg": 21.116103
+    },
+    {
+      "place": "madrid",
+      "body": "Jupiter",
+      "utc": "2026-12-11T06:00:00Z",
+      "azDeg": 213.159136,
+      "altDeg": 59.172539
+    },
+    {
+      "place": "madrid",
+      "body": "Jupiter",
+      "utc": "2026-12-11T12:00:00Z",
+      "azDeg": 291.119481,
+      "altDeg": -3.214806
+    },
+    {
+      "place": "madrid",
+      "body": "Jupiter",
+      "utc": "2026-12-11T18:00:00Z",
+      "azDeg": 20.339827,
+      "altDeg": -33.304256
+    },
+    {
+      "place": "madrid",
+      "body": "Jupiter",
+      "utc": "2026-12-12T00:00:00Z",
+      "azDeg": 90.887838,
+      "altDeg": 21.861405
+    },
+    {
+      "place": "madrid",
+      "body": "Saturn",
+      "utc": "2026-12-11T00:00:00Z",
+      "azDeg": 255.75685,
+      "altDeg": 17.361875
+    },
+    {
+      "place": "madrid",
+      "body": "Saturn",
+      "utc": "2026-12-11T06:00:00Z",
+      "azDeg": 328.505313,
+      "altDeg": -43.507312
+    },
+    {
+      "place": "madrid",
+      "body": "Saturn",
+      "utc": "2026-12-11T12:00:00Z",
+      "azDeg": 74.863527,
+      "altDeg": -15.206152
+    },
+    {
+      "place": "madrid",
+      "body": "Saturn",
+      "utc": "2026-12-11T18:00:00Z",
+      "azDeg": 148.231044,
+      "altDeg": 45.850229
+    },
+    {
+      "place": "madrid",
+      "body": "Saturn",
+      "utc": "2026-12-12T00:00:00Z",
+      "azDeg": 256.454711,
+      "altDeg": 16.638071
+    },
+    {
+      "place": "madrid",
+      "body": "Sun",
+      "utc": "2027-06-21T00:00:00Z",
+      "azDeg": 355.797927,
+      "altDeg": -25.384658
+    },
+    {
+      "place": "madrid",
+      "body": "Sun",
+      "utc": "2027-06-21T06:00:00Z",
+      "azDeg": 69.308802,
+      "altDeg": 12.055324
+    },
+    {
+      "place": "madrid",
+      "body": "Sun",
+      "utc": "2027-06-21T12:00:00Z",
+      "azDeg": 167.14952,
+      "altDeg": 72.667408
+    },
+    {
+      "place": "madrid",
+      "body": "Sun",
+      "utc": "2027-06-21T18:00:00Z",
+      "azDeg": 285.843592,
+      "altDeg": 18.018355
+    },
+    {
+      "place": "madrid",
+      "body": "Sun",
+      "utc": "2027-06-22T00:00:00Z",
+      "azDeg": 355.742834,
+      "altDeg": -25.380953
+    },
+    {
+      "place": "madrid",
+      "body": "Moon",
+      "utc": "2027-06-21T00:00:00Z",
+      "azDeg": 152.696997,
+      "altDeg": 20.119317
+    },
+    {
+      "place": "madrid",
+      "body": "Moon",
+      "utc": "2027-06-21T06:00:00Z",
+      "azDeg": 232.786555,
+      "altDeg": 5.394467
+    },
+    {
+      "place": "madrid",
+      "body": "Moon",
+      "utc": "2027-06-21T12:00:00Z",
+      "azDeg": 292.700078,
+      "altDeg": -56.066185
+    },
+    {
+      "place": "madrid",
+      "body": "Moon",
+      "utc": "2027-06-21T18:00:00Z",
+      "azDeg": 83.648856,
+      "altDeg": -41.007915
+    },
+    {
+      "place": "madrid",
+      "body": "Moon",
+      "utc": "2027-06-22T00:00:00Z",
+      "azDeg": 141.140753,
+      "altDeg": 18.383267
+    },
+    {
+      "place": "madrid",
+      "body": "Jupiter",
+      "utc": "2027-06-21T00:00:00Z",
+      "azDeg": 300.537145,
+      "altDeg": -10.678794
+    },
+    {
+      "place": "madrid",
+      "body": "Jupiter",
+      "utc": "2027-06-21T06:00:00Z",
+      "azDeg": 32.793797,
+      "altDeg": -27.939761
+    },
+    {
+      "place": "madrid",
+      "body": "Jupiter",
+      "utc": "2027-06-21T12:00:00Z",
+      "azDeg": 98.044132,
+      "altDeg": 31.861053
+    },
+    {
+      "place": "madrid",
+      "body": "Jupiter",
+      "utc": "2027-06-21T18:00:00Z",
+      "azDeg": 233.759978,
+      "altDeg": 53.34027
+    },
+    {
+      "place": "madrid",
+      "body": "Jupiter",
+      "utc": "2027-06-22T00:00:00Z",
+      "azDeg": 301.098535,
+      "altDeg": -11.258441
+    },
+    {
+      "place": "madrid",
+      "body": "Saturn",
+      "utc": "2027-06-21T00:00:00Z",
+      "azDeg": 64.032073,
+      "altDeg": -15.880655
+    },
+    {
+      "place": "madrid",
+      "body": "Saturn",
+      "utc": "2027-06-21T06:00:00Z",
+      "azDeg": 133.286962,
+      "altDeg": 48.20207
+    },
+    {
+      "place": "madrid",
+      "body": "Saturn",
+      "utc": "2027-06-21T12:00:00Z",
+      "azDeg": 256.403278,
+      "altDeg": 27.072377
+    },
+    {
+      "place": "madrid",
+      "body": "Saturn",
+      "utc": "2027-06-21T18:00:00Z",
+      "azDeg": 324.296216,
+      "altDeg": -34.29284
+    },
+    {
+      "place": "madrid",
+      "body": "Saturn",
+      "utc": "2027-06-22T00:00:00Z",
+      "azDeg": 64.69271,
+      "altDeg": -15.237303
+    },
+    {
+      "place": "sydney",
+      "body": "Sun",
+      "utc": "2026-12-11T00:00:00Z",
+      "azDeg": 72.3867,
+      "altDeg": 63.958228
+    },
+    {
+      "place": "sydney",
+      "body": "Sun",
+      "utc": "2026-12-11T06:00:00Z",
+      "azDeg": 263.668771,
+      "altDeg": 34.463444
+    },
+    {
+      "place": "sydney",
+      "body": "Sun",
+      "utc": "2026-12-11T12:00:00Z",
+      "azDeg": 208.217928,
+      "altDeg": -26.896509
+    },
+    {
+      "place": "sydney",
+      "body": "Sun",
+      "utc": "2026-12-11T18:00:00Z",
+      "azDeg": 124.304349,
+      "altDeg": -6.842326
+    },
+    {
+      "place": "sydney",
+      "body": "Sun",
+      "utc": "2026-12-12T00:00:00Z",
+      "azDeg": 72.667358,
+      "altDeg": 63.907724
+    },
+    {
+      "place": "sydney",
+      "body": "Moon",
+      "utc": "2026-12-11T00:00:00Z",
+      "azDeg": 94.340838,
+      "altDeg": 45.478114
+    },
+    {
+      "place": "sydney",
+      "body": "Moon",
+      "utc": "2026-12-11T06:00:00Z",
+      "azDeg": 274.23376,
+      "altDeg": 57.145649
+    },
+    {
+      "place": "sydney",
+      "body": "Moon",
+      "utc": "2026-12-11T12:00:00Z",
+      "azDeg": 229.915088,
+      "altDeg": -10.266172
+    },
+    {
+      "place": "sydney",
+      "body": "Moon",
+      "utc": "2026-12-11T18:00:00Z",
+      "azDeg": 149.5623,
+      "altDeg": -24.69817
+    },
+    {
+      "place": "sydney",
+      "body": "Moon",
+      "utc": "2026-12-12T00:00:00Z",
+      "azDeg": 97.337525,
+      "altDeg": 34.670181
+    },
+    {
+      "place": "sydney",
+      "body": "Jupiter",
+      "utc": "2026-12-11T00:00:00Z",
+      "azDeg": 285.783334,
+      "altDeg": 0.119934
+    },
+    {
+      "place": "sydney",
+      "body": "Jupiter",
+      "utc": "2026-12-11T06:00:00Z",
+      "azDeg": 202.228387,
+      "altDeg": -67.429072
+    },
+    {
+      "place": "sydney",
+      "body": "Jupiter",
+      "utc": "2026-12-11T12:00:00Z",
+      "azDeg": 83.218836,
+      "altDeg": -13.362259
+    },
+    {
+      "place": "sydney",
+      "body": "Jupiter",
+      "utc": "2026-12-11T18:00:00Z",
+      "azDeg": 10.350929,
+      "altDeg": 42.259156
+    },
+    {
+      "place": "sydney",
+      "body": "Jupiter",
+      "utc": "2026-12-12T00:00:00Z",
+      "azDeg": 285.242445,
+      "altDeg": -0.568083
+    },
+    {
+      "place": "sydney",
+      "body": "Saturn",
+      "utc": "2026-12-11T00:00:00Z",
+      "azDeg": 120.447038,
+      "altDeg": -37.560686
+    },
+    {
+      "place": "sydney",
+      "body": "Saturn",
+      "utc": "2026-12-11T06:00:00Z",
+      "azDeg": 61.908382,
+      "altDeg": 33.889332
+    },
+    {
+      "place": "sydney",
+      "body": "Saturn",
+      "utc": "2026-12-11T12:00:00Z",
+      "azDeg": 301.460313,
+      "altDeg": 36.743689
+    },
+    {
+      "place": "sydney",
+      "body": "Saturn",
+      "utc": "2026-12-11T18:00:00Z",
+      "azDeg": 242.949354,
+      "altDeg": -34.676427
+    },
+    {
+      "place": "sydney",
+      "body": "Saturn",
+      "utc": "2026-12-12T00:00:00Z",
+      "azDeg": 119.574987,
+      "altDeg": -36.854394
+    },
+    {
+      "place": "sydney",
+      "body": "Sun",
+      "utc": "2027-06-21T00:00:00Z",
+      "azDeg": 29.963445,
+      "altDeg": 26.346937
+    },
+    {
+      "place": "sydney",
+      "body": "Sun",
+      "utc": "2027-06-21T06:00:00Z",
+      "azDeg": 305.909238,
+      "altDeg": 8.739547
+    },
+    {
+      "place": "sydney",
+      "body": "Sun",
+      "utc": "2027-06-21T12:00:00Z",
+      "azDeg": 255.489671,
+      "altDeg": -61.785001
+    },
+    {
+      "place": "sydney",
+      "body": "Sun",
+      "utc": "2027-06-21T18:00:00Z",
+      "azDeg": 84.262655,
+      "altDeg": -35.786055
+    },
+    {
+      "place": "sydney",
+      "body": "Sun",
+      "utc": "2027-06-22T00:00:00Z",
+      "azDeg": 30.012493,
+      "altDeg": 26.323922
+    },
+    {
+      "place": "sydney",
+      "body": "Moon",
+      "utc": "2027-06-21T00:00:00Z",
+      "azDeg": 228.812388,
+      "altDeg": -13.822663
+    },
+    {
+      "place": "sydney",
+      "body": "Moon",
+      "utc": "2027-06-21T06:00:00Z",
+      "azDeg": 145.322282,
+      "altDeg": -24.78804
+    },
+    {
+      "place": "sydney",
+      "body": "Moon",
+      "utc": "2027-06-21T12:00:00Z",
+      "azDeg": 93.148075,
+      "altDeg": 36.829201
+    },
+    {
+      "place": "sydney",
+      "body": "Moon",
+      "utc": "2027-06-21T18:00:00Z",
+      "azDeg": 289.355947,
+      "altDeg": 61.449055
+    },
+    {
+      "place": "sydney",
+      "body": "Moon",
+      "utc": "2027-06-22T00:00:00Z",
+      "azDeg": 238.639059,
+      "altDeg": -8.567639
+    },
+    {
+      "place": "sydney",
+      "body": "Jupiter",
+      "utc": "2027-06-21T00:00:00Z",
+      "azDeg": 75.583575,
+      "altDeg": -4.082838
+    },
+    {
+      "place": "sydney",
+      "body": "Jupiter",
+      "utc": "2027-06-21T06:00:00Z",
+      "azDeg": 354.394447,
+      "altDeg": 41.392684
+    },
+    {
+      "place": "sydney",
+      "body": "Jupiter",
+      "utc": "2027-06-21T12:00:00Z",
+      "azDeg": 279.764001,
+      "altDeg": -11.119158
+    },
+    {
+      "place": "sydney",
+      "body": "Jupiter",
+      "utc": "2027-06-21T18:00:00Z",
+      "azDeg": 166.291076,
+      "altDeg": -69.561682
+    },
+    {
+      "place": "sydney",
+      "body": "Jupiter",
+      "utc": "2027-06-22T00:00:00Z",
+      "azDeg": 75.184418,
+      "altDeg": -3.390034
+    },
+    {
+      "place": "sydney",
+      "body": "Saturn",
+      "utc": "2027-06-21T00:00:00Z",
+      "azDeg": 314.457991,
+      "altDeg": 36.582551
+    },
+    {
+      "place": "sydney",
+      "body": "Saturn",
+      "utc": "2027-06-21T06:00:00Z",
+      "azDeg": 255.459363,
+      "altDeg": -32.999615
+    },
+    {
+      "place": "sydney",
+      "body": "Saturn",
+      "utc": "2027-06-21T12:00:00Z",
+      "azDeg": 120.05339,
+      "altDeg": -47.305423
+    },
+    {
+      "place": "sydney",
+      "body": "Saturn",
+      "utc": "2027-06-21T18:00:00Z",
+      "azDeg": 61.3721,
+      "altDeg": 24.147088
+    },
+    {
+      "place": "sydney",
+      "body": "Saturn",
+      "utc": "2027-06-22T00:00:00Z",
+      "azDeg": 313.582227,
+      "altDeg": 36.01917
+    },
+    {
+      "place": "reykjavik",
+      "body": "Sun",
+      "utc": "2026-12-11T00:00:00Z",
+      "azDeg": 332.384599,
+      "altDeg": -46.079301
+    },
+    {
+      "place": "reykjavik",
+      "body": "Sun",
+      "utc": "2026-12-11T06:00:00Z",
+      "azDeg": 82.354282,
+      "altDeg": -28.717374
+    },
+    {
+      "place": "reykjavik",
+      "body": "Sun",
+      "utc": "2026-12-11T12:00:00Z",
+      "azDeg": 161.420136,
+      "altDeg": 1.73285
+    },
+    {
+      "place": "reykjavik",
+      "body": "Sun",
+      "utc": "2026-12-11T18:00:00Z",
+      "azDeg": 242.06926,
+      "altDeg": -11.661994
+    },
+    {
+      "place": "reykjavik",
+      "body": "Sun",
+      "utc": "2026-12-12T00:00:00Z",
+      "azDeg": 332.20739,
+      "altDeg": -46.134323
+    },
+    {
+      "place": "reykjavik",
+      "body": "Moon",
+      "utc": "2026-12-11T00:00:00Z",
+      "azDeg": 302.131351,
+      "altDeg": -43.063296
+    },
+    {
+      "place": "reykjavik",
+      "body": "Moon",
+      "utc": "2026-12-11T06:00:00Z",
+      "azDeg": 57.148398,
+      "altDeg": -42.795084
+    },
+    {
+      "place": "reykjavik",
+      "body": "Moon",
+      "utc": "2026-12-11T12:00:00Z",
+      "azDeg": 135.995592,
+      "altDeg": -7.805915
+    },
+    {
+      "place": "reykjavik",
+      "body": "Moon",
+      "utc": "2026-12-11T18:00:00Z",
+      "azDeg": 213.502676,
+      "altDeg": -3.876882
+    },
+    {
+      "place": "reykjavik",
+      "body": "Moon",
+      "utc": "2026-12-12T00:00:00Z",
+      "azDeg": 290.827674,
+      "altDeg": -36.45882
+    },
+    {
+      "place": "reykjavik",
+      "body": "Jupiter",
+      "utc": "2026-12-11T00:00:00Z",
+      "azDeg": 82.568314,
+      "altDeg": 11.273672
+    },
+    {
+      "place": "reykjavik",
+      "body": "Jupiter",
+      "utc": "2026-12-11T06:00:00Z",
+      "azDeg": 178.123389,
+      "altDeg": 39.157994
+    },
+    {
+      "place": "reykjavik",
+      "body": "Jupiter",
+      "utc": "2026-12-11T12:00:00Z",
+      "azDeg": 274.769475,
+      "altDeg": 12.563091
+    },
+    {
+      "place": "reykjavik",
+      "body": "Jupiter",
+      "utc": "2026-12-11T18:00:00Z",
+      "azDeg": 358.9972,
+      "altDeg": -11.900642
+    },
+    {
+      "place": "reykjavik",
+      "body": "Jupiter",
+      "utc": "2026-12-12T00:00:00Z",
+      "azDeg": 83.438167,
+      "altDeg": 11.696634
+    },
+    {
+      "place": "reykjavik",
+      "body": "Saturn",
+      "utc": "2026-12-11T00:00:00Z",
+      "azDeg": 232.743046,
+      "altDeg": 17.260431
+    },
+    {
+      "place": "reykjavik",
+      "body": "Saturn",
+      "utc": "2026-12-11T06:00:00Z",
+      "azDeg": 316.999655,
+      "altDeg": -18.018521
+    },
+    {
+      "place": "reykjavik",
+      "body": "Saturn",
+      "utc": "2026-12-11T12:00:00Z",
+      "azDeg": 52.641368,
+      "altDeg": -14.874224
+    },
+    {
+      "place": "reykjavik",
+      "body": "Saturn",
+      "utc": "2026-12-11T18:00:00Z",
+      "azDeg": 136.988682,
+      "altDeg": 20.400903
+    },
+    {
+      "place": "reykjavik",
+      "body": "Saturn",
+      "utc": "2026-12-12T00:00:00Z",
+      "azDeg": 233.711268,
+      "altDeg": 16.920992
+    },
+    {
+      "place": "reykjavik",
+      "body": "Sun",
+      "utc": "2027-06-21T00:00:00Z",
+      "azDeg": 339.574153,
+      "altDeg": -0.098855
+    },
+    {
+      "place": "reykjavik",
+      "body": "Sun",
+      "utc": "2027-06-21T06:00:00Z",
+      "azDeg": 60.112024,
+      "altDeg": 11.944766
+    },
+    {
+      "place": "reykjavik",
+      "body": "Sun",
+      "utc": "2027-06-21T12:00:00Z",
+      "azDeg": 149.370823,
+      "altDeg": 46.720809
+    },
+    {
+      "place": "reykjavik",
+      "body": "Sun",
+      "utc": "2027-06-21T18:00:00Z",
+      "azDeg": 260.551804,
+      "altDeg": 30.714225
+    },
+    {
+      "place": "reykjavik",
+      "body": "Sun",
+      "utc": "2027-06-22T00:00:00Z",
+      "azDeg": 339.525309,
+      "altDeg": -0.091478
+    },
+    {
+      "place": "reykjavik",
+      "body": "Moon",
+      "utc": "2027-06-21T00:00:00Z",
+      "azDeg": 138.488498,
+      "altDeg": -5.031899
+    },
+    {
+      "place": "reykjavik",
+      "body": "Moon",
+      "utc": "2027-06-21T06:00:00Z",
+      "azDeg": 217.241937,
+      "altDeg": -2.91205
+    },
+    {
+      "place": "reykjavik",
+      "body": "Moon",
+      "utc": "2027-06-21T12:00:00Z",
+      "azDeg": 295.750173,
+      "altDeg": -36.064306
+    },
+    {
+      "place": "reykjavik",
+      "body": "Moon",
+      "utc": "2027-06-21T18:00:00Z",
+      "azDeg": 45.682044,
+      "altDeg": -41.098909
+    },
+    {
+      "place": "reykjavik",
+      "body": "Moon",
+      "utc": "2027-06-22T00:00:00Z",
+      "azDeg": 127.466662,
+      "altDeg": -5.519884
+    },
+    {
+      "place": "reykjavik",
+      "body": "Jupiter",
+      "utc": "2027-06-21T00:00:00Z",
+      "azDeg": 286.192012,
+      "altDeg": 8.518958
+    },
+    {
+      "place": "reykjavik",
+      "body": "Jupiter",
+      "utc": "2027-06-21T06:00:00Z",
+      "azDeg": 11.026809,
+      "altDeg": -10.155445
+    },
+    {
+      "place": "reykjavik",
+      "body": "Jupiter",
+      "utc": "2027-06-21T12:00:00Z",
+      "azDeg": 93.769244,
+      "altDeg": 18.09386
+    },
+    {
+      "place": "reykjavik",
+      "body": "Jupiter",
+      "utc": "2027-06-21T18:00:00Z",
+      "azDeg": 194.672014,
+      "altDeg": 39.775659
+    },
+    {
+      "place": "reykjavik",
+      "body": "Jupiter",
+      "utc": "2027-06-22T00:00:00Z",
+      "azDeg": 286.893939,
+      "altDeg": 8.128842
+    },
+    {
+      "place": "reykjavik",
+      "body": "Saturn",
+      "utc": "2027-06-21T00:00:00Z",
+      "azDeg": 42.774462,
+      "altDeg": -10.797236
+    },
+    {
+      "place": "reykjavik",
+      "body": "Saturn",
+      "utc": "2027-06-21T06:00:00Z",
+      "azDeg": 126.577034,
+      "altDeg": 24.442391
+    },
+    {
+      "place": "reykjavik",
+      "body": "Saturn",
+      "utc": "2027-06-21T12:00:00Z",
+      "azDeg": 228.371597,
+      "altDeg": 26.105936
+    },
+    {
+      "place": "reykjavik",
+      "body": "Saturn",
+      "utc": "2027-06-21T18:00:00Z",
+      "azDeg": 312.529474,
+      "altDeg": -9.263615
+    },
+    {
+      "place": "reykjavik",
+      "body": "Saturn",
+      "utc": "2027-06-22T00:00:00Z",
+      "azDeg": 43.645157,
+      "altDeg": -10.501724
+    }
+  ],
+  "events": [
+    {
+      "place": "madrid",
+      "body": "Sun",
+      "type": "rise",
+      "utc": "2026-12-11T07:28:00Z"
+    },
+    {
+      "place": "madrid",
+      "body": "Sun",
+      "type": "set",
+      "utc": "2026-12-11T16:49:00Z"
+    },
+    {
+      "place": "madrid",
+      "body": "Moon",
+      "type": "rise",
+      "utc": "2026-12-11T09:39:00Z"
+    },
+    {
+      "place": "madrid",
+      "body": "Moon",
+      "type": "transit",
+      "utc": "2026-12-11T14:11:00Z"
+    },
+    {
+      "place": "madrid",
+      "body": "Moon",
+      "type": "set",
+      "utc": "2026-12-11T18:47:00Z"
+    },
+    {
+      "place": "madrid",
+      "body": "Sun",
+      "type": "rise",
+      "utc": "2027-06-21T04:45:00Z"
+    },
+    {
+      "place": "madrid",
+      "body": "Sun",
+      "type": "transit",
+      "utc": "2027-06-21T12:17:00Z"
+    },
+    {
+      "place": "madrid",
+      "body": "Sun",
+      "type": "set",
+      "utc": "2027-06-21T19:49:00Z"
+    },
+    {
+      "place": "madrid",
+      "body": "Moon",
+      "type": "transit",
+      "utc": "2027-06-21T01:56:00Z"
+    },
+    {
+      "place": "madrid",
+      "body": "Moon",
+      "type": "set",
+      "utc": "2027-06-21T06:40:00Z"
+    },
+    {
+      "place": "madrid",
+      "body": "Moon",
+      "type": "rise",
+      "utc": "2027-06-21T21:49:00Z"
+    },
+    {
+      "place": "sydney",
+      "body": "Sun",
+      "type": "transit",
+      "utc": "2026-12-11T01:49:00Z"
+    },
+    {
+      "place": "sydney",
+      "body": "Sun",
+      "type": "set",
+      "utc": "2026-12-11T09:00:00Z"
+    },
+    {
+      "place": "sydney",
+      "body": "Sun",
+      "type": "rise",
+      "utc": "2026-12-11T18:38:00Z"
+    },
+    {
+      "place": "sydney",
+      "body": "Moon",
+      "type": "set",
+      "utc": "2026-12-11T10:59:00Z"
+    },
+    {
+      "place": "sydney",
+      "body": "Moon",
+      "type": "rise",
+      "utc": "2026-12-11T20:53:00Z"
+    },
+    {
+      "place": "sydney",
+      "body": "Sun",
+      "type": "transit",
+      "utc": "2027-06-21T01:57:00Z"
+    },
+    {
+      "place": "sydney",
+      "body": "Sun",
+      "type": "set",
+      "utc": "2027-06-21T06:54:00Z"
+    },
+    {
+      "place": "sydney",
+      "body": "Sun",
+      "type": "rise",
+      "utc": "2027-06-21T21:01:00Z"
+    },
+    {
+      "place": "sydney",
+      "body": "Moon",
+      "type": "rise",
+      "utc": "2027-06-21T08:45:00Z"
+    },
+    {
+      "place": "sydney",
+      "body": "Moon",
+      "type": "set",
+      "utc": "2027-06-21T23:14:00Z"
+    },
+    {
+      "place": "reykjavik",
+      "body": "Sun",
+      "type": "rise",
+      "utc": "2026-12-11T11:10:00Z"
+    },
+    {
+      "place": "reykjavik",
+      "body": "Sun",
+      "type": "set",
+      "utc": "2026-12-11T15:33:00Z"
+    },
+    {
+      "place": "reykjavik",
+      "body": "Moon",
+      "type": "rise",
+      "utc": "2026-12-11T14:32:00Z"
+    },
+    {
+      "place": "reykjavik",
+      "body": "Moon",
+      "type": "set",
+      "utc": "2026-12-11T16:28:00Z"
+    },
+    {
+      "place": "reykjavik",
+      "body": "Sun",
+      "type": "set",
+      "utc": "2027-06-21T00:04:00Z"
+    },
+    {
+      "place": "reykjavik",
+      "body": "Sun",
+      "type": "rise",
+      "utc": "2027-06-21T02:56:00Z"
+    },
+    {
+      "place": "reykjavik",
+      "body": "Sun",
+      "type": "transit",
+      "utc": "2027-06-21T13:30:00Z"
+    },
+    {
+      "place": "reykjavik",
+      "body": "Moon",
+      "type": "rise",
+      "utc": "2027-06-21T01:24:00Z"
+    },
+    {
+      "place": "reykjavik",
+      "body": "Moon",
+      "type": "transit",
+      "utc": "2027-06-21T03:11:00Z"
+    },
+    {
+      "place": "reykjavik",
+      "body": "Moon",
+      "type": "set",
+      "utc": "2027-06-21T05:09:00Z"
+    }
+  ]
+}
