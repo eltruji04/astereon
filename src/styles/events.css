@@ -172,3 +172,71 @@
     transition: none;
   }
 }
+
+/* ---- Add to calendar (step 34, design A1): a button at each event's right ---- */
+
+.event-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px;
+}
+.event-calendar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  color: var(--color-accent);
+  background: var(--color-fill);
+  cursor: pointer;
+}
+.event-calendar:hover,
+.event-calendar[aria-expanded="true"] {
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent-border);
+}
+.event-calendar:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+/* The two choices, under the event, across the whole row */
+.event-calendar-menu {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 8px 10px 60px;
+}
+.event-calendar-menu[hidden] {
+  display: none;
+}
+.calendar-option {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--color-accent-border);
+  border-radius: 10px;
+  color: var(--color-text);
+  font: 600 13px var(--font-sans);
+  text-decoration: none;
+  white-space: nowrap;
+  background: var(--color-accent-soft);
+  cursor: pointer;
+}
+.calendar-option:hover {
+  background: var(--color-accent-hover);
+}
+.calendar-option:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.calendar-note {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}

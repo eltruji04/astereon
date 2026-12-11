@@ -8,6 +8,7 @@ import "./styles/search.css";
 import "./styles/weather.css";
 import "./styles/events.css";
 import "./styles/tonight.css";
+import "./styles/notice.css";
 import texts from "./i18n/es.js";
 import { DEG_TO_RAD } from "./astro/angles.js";
 import { FING } from "./astro/location.js";
@@ -43,6 +44,7 @@ import { createTimePanel } from "./ui/timePanel.js";
 import { currentTime, liveState, pickTime } from "./ui/timeState.js";
 import { createWeatherPanel } from "./ui/weatherPanel.js";
 import { createEventsPanel } from "./ui/eventsPanel.js";
+import { createNoticeBar } from "./ui/noticeBar.js";
 import { eventTarget } from "./ui/tonightContent.js";
 import { createTonightScreen } from "./ui/tonightScreen.js";
 import { isNewNight, markNightSeen } from "./ui/tonightSeen.js";
@@ -387,6 +389,29 @@ function showMoment(date, target, event) {
   flyTo(whereIs(target), target);
 }
 
+/**
+ * Back to "now", looking toward an object: for a notice about something
+ * happening right now (step 34), like the ISS passing.
+ */
+function showLive(target) {
+  timeState = liveState();
+  timePanel.update();
+  weatherPanel.update();
+  if (card.isOpen) card.close();
+  flyTo(whereIs(target), target);
+}
+
+// Notices while the app is open (step 34): "En 12 min pasa la ISS"...
+const noticeBar = createNoticeBar(document.getElementById("notice"), {
+  texts,
+  location: FING,
+  getSources: () => ({ showers, issRecord: satellitesById.get("iss")?.record ?? null }),
+  onShow({ kind, event }) {
+    if (kind === "now") showLive(eventTarget(event));
+    else showMoment(event.date, eventTarget(event), event);
+  },
+});
+
 // Tonight in 30 seconds (step 32): a welcome screen the first time each
 // night, and again from the weather summary
 const tonightScreen = createTonightScreen(document.getElementById("tonight-screen"), {
@@ -483,6 +508,7 @@ const satellitesLoaded = loadSatellites().then((loaded) => {
 // night, once the forecast, the meteor showers and the ISS have arrived
 // (or failed). Not if the user is already using the sky by then.
 Promise.allSettled([weatherLoaded, meteorsLoaded, satellitesLoaded]).then(() => {
+  noticeBar.update(); // the ISS and the meteor showers have arrived
   const { sunset } = nightAround(new Date(), FING);
   const busy = userMoved || card.isOpen || layersPanel.isOpen || searchPanel.isOpen || weatherPanel.isOpen || eventsPanel.isOpen;
   if (busy || !isNewNight(sunset)) return;

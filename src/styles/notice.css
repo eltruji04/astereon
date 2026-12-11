@@ -1,0 +1,115 @@
+/*
+ * Notice while the app is open (step 34, design D1): a strip under the
+ * round buttons, "En 12 min pasa la ISS", with "Ver" and a close button.
+ * Under the panels and the card, which cover it when they open.
+ */
+
+.notice {
+  position: fixed;
+  z-index: 9;
+  top: calc(76px + env(safe-area-inset-top));
+  left: 12px;
+  right: 12px;
+  box-sizing: border-box;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 8px 10px 12px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-accent-border);
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgb(0 0 0 / 35%);
+  /* Slides in from above */
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 220ms var(--ease-out);
+}
+.notice[hidden] {
+  display: none;
+}
+.notice.open {
+  opacity: 1;
+  transform: none;
+}
+.notice-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+.notice-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.notice-title {
+  font-size: 15px;
+  line-height: 1.3;
+}
+.notice-detail {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--color-text-muted);
+}
+.notice-see {
+  flex: none;
+  min-height: 40px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font: 600 14px var(--font-sans);
+  background: var(--color-accent);
+  cursor: pointer;
+}
+/* In red mode, no white: black text on red, like the other buttons */
+[data-night] .notice-see {
+  color: #000000;
+}
+.notice-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 40px;
+  border: none;
+  border-radius: 10px;
+  color: var(--color-text-muted);
+  background: none;
+  cursor: pointer;
+}
+.notice-close:hover {
+  color: var(--color-text);
+  background: var(--color-fill);
+}
+.notice-see:focus-visible,
+.notice-close:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Computers: a card under the weather summary, at the left */
+@media (min-width: 900px) {
+  .notice {
+    right: auto;
+    left: 16px;
+    width: 420px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notice {
+    transition: none;
+  }
+}

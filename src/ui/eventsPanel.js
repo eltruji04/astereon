@@ -10,6 +10,10 @@
  *   NOIRLab, in Spanish (src/services/news.js). Tapping one opens the full
  *   article on its site, in another tab.
  *
+ * Each event also has an "add to calendar" button at its right (step 34,
+ * design A1): it offers Google Calendar or an .ics file (src/ui/calendar.js),
+ * so the phone's calendar reminds even with the app closed.
+ *
  * Santiago chose to put the news here (design B) instead of a fourth round
  * button, which would not fit next to the weather summary on a phone.
  * The button ("Eventos") sits with the search and layers buttons; the panel
@@ -18,6 +22,7 @@
  */
 
 import { skyEvents } from "../astro/skyEvents.js";
+import { calendarEntry, googleCalendarUrl, icsFile, icsFileName } from "./calendar.js";
 import { EVENT_ICONS, describeEvent, svg } from "./eventText.js";
 import { createSheet } from "./sheet.js";
 
@@ -26,6 +31,7 @@ const NEWS_ICON = svg(
   '<path d="M5 4h11v16H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1z"/><path d="M16 8h3a1 1 0 0 1 1 1v9a2 2 0 0 1-4 0"/><path d="M7.5 8h5M7.5 11.5h5M7.5 15h3"/>',
   22,
 );
+const CALENDAR_ADD_ICON = svg('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M12 13v5M9.5 15.5h5"/>');
 const CLOSE_ICON =
   '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 
@@ -50,6 +56,9 @@ const TABS = ["events", "news"];
 export function createEventsPanel({ button, panel }, { texts, location, getSources, getNews, onChoose }) {
   const t = texts.events;
   const n = texts.news;
+  const c = texts.calendar;
+  const appUrl = new URL(import.meta.env.BASE_URL, window.location.origin).href;
+  const entryFor = (index) => calendarEntry(currentEvents()[index], texts, location, appUrl);
   let tab = "events";
   const clock = (date) => texts.formatTime(date, location.timeZone);
   const day = (date) => texts.formatDay(date, location.timeZone);
@@ -88,14 +97,21 @@ export function createEventsPanel({ button, panel }, { texts, location, getSourc
         const heading = monthName !== lastMonth ? `<li class="events-month"><h3>${monthName}</h3></li>` : "";
         lastMonth = monthName;
         return `${heading}
-        <li><button class="event-item" type="button" data-index="${i}">
+        <li class="event-row"><button class="event-item" type="button" data-index="${i}">
           <span class="event-icon">${EVENT_ICONS[event.type]}</span>
           <span class="event-text">
             <span class="event-when">${day(event.date)} · ${clock(event.date)}</span>
             <span class="event-title">${title}</span>
             <span class="event-detail">${detail}</span>
           </span>
-        </button></li>`;
+        </button>
+        <button class="event-calendar" type="button" data-calendar="${i}" aria-expanded="false"
+          aria-controls="event-calendar-${i}" aria-label="${c.add(title)}">${CALENDAR_ADD_ICON}</button>
+        <div class="event-calendar-menu" id="event-calendar-${i}" hidden>
+          <a class="calendar-option" data-google="${i}" href="#" target="_blank" rel="noopener">${c.google}<span class="visually-hidden"> ${texts.card.newTab}</span></a>
+          <button class="calendar-option" type="button" data-ics="${i}">${c.ics}</button>
+          <p class="calendar-note">${c.note(c.alarms[event.type] ?? null)}</p>
+        </div></li>`;
       })
       .join("");
     return `
@@ -170,6 +186,23 @@ export function createEventsPanel({ button, panel }, { texts, location, getSourc
   });
 
   panel.addEventListener("click", (event) => {
+    // Calendar (step 34): the button opens its two choices under the event
+    const calendarButton = event.target.closest("[data-calendar]");
+    if (calendarButton) {
+      toggleCalendarMenu(calendarButton);
+      return;
+    }
+    const google = event.target.closest("[data-google]");
+    if (google) {
+      // The link is filled in when tapped (the browser then follows it)
+      google.href = googleCalendarUrl(entryFor(Number(google.dataset.google)), location.timeZone);
+      return;
+    }
+    const ics = event.target.closest("[data-ics]");
+    if (ics) {
+      downloadIcs(entryFor(Number(ics.dataset.ics)));
+      return;
+    }
     const tabButton = event.target.closest("[data-tab]");
     if (tabButton) {
       if (tabButton.dataset.tab !== tab) showTab(tabButton.dataset.tab);
@@ -181,6 +214,31 @@ export function createEventsPanel({ button, panel }, { texts, location, getSourc
     sheet.close();
     onChoose(chosen);
   });
+
+  /** Opens the calendar choices under an event, closing any other ones. */
+  function toggleCalendarMenu(button) {
+    const menu = panel.querySelector(`#${button.getAttribute("aria-controls")}`);
+    const opening = menu.hidden;
+    for (const other of panel.querySelectorAll(".event-calendar-menu:not([hidden])")) {
+      other.hidden = true;
+      panel.querySelector(`[aria-controls="${other.id}"]`).setAttribute("aria-expanded", "false");
+    }
+    menu.hidden = !opening;
+    button.setAttribute("aria-expanded", String(opening));
+  }
+
+  /** Saves the .ics file: the phone offers to open it with its calendar. */
+  function downloadIcs(entry) {
+    const blob = new Blob([icsFile(entry)], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = icsFileName(entry);
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  }
 
   // Tabs with the keyboard: the arrows move from one to the other
   panel.addEventListener("keydown", (event) => {

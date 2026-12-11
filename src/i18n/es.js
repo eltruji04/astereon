@@ -193,6 +193,44 @@ export default {
     issPassDetail: (start, end, deg, direction) => `de ${start} a ${end} · hasta ${deg}° · por el ${direction}`,
   },
 
+  // Add to calendar (step 34): the button at the right of each event
+  calendar: {
+    /** For screen readers */
+    add: (title) => `Agregar al calendario: ${title}`,
+    google: "Google Calendar",
+    ics: "Archivo .ics",
+    /** When the .ics file's alarm rings, by kind of event (no entry: no alarm) */
+    alarms: {
+      issPass: "15 min antes",
+      solarEclipse: "1 h antes",
+      lunarEclipse: "1 h antes",
+      conjunction: "a la puesta del Sol",
+      meteors: "a la puesta del Sol",
+    },
+    note: (alarm) =>
+      alarm
+        ? `Con el archivo .ics, el calendario te avisa ${alarm}. Google Calendar usa tu aviso de siempre.`
+        : "Se agrega como evento de todo el día, sin alarma.",
+    /** Inside the calendar entry */
+    place: "Montevideo",
+    entryNote: "Visto desde Montevideo, calculado por Astereon:",
+    issNote: "Revisá la hora en Astereon el mismo día: la órbita de la ISS puede cambiar un poco.",
+  },
+
+  // Notices while the app is open (step 34)
+  notices: {
+    see: "Ver",
+    close: "Cerrar el aviso",
+    issSoon: (min) => `En ${min} min pasa la ISS`,
+    issNow: "Ahora pasa la ISS",
+    issDetail: (direction, deg) => `aparece por el ${direction} · hasta ${deg}°`,
+    soon: (min, title) => `En ${min} min · ${title}`,
+    now: (title) => `Ahora · ${title}`,
+    tonight: (title) => `Esta noche · ${title}`,
+    conjunctionDetail: (time, direction) => `mejor a las ${time}, hacia el ${direction}`,
+    meteorsDetail: (time) => `noche del máximo · mejor hacia las ${time}`,
+  },
+
   // News (step 33): the second tab of the events panel
   news: {
     subtitle: "Lo último de la NASA, ESO y NOIRLab, en español",
