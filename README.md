@@ -4,7 +4,7 @@
 
 🔭 **Live:** [eltruji04.github.io/astereon](https://eltruji04.github.io/astereon/)
 
-> **Status: version 1.** The sky of the current moment from Montevideo: stars, Sun, Moon and planets, object cards, layers, a red night mode and a 3D landscape of the Rambla del Parque Rodó.
+> **Status: version 2.** The sky from Montevideo at any moment: stars, Sun, Moon and planets, constellations, galaxies and clusters, the ISS and other satellites, object cards, search, layers, a red night mode and 3D landscapes of the Rambla del Parque Rodó and the Rambla de Pocitos. It can be installed on a phone and works without internet.
 
 *[Resumen en español más abajo.](#resumen-en-español)*
 
@@ -25,6 +25,7 @@
 - **Feels local:** the horizon is a 3D model of the Rambla del Parque Rodó with the Facultad de Ingeniería behind, or of the Rambla de Pocitos (choose it under "Paisaje" in the layers panel), built from OpenStreetMap. Buildings and trees hide what is behind them, like in the real sky.
 - **Satellites:** the International Space Station, the Chinese station Tiangong and the Hubble Space Telescope move across the sky in real time, drawn empty when they are in the Earth's shadow. Their cards list the next visible passes over Montevideo.
 - **Layers:** show or hide names, planets, stars, constellations, deep-sky objects, satellites and the landscape (without it, you can see what is below the horizon).
+- **Install it, use it offline:** on Android, "Instalar Astereon" in the layers panel puts it on the home screen (on an iPhone: Share → Add to Home Screen). Once opened, the sky works without internet; card photos are kept once seen.
 - **Works outside at night:** a red mode that keeps your eyes adapted to the dark, with no blue flash when the app opens.
 
 ## Roadmap
@@ -32,7 +33,7 @@
 | Version | Main features |
 | --- | --- |
 | **v1** ✅ | Sky for the current moment: bright stars, Sun, Moon with its phase, planets, drag and zoom, object cards, layers, red mode, Parque Rodó landscape |
-| **v2** | Constellations, time control, search, deep-sky objects, ISS and satellites, Rambla de Pocitos horizon, installable and offline |
+| **v2** ✅ | Constellations, time control, search, deep-sky objects, ISS and satellites, Rambla de Pocitos horizon, installable and offline |
 | **v3** | "Tonight in 30 seconds" summary, weather and cloud cover, events, news, alerts, GPS location |
 
 ## How it works
@@ -48,7 +49,8 @@ Everything runs in the browser: there is no backend. Positions are computed on t
 - **Constellations:** stick figures and names for the 88 constellations, from [d3-celestial](https://github.com/ofrohn/d3-celestial), placed on the sky with the same code as the stars. Names of the less prominent ones appear when zooming in, and they move aside so they never cover a bright star or another name.
 - **Deep sky:** 12 galaxies, star clusters and nebulae that can be seen without a telescope from Montevideo (the Magellanic Clouds, Omega Centauri, the Orion and Carina nebulae…), from [OpenNGC](https://github.com/mattiaverga/OpenNGC). Each one is drawn at its real size, shaped like a sky-atlas symbol, and has its own card with a photo.
 - **Satellites:** [satellite.js](https://github.com/shashwatak/satellite-js) (MIT) runs the SGP4 model on orbital elements from [CelesTrak](https://celestrak.org). The elements change every few hours, so the publishing workflow downloads them before each build and also runs every 6 hours on its own (one request per satellite, within CelesTrak's usage policy). The app finds the visible passes itself: at least 10° high, with a dark sky (Sun 6° below the horizon) and the satellite lit by the Sun.
-- **Tests:** 824 automated tests with [Vitest](https://vitest.dev/), run before every publication.
+- **Installable and offline:** a web app manifest and a service worker written by hand (`src/pwa/`), no libraries. When the app is built, a small Vite plugin lists the files to keep on the phone (about 1.2 MB: code, fonts, star, sky and landscape data) and gives the worker a version fingerprint, so each publication replaces the old copy. The page and the satellites' orbits are asked from the internet first; everything else from the phone first; card photos are kept the first time they are seen.
+- **Tests:** 844 automated tests with [Vitest](https://vitest.dev/), run before every publication.
 - **Planned libraries and data**, each to be checked before it is added: [Open-Meteo](https://open-meteo.com) for the weather.
 - **Accuracy:** the goal is 0.1°. Automated tests compare the app with the worked examples in Meeus' *Astronomical Algorithms* and with [Astropy](https://www.astropy.org) (IAU SOFA/ERFA algorithms): 22 bright stars at 5 dates from Montevideo agree within **0.008°**. The Sun, Moon and planets are compared with NASA's [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) and agree within **0.005°**. Rise, transit and set times agree with Horizons within 2 minutes (Horizons gives whole minutes), and star times with the classic formulas in Meeus within 30 seconds. The start and end of full darkness (astronomical twilight) agree with Horizons within 1 second. Satellite passes over the FING agree with [Heavens-Above](https://www.heavens-above.com) within 3 seconds, and satellite positions with Horizons within 0.05° for the ISS on the day of its orbital data (a few days later, both follow the same path within 0.02°, about a second apart).
 
@@ -120,6 +122,6 @@ The code is under the [MIT](LICENSE) license. Data files in `public/data/` keep 
 
 Muestra el cielo de este momento con 1.637 estrellas, el Sol, la Luna con su fase y los planetas. Si tocás un objeto, se abre su ficha: cuánto brilla, dónde está, cuándo sale o se pone y, para 41 objetos, una foto, un texto corto y enlaces para aprender más. En el horizonte está la rambla del Parque Rodó con la Facultad de Ingeniería en 3D, o la Rambla de Pocitos, armadas con datos de OpenStreetMap. Dibuja las figuras y los nombres de las 88 constelaciones y 12 galaxias, cúmulos y nebulosas que se ven sin telescopio, cada uno con su ficha. Muestra en vivo la Estación Espacial Internacional, la estación china Tiangong y el telescopio Hubble, con sus próximas pasadas visibles desde Montevideo. Además tiene un buscador que lleva la vista hasta cualquier objeto o constelación, capas para mostrar u ocultar cosas, un modo rojo para usar afuera de noche y una barra de horas para ver el cielo en cualquier momento, con la hora siempre en el centro y las horas de oscuridad total marcadas.
 
-**Estado:** versión 1 publicada; la v2 está en camino (ya tiene el control del tiempo, el buscador, las constelaciones, el cielo profundo, los satélites y el paisaje de Pocitos). Lo que sigue: la app instalable.
+**Estado:** versión 2 publicada: control del tiempo, buscador, constelaciones, cielo profundo, satélites, paisaje de Pocitos, y se instala en el celular y funciona sin internet. Lo que sigue (v3): clima, eventos, novedades y alertas.
 
 Todo corre en el navegador, sin servidor propio, y se publica gratis en GitHub Pages. Cada función está pensada para aprender un concepto real de astronomía o de programación.

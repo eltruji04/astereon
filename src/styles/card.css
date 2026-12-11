@@ -459,6 +459,23 @@
   }
 }
 
+/* "Instalar Astereon" (step 29): like a layer row, with an arrow instead of a switch */
+.install-row {
+  margin-top: 8px;
+  border-top: 1px solid var(--color-border);
+  border-bottom: none;
+}
+.install-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
 /* Credit for the landscape data, at the bottom of the layers panel */
 .layers-credit {
   margin: 8px 0 0;

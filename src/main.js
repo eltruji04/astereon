@@ -26,6 +26,7 @@ import { createCard } from "./ui/card.js";
 import { isShown, layerOf, loadLayers, saveLayers } from "./ui/layers.js";
 import { loadLandscapeChoice, saveLandscapeChoice } from "./ui/landscapeChoice.js";
 import { createLayersPanel } from "./ui/layersPanel.js";
+import { createInstaller } from "./ui/install.js";
 import { buildSearchIndex } from "./ui/search.js";
 import { createSearchPanel } from "./ui/searchPanel.js";
 import { applyNightMode, loadNightMode, saveNightMode } from "./ui/nightMode.js";
@@ -176,6 +177,9 @@ function showCard() {
   card.show(info, cards[cardKey(selected)] ?? null);
 }
 
+// Installing the app (step 29): a row in the layers panel when the browser allows it
+const installer = createInstaller();
+
 // Layers button and panel (step 18)
 const layersPanel = createLayersPanel(
   { button: document.getElementById("layers-button"), panel: document.getElementById("layers-panel") },
@@ -199,6 +203,7 @@ const layersPanel = createLayersPanel(
       prepareLandscape(id);
       requestRedraw();
     },
+    installer,
     getNight: () => night,
     onNightChange(on) {
       night = on;
@@ -383,3 +388,14 @@ setInterval(() => {
   satelliteTicks += 1;
   if (satelliteTicks % 5 === 0 && card.isOpen && selected?.kind === "satellite") showCard();
 }, 1_000);
+
+// Offline use (step 29): the service worker (dist/sw.js, written when the
+// app is built) keeps the app on the phone. Only in the published app:
+// while developing, files change all the time and must not be kept.
+if ("serviceWorker" in navigator && import.meta.env.PROD) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {
+      // Not available (for example, private browsing): the app works online as before
+    });
+  });
+}

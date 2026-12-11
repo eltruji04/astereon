@@ -1,4 +1,5 @@
 import { defineConfig } from "vite";
+import { buildServiceWorker } from "./src/pwa/buildServiceWorker.js";
 
 export default defineConfig({
   // The site is served from https://eltruji04.github.io/astereon/,
@@ -9,4 +10,7 @@ export default defineConfig({
   // "es" worker format supports. The app does not use it, but the build
   // still has to be able to process it.
   worker: { format: "es" },
+  // Step 29: writes dist/sw.js, the service worker that keeps the app on
+  // the phone so it works without internet
+  plugins: [buildServiceWorker()],
 });

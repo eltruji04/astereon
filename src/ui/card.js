@@ -31,6 +31,11 @@ export function createCard(element, { texts, style, onClose }) {
     // Keep the reading position when the facts refresh every minute
     const scrollTop = element.querySelector(".card-body")?.scrollTop ?? 0;
     element.innerHTML = template(info, content, texts, style);
+    // Without internet, a photo never seen before cannot load (step 29: only
+    // the photos already opened are kept): the card goes on without it
+    element.querySelector(".card-photo img")?.addEventListener("error", (event) => {
+      event.target.closest(".card-photo").hidden = true;
+    });
     if (sheet.isOpen) element.querySelector(".card-body").scrollTop = scrollTop;
     else sheet.open();
   }

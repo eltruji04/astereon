@@ -5,7 +5,8 @@
  * on computers it opens below the button.
  * Since step 19 it also holds the red night mode switch, below the layers
  * (design "B" of step 19), and since step 28 two buttons under "Paisaje"
- * to choose the place: Parque Rodó or Pocitos.
+ * to choose the place: Parque Rodó or Pocitos. Since step 29, a last row
+ * "Instalar Astereon" when the browser can install the app.
  */
 
 import { LANDSCAPE_IDS } from "./landscapeChoice.js";
@@ -14,6 +15,8 @@ import { createSheet } from "./sheet.js";
 
 const LAYERS_ICON =
   '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>';
+const INSTALL_ICON =
+  '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 const CLOSE_ICON =
   '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 
@@ -27,13 +30,14 @@ const CLOSE_ICON =
  * @param {(layers: object) => void} options.onChange a layer switch was flipped
  * @param {() => string} options.getLandscape the landscape chosen now ("fing" or "pocitos")
  * @param {(id: string) => void} options.onLandscapeChange another landscape was chosen
+ * @param {ReturnType<import("./install.js").createInstaller>} [options.installer] installing the app
  * @param {() => boolean} options.getNight whether night mode is on
  * @param {(on: boolean) => void} options.onNightChange the night mode switch was flipped
  * @returns {{close: () => void, readonly isOpen: boolean}}
  */
 export function createLayersPanel(
   { button, panel },
-  { texts, getLayers, onChange, getLandscape, onLandscapeChange, getNight, onNightChange },
+  { texts, getLayers, onChange, getLandscape, onLandscapeChange, installer, getNight, onNightChange },
 ) {
   const t = texts.layers;
   button.innerHTML = `${LAYERS_ICON}<span class="fab-label">${t.button}</span>`;
@@ -65,12 +69,24 @@ export function createLayersPanel(
     return `<div class="place-choice" role="radiogroup" aria-label="${t.placesLabel}">${buttons}</div>`;
   };
 
+  /** "Instalar Astereon": a button with an arrow, not a switch. */
+  const installRow = () => `
+    <button class="layer-row install-row" type="button" data-action="install">
+      <span class="layer-text">
+        <span class="layer-name">${t.install.name}</span>
+        <span class="layer-description">${t.install.description}</span>
+      </span>
+      <span class="install-icon">${INSTALL_ICON}</span>
+    </button>`;
+
   function render() {
     const layers = getLayers();
     const rows =
       LAYER_IDS.map((id) => row(`data-layer="${id}"`, layers[id], t.items[id]) + (id === "landscape" ? places() : "")).join(
         "",
-      ) + row('data-setting="night"', getNight(), t.night);
+      ) +
+      row('data-setting="night"', getNight(), t.night) +
+      (installer?.available ? installRow() : "");
     panel.innerHTML = `
       <div class="card-handle" aria-hidden="true"><span></span></div>
       <header class="card-header">
@@ -93,7 +109,16 @@ export function createLayersPanel(
     button.setAttribute("aria-expanded", "true");
   });
 
+  // The install offer can arrive or go away while the panel is open
+  installer?.onChange(() => {
+    if (sheet.isOpen) render();
+  });
+
   panel.addEventListener("click", (event) => {
+    if (event.target.closest('[data-action="install"]')) {
+      installer.install();
+      return;
+    }
     const target = event.target.closest("[data-layer], [data-setting], [data-place]");
     if (!target) return;
     let selector;

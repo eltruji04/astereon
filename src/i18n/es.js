@@ -122,6 +122,8 @@ export default {
     allCreditsUrl: "https://github.com/eltruji04/astereon#data",
     // Red night mode (step 19), at the end of the same list
     night: { name: "Modo rojo", description: "Todo en rojo, para cuidar la vista en la oscuridad" },
+    // Installing the app (step 29): only when the browser allows it
+    install: { name: "Instalar Astereon", description: "Se abre como una app y el cielo funciona sin internet" },
   },
 
   // Search button and panel (step 25)
