@@ -9,6 +9,9 @@
  * 26: each one's outline at its real size (with a minimum, so small ones can
  * still be seen and tapped), shaped like the symbols of a sky atlas. The
  * other options were a soft patch of light (B) and small fixed symbols (C).
+ * After trying it, Santiago asked for a softer outline: thinner and
+ * half transparent (option 1 of four; the others were corner marks, the
+ * current outline, and a glow with a small ring).
  */
 
 import { DEG_TO_RAD } from "../astro/angles.js";
@@ -198,3 +201,4 @@ export function drawDeepSkyNames(ctx, size, hits, style, taken = []) {
   ctx.restore();
   return placed;
 }
+
