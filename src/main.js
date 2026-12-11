@@ -21,9 +21,10 @@ import { loadConstellations } from "./services/constellations.js";
 import { loadDeepSky } from "./services/deepsky.js";
 import { loadLandscape } from "./services/landscape.js";
 import { loadSatellites } from "./services/satellites.js";
-import { buildPanorama, sceneItems, skylineOf } from "./render/landscape3d.js";
+import { buildPanorama, panoramaLayout, sceneItems, skylineOf } from "./render/landscape3d.js";
 import { createCard } from "./ui/card.js";
 import { isShown, layerOf, loadLayers, saveLayers } from "./ui/layers.js";
+import { loadLandscapeChoice, saveLandscapeChoice } from "./ui/landscapeChoice.js";
 import { createLayersPanel } from "./ui/layersPanel.js";
 import { buildSearchIndex } from "./ui/search.js";
 import { createSearchPanel } from "./ui/searchPanel.js";
@@ -59,18 +60,32 @@ let deepSky = []; // galaxies, clusters and nebulae (step 26), loaded after the 
 let deepSkyById = new Map();
 let satellites = []; // the ISS, Tiangong and Hubble (step 27), loaded after the stars too
 let satellitesById = new Map();
-// 3D landscape (step 20): the model, its skyline, and one panorama per color style
-let landscapeScene = null;
-let landscapeItems = null;
-let skyline = null;
-const panoramas = new Map(); // style -> panorama strip, drawn the first time it is needed
+// 3D landscapes (steps 20 and 28): Parque Rodó or Pocitos, the one chosen
+// in the layers panel. Each one, once loaded: its model, its skyline, and
+// one panorama per color style, drawn the first time it is needed
+let landscapeId = loadLandscapeChoice();
+const landscapes = new Map(); // id -> { scene, items, skyline, layout, panoramas: Map(style -> strip) }
 
-/** The landscape for the current style (drawing its panorama the first time). */
+/** Loads a landscape the first time it is chosen; the sky never waits for it. */
+function prepareLandscape(id) {
+  if (landscapes.has(id)) return;
+  landscapes.set(id, null); // loading
+  loadLandscape(id).then((scene) => {
+    const items = sceneItems(scene, SKY_STYLE.landscape.lightFromAzDeg);
+    const skyline = skylineOf(items);
+    landscapes.set(id, { scene, items, skyline, layout: panoramaLayout(skyline), panoramas: new Map() });
+    requestRedraw();
+  });
+}
+
+/** The chosen landscape for the current style (drawing its panorama the first time), or null while it loads. */
 function currentLandscape(style) {
-  if (!landscapeScene) return null;
+  const landscape = landscapes.get(landscapeId);
+  if (!landscape) return null;
+  const { scene, items, skyline, layout, panoramas } = landscape;
   if (!panoramas.has(style)) {
     const createCanvas = (width, height) => Object.assign(document.createElement("canvas"), { width, height });
-    panoramas.set(style, buildPanorama(landscapeScene, landscapeItems, style.landscape, createCanvas));
+    panoramas.set(style, buildPanorama(scene, items, style.landscape, createCanvas, layout));
   }
   return { skyline, panorama: panoramas.get(style) };
 }
@@ -175,6 +190,13 @@ const layersPanel = createLayersPanel(
         selected = null;
         if (card.isOpen) card.close();
       }
+      requestRedraw();
+    },
+    getLandscape: () => landscapeId,
+    onLandscapeChange(id) {
+      landscapeId = id;
+      saveLandscapeChoice(id);
+      prepareLandscape(id);
       requestRedraw();
     },
     getNight: () => night,
@@ -326,12 +348,7 @@ loadSatellites().then((loaded) => {
 });
 
 // The 3D landscape comes after the stars: the sky never waits for it
-loadLandscape().then((scene) => {
-  landscapeScene = scene;
-  landscapeItems = sceneItems(scene, SKY_STYLE.landscape.lightFromAzDeg);
-  skyline = skylineOf(landscapeItems);
-  requestRedraw();
-});
+prepareLandscape(landscapeId);
 
 // Card content is not needed to draw the sky: load it afterwards, and
 // refresh the card if one was opened before it arrived.

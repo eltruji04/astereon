@@ -32,6 +32,28 @@ export const PANORAMA = {
   bottomAltDeg: -9, // the ground about 10 m away
 };
 
+/**
+ * Most degrees of altitude placed with one straight stretch: the
+ * projection curves, so a taller strip is placed in several pieces.
+ */
+const BAND_DEG = 27;
+
+/**
+ * The panorama strip for a scene: the Parque Rodó fits in PANORAMA, but on
+ * the Rambla de Pocitos (step 28) the towers right behind the viewpoint
+ * rise up to about 60°. Then the strip goes 2° above the highest point of
+ * the skyline, with fewer pixels per degree so it does not use too much
+ * memory on a phone (16 px per degree up to 60° would be 27 MB per color style).
+ *
+ * @param {{altDeg: number[]}} skyline from skylineOf()
+ * @returns {{pxPerDeg: number, topAltDeg: number, bottomAltDeg: number}}
+ */
+export function panoramaLayout(skyline) {
+  const highest = Math.max(...skyline.altDeg);
+  if (highest < PANORAMA.topAltDeg - 1) return PANORAMA;
+  return { pxPerDeg: 10, topAltDeg: Math.min(Math.ceil(highest) + 2, 89), bottomAltDeg: PANORAMA.bottomAltDeg };
+}
+
 /** Width of each column placed on the sky, in degrees of azimuth. */
 const COLUMN_DEG = 0.5;
 /** Ground kinds in the data file. */
@@ -154,17 +176,19 @@ export function skylineOf(items) {
  * Draws the whole scene into a new panorama strip (done once, and again
  * if the colors change, for night mode).
  *
- * @param {object} scene from landscape-fing.json
+ * @param {object} scene from landscape-fing.json or landscape-pocitos.json
  * @param {Array<object>} items from sceneItems()
  * @param {object} colors SKY_STYLE.landscape (or the night version)
  * @param {(width: number, height: number) => HTMLCanvasElement} createCanvas
- * @returns {HTMLCanvasElement}
+ * @param {{pxPerDeg: number, topAltDeg: number, bottomAltDeg: number}} [layout] from panoramaLayout()
+ * @returns {HTMLCanvasElement} with its layout attached, for drawPanorama()
  */
-export function buildPanorama(scene, items, colors, createCanvas) {
-  const { pxPerDeg, topAltDeg, bottomAltDeg } = PANORAMA;
+export function buildPanorama(scene, items, colors, createCanvas, layout = PANORAMA) {
+  const { pxPerDeg, topAltDeg, bottomAltDeg } = layout;
   const width = 360 * pxPerDeg;
   const height = (topAltDeg - bottomAltDeg) * pxPerDeg;
   const canvas = createCanvas(width, height);
+  canvas.layout = layout;
   const ctx = canvas.getContext("2d");
   const X = (azDeg) => azDeg * pxPerDeg;
   const Y = (altDeg) => (topAltDeg - altDeg) * pxPerDeg;
@@ -325,6 +349,8 @@ export function buildPanorama(scene, items, colors, createCanvas) {
 /**
  * Places the panorama on the sky: one thin column every half degree, each
  * stretched between where the projection puts its top, bottom and side.
+ * A strip taller than BAND_DEG (Pocitos) is placed in several pieces per
+ * column, each with its own stretch, so it follows the projection's curve.
  *
  * @param {CanvasRenderingContext2D} ctx
  * @param {{width: number, height: number}} size
@@ -332,34 +358,42 @@ export function buildPanorama(scene, items, colors, createCanvas) {
  * @param {HTMLCanvasElement} panorama from buildPanorama()
  */
 export function drawPanorama(ctx, size, frame, panorama) {
-  const { pxPerDeg, topAltDeg, bottomAltDeg } = PANORAMA;
+  const { pxPerDeg, topAltDeg, bottomAltDeg } = panorama.layout ?? PANORAMA;
   const columnPx = COLUMN_DEG * pxPerDeg;
-  const height = panorama.height;
   // Columns behind our back are projected very far and would be stretched across the screen
   const tooLong = 3 * Math.max(size.width, size.height);
+  // Pieces from the top down, each at most BAND_DEG tall
+  const bandCount = Math.ceil((topAltDeg - bottomAltDeg) / BAND_DEG);
+  const bandDeg = (topAltDeg - bottomAltDeg) / bandCount;
 
   for (let azDeg = 0; azDeg < 360; azDeg += COLUMN_DEG) {
-    const top = frame.toScreen(topAltDeg, azDeg);
-    const bottom = frame.toScreen(bottomAltDeg, azDeg);
-    const side = frame.toScreen(topAltDeg, azDeg + COLUMN_DEG);
-    if (!top || !bottom || !side) continue;
-    const xs = [top.x, bottom.x, side.x];
-    if (Math.max(...xs) < -20 || Math.min(...xs) > size.width + 20) continue;
-    if (Math.max(top.y, bottom.y) < -20 || Math.min(top.y, bottom.y) > size.height + 20) continue;
-    if (Math.hypot(bottom.x - top.x, bottom.y - top.y) > tooLong) continue;
-    if (Math.hypot(side.x - top.x, side.y - top.y) > size.width) continue;
+    for (let band = 0; band < bandCount; band++) {
+      const upperDeg = topAltDeg - band * bandDeg;
+      const lowerDeg = upperDeg - bandDeg;
+      const top = frame.toScreen(upperDeg, azDeg);
+      const bottom = frame.toScreen(lowerDeg, azDeg);
+      const side = frame.toScreen(upperDeg, azDeg + COLUMN_DEG);
+      if (!top || !bottom || !side) continue;
+      const xs = [top.x, bottom.x, side.x];
+      if (Math.max(...xs) < -20 || Math.min(...xs) > size.width + 20) continue;
+      if (Math.max(top.y, bottom.y) < -20 || Math.min(top.y, bottom.y) > size.height + 20) continue;
+      if (Math.hypot(bottom.x - top.x, bottom.y - top.y) > tooLong) continue;
+      if (Math.hypot(side.x - top.x, side.y - top.y) > size.width) continue;
 
-    ctx.save();
-    ctx.transform(
-      (side.x - top.x) / columnPx,
-      (side.y - top.y) / columnPx,
-      (bottom.x - top.x) / height,
-      (bottom.y - top.y) / height,
-      top.x,
-      top.y,
-    );
-    // A little wider than the column, so no thin gaps show between columns
-    ctx.drawImage(panorama, azDeg * pxPerDeg, 0, columnPx, height, 0, 0, columnPx + 0.6, height);
-    ctx.restore();
+      const height = bandDeg * pxPerDeg;
+      ctx.save();
+      ctx.transform(
+        (side.x - top.x) / columnPx,
+        (side.y - top.y) / columnPx,
+        (bottom.x - top.x) / height,
+        (bottom.y - top.y) / height,
+        top.x,
+        top.y,
+      );
+      // A little wider than the column (and taller than the piece), so no thin gaps show
+      const extra = band < bandCount - 1 ? 0.6 : 0;
+      ctx.drawImage(panorama, azDeg * pxPerDeg, band * height, columnPx, height, 0, 0, columnPx + 0.6, height + extra);
+      ctx.restore();
+    }
   }
 }

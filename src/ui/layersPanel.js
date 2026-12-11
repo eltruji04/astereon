@@ -4,9 +4,11 @@
  * On phones the panel slides up from the bottom, like the object card;
  * on computers it opens below the button.
  * Since step 19 it also holds the red night mode switch, below the layers
- * (design "B" of step 19).
+ * (design "B" of step 19), and since step 28 two buttons under "Paisaje"
+ * to choose the place: Parque Rodó or Pocitos.
  */
 
+import { LANDSCAPE_IDS } from "./landscapeChoice.js";
 import { LAYER_IDS } from "./layers.js";
 import { createSheet } from "./sheet.js";
 
@@ -23,11 +25,16 @@ const CLOSE_ICON =
  * @param {object} options.texts from i18n
  * @param {() => object} options.getLayers the layers shown now
  * @param {(layers: object) => void} options.onChange a layer switch was flipped
+ * @param {() => string} options.getLandscape the landscape chosen now ("fing" or "pocitos")
+ * @param {(id: string) => void} options.onLandscapeChange another landscape was chosen
  * @param {() => boolean} options.getNight whether night mode is on
  * @param {(on: boolean) => void} options.onNightChange the night mode switch was flipped
  * @returns {{close: () => void, readonly isOpen: boolean}}
  */
-export function createLayersPanel({ button, panel }, { texts, getLayers, onChange, getNight, onNightChange }) {
+export function createLayersPanel(
+  { button, panel },
+  { texts, getLayers, onChange, getLandscape, onLandscapeChange, getNight, onNightChange },
+) {
   const t = texts.layers;
   button.innerHTML = `${LAYERS_ICON}<span class="fab-label">${t.button}</span>`;
   button.setAttribute("aria-label", t.button);
@@ -48,11 +55,22 @@ export function createLayersPanel({ button, panel }, { texts, getLayers, onChang
       <span class="switch" aria-hidden="true"><span></span></span>
     </button>`;
 
+  /** Two buttons under "Paisaje": one per place, the chosen one highlighted. */
+  const places = () => {
+    const chosen = getLandscape();
+    const buttons = LANDSCAPE_IDS.map(
+      (id) =>
+        `<button class="place-option" type="button" role="radio" aria-checked="${id === chosen}" data-place="${id}">${t.places[id]}</button>`,
+    ).join("");
+    return `<div class="place-choice" role="radiogroup" aria-label="${t.placesLabel}">${buttons}</div>`;
+  };
+
   function render() {
     const layers = getLayers();
     const rows =
-      LAYER_IDS.map((id) => row(`data-layer="${id}"`, layers[id], t.items[id])).join("") +
-      row('data-setting="night"', getNight(), t.night);
+      LAYER_IDS.map((id) => row(`data-layer="${id}"`, layers[id], t.items[id]) + (id === "landscape" ? places() : "")).join(
+        "",
+      ) + row('data-setting="night"', getNight(), t.night);
     panel.innerHTML = `
       <div class="card-handle" aria-hidden="true"><span></span></div>
       <header class="card-header">
@@ -76,10 +94,14 @@ export function createLayersPanel({ button, panel }, { texts, getLayers, onChang
   });
 
   panel.addEventListener("click", (event) => {
-    const target = event.target.closest("[data-layer], [data-setting]");
+    const target = event.target.closest("[data-layer], [data-setting], [data-place]");
     if (!target) return;
     let selector;
-    if (target.dataset.layer) {
+    if (target.dataset.place) {
+      const id = target.dataset.place;
+      if (id !== getLandscape()) onLandscapeChange(id);
+      selector = `[data-place="${id}"]`;
+    } else if (target.dataset.layer) {
       const id = target.dataset.layer;
       onChange({ ...getLayers(), [id]: !getLayers()[id] });
       selector = `[data-layer="${id}"]`;

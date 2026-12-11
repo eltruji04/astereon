@@ -108,9 +108,12 @@ export default {
       satellites: { name: "Satélites", description: "La ISS, la estación china Tiangong y el telescopio Hubble" },
       landscape: {
         name: "Paisaje",
-        description: "La rambla del Parque Rodó con la Facultad detrás; sin él se ve lo que está bajo el horizonte",
+        description: "La rambla en 3D, con sus edificios; sin él se ve lo que está bajo el horizonte",
       },
     },
+    // The two landscapes (step 28), as buttons under "Paisaje"
+    places: { fing: "Parque Rodó", pocitos: "Pocitos" },
+    placesLabel: "Lugar del paisaje",
     // Credit required by OpenStreetMap's license for the landscape silhouette
     landscapeCredit: "Paisaje calculado con datos de © colaboradores de OpenStreetMap",
     landscapeCreditUrl: "https://www.openstreetmap.org/copyright",

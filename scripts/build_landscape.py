@@ -1,8 +1,10 @@
-"""Build the 3D landscape of the Rambla del Parque Rodó, with the Facultad
-de Ingeniería behind, from OpenStreetMap data (step 20).
+"""Build the 3D landscapes from OpenStreetMap data: the Rambla del Parque
+Rodó with the Facultad de Ingeniería behind (step 20) and the Rambla de
+Pocitos (step 28).
 
-The viewpoint is on the Rambla Wilson, at the point closest to the
-Facultad. Around it, OpenStreetMap gives:
+Parque Rodó: the viewpoint is on the Rambla Wilson, at the point closest to
+the Facultad. Pocitos: on the rambla, at the point closest to the spot
+chosen in step 28 (see LANDSCAPES). Around it, OpenStreetMap gives:
 - each building's outline and number of floors (the app raises them as
   blocks: floors × FLOOR_HEIGHT_M);
 - the Parque Rodó and other green areas, the main streets, and the coast.
@@ -21,24 +23,26 @@ Trees: OpenStreetMap does not list each tree in the park, so they are
 placed on a grid with a little random-looking shift and height (always the
 same result: a fixed formula, not real randomness). A stylized choice.
 
-Output: public/data/landscape-fing.json. Data © OpenStreetMap contributors,
+Output: public/data/landscape-<id>.json. Data © OpenStreetMap contributors,
 ODbL 1.0. Only the Python standard library is used. Run it again only to
 update the data (from the repository root):
 
-    python3 scripts/build_landscape.py
-    python3 scripts/build_landscape.py --osm saved.json   # reuse a saved answer
+    python3 scripts/build_landscape.py                        # Parque Rodó (fing)
+    python3 scripts/build_landscape.py --landscape pocitos    # Rambla de Pocitos
+    python3 scripts/build_landscape.py --osm saved.json       # reuse a saved answer
+    python3 scripts/build_landscape.py --landscape pocitos --osm saved.json \
+        --viewpoint -34.9120,-56.1455 --output other.json     # try another spot
 """
 
+import argparse
 import json
 import math
-import sys
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUTPUT = ROOT / "public" / "data" / "landscape-fing.json"
 HEADERS = {"User-Agent": "astereon/0.1 (https://github.com/eltruji04/astereon)"}
 # Public Overpass API servers (OpenStreetMap queries); the first that answers is used
 OVERPASS_URLS = [
@@ -70,6 +74,14 @@ TREE_CLEAR_MARGIN_DEG = 1.5
 # The machine room on the roof of the Facultad's tall block (seen in photos;
 # not in OpenStreetMap): its size and height, centered on the block
 FING_ROOF_ROOM_M = (14, 9, 6.4)
+# Pocitos (step 28): OpenStreetMap lacks many of the towers along the
+# rambla. Where it has none, a simple block is added on the first row
+# facing the rambla, like the stylized trees: FILL_SIZE_M wide, FILL_LEVELS
+# floors, every FILL_STEP_M along the rambla, FILL_OFFSET_M inland from it
+FILL_STEP_M = 24
+FILL_OFFSET_M = 38
+FILL_SIZE_M = 20
+FILL_LEVELS = 10
 TREE_HEIGHT_M = (9, 14)
 TREE_DISTANCE_M = (40, 500)  # none on the rambla itself, none too far to see
 
@@ -88,24 +100,59 @@ RING_LAST_M = 8000
 SECTOR_DEG = 0.5
 GROUND = {"water": 1, "sand": 2, "green": 3, "road": 4}  # land (0) is not stored
 
-QUERY = f"""
-[out:json][timeout:180];
+# The places. "center" is where the OpenStreetMap query is centered (and
+# where the flat map used for the math is anchored); "rambla" are the
+# streets the viewpoint is placed on; "spot" is what it looks for on them:
+# the closest rambla point to it. "radius" is how far around the center to
+# ask for buildings (the viewpoint plus BUILDING_RADIUS_M must fit).
+LANDSCAPES = {
+    "fing": {
+        "center": SKY_POINT,
+        "rambla": ["Rambla Wilson"],
+        "spot": "fing-tower",  # the Facultad's tower (FING_TOWER_WAY)
+        "radius": 1500,
+        "description": "3D landscape seen from the Rambla Wilson, in front of the Facultad de Ingeniería "
+        "(Parque Rodó, Montevideo).",
+    },
+    # Step 28: the Rambla de Pocitos (Rambla República del Perú), near its
+    # east end, looking west across the bay to Trouville (Santiago chose it
+    # among three spots: Punta Trouville, the middle of the beach and this
+    # one). The query covers the whole bay, so other spots can be tried
+    # with --viewpoint. Gaps in the row of towers are filled (fill_rambla).
+    "pocitos": {
+        "center": (-34.9115, -56.1500),
+        "rambla": ["Rambla República del Perú", "Rambla Mahatma Gandhi", "Rambla Trouvile"],
+        "spot": (-34.9095, -56.1425),  # near the Buceo end, chosen in step 28
+        "radius": 2600,
+        "fill": ["Rambla República del Perú"],
+        "description": "3D landscape seen from the Rambla de Pocitos (Montevideo).",
+    },
+}
+
+
+def query(config):
+    lat, lon = config["center"]
+    r = config["radius"]
+    ramblas = "|".join(config["rambla"])
+    tower = f"way(id:{FING_TOWER_WAY});" if config["spot"] == "fing-tower" else ""
+    return f"""
+[out:json][timeout:240];
 (
-  way(around:300,{SKY_POINT[0]},{SKY_POINT[1]})[highway][name="Rambla Wilson"];
-  way(id:{FING_TOWER_WAY});
-  way(around:1500,{SKY_POINT[0]},{SKY_POINT[1]})[building];
-  way(around:1500,{SKY_POINT[0]},{SKY_POINT[1]})["building:part"];
-  way(around:1200,{SKY_POINT[0]},{SKY_POINT[1]})[leisure~"^(park|pitch|garden)$"];
-  way(around:1200,{SKY_POINT[0]},{SKY_POINT[1]})[natural=wood];
-  way(around:2500,{SKY_POINT[0]},{SKY_POINT[1]})[natural=coastline];
-  way(around:1000,{SKY_POINT[0]},{SKY_POINT[1]})[highway~"^(trunk|primary|primary_link|secondary|tertiary)$"];
+  way(around:{r - 1200 if tower else r},{lat},{lon})[highway][name~"^({ramblas})$"];
+  {tower}
+  way(around:{r},{lat},{lon})[building];
+  way(around:{r},{lat},{lon})["building:part"];
+  way(around:{r - 300},{lat},{lon})[leisure~"^(park|pitch|garden)$"];
+  way(around:{r - 300},{lat},{lon})[natural=wood];
+  way(around:{r + 1000},{lat},{lon})[natural=coastline];
+  way(around:{r - 500},{lat},{lon})[highway~"^(trunk|primary|primary_link|secondary|tertiary)$"];
 );
 out tags geom;
 """
 
 
-def fetch_osm():
-    body = urllib.parse.urlencode({"data": QUERY}).encode()
+def fetch_osm(config):
+    body = urllib.parse.urlencode({"data": query(config)}).encode()
     for url in OVERPASS_URLS:
         try:
             request = urllib.request.Request(url, data=body, headers=HEADERS)
@@ -211,19 +258,91 @@ def coast_crossings(coast, az_deg):
     return sorted(hits)
 
 
+def fill_rambla(elements, names, local, buildings, coast):
+    """
+    Adds a simple tower block on the rambla's first row wherever
+    OpenStreetMap has no building there (Pocitos, step 28). Walks along the
+    rambla every FILL_STEP_M; the inland side is the one farther from the
+    coast. The blocks get "fill": true, so the data says which are made up.
+    """
+    lines = [local(e) for e in elements if "highway" in e.get("tags", {}) and e["tags"].get("name") in names]
+    coast_points = [p for line in coast for p in line]
+    boxes = [(box(b["p"]), b["p"]) for b in buildings]
+
+    def near_building(x, y, margin):
+        for (x0, y0, x1, y1), points in boxes:
+            if x0 - margin <= x <= x1 + margin and y0 - margin <= y <= y1 + margin:
+                if inside(points, x, y):
+                    return True
+                for a, b in zip(points, points[1:] + points[:1]):
+                    if math.dist(nearest_on_segment((x, y), a, b), (x, y)) < margin:
+                        return True
+        return False
+
+    def coast_distance(x, y):
+        return min(math.hypot(x - cx, y - cy) for cx, cy in coast_points)
+
+    added = 0
+    centers = []
+    for line in lines:
+        for a, b in zip(line, line[1:]):
+            length = math.dist(a, b)
+            if length < 1:
+                continue
+            ux, uy = (b[0] - a[0]) / length, (b[1] - a[1]) / length
+            steps = max(1, int(length // FILL_STEP_M))
+            for k in range(steps):
+                px, py = a[0] + ux * k * FILL_STEP_M, a[1] + uy * k * FILL_STEP_M
+                # The two sides of the street; the inland one is farther from the coast
+                sides = [(px - uy * FILL_OFFSET_M, py + ux * FILL_OFFSET_M), (px + uy * FILL_OFFSET_M, py - ux * FILL_OFFSET_M)]
+                cx, cy = max(sides, key=lambda p: coast_distance(*p))
+                if math.hypot(cx, cy) > BUILDING_RADIUS_M or coast_distance(cx, cy) < FILL_OFFSET_M:
+                    continue
+                if near_building(cx, cy, FILL_SIZE_M * 0.6):
+                    continue
+                if any(math.hypot(cx - qx, cy - qy) < FILL_SIZE_M for qx, qy in centers):
+                    continue
+                h = FILL_SIZE_M / 2
+                corners = [(-h, -h), (h, -h), (h, h), (-h, h)]
+                # Square to the rambla
+                points = [(round(cx + ux * dx - uy * dy, 1), round(cy + uy * dx + ux * dy, 1)) for dx, dy in corners]
+                buildings.append({"h": round(FILL_LEVELS * FLOOR_HEIGHT_M, 1), "b": 0, "p": points, "fill": True})
+                boxes.append((box(points), points))
+                centers.append((cx, cy))
+                added += 1
+    return added
+
+
 def main():
-    if len(sys.argv) >= 3 and sys.argv[1] == "--osm":
+    parser = argparse.ArgumentParser(description="Build a 3D landscape from OpenStreetMap")
+    parser.add_argument("--landscape", choices=LANDSCAPES, default="fing")
+    parser.add_argument("--osm", nargs="+", help="saved Overpass answers to use instead of asking again")
+    parser.add_argument("--viewpoint", help="lat,lon of another spot to look for on the rambla")
+    parser.add_argument("--output", help="where to write (default public/data/landscape-<id>.json)")
+    args = parser.parse_args()
+    config = dict(LANDSCAPES[args.landscape])
+    if args.viewpoint:
+        config["spot"] = tuple(float(v) for v in args.viewpoint.split(","))
+    output = Path(args.output) if args.output else ROOT / "public" / "data" / f"landscape-{args.landscape}.json"
+
+    if args.osm:
         # One or more saved Overpass answers, merged
         elements = []
-        for path in sys.argv[2:]:
+        for path in args.osm:
             elements += json.loads(Path(path).read_text(encoding="utf-8"))["elements"]
-        osm_time = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8")).get("osm3s", {}).get(
+        osm_time = json.loads(Path(args.osm[0]).read_text(encoding="utf-8")).get("osm3s", {}).get(
             "timestamp_osm_base", ""
         )
     else:
         print("Asking OpenStreetMap (Overpass API)...")
-        data = fetch_osm()
+        data = fetch_osm(config)
         elements, osm_time = data["elements"], data.get("osm3s", {}).get("timestamp_osm_base", "")
+    build(elements, osm_time, config, output)
+
+
+def build(elements, osm_time, config, output):
+    # The Facultad is only in the Parque Rodó landscape
+    has_fing = config["spot"] == "fing-tower"
 
     # Each element once (merged answers repeat some)
     unique = {}
@@ -231,17 +350,22 @@ def main():
         unique[(e["type"], e["id"])] = e
     elements = list(unique.values())
 
-    frame = LocalFrame(*SKY_POINT)
+    frame = LocalFrame(*config["center"])
 
     def raw(element):
         return [frame.xy(p["lat"], p["lon"]) for p in element.get("geometry") or []]
 
-    rambla = [raw(e) for e in elements if e.get("tags", {}).get("name") == "Rambla Wilson"]
-    tower = raw(next(e for e in elements if e["id"] == FING_TOWER_WAY))
-    tower_center = (sum(x for x, _ in tower) / len(tower), sum(y for _, y in tower) / len(tower))
-    vx, vy = closest_point(rambla, tower_center)
+    rambla = [
+        raw(e) for e in elements if "highway" in e.get("tags", {}) and e["tags"].get("name") in config["rambla"]
+    ]
+    if has_fing:
+        tower = raw(next(e for e in elements if e["id"] == FING_TOWER_WAY))
+        spot = (sum(x for x, _ in tower) / len(tower), sum(y for _, y in tower) / len(tower))
+    else:
+        spot = frame.xy(*config["spot"])
+    vx, vy = closest_point(rambla, spot)
     view_lat, view_lon = frame.latlon(vx, vy)
-    print(f"Viewpoint on the Rambla Wilson: {view_lat:.5f}, {view_lon:.5f}")
+    print(f"Viewpoint on the rambla: {view_lat:.5f}, {view_lon:.5f}")
 
     def local(element):
         """Geometry in meters from the viewpoint, rounded to 10 cm."""
@@ -249,12 +373,14 @@ def main():
 
     # The Facultad: its parts (tower, wings) and its other buildings are
     # marked, so the app can draw them in more detail
-    fing_outline = local(next(e for e in elements if e["id"] == FING_OUTLINE_WAY))
+    fing_outline = local(next(e for e in elements if e["id"] == FING_OUTLINE_WAY)) if has_fing else [(0, 0)]
 
     fing_cx = sum(x for x, _ in fing_outline) / len(fing_outline)
     fing_cy = sum(y for _, y in fing_outline) / len(fing_outline)
 
     def is_fing(tags, points):
+        if not has_fing:
+            return False
         cx = sum(x for x, _ in points) / len(points)
         cy = sum(y for _, y in points) / len(points)
         # Its outline, its named buildings, and the unnamed university buildings next to it
@@ -291,27 +417,32 @@ def main():
             greens.append((tags.get("leisure") or "wood", points))
         elif tags.get("natural") == "coastline":
             coast.append(points)
-    # Machine room on the roof of the tall block
-    tower_local = local(next(e for e in elements if e["id"] == FING_TOWER_WAY))
-    tower_top = next(b["h"] for b in buildings if b["p"] == tower_local[:-1] or b["p"] == tower_local)
-    cx = sum(x for x, _ in tower_local) / len(tower_local)
-    cy = sum(y for _, y in tower_local) / len(tower_local)
-    w, d, h = FING_ROOF_ROOM_M
-    buildings.append({
-        "h": round(tower_top + h, 1),
-        "b": tower_top,
-        "p": [(round(cx - w / 2, 1), round(cy - d / 2, 1)), (round(cx + w / 2, 1), round(cy - d / 2, 1)),
-              (round(cx + w / 2, 1), round(cy + d / 2, 1)), (round(cx - w / 2, 1), round(cy + d / 2, 1))],
-        "fing": True,
-    })
+    if has_fing:
+        # Machine room on the roof of the tall block
+        tower_local = local(next(e for e in elements if e["id"] == FING_TOWER_WAY))
+        tower_top = next(b["h"] for b in buildings if b["p"] == tower_local[:-1] or b["p"] == tower_local)
+        cx = sum(x for x, _ in tower_local) / len(tower_local)
+        cy = sum(y for _, y in tower_local) / len(tower_local)
+        w, d, h = FING_ROOF_ROOM_M
+        buildings.append({
+            "h": round(tower_top + h, 1),
+            "b": tower_top,
+            "p": [(round(cx - w / 2, 1), round(cy - d / 2, 1)), (round(cx + w / 2, 1), round(cy - d / 2, 1)),
+                  (round(cx + w / 2, 1), round(cy + d / 2, 1)), (round(cx - w / 2, 1), round(cy + d / 2, 1))],
+            "fing": True,
+        })
+    if config.get("fill"):
+        filled = fill_rambla(elements, config["fill"], local, buildings, coast)
+        print(f"{filled} stylized towers where OpenStreetMap has no building on the rambla")
     fing_count = sum(1 for b in buildings if b.get("fing"))
     print(f"{len(buildings)} buildings ({fing_count} parts of the Facultad), {len(roads)} streets, {len(greens)} green areas")
 
     # Line of sight to the Facultad: its range of azimuths and its nearest distance
-    fing_points = [p for b in buildings if b.get("fing") for p in b["p"]]
-    fing_az = [math.degrees(math.atan2(x, y)) % 360 for x, y in fing_points]
-    fing_from, fing_to = min(fing_az) - TREE_CLEAR_MARGIN_DEG, max(fing_az) + TREE_CLEAR_MARGIN_DEG
-    fing_near = min(math.hypot(x, y) for x, y in fing_points)
+    if has_fing:
+        fing_points = [p for b in buildings if b.get("fing") for p in b["p"]]
+        fing_az = [math.degrees(math.atan2(x, y)) % 360 for x, y in fing_points]
+        fing_from, fing_to = min(fing_az) - TREE_CLEAR_MARGIN_DEG, max(fing_az) + TREE_CLEAR_MARGIN_DEG
+        fing_near = min(math.hypot(x, y) for x, y in fing_points)
 
     # Buildings near each tree spot, to keep trees off walls and roofs
     building_boxes = [(box(b["p"]), b["p"]) for b in buildings]
@@ -328,9 +459,11 @@ def main():
                 if math.dist(nearest_on_segment((x, y), a, b), (x, y)) < reach:
                     return False
         # The Facultad's courtyards count as the Facultad
-        return not inside(fing_outline, x, y)
+        return not (has_fing and inside(fing_outline, x, y))
 
     def hides_fing(x, y):
+        if not has_fing:
+            return False
         return fing_from <= math.degrees(math.atan2(x, y)) % 360 <= fing_to and math.hypot(x, y) < fing_near
 
     # Where there is water, seen along each half-degree
@@ -404,12 +537,14 @@ def main():
                     trees.append([round(tx, 1), round(ty, 1), round(height, 1)])
                 x += TREE_GRID_M
             y += TREE_GRID_M
-    print(f"{len(trees)} stylized trees (none in front of the Facultad, {fing_from:.0f}°–{fing_to:.0f}°)")
+    if has_fing:
+        print(f"{len(trees)} stylized trees (none in front of the Facultad, {fing_from:.0f}°–{fing_to:.0f}°)")
+    else:
+        print(f"{len(trees)} stylized trees")
 
     result = {
         "meta": {
-            "description": "3D landscape seen from the Rambla Wilson, in front of the Facultad de Ingeniería "
-            "(Parque Rodó, Montevideo). Coordinates in meters east (x) and north (y) of the viewpoint.",
+            "description": config["description"] + " Coordinates in meters east (x) and north (y) of the viewpoint.",
             "generatedBy": "scripts/build_landscape.py",
             "source": "OpenStreetMap, via the Overpass API",
             "osmTimestamp": osm_time,
@@ -420,8 +555,22 @@ def main():
             "assumptions": f"{FLOOR_HEIGHT_M} m per floor; floors from OpenStreetMap or {DEFAULT_LEVELS} "
             f"(others {FALLBACK_LEVELS}); stylized park trees {TREE_HEIGHT_M[0]}-{TREE_HEIGHT_M[1]} m; "
             "ground taken as flat",
-            "fing": "buildings with fing: true are parts of the Facultad de Ingeniería; the machine room on "
-            "its tall block is added from photos (not in OpenStreetMap)",
+            **(
+                {
+                    "fing": "buildings with fing: true are parts of the Facultad de Ingeniería; the machine room on "
+                    "its tall block is added from photos (not in OpenStreetMap)"
+                }
+                if has_fing
+                else {}
+            ),
+            **(
+                {
+                    "fill": f"buildings with fill: true are stylized {FILL_LEVELS}-floor towers added on the rambla "
+                    "where OpenStreetMap has no building (not real outlines)"
+                }
+                if config.get("fill")
+                else {}
+            ),
             "ground": "rings: distances in m; ground[k]: runs [fromAzDeg, toAzDeg, kind] between rings k and k+1; "
             "kinds: 1 water, 2 sand, 3 green, 4 street (land is not listed)",
         },
@@ -430,8 +579,8 @@ def main():
         "buildings": buildings,
         "trees": trees,
     }
-    OUTPUT.write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    print(f"Wrote {OUTPUT.relative_to(ROOT)} ({OUTPUT.stat().st_size // 1024} KB)")
+    output.write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    print(f"Wrote {output} ({output.stat().st_size // 1024} KB)")
 
 
 if __name__ == "__main__":
