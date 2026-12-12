@@ -202,11 +202,32 @@
   }
 }
 
-/* Narrow phones (step 31 added the "Eventos" button): the summary and the
-   three round buttons share the top; the buttons get 4 px narrower */
+/* Phones: the summary and the three round buttons share the top (step 31
+   added "Eventos"). With clouds and rain at 100 % the summary could touch
+   the buttons, so the edges and gaps are a little tighter */
+@media (max-width: 420px) {
+  .fab-bar {
+    right: 12px;
+    gap: 6px;
+  }
+  .weather-chip {
+    left: 12px;
+    gap: 6px;
+    padding: 0 10px;
+  }
+}
+/* Narrow phones: the buttons get 4 px narrower */
 @media (max-width: 380px) {
   .fab-bar .fab {
     min-width: 44px;
     padding: 0 10px;
+  }
+}
+/* Narrower than 360 px (like 320 px): even so the summary ran under the "Eventos"
+   button, so it shows only clouds and rain. The temperature is still in its
+   label for screen readers, in the night hour by hour and in "Esta noche" */
+@media (max-width: 359px) {
+  .weather-chip span:nth-of-type(3) {
+    display: none;
   }
 }
