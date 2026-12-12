@@ -14,6 +14,16 @@ export const STORAGE_KEY = "astereon.layers.v1";
 export const LAYER_IDS = Object.keys(ALL_LAYERS);
 
 /**
+ * The two groups of buttons in the panel (step 38): what is drawn on the
+ * sky, and how the view looks (the red night mode joins this second group,
+ * but it is a setting of its own: see nightMode.js).
+ */
+export const LAYER_GROUPS = {
+  sky: ["names", "planets", "stars", "constellations", "deepsky", "satellites"],
+  view: ["landscape", "skyColor"],
+};
+
+/**
  * Layers saved earlier, over the defaults (everything shown). Anything
  * unexpected in storage (an old format, a typo) is ignored.
  *

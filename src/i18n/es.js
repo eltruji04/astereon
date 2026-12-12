@@ -115,45 +115,44 @@ export default {
   // Compass directions every 45°, starting at north and going east
   directions: ["norte", "noreste", "este", "sureste", "sur", "suroeste", "oeste", "noroeste"],
 
-  // Layers button and panel (step 18)
+  // Layers button and panel (step 18; since step 38, buttons in a grid, design "B")
   layers: {
     button: "Capas",
     title: "Capas",
+    // The three groups of the panel (step 38)
+    groups: { sky: "En el cielo", view: "Vista", where: "Desde dónde mirás" },
+    // Under the buttons: what the last one tapped shows (its description), or how they work
+    tipHint: "Tocá un botón para prenderlo o apagarlo.",
+    tipName: (name, on) => `${name}${on ? "" : " (apagado)"}:`,
     items: {
-      names: { name: "Nombres", description: "Planetas y estrellas más brillantes" },
-      planets: { name: "Planetas", description: "Sol, Luna y planetas" },
-      stars: { name: "Estrellas", description: "Las 1.637 estrellas del catálogo" },
-      constellations: { name: "Constelaciones", description: "Líneas y nombres de las 88" },
-      deepsky: { name: "Cielo profundo", description: "Galaxias, cúmulos de estrellas y nebulosas" },
-      satellites: { name: "Satélites", description: "La ISS, la estación china Tiangong y el telescopio Hubble" },
+      names: { name: "Nombres", description: "los planetas y las estrellas más brillantes" },
+      planets: { name: "Planetas", description: "el Sol, la Luna y los planetas" },
+      stars: { name: "Estrellas", description: "las 1.637 estrellas del catálogo" },
+      constellations: { name: "Constelaciones", description: "líneas y nombres de las 88" },
+      deepsky: { name: "Cielo profundo", description: "galaxias, cúmulos de estrellas y nebulosas" },
+      satellites: { name: "Satélites", description: "la ISS, la estación china Tiangong y el telescopio Hubble" },
       landscape: {
         name: "Paisaje",
-        description: "La rambla en 3D, con sus edificios; sin él se ve lo que está bajo el horizonte",
+        description: "la rambla en 3D, con sus edificios; sin él se ve lo que está bajo el horizonte",
       },
       // Step 36: not objects, the sky's color by the Sun's altitude
       skyColor: {
         name: "Color del cielo",
-        description: "Celeste de día y naranja al atardecer; apagado, el cielo queda siempre de noche",
+        description: "celeste de día y naranja al atardecer; apagado, el cielo queda siempre de noche",
       },
     },
-    // The two landscapes (step 28), as buttons under "Paisaje"
-    places: { fing: "Parque Rodó", pocitos: "Pocitos" },
-    placesLabel: "Lugar del paisaje",
-    // Credit required by OpenStreetMap's license for the landscape silhouette
-    landscapeCredit: "Paisaje calculado con datos de © colaboradores de OpenStreetMap",
-    landscapeCreditUrl: "https://www.openstreetmap.org/copyright",
-    // Every source and license (star catalog, names, fonts, photos, map data)
-    allCredits: "Créditos y fuentes de todos los datos",
-    allCreditsUrl: "https://github.com/eltruji04/astereon#data",
-    // Red night mode (step 19), at the end of the same list
-    night: { name: "Modo rojo", description: "Todo en rojo, para cuidar la vista en la oscuridad" },
-    // Where the sky is computed from (step 35): a row with two buttons
+    // Red night mode (step 19), with the view buttons since step 38
+    night: { name: "Modo rojo", description: "todo en rojo, para cuidar la vista en la oscuridad" },
+    /** "Paisaje" description far from Montevideo (step 35), where there is no rambla */
+    flatGround: "lejos de Montevideo, un suelo liso; sin él se ve lo que está bajo el horizonte",
+    // Where the sky is seen from (step 38: the place of step 35 and the landscapes of
+    // step 28 in one choice of three buttons)
     place: {
-      name: "Lugar",
-      description: "Desde dónde se calcula el cielo",
-      label: "Lugar desde donde se calcula el cielo",
-      options: { montevideo: "Montevideo", gps: "Mi ubicación" },
-      montevideo: "Facultad de Ingeniería, Parque Rodó",
+      options: { fing: "Parque Rodó", pocitos: "Pocitos", gps: "Mi ubicación" },
+      where: {
+        fing: "Rambla del Parque Rodó, frente a la Facultad",
+        pocitos: "Rambla de Pocitos, cerca del Buceo",
+      },
       /** Under the buttons with "Mi ubicación": "34,92° S · 56,17° O · a 3 km de la FING" */
       here: (coords, km) => `${coords} · ${km < 1 ? "a menos de 1 km" : `a ${km.toLocaleString(LOCALE)} km`} de la FING`,
       refresh: "Actualizar",
@@ -166,10 +165,17 @@ export default {
         polar: "Astereon todavía no funciona tan cerca de los polos (más de 65° de latitud).",
       },
     },
-    /** "Paisaje" description far from Montevideo (step 35), where the two landscape buttons go away */
-    flatGround: "Lejos de Montevideo, un suelo liso; sin él se ve lo que está bajo el horizonte",
-    // Installing the app (step 29): only when the browser allows it
-    install: { name: "Instalar Astereon", description: "Se abre como una app y el cielo funciona sin internet" },
+    // Every source and license (star catalog, names, fonts, photos, map data)
+    allCredits: "Créditos y fuentes",
+    allCreditsUrl: "https://github.com/eltruji04/astereon#data",
+    // Credit required by OpenStreetMap's license for the landscapes
+    landscapeCredit: "Paisajes: © colaboradores de OpenStreetMap",
+    landscapeCreditUrl: "https://www.openstreetmap.org/copyright",
+    // Installing the app (step 29): only when the browser allows it; since step 38 a small button at the bottom
+    install: {
+      button: "Instalar app",
+      label: "Instalar Astereon: se abre como una app y el cielo funciona sin internet",
+    },
   },
 
   // Search button and panel (step 25)

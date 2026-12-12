@@ -9,7 +9,9 @@ import texts from "../../src/i18n/es.js";
 import {
   MONTEVIDEO,
   PLACE_STORAGE_KEY,
+  WHERE_IDS,
   askPosition,
+  chosenWhere,
   gpsAlreadyAllowed,
   hasLandscape,
   loadPlaceChoice,
@@ -18,6 +20,7 @@ import {
   placeLocation,
   placeName,
   savePlaceChoice,
+  whereLine,
 } from "../../src/ui/placeChoice.js";
 
 /** A pretend localStorage, so the tests do not need a browser. */
@@ -134,5 +137,48 @@ describe("gpsAlreadyAllowed", () => {
     expect(await gpsAlreadyAllowed(permissions("prompt"))).toBe(false);
     expect(await gpsAlreadyAllowed(permissions("denied"))).toBe(false);
     expect(await gpsAlreadyAllowed(undefined)).toBe(false);
+  });
+});
+
+describe("Desde dónde mirás (step 38)", () => {
+  const gps = { id: "gps", latDeg: 40.42, lonDeg: -3.7, heightM: 0, timeZone: "Europe/Madrid" };
+  const carrasco = { ...gps, latDeg: -34.88, lonDeg: -56.05, timeZone: "America/Montevideo" };
+
+  it("lights the landscape in Montevideo, and 'Mi ubicación' with the GPS", () => {
+    expect(WHERE_IDS).toEqual(["fing", "pocitos", "gps"]);
+    expect(chosenWhere(MONTEVIDEO, "fing")).toBe("fing");
+    expect(chosenWhere(MONTEVIDEO, "pocitos")).toBe("pocitos");
+    expect(chosenWhere(FING, "pocitos")).toBe("pocitos"); // tests pass FING without id
+    expect(chosenWhere(gps, "pocitos")).toBe("gps");
+    expect(chosenWhere(carrasco, "fing")).toBe("gps");
+  });
+
+  it("every button has a name, and each landscape a line saying where it is", () => {
+    for (const id of WHERE_IDS) expect(texts.layers.place.options[id]).toBeTruthy();
+    expect(whereLine(texts, { location: MONTEVIDEO, status: null, landscapeId: "fing" })).toEqual({
+      text: texts.layers.place.where.fing,
+      error: false,
+      refresh: false,
+    });
+    expect(whereLine(texts, { location: MONTEVIDEO, status: null, landscapeId: "pocitos" }).text).toBe(
+      texts.layers.place.where.pocitos,
+    );
+  });
+
+  it("with the GPS, the coordinates, the distance to the FING and 'Actualizar'", () => {
+    const line = whereLine(texts, { location: carrasco, status: null, landscapeId: "fing" });
+    expect(line.refresh).toBe(true);
+    expect(line.text).toContain("34,88° S");
+    expect(line.text).toContain("a 12 km de la FING");
+  });
+
+  it("while searching or after an error, says so (the error marked)", () => {
+    expect(whereLine(texts, { location: MONTEVIDEO, status: "searching", landscapeId: "fing" })).toEqual({
+      text: texts.layers.place.searching,
+      error: false,
+      refresh: false,
+    });
+    const denied = whereLine(texts, { location: gps, status: "denied", landscapeId: "fing" });
+    expect(denied).toEqual({ text: texts.layers.place.errors.denied, error: true, refresh: false });
   });
 });

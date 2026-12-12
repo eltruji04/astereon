@@ -325,77 +325,94 @@
   display: none; /* phones: icon only */
 }
 
-/* ---- Layers panel (design "B": a list of switches) ---- */
+/* ---- Layers panel (step 38, design "B": buttons in a grid, all in one screen) ---- */
 
 .layers-panel .card-header {
-  padding-bottom: 6px;
+  padding-bottom: 2px;
 }
 .layer-list {
   display: flex;
   flex-direction: column;
 }
-.layer-row {
+/* Small titles over each group: "En el cielo", "Vista", "Desde dónde mirás" */
+.layers-panel .layers-group {
+  margin: 12px 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.layers-panel .layers-group:first-child {
+  margin-top: 2px;
+}
+.layer-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+/* A button per layer: icon and name; violet when on */
+.layer-tile {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 64px;
-  padding: 8px 0;
-  border: none;
-  border-bottom: 1px solid var(--color-border);
-  color: var(--color-text);
+  justify-content: center;
+  gap: 6px;
+  min-height: 62px;
+  padding: 6px 4px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  color: var(--color-text-muted);
   font: inherit;
-  text-align: left;
-  background: none;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  background: var(--color-fill);
   cursor: pointer;
+  transition:
+    background 200ms var(--ease-out),
+    color 200ms var(--ease-out),
+    border-color 200ms var(--ease-out);
 }
-.layer-row:last-child {
-  border-bottom: none;
+.layer-tile svg {
+  flex: none;
 }
-/* Night mode is a setting, not a layer: a little space above it */
-.layer-row[data-setting] {
-  margin-top: 8px;
-  border-bottom: none;
+.layer-tile:hover {
+  background: var(--color-fill-strong);
 }
-.layer-row:focus-visible {
+.layer-tile[aria-checked="true"] {
+  color: var(--color-text);
+  border-color: var(--color-accent-border);
+  background: var(--color-accent-soft);
+}
+.layer-tile[aria-checked="true"]:hover {
+  background: var(--color-accent-hover);
+}
+.layer-tile[aria-checked="true"] svg {
+  color: var(--color-accent);
+}
+.layer-tile:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
-  border-radius: 8px;
 }
-.layer-name {
-  display: block;
-  font-size: 16px;
-  font-weight: 600;
+/* Narrow phones: a little smaller, so "Constelaciones" fits */
+@media (max-width: 360px) {
+  .layer-tile {
+    font-size: 12px;
+  }
 }
-.layer-description {
-  display: block;
+/* What the last button tapped shows (its description) */
+.layers-tip {
+  flex: none;
+  margin: 8px 2px 0;
+  min-height: 18px;
   font-size: 13px;
   color: var(--color-text-muted);
 }
-.switch {
-  flex: none;
-  position: relative;
-  width: 48px;
-  height: 28px;
-  border-radius: 14px;
-  background: var(--color-switch-off);
-  transition: background 200ms var(--ease-out);
-}
-.switch span {
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--color-knob);
-  transition: transform 200ms var(--ease-out);
-}
-.layer-row[aria-checked="true"] .switch {
-  background: var(--color-accent);
-}
-.layer-row[aria-checked="true"] .switch span {
-  transform: translateX(20px);
+.layers-tip b {
+  font-weight: 600;
+  color: var(--color-text);
 }
 
 @media (min-width: 900px) {
@@ -408,38 +425,43 @@
     max-height: calc(100vh - 112px);
   }
   .layers-panel {
-    width: 340px;
+    width: 380px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .switch,
-  .switch span {
+  .layer-tile {
     transition: none;
   }
 }
 
-/* Landscape place (step 28): two buttons under "Paisaje", the chosen one in violet */
+/* "Desde dónde mirás" (step 38): three buttons in one, the chosen one in violet */
 .place-choice {
+  flex: none;
   display: flex;
   gap: 4px;
-  margin: 0 0 8px;
   padding: 4px;
   border-radius: 12px;
   background: var(--color-fill);
 }
 .place-option {
   flex: 1;
+  min-width: 0;
   min-height: 44px;
+  padding: 0 4px;
   border: none;
   border-radius: 9px;
   color: var(--color-text-muted);
   font: inherit;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
+  white-space: nowrap;
   background: none;
   cursor: pointer;
   transition: background 200ms var(--ease-out), color 200ms var(--ease-out);
+}
+.place-option:hover {
+  color: var(--color-text);
 }
 .place-option[aria-checked="true"] {
   color: #fff;
@@ -453,25 +475,20 @@
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
+@media (max-width: 360px) {
+  .place-option {
+    font-size: 13px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .place-option {
     transition: none;
   }
 }
-
-/* "Lugar" (step 35): a title like a layer, without a switch; the two
-   buttons below it, and a line with the coordinates or what the GPS says */
-.place-row {
-  margin-top: 8px;
-  border-top: 1px solid var(--color-border);
-  border-bottom: none;
-  flex: none;
-  min-height: 56px;
-  cursor: default;
-}
+/* The line under them: where that is, the coordinates or what the GPS says */
 .place-status {
   flex: none;
-  margin: 0 0 8px;
+  margin: 6px 2px 0;
   font-size: 13px;
   color: var(--color-text-muted);
 }
@@ -479,7 +496,7 @@
   color: var(--color-text);
 }
 .place-refresh {
-  margin-left: 4px;
+  margin-left: 2px;
   padding: 6px 4px;
   min-height: 32px;
   border: none;
@@ -495,30 +512,49 @@
   border-radius: 6px;
 }
 
-/* "Instalar Astereon" (step 29): like a layer row, with an arrow instead of a switch */
-.install-row {
-  margin-top: 8px;
-  border-top: 1px solid var(--color-border);
-  border-bottom: none;
-}
-.install-icon {
+/* At the bottom, small: credits, and "Instalar app" when the browser allows it (step 29) */
+.layers-foot {
   flex: none;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  color: var(--color-accent);
-  background: var(--color-accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border);
 }
-
-/* Credit for the landscape data, at the bottom of the layers panel */
-.layers-credit {
-  margin: 8px 0 0;
+.layers-credits {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
   font-size: 12px;
 }
-.layers-credit a {
+.layers-credits a {
   color: var(--color-text-muted);
+}
+.install-button {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 20px;
+  color: var(--color-accent);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--color-accent-soft);
+  cursor: pointer;
+}
+.install-button:hover {
+  background: var(--color-accent-hover);
+}
+.install-button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 /* ---- Night mode (step 19): photos and icons in reds only ---- */

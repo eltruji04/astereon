@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { STORAGE_KEY, isShown, layerOf, loadLayers, parseLayers, saveLayers } from "../../src/ui/layers.js";
+import { LAYER_GROUPS, LAYER_IDS, STORAGE_KEY, isShown, layerOf, loadLayers, parseLayers, saveLayers } from "../../src/ui/layers.js";
 
 const ALL = {
   names: true,
@@ -77,5 +77,18 @@ describe("isShown", () => {
     expect(isShown({ kind: "satellite" }, { ...ALL, satellites: false })).toBe(false);
     expect(isShown({ kind: "satellite" }, { ...ALL, planets: false })).toBe(true);
     expect(layerOf("satellite")).toBe("satellites");
+  });
+});
+
+describe("LAYER_GROUPS (step 38)", () => {
+  it("puts every layer in exactly one group of the panel", () => {
+    const grouped = [...LAYER_GROUPS.sky, ...LAYER_GROUPS.view];
+    expect([...grouped].sort()).toEqual([...LAYER_IDS].sort());
+    expect(new Set(grouped).size).toBe(grouped.length);
+  });
+
+  it("keeps three buttons per row: six in the sky, and the view's two with the night mode", () => {
+    expect(LAYER_GROUPS.sky).toHaveLength(6);
+    expect(LAYER_GROUPS.view).toHaveLength(2);
   });
 });

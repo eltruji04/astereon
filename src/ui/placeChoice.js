@@ -49,6 +49,41 @@ export function hasLandscape(location) {
   return distanceKm(location, FING) <= MONTEVIDEO_RADIUS_KM;
 }
 
+/**
+ * "Desde dónde mirás" (step 38): one choice with three buttons instead of
+ * two pairs (the landscape and the place, which looked alike). Parque Rodó
+ * and Pocitos are Montevideo with that landscape; "Mi ubicación" is the GPS,
+ * and inside Montevideo it keeps the landscape chosen last.
+ */
+export const WHERE_IDS = ["fing", "pocitos", "gps"];
+
+/**
+ * Which of the three buttons is lit.
+ *
+ * @param {{id?: string}} location the place the sky is computed from now
+ * @param {"fing" | "pocitos"} landscapeId the landscape chosen last
+ * @returns {"fing" | "pocitos" | "gps"}
+ */
+export const chosenWhere = (location, landscapeId) => (location.id === "gps" ? "gps" : landscapeId);
+
+/**
+ * The line under the three buttons: where that is, what the GPS is doing,
+ * or the coordinates (with an "Actualizar" button next to them).
+ *
+ * @param {object} texts from i18n
+ * @param {{location: object, status: null | string, landscapeId: "fing" | "pocitos"}} state
+ *   status: "searching", an error reason (texts.layers.place.errors) or null
+ * @returns {{text: string, error: boolean, refresh: boolean}}
+ */
+export function whereLine(texts, { location, status, landscapeId }) {
+  const p = texts.layers.place;
+  if (status === "searching") return { text: p.searching, error: false, refresh: false };
+  if (status) return { text: p.errors[status], error: true, refresh: false };
+  if (location.id !== "gps") return { text: p.where[landscapeId], error: false, refresh: false };
+  const km = Math.round(distanceKm(location, FING));
+  return { text: p.here(texts.place.coords(location.latDeg, location.lonDeg), km), error: false, refresh: true };
+}
+
 /** "Montevideo" or "tu ubicación", for texts like "vistos desde …". Tests pass FING, without id. */
 export const placeName = (texts, location) => texts.place.names[location.id ?? "montevideo"];
 

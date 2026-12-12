@@ -1,32 +1,65 @@
 /**
- * The layers button and panel. Design "B" chosen in step 18: a list with
- * one switch per layer and a short description under each name.
+ * The layers button and panel.
+ *
+ * Step 18 made it a list of switches, and each later step added a row
+ * (night mode, landscapes, install, place, sky color) until it needed two
+ * screens. Step 38 (design "B", chosen by Santiago) puts it in one screen:
+ *
+ * - "En el cielo": a grid of buttons with an icon, one per kind of object.
+ * - "Vista": the landscape, the sky's color and the red night mode.
+ *   A button is lit (violet) when it is on. The line under the grid shows
+ *   the description of the last one tapped, so nothing is lost from the
+ *   old list.
+ * - "Desde dónde mirás": one choice of three, Parque Rodó, Pocitos or
+ *   "Mi ubicación" (the GPS), instead of the two pairs of buttons of steps
+ *   28 and 35 (landscape and place), which looked alike. Under it, where
+ *   that is, or the coordinates with an "Actualizar" button.
+ * - At the bottom, small: the credits and, when the browser can install
+ *   the app, an "Instalar app" button.
+ *
  * On phones the panel slides up from the bottom, like the object card;
  * on computers it opens below the button.
- * Since step 19 it also holds the red night mode switch, below the layers
- * (design "B" of step 19), and since step 28 two buttons under "Paisaje"
- * to choose the place: Parque Rodó or Pocitos. Since step 29, a last row
- * "Instalar Astereon" when the browser can install the app.
- * Since step 35, a "Lugar" row after the night mode: two buttons,
- * Montevideo or "Mi ubicación" (the GPS), with the coordinates and an
- * "Actualizar" button under them. Far from Montevideo the landscape is a
- * flat ground: the two landscape buttons go away and its description says so.
- * Since step 36, a "Color del cielo" switch after the landscape (it is
- * saved with the layers): the sky's color by the Sun's altitude.
  */
 
-import { FING, distanceKm } from "../astro/location.js";
-import { LANDSCAPE_IDS } from "./landscapeChoice.js";
-import { LAYER_IDS } from "./layers.js";
-import { hasLandscape } from "./placeChoice.js";
+import { LAYER_GROUPS } from "./layers.js";
+import { WHERE_IDS, chosenWhere, hasLandscape, whereLine } from "./placeChoice.js";
 import { createSheet } from "./sheet.js";
+
+const svg = (paths, size = 22) =>
+  `<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
 
 const LAYERS_ICON =
   '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>';
-const INSTALL_ICON =
-  '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+const INSTALL_ICON = svg('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', 18);
 const CLOSE_ICON =
   '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
+/** One line icon per button (drawn for step 38, in the style of the other buttons). */
+const ICONS = {
+  names: svg(
+    '<path d="M4 18l5-12 5 12M5.8 14h6.4M16 10.5c.6-.7 1.5-1 2.5-1 1.6 0 2.5 1 2.5 2.4V18m0-4.2c-.8-.4-1.7-.6-2.6-.6-1.6 0-2.9.8-2.9 2.3 0 1.4 1.1 2.3 2.5 2.3 1.4 0 2.6-.8 3-2"/>',
+  ),
+  planets: svg(
+    '<circle cx="12" cy="12" r="5"/><path d="M5.5 15.5C2.8 17.6 1.8 19.4 2.5 20.2c1.2 1.3 6.6-1.3 12-6.2s8.6-10 7.4-11.2c-.7-.8-2.6-.1-5 1.6"/>',
+  ),
+  stars: svg(
+    '<path d="M12 3l1.8 5.6L19.5 10l-5.7 1.4L12 17l-1.8-5.6L4.5 10l5.7-1.4z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/>',
+  ),
+  constellations: svg(
+    '<path d="M4 18l6-5 4 3 6-10"/><circle cx="4" cy="18" r="1.6"/><circle cx="10" cy="13" r="1.6"/><circle cx="14" cy="16" r="1.6"/><circle cx="20" cy="6" r="1.6"/>',
+  ),
+  deepsky: svg(
+    '<ellipse cx="12" cy="12" rx="9" ry="4.5" transform="rotate(-25 12 12)"/><ellipse cx="12" cy="12" rx="4" ry="2" transform="rotate(-25 12 12)"/>',
+  ),
+  satellites: svg(
+    '<rect x="9" y="9" width="6" height="6" rx="1" transform="rotate(45 12 12)"/><path d="M3 9l4-4 3 3-4 4zM21 15l-4 4-3-3 4-4z"/>',
+  ),
+  landscape: svg('<path d="M2 20h20M4 20v-6h4v6M10 20V7h5v13M17 20v-9h3v9"/>'),
+  skyColor: svg('<path d="M3 18h18M7 18a5 5 0 0110 0M12 5v3M5.6 8.6l2 2M18.4 8.6l-2 2M3 13.5h2M19 13.5h2"/>'),
+  night: svg(
+    '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+  ),
+};
 
 /**
  * @param {object} elements
@@ -35,18 +68,18 @@ const CLOSE_ICON =
  * @param {object} options
  * @param {object} options.texts from i18n
  * @param {() => object} options.getLayers the layers shown now
- * @param {(layers: object) => void} options.onChange a layer switch was flipped
+ * @param {(layers: object) => void} options.onChange a layer button was tapped
  * @param {() => string} options.getLandscape the landscape chosen now ("fing" or "pocitos")
  * @param {(id: string) => void} options.onLandscapeChange another landscape was chosen
  * @param {ReturnType<import("./install.js").createInstaller>} [options.installer] installing the app
  * @param {() => boolean} options.getNight whether night mode is on
- * @param {(on: boolean) => void} options.onNightChange the night mode switch was flipped
+ * @param {(on: boolean) => void} options.onNightChange the night mode button was tapped
  * @param {() => {location: object, status: null | "searching" | string}} options.getPlace
  *   where the sky is computed from now (src/ui/placeChoice.js), and what the GPS is doing:
  *   searching, an error reason (texts.layers.place.errors) or nothing
- * @param {(id: "montevideo" | "gps") => void} options.onPlaceChoose a place button was tapped
+ * @param {(id: "montevideo" | "gps") => void} options.onPlaceChoose Montevideo or the GPS was chosen
  * @param {() => void} options.onPlaceRefresh "Actualizar" was tapped (ask the GPS again)
- * @returns {{close: () => void, readonly isOpen: boolean}}
+ * @returns {{close: () => void, refresh: () => void, readonly isOpen: boolean}}
  */
 export function createLayersPanel(
   { button, panel },
@@ -75,87 +108,85 @@ export function createLayersPanel(
     onClose: () => button.setAttribute("aria-expanded", "false"),
   });
 
-  const row = (attribute, on, { name, description }) => `
-    <button class="layer-row" type="button" role="switch" aria-checked="${on}" ${attribute}>
-      <span class="layer-text">
-        <span class="layer-name">${name}</span>
-        <span class="layer-description">${description}</span>
-      </span>
-      <span class="switch" aria-hidden="true"><span></span></span>
-    </button>`;
+  /** The button tapped last ("night" or a layer id), for the line under the grid. */
+  let tipFor = null;
 
-  /** Two buttons under "Paisaje": one per place, the chosen one highlighted. */
-  const places = () => {
-    // Far from Montevideo there is no rambla to choose: a flat ground (step 35)
-    if (!hasLandscape(getPlace().location)) return "";
-    const chosen = getLandscape();
-    const buttons = LANDSCAPE_IDS.map(
-      (id) =>
-        `<button class="place-option" type="button" role="radio" aria-checked="${id === chosen}" data-place="${id}">${t.places[id]}</button>`,
-    ).join("");
-    return `<div class="place-choice" role="radiogroup" aria-label="${t.placesLabel}">${buttons}</div>`;
+  /** Name and description of a button. Far from Montevideo the landscape is a flat ground (step 35). */
+  const item = (id) => {
+    if (id === "night") return t.night;
+    if (id === "landscape" && !hasLandscape(getPlace().location)) return { ...t.items.landscape, description: t.flatGround };
+    return t.items[id];
+  };
+  const isOn = (id) => (id === "night" ? getNight() : getLayers()[id]);
+
+  const tile = (id) => {
+    const attribute = id === "night" ? 'data-setting="night"' : `data-layer="${id}"`;
+    return `<button class="layer-tile" type="button" role="switch" aria-checked="${isOn(id)}" ${attribute}>${ICONS[id]}<span>${item(id).name}</span></button>`;
   };
 
-  /** "Lugar" (step 35): where the sky is computed from, and what the GPS says. */
-  const placeRows = () => {
-    const p = t.place;
+  const group = (key, ids) => `
+    <h3 class="layers-group" id="layers-group-${key}">${t.groups[key]}</h3>
+    <div class="layer-tiles" role="group" aria-labelledby="layers-group-${key}">${ids.map(tile).join("")}</div>`;
+
+  const tip = () => {
+    if (!tipFor) return t.tipHint;
+    const { name, description } = item(tipFor);
+    return `<b>${t.tipName(name, isOn(tipFor))}</b> ${description}`;
+  };
+
+  /** "Desde dónde mirás": three buttons and the line under them. */
+  const where = () => {
     const { location, status } = getPlace();
-    const chosen = location.id ?? "montevideo";
-    const buttons = ["montevideo", "gps"]
-      .map(
-        (id) =>
-          `<button class="place-option" type="button" role="radio" aria-checked="${id === chosen}" data-location="${id}">${p.options[id]}</button>`,
-      )
-      .join("");
-    let line;
-    if (status === "searching") line = p.searching;
-    else if (status) line = p.errors[status];
-    else if (chosen === "gps") {
-      const km = Math.round(distanceKm(location, FING));
-      line = `${p.here(texts.place.coords(location.latDeg, location.lonDeg), km)}
-        <button class="place-refresh" type="button" data-action="refresh-place" aria-label="${p.refreshLabel}">${p.refresh}</button>`;
-    } else line = p.montevideo;
+    const landscapeId = getLandscape();
+    const chosen = chosenWhere(location, landscapeId);
+    const buttons = WHERE_IDS.map(
+      (id) =>
+        `<button class="place-option" type="button" role="radio" aria-checked="${id === chosen}" data-where="${id}">${t.place.options[id]}</button>`,
+    ).join("");
+    const line = whereLine(texts, { location, status, landscapeId });
+    const refresh = line.refresh
+      ? ` <button class="place-refresh" type="button" data-action="refresh-place" aria-label="${t.place.refreshLabel}">${t.place.refresh}</button>`
+      : "";
     return `
-      <div class="layer-row place-row">
-        <span class="layer-text">
-          <span class="layer-name" id="place-name">${p.name}</span>
-          <span class="layer-description">${p.description}</span>
-        </span>
-      </div>
-      <div class="place-choice" role="radiogroup" aria-labelledby="place-name">${buttons}</div>
-      <p class="place-status${status && status !== "searching" ? " place-error" : ""}" aria-live="polite">${line}</p>`;
+      <h3 class="layers-group" id="layers-group-where">${t.groups.where}</h3>
+      <div class="place-choice" role="radiogroup" aria-labelledby="layers-group-where">${buttons}</div>
+      <p class="place-status${line.error ? " place-error" : ""}" aria-live="polite">${line.text}${refresh}</p>`;
   };
 
-  /** "Instalar Astereon": a button with an arrow, not a switch. */
-  const installRow = () => `
-    <button class="layer-row install-row" type="button" data-action="install">
-      <span class="layer-text">
-        <span class="layer-name">${t.install.name}</span>
-        <span class="layer-description">${t.install.description}</span>
-      </span>
-      <span class="install-icon">${INSTALL_ICON}</span>
-    </button>`;
+  const footer = () => {
+    const install = installer?.available
+      ? `<button class="install-button" type="button" data-action="install" aria-label="${t.install.label}" title="${t.install.label}">${INSTALL_ICON}${t.install.button}</button>`
+      : "";
+    return `
+      <div class="layers-foot">
+        <p class="layers-credits">
+          <a href="${t.allCreditsUrl}" target="_blank" rel="noopener">${t.allCredits}</a>
+          <a href="${t.landscapeCreditUrl}" target="_blank" rel="noopener">${t.landscapeCredit}</a>
+        </p>
+        ${install}
+      </div>`;
+  };
 
   function render() {
-    const layers = getLayers();
-    // Far from Montevideo the landscape is a flat ground (step 35): its description says so
-    const flat = !hasLandscape(getPlace().location);
-    const item = (id) => (id === "landscape" && flat ? { ...t.items.landscape, description: t.flatGround } : t.items[id]);
-    const rows =
-      LAYER_IDS.map((id) => row(`data-layer="${id}"`, layers[id], item(id)) + (id === "landscape" ? places() : "")).join("") +
-      row('data-setting="night"', getNight(), t.night) +
-      placeRows() +
-      (installer?.available ? installRow() : "");
     panel.innerHTML = `
       <div class="card-handle" aria-hidden="true"><span></span></div>
       <header class="card-header">
         <div class="card-titles"><h2 id="layers-title">${t.title}</h2></div>
         <button class="card-close" type="button" data-action="close" aria-label="${texts.card.close}">${CLOSE_ICON}</button>
       </header>
-      <div class="card-body layer-list">${rows}
-        <p class="layers-credit"><a href="${t.landscapeCreditUrl}" target="_blank" rel="noopener">${t.landscapeCredit}</a></p>
-        <p class="layers-credit"><a href="${t.allCreditsUrl}" target="_blank" rel="noopener">${t.allCredits}</a></p>
+      <div class="card-body layer-list">
+        ${group("sky", LAYER_GROUPS.sky)}
+        ${group("view", [...LAYER_GROUPS.view, "night"])}
+        <p class="layers-tip" aria-live="polite">${tip()}</p>
+        ${where()}
+        ${footer()}
       </div>`;
+  }
+
+  /** Draws the panel again keeping the keyboard on the same button. */
+  function rerender(selector) {
+    render();
+    if (selector) panel.querySelector(selector)?.focus();
   }
 
   button.addEventListener("click", () => {
@@ -163,6 +194,7 @@ export function createLayersPanel(
       sheet.close();
       return;
     }
+    tipFor = null;
     render();
     sheet.open();
     button.setAttribute("aria-expanded", "true");
@@ -182,27 +214,29 @@ export function createLayersPanel(
       onPlaceRefresh();
       return;
     }
-    const target = event.target.closest("[data-layer], [data-setting], [data-place], [data-location]");
+    const where = event.target.closest("[data-where]")?.dataset.where;
+    if (where) {
+      if (where === "gps") onPlaceChoose("gps");
+      else {
+        // Parque Rodó and Pocitos are Montevideo, with that landscape
+        onPlaceChoose("montevideo");
+        if (where !== getLandscape()) onLandscapeChange(where);
+      }
+      rerender(`[data-where="${where}"]`);
+      return;
+    }
+    const target = event.target.closest("[data-layer], [data-setting]");
     if (!target) return;
-    let selector;
-    if (target.dataset.location) {
-      const id = target.dataset.location;
-      onPlaceChoose(id);
-      selector = `[data-location="${id}"]`;
-    } else if (target.dataset.place) {
-      const id = target.dataset.place;
-      if (id !== getLandscape()) onLandscapeChange(id);
-      selector = `[data-place="${id}"]`;
-    } else if (target.dataset.layer) {
+    if (target.dataset.layer) {
       const id = target.dataset.layer;
       onChange({ ...getLayers(), [id]: !getLayers()[id] });
-      selector = `[data-layer="${id}"]`;
+      tipFor = id;
+      rerender(`[data-layer="${id}"]`);
     } else {
       onNightChange(!getNight());
-      selector = '[data-setting="night"]';
+      tipFor = "night";
+      rerender('[data-setting="night"]');
     }
-    render();
-    panel.querySelector(selector).focus(); // keep the keyboard where it was
   });
 
   return {
@@ -210,9 +244,8 @@ export function createLayersPanel(
     /** Draws the panel again if it is open (the GPS answered, step 35). */
     refresh() {
       if (!sheet.isOpen) return;
-      const focused = document.activeElement?.closest?.("[data-location]")?.dataset.location;
-      render();
-      if (focused) panel.querySelector(`[data-location="${focused}"]`)?.focus();
+      const focused = document.activeElement?.closest?.("[data-where]")?.dataset.where;
+      rerender(focused && `[data-where="${focused}"]`);
     },
     get isOpen() {
       return sheet.isOpen;

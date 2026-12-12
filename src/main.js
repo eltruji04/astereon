@@ -226,7 +226,7 @@ function showCard() {
   card.show(info, cards[cardKey(selected)] ?? null);
 }
 
-// Installing the app (step 29): a row in the layers panel when the browser allows it
+// Installing the app (step 29): a button at the bottom of the layers panel when the browser allows it
 const installer = createInstaller();
 
 // Layers button and panel (step 18)

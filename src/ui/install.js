@@ -1,7 +1,7 @@
 /**
  * Installing the app (step 29). Chrome (on Android and on computers) tells
  * the page when the app can be installed, with the "beforeinstallprompt"
- * event; the page keeps it and shows its own button ("Instalar Astereon",
+ * event; the page keeps it and shows its own button ("Instalar app",
  * in the layers panel) instead of the browser's banner. Safari on the
  * iPhone has no such event: there it is installed from Share → Add to
  * Home Screen, and the button never shows.
