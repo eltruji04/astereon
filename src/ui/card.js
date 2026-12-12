@@ -7,6 +7,7 @@
  */
 
 import { starColor } from "../render/starStyle.js";
+import { satelliteIconSvg } from "./satelliteIcon.js";
 import { createSheet } from "./sheet.js";
 
 /**
@@ -72,17 +73,10 @@ function deepSkyIconSvg(type, color) {
   return `<svg viewBox="0 0 56 40" aria-hidden="true">${shapes[type]}</svg>`;
 }
 
-/** The satellite drawing used on the sky (src/render/satellites.js), bigger; empty in the Earth's shadow. */
-function satelliteIconSvg(lit, color) {
-  const body = lit ? `fill="${color}"` : `fill="none" stroke="${color}" stroke-width="1.6"`;
-  const stroke = `fill="none" stroke="${color}" stroke-width="1.6"`;
-  return `<svg viewBox="0 0 56 40" aria-hidden="true"><rect x="23" y="13" width="10" height="14" rx="1" ${body}/><rect x="4" y="15" width="14" height="10" ${stroke}/><rect x="38" y="15" width="14" height="10" ${stroke}/><path d="M18 20h5M33 20h5" ${stroke}/></svg>`;
-}
-
 /** A small picture of the object: Saturn with its rings, a glowing dot for stars and the rest. */
 function iconSvg(icon, style) {
   if (icon.kind === "deepsky") return deepSkyIconSvg(icon.type, style.deepSky.color);
-  if (icon.kind === "satellite") return satelliteIconSvg(icon.lit, style.satellites.color);
+  if (icon.kind === "satellite") return satelliteIconSvg(icon.id, icon.lit, style.satellites);
   if (icon.kind === "body" && icon.id === "Saturn") {
     const color = style.bodies.colors.Saturn;
     return `<svg viewBox="0 0 56 40" aria-hidden="true"><ellipse cx="28" cy="20" rx="25" ry="7" fill="none" stroke="${color}" stroke-width="2.5" opacity=".8"/><circle cx="28" cy="20" r="11" fill="${color}"/><path d="M3 20a25 7 0 0 0 50 0" fill="none" stroke="${color}" stroke-width="2.5"/></svg>`;

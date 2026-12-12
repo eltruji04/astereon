@@ -180,7 +180,7 @@ function satelliteCardInfo(object, date, location, texts, simulated) {
   const clock = (moment) => texts.formatTime(moment, location.timeZone);
   const day = (moment) => texts.formatDay(moment, location.timeZone);
   const type = t.satelliteTypes[object.id];
-  const base = { title: texts.satellites.names[object.id], icon: { kind: "satellite", lit: false } };
+  const base = { title: texts.satellites.names[object.id], icon: { kind: "satellite", id: object.id, lit: false } };
   const elementsFact = {
     label: t.facts.elements,
     value: s.elementsDate(day(object.record.epoch), clock(object.record.epoch)),
@@ -228,7 +228,7 @@ function satelliteCardInfo(object, date, location, texts, simulated) {
   return {
     ...base,
     subtitle: t.satelliteSubtitle(type, number(Math.round(position.heightKm))),
-    icon: { kind: "satellite", lit },
+    icon: { kind: "satellite", id: object.id, lit },
     facts,
     howTo,
     passes: { title: s.passesTitle, items, empty: items.length ? null : s.noPasses(placeName(texts, location)), note: s.passesNote },

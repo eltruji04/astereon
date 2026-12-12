@@ -7,7 +7,15 @@ import { describe, expect, it } from "vitest";
 import { FING } from "../../src/astro/location.js";
 import { satelliteRecord } from "../../src/astro/satellites.js";
 import { fitView } from "../../src/render/projection.js";
-import { ICON_RADIUS, TAP_MAG, drawSatellites, satellitesAt } from "../../src/render/satellites.js";
+import {
+  ICON_RADIUS,
+  SHAPES,
+  TAP_MAG,
+  drawIcon,
+  drawSatellites,
+  rightReach,
+  satellitesAt,
+} from "../../src/render/satellites.js";
 import { NIGHT_SKY_STYLE, SKY_STYLE } from "../../src/render/theme.js";
 
 const { satellites } = JSON.parse(
@@ -68,8 +76,8 @@ describe("drawSatellites", () => {
     expect(hit.x).toBeGreaterThan(0);
     expect(hit.x).toBeLessThan(size.width);
     expect(ctx.calls.some(([method, text]) => method === "fillText" && text === "ISS")).toBe(true);
-    // In sunlight the body is filled
-    expect(ctx.calls.some(([method]) => method === "fillRect")).toBe(true);
+    // In sunlight the modules and panels are filled
+    expect(ctx.calls.some(([method]) => method === "fill")).toBe(true);
   });
 
   it("draws an empty outline in the Earth's shadow", () => {
@@ -77,7 +85,7 @@ describe("drawSatellites", () => {
     const inShadow = satellitesAt(all, new Date("2026-12-18T02:01:00Z"), FING);
     expect(inShadow[0].position.shadow).toBe(1);
     drawSatellites(ctx, size, frame, inShadow, SKY_STYLE.satellites, names, { isHidden: nothingHidden });
-    expect(ctx.calls.some(([method]) => method === "fillRect")).toBe(false);
+    expect(ctx.calls.some(([method]) => method === "fill")).toBe(false);
   });
 
   it("hides what is below the horizon or behind the landscape, unless the landscape is off", () => {
@@ -105,5 +113,43 @@ describe("drawSatellites", () => {
 
   it("has a red version for night mode", () => {
     expect(NIGHT_SKY_STYLE.satellites.color).toBe("rgb(255, 85, 65)");
+  });
+});
+
+describe("satellite silhouettes", () => {
+  it("has one for each satellite", () => {
+    expect(Object.keys(SHAPES).sort()).toEqual(all.map((s) => s.id).sort());
+  });
+
+  it("fits each one in ICON_RADIUS whichever way it turns", () => {
+    for (const id of Object.keys(SHAPES)) {
+      for (let angle = 0; angle < 2 * Math.PI; angle += 0.1) {
+        const reach = rightReach(id, angle);
+        expect(reach).toBeGreaterThan(ICON_RADIUS * 0.3);
+        expect(reach).toBeLessThanOrEqual(ICON_RADIUS * Math.SQRT2 + 1e-9);
+      }
+    }
+  });
+
+  it("starts the name past the solar panels", () => {
+    // The ISS's truss lies across the motion: moving up the screen, it reaches the full radius to the right
+    expect(rightReach("iss", -Math.PI / 2)).toBeCloseTo(ICON_RADIUS, 6);
+    // Hubble's tube lies along the motion: much narrower across
+    expect(rightReach("hubble", -Math.PI / 2)).toBeLessThan(ICON_RADIUS * 0.7);
+  });
+
+  it("draws the panels' cells only in sunlight", () => {
+    const lit = fakeContext();
+    drawIcon(lit, "iss", { x: 0, y: 0 }, 0, "green", true, "black");
+    const dark = fakeContext();
+    drawIcon(dark, "iss", { x: 0, y: 0 }, 0, "green", false, "black");
+    const lines = (ctx) => ctx.calls.filter(([method]) => method === "lineTo").length;
+    expect(lines(lit)).toBeGreaterThan(lines(dark));
+  });
+
+  it("draws nothing for an unknown satellite", () => {
+    const ctx = fakeContext();
+    drawIcon(ctx, "unknown", { x: 0, y: 0 }, 0, "green", true, "black");
+    expect(ctx.calls).toEqual([]);
   });
 });

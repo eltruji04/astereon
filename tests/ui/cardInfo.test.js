@@ -149,7 +149,7 @@ describe("cardInfo for satellites (step 27)", () => {
     const info = cardInfo(satellite("iss"), new Date("2026-12-18T01:59:40Z"), FING, texts, { simulated: true });
     expect(info.title).toBe("Estación Espacial Internacional");
     expect(info.subtitle).toMatch(/^Estación espacial · en órbita a 4\d\d km$/);
-    expect(info.icon).toEqual({ kind: "satellite", lit: true });
+    expect(info.icon).toEqual({ kind: "satellite", id: "iss", lit: true });
     const facts = factsOf(info);
     expect(facts["Altura a las 22:59"]).toBe("17° · sur");
     expect(facts["Luz del Sol"]).toBe("le da el Sol");

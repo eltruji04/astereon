@@ -98,12 +98,14 @@ export const SKY_STYLE = {
     tapRadius: 14, // taps count this close to the middle, even on a big object
     label: { font: `500 11px ${FONT}`, color: "rgba(125, 211, 252, 0.6)" },
   },
-  // Satellites (step 27, style "B"): a small satellite drawing in mint
+  // Satellites (step 27, style "B"): a silhouette of each one in mint
   // green, a color nothing else in the sky uses; dimmer and empty in the
-  // Earth's shadow (see src/render/satellites.js)
+  // Earth's shadow (see src/render/satellites.js). `cellColor`: the lines
+  // between the solar panels' cells
   satellites: {
     color: "rgb(134, 239, 172)",
     shadowColor: "rgba(134, 239, 172, 0.45)",
+    cellColor: "rgba(11, 14, 26, 0.85)",
     label: { font: `600 12px ${FONT}`, color: "rgba(134, 239, 172, 0.95)", gap: 4 },
   },
   // The sky's color by the Sun's altitude (step 36, style "A", realistic;
@@ -210,6 +212,7 @@ export function nightSkyStyle(red) {
     satellites: {
       color: solid,
       shadowColor: shade(0.45),
+      cellColor: "rgba(0, 0, 0, 0.85)",
       label: { ...SKY_STYLE.satellites.label, color: shade(0.95) },
     },
     landscape: {
