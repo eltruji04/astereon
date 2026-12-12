@@ -1,0 +1,189 @@
+{
+  "meta": {
+    "source": "JPL Horizons API (https://ssd.jpl.nasa.gov/api/horizons.api)",
+    "center": "500@399 (geocenter)",
+    "quantities": "10, 13, 14, 17"
+  },
+  "rows": [
+    {
+      "body": "Moon",
+      "utc": "2026-12-13T00:00:00Z",
+      "litPercent": 13.46064,
+      "angDiamArcsec": 1768.722,
+      "subLonDeg": 356.930959,
+      "subLatDeg": 2.161312,
+      "poleAngleDeg": 347.7352,
+      "lonPositive": "east"
+    },
+    {
+      "body": "Mercury",
+      "utc": "2026-12-13T00:00:00Z",
+      "litPercent": 95.55386,
+      "angDiamArcsec": 4.890695,
+      "subLonDeg": 208.147837,
+      "subLatDeg": -2.702336,
+      "poleAngleDeg": 14.918,
+      "lonPositive": "west"
+    },
+    {
+      "body": "Venus",
+      "utc": "2026-12-13T00:00:00Z",
+      "litPercent": 36.95634,
+      "angDiamArcsec": 32.65558,
+      "subLonDeg": 53.480338,
+      "subLatDeg": -1.447448,
+      "poleAngleDeg": 19.2076,
+      "lonPositive": "east"
+    },
+    {
+      "body": "Mars",
+      "utc": "2026-12-13T00:00:00Z",
+      "litPercent": 90.65518,
+      "angDiamArcsec": 8.729947,
+      "subLonDeg": 57.051195,
+      "subLatDeg": 23.036403,
+      "poleAngleDeg": 13.4371,
+      "lonPositive": "west"
+    },
+    {
+      "body": "Jupiter",
+      "utc": "2026-12-13T00:00:00Z",
+      "litPercent": 99.28209,
+      "angDiamArcsec": 40.61741,
+      "subLonDeg": 183.438807,
+      "subLatDeg": -0.481074,
+      "poleAngleDeg": 22.2285,
+      "lonPositive": "west"
+    },
+    {
+      "body": "Saturn",
+      "utc": "2026-12-13T00:00:00Z",
+      "litPercent": 99.7492,
+      "angDiamArcsec": 18.30638,
+      "subLonDeg": 58.870875,
+      "subLatDeg": -7.48799,
+      "poleAngleDeg": 3.5205,
+      "lonPositive": "west"
+    },
+    {
+      "body": "Moon",
+      "utc": "2027-02-20T03:00:00Z",
+      "litPercent": 98.96247,
+      "angDiamArcsec": 1982.277,
+      "subLonDeg": 1.661017,
+      "subLatDeg": -0.100239,
+      "poleAngleDeg": 16.7386,
+      "lonPositive": "east"
+    },
+    {
+      "body": "Mercury",
+      "utc": "2027-02-20T03:00:00Z",
+      "litPercent": 1.3714,
+      "angDiamArcsec": 10.54082,
+      "subLonDeg": 194.16327,
+      "subLatDeg": -10.669964,
+      "poleAngleDeg": 338.82,
+      "lonPositive": "west"
+    },
+    {
+      "body": "Venus",
+      "utc": "2027-02-20T03:00:00Z",
+      "litPercent": 70.10357,
+      "angDiamArcsec": 16.28301,
+      "subLonDeg": 228.816863,
+      "subLatDeg": -1.100991,
+      "poleAngleDeg": 353.1755,
+      "lonPositive": "east"
+    },
+    {
+      "body": "Mars",
+      "utc": "2027-02-20T03:00:00Z",
+      "litPercent": 99.94553,
+      "angDiamArcsec": 13.81475,
+      "subLonDeg": 198.597133,
+      "subLatDeg": 20.353374,
+      "poleAngleDeg": 10.4404,
+      "lonPositive": "west"
+    },
+    {
+      "body": "Jupiter",
+      "utc": "2027-02-20T03:00:00Z",
+      "litPercent": 99.97195,
+      "angDiamArcsec": 45.05882,
+      "subLonDeg": 247.834415,
+      "subLatDeg": -0.460385,
+      "poleAngleDeg": 20.7899,
+      "lonPositive": "west"
+    },
+    {
+      "body": "Saturn",
+      "utc": "2027-02-20T03:00:00Z",
+      "litPercent": 99.88113,
+      "angDiamArcsec": 16.42824,
+      "subLonDeg": 296.4879,
+      "subLatDeg": -10.023261,
+      "poleAngleDeg": 3.1809,
+      "lonPositive": "west"
+    },
+    {
+      "body": "Moon",
+      "utc": "2027-08-01T06:00:00Z",
+      "litPercent": 2.12328,
+      "angDiamArcsec": 2000.085,
+      "subLonDeg": 358.170833,
+      "subLatDeg": -2.269848,
+      "poleAngleDeg": 7.9771,
+      "lonPositive": "east"
+    },
+    {
+      "body": "Mercury",
+      "utc": "2027-08-01T06:00:00Z",
+      "litPercent": 88.2656,
+      "angDiamArcsec": 5.467279,
+      "subLonDeg": 320.189666,
+      "subLatDeg": 5.731229,
+      "poleAngleDeg": 8.8898,
+      "lonPositive": "west"
+    },
+    {
+      "body": "Venus",
+      "utc": "2027-08-01T06:00:00Z",
+      "litPercent": 99.85038,
+      "angDiamArcsec": 9.646785,
+      "subLonDeg": 305.649643,
+      "subLatDeg": -0.875734,
+      "poleAngleDeg": 13.0921,
+      "lonPositive": "east"
+    },
+    {
+      "body": "Mars",
+      "utc": "2027-08-01T06:00:00Z",
+      "litPercent": 91.14497,
+      "angDiamArcsec": 5.270023,
+      "subLonDeg": 161.990467,
+      "subLatDeg": 25.618891,
+      "poleAngleDeg": 31.3618,
+      "lonPositive": "west"
+    },
+    {
+      "body": "Jupiter",
+      "utc": "2027-08-01T06:00:00Z",
+      "litPercent": 99.87059,
+      "angDiamArcsec": 31.21118,
+      "subLonDeg": 243.317157,
+      "subLatDeg": -0.728052,
+      "poleAngleDeg": 23.0779,
+      "lonPositive": "west"
+    },
+    {
+      "body": "Saturn",
+      "utc": "2027-08-01T06:00:00Z",
+      "litPercent": 99.71467,
+      "angDiamArcsec": 18.2685,
+      "subLonDeg": 336.537828,
+      "subLatDeg": -17.556113,
+      "poleAngleDeg": 1.7018,
+      "lonPositive": "west"
+    }
+  ]
+}

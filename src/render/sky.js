@@ -204,6 +204,10 @@ export function drawSky(ctx, size, scene) {
         // The Sun and the Moon always; planets once the sky is dark enough for them (step 36)
         (body) => body.id === "Sun" || body.id === "Moon" || body.mag < limitMag || isSelected("body", body.id),
       ), style.bodies, texts.bodies, {
+        date,
+        observer,
+        // The Moon's earthshine shows only in a dark sky (fully from magnitude 4 on)
+        darkSky: Math.min(1, Math.max(0, (limitMag - 1) / 3)),
         selectedId: selectedBodyId,
         showNames: layers.names,
         belowHorizon: !layers.landscape,

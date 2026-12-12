@@ -38,9 +38,62 @@ export const SKY_STYLE = {
       Jupiter: "#f3dcc0",
       Saturn: "#f0dca0",
     },
-    sunGlow: "rgba(255, 214, 107, 0.35)",
-    // Dark side of the Moon: faintly visible, like earthshine
-    moonDark: "rgba(232, 234, 242, 0.10)",
+    // Step 39: far away, planets are dots like the stars, with these tints
+    dots: {
+      Mercury: "rgb(232, 226, 214)",
+      Venus: "rgb(255, 248, 228)",
+      Mars: "rgb(255, 190, 150)",
+      Jupiter: "rgb(250, 236, 214)",
+      Saturn: "rgb(246, 228, 180)",
+    },
+    // Step 39: up close, style B ("soft"), see src/render/planetDisks.js
+    disk: {
+      Sun: {
+        // Lighter in the center, orange at the edge (limb darkening)
+        disk: [
+          [0, "#fffbec"],
+          [0.55, "#fff0c2"],
+          [0.85, "#ffd77e"],
+          [1, "#ffb84d"],
+        ],
+        glow: ["rgba(255, 214, 107, 0.22)", "rgba(255, 236, 180, 0.55)", "rgba(255, 236, 180, 0)"],
+      },
+      Moon: {
+        base: "#e4e2da",
+        sea: "rgba(150, 149, 144, 0.75)",
+        seaHalo: "rgba(158, 157, 152, 0.4)",
+        crater: "#f7f6f1",
+        craterHalo: "rgba(247, 246, 241, 0.4)",
+      },
+      Mercury: { base: "#bdb4a8" },
+      Venus: { base: "#f6ecd2" },
+      Mars: {
+        base: "#d9804f",
+        dark: "rgba(148, 82, 58, 0.7)",
+        darkHalo: "rgba(148, 82, 58, 0.35)",
+        bright: "#eba57a",
+        brightHalo: "rgba(235, 165, 122, 0.4)",
+        cap: "#f6f2ea",
+        capHalo: "rgba(246, 242, 234, 0.45)",
+      },
+      Jupiter: {
+        zone: "#efe3cb",
+        belt: "#c39a73",
+        beltDark: "#b0845d",
+        pole: "#b8aa98",
+        spot: "#cf7550",
+        spotHalo: "rgba(207, 117, 80, 0.45)",
+      },
+      Saturn: {
+        zone: "#f1e1b2",
+        belt: "#d8bf86",
+        pole: "#c3bfa5",
+        ringA: "#d7c79c",
+        ringB: "#efe2bd",
+        ringC: "rgba(215, 199, 156, 0.35)",
+        ringEdge: "rgba(11, 14, 26, 0.18)",
+      },
+    },
     // The real Sun and Moon are only ~0.5° wide: drawn bigger to be visible
     minDiskRadius: 9,
     label: { color: "#9aa0b8", font: `500 12px ${FONT}`, gap: 6 },
@@ -191,8 +244,10 @@ export function nightSkyStyle(red) {
     bodies: {
       ...SKY_STYLE.bodies,
       colors: Object.fromEntries(Object.keys(SKY_STYLE.bodies.colors).map((id) => [id, solid])),
-      sunGlow: shade(0.3),
-      moonDark: shade(0.1),
+      // Planets far away: the same red as the stars
+      dots: Object.fromEntries(Object.keys(SKY_STYLE.bodies.dots).map((id) => [id, solid])),
+      // Up close: every color turned into the red of the same brightness
+      disk: toRed(SKY_STYLE.bodies.disk, red),
       label: { ...SKY_STYLE.bodies.label, color: shade(0.75) },
     },
     starNames: { ...SKY_STYLE.starNames, color: shade(0.6) },
@@ -241,6 +296,34 @@ export function nightSkyStyle(red) {
       label: { ...SKY_STYLE.selection.label, color: solid, background: "rgba(30, 0, 0, 0.92)", border: shade(0.6) },
     },
   };
+}
+
+/**
+ * A color, or every color in an object or array, turned into `red` with the
+ * same brightness (luminance): the planets keep their bands and seas in reds.
+ *
+ * @param {any} value "#rrggbb", "rgb(…)", "rgba(…)", or an object/array of them
+ * @param {[number, number, number]} red
+ */
+export function toRed(value, red) {
+  if (Array.isArray(value)) return value.map((item) => toRed(item, red));
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, toRed(item, red)]));
+  }
+  if (typeof value !== "string") return value;
+  let rgba = null;
+  const hex = value.match(/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
+  if (hex) rgba = [...hex.slice(1).map((h) => parseInt(h, 16)), 1];
+  const fn = value.match(/^rgba?\(([^)]+)\)$/);
+  if (fn) {
+    const parts = fn[1].split(",").map(Number);
+    rgba = [parts[0], parts[1], parts[2], parts[3] ?? 1];
+  }
+  if (!rgba) return value;
+  const luminance = (0.2126 * rgba[0] + 0.7152 * rgba[1] + 0.0722 * rgba[2]) / 255;
+  // Green and blue rounded down, so they never pass the red's own share of them
+  const [r, g, b] = red.map((channel, i) => (i === 0 ? Math.round : Math.floor)(channel * luminance));
+  return `rgba(${r}, ${g}, ${b}, ${rgba[3]})`;
 }
 
 /** The sky style for night mode. */
