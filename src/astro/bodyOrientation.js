@@ -49,6 +49,8 @@ export const RADIUS_KM = {
   Mars: { equatorial: 3396.19, polar: 3376.2 },
   Jupiter: { equatorial: 71492, polar: 66854 },
   Saturn: { equatorial: 60268, polar: 54364 },
+  Uranus: { equatorial: 25559, polar: 24973 },
+  Neptune: { equatorial: 24764, polar: 24341 },
 };
 
 /**

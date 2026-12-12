@@ -69,9 +69,10 @@ describe("the planets that can be seen", () => {
   const planet = (sky, id) => sky.planets.find((p) => p.id === id);
 
   it("lists Saturn in the evening and Jupiter, Mars and Venus before dawn; not Mercury", () => {
-    expect(dec10.planets.map((p) => p.id).sort()).toEqual(["Jupiter", "Mars", "Saturn", "Venus"]);
-    // Brightest first: Venus, Jupiter, Mars, Saturn
-    expect(dec10.planets.map((p) => p.id)).toEqual(["Venus", "Jupiter", "Mars", "Saturn"]);
+    // Uranus and Neptune too (step 40), with binoculars
+    expect(dec10.planets.map((p) => p.id).sort()).toEqual(["Jupiter", "Mars", "Neptune", "Saturn", "Uranus", "Venus"]);
+    // Brightest first: Venus, Jupiter, Mars, Saturn, Uranus, Neptune
+    expect(dec10.planets.map((p) => p.id)).toEqual(["Venus", "Jupiter", "Mars", "Saturn", "Uranus", "Neptune"]);
   });
 
   it("Saturn: from dusk until it gets 10° above the horizon, before Horizons' set", () => {

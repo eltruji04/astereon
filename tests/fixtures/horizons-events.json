@@ -155,6 +155,66 @@
       "body": "Saturn",
       "type": "set",
       "utc": "2027-06-21T17:08:00Z"
+    },
+    {
+      "body": "Uranus",
+      "type": "rise",
+      "utc": "2026-12-10T21:28:00Z"
+    },
+    {
+      "body": "Uranus",
+      "type": "transit",
+      "utc": "2026-12-11T02:30:00Z"
+    },
+    {
+      "body": "Uranus",
+      "type": "set",
+      "utc": "2026-12-11T07:32:00Z"
+    },
+    {
+      "body": "Uranus",
+      "type": "rise",
+      "utc": "2027-06-21T09:09:00Z"
+    },
+    {
+      "body": "Uranus",
+      "type": "transit",
+      "utc": "2027-06-21T14:09:00Z"
+    },
+    {
+      "body": "Uranus",
+      "type": "set",
+      "utc": "2027-06-21T19:08:00Z"
+    },
+    {
+      "body": "Neptune",
+      "type": "transit",
+      "utc": "2026-12-10T22:35:00Z"
+    },
+    {
+      "body": "Neptune",
+      "type": "set",
+      "utc": "2026-12-11T04:39:00Z"
+    },
+    {
+      "body": "Neptune",
+      "type": "rise",
+      "utc": "2026-12-11T16:26:00Z"
+    },
+    {
+      "body": "Neptune",
+      "type": "rise",
+      "utc": "2027-06-21T04:15:00Z"
+    },
+    {
+      "body": "Neptune",
+      "type": "transit",
+      "utc": "2027-06-21T10:14:00Z"
+    },
+    {
+      "body": "Neptune",
+      "type": "set",
+      "utc": "2027-06-21T16:13:00Z"
     }
   ]
 }

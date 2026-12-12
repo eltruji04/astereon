@@ -34,8 +34,12 @@ describe("bodyOrientation against JPL Horizons", () => {
       expect(Math.abs(2 * o.angRadiusArcsec - row.angDiamArcsec)).toBeLessThan(0.3);
       expect(Math.abs(o.subLatDeg - latCentric)).toBeLessThan(0.01);
       expect(Math.abs(wrap(o.subLonDeg - lonEast))).toBeLessThan(0.1);
-      // Horizons' pole models differ a little from the IAU 2015 ones Astronomy Engine uses
-      expect(Math.abs(wrap(poleAngleDeg(o, date) - row.poleAngleDeg))).toBeLessThan(1.2);
+      // Horizons' pole models differ a little from the IAU 2015 ones Astronomy Engine uses.
+      // Measured as how far the pole moves across the disk: an angle error times
+      // cos(latitude). Seen almost pole-on (Uranus, 73° to 79°), a tiny shift of
+      // the pole changes its angle a lot
+      const poleShift = Math.abs(wrap(poleAngleDeg(o, date) - row.poleAngleDeg)) * Math.cos(o.subLatDeg * toRad);
+      expect(poleShift).toBeLessThan(1.2);
     });
   }
 });

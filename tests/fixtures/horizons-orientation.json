@@ -66,6 +66,26 @@
       "lonPositive": "west"
     },
     {
+      "body": "Uranus",
+      "utc": "2026-12-13T00:00:00Z",
+      "litPercent": 99.99388,
+      "angDiamArcsec": 3.811993,
+      "subLonDeg": 252.31547,
+      "subLatDeg": 73.908812,
+      "poleAngleDeg": 286.0006,
+      "lonPositive": "east"
+    },
+    {
+      "body": "Neptune",
+      "utc": "2026-12-13T00:00:00Z",
+      "litPercent": 99.9738,
+      "angDiamArcsec": 2.300912,
+      "subLonDeg": 326.150736,
+      "subLatDeg": -20.027167,
+      "poleAngleDeg": 316.6735,
+      "lonPositive": "west"
+    },
+    {
       "body": "Moon",
       "utc": "2027-02-20T03:00:00Z",
       "litPercent": 98.96247,
@@ -126,6 +146,26 @@
       "lonPositive": "west"
     },
     {
+      "body": "Uranus",
+      "utc": "2027-02-20T03:00:00Z",
+      "litPercent": 99.9352,
+      "angDiamArcsec": 3.636504,
+      "subLonDeg": 330.653132,
+      "subLatDeg": 72.840872,
+      "poleAngleDeg": 283.8494,
+      "lonPositive": "east"
+    },
+    {
+      "body": "Neptune",
+      "utc": "2027-02-20T03:00:00Z",
+      "litPercent": 99.99247,
+      "angDiamArcsec": 2.223562,
+      "subLonDeg": 287.924903,
+      "subLatDeg": -19.613437,
+      "poleAngleDeg": 316.2455,
+      "lonPositive": "west"
+    },
+    {
       "body": "Moon",
       "utc": "2027-08-01T06:00:00Z",
       "litPercent": 2.12328,
@@ -183,6 +223,26 @@
       "subLonDeg": 336.537828,
       "subLatDeg": -17.556113,
       "poleAngleDeg": 1.7018,
+      "lonPositive": "west"
+    },
+    {
+      "body": "Uranus",
+      "utc": "2027-08-01T06:00:00Z",
+      "litPercent": 99.94884,
+      "angDiamArcsec": 3.545666,
+      "subLonDeg": 235.673359,
+      "subLatDeg": 78.809544,
+      "poleAngleDeg": 302.0143,
+      "lonPositive": "east"
+    },
+    {
+      "body": "Neptune",
+      "utc": "2027-08-01T06:00:00Z",
+      "litPercent": 99.97933,
+      "angDiamArcsec": 2.329338,
+      "subLonDeg": 181.03773,
+      "subLatDeg": -18.203945,
+      "poleAngleDeg": 315.1693,
       "lonPositive": "west"
     }
   ]

@@ -275,6 +275,62 @@
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saturn_during_Equinox.jpg"
       }
     },
+    "uranus": {
+      "type": "planet",
+      "summary": {
+        "es": "Urano es el séptimo planeta desde el Sol y unas cuatro veces más ancho que la Tierra. Gira casi acostado, con su eje inclinado 98°, como si rodara por su órbita. Un día dura unas 17 horas y una vuelta al Sol, 84 años. Su color verde azulado viene del metano de su atmósfera. Fue el primer planeta descubierto con un telescopio: lo encontró William Herschel en 1781, que al principio creyó que era un cometa o una estrella. A simple vista apenas se ve con un cielo muy oscuro; desde la ciudad hacen falta binoculares."
+      },
+      "sources": [
+        {
+          "label": "NASA Science, «Uranus: Facts»",
+          "url": "https://science.nasa.gov/uranus/facts/"
+        },
+        {
+          "label": "NASA Science, «Neptune: Facts»",
+          "url": "https://science.nasa.gov/neptune/facts/"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "NASA · Urano"
+          },
+          "url": "https://science.nasa.gov/uranus/"
+        },
+        {
+          "label": {
+            "es": "Wikipedia · Urano"
+          },
+          "url": "https://es.wikipedia.org/wiki/Urano_(planeta)"
+        }
+      ]
+    },
+    "neptune": {
+      "type": "planet",
+      "summary": {
+        "es": "Neptuno es el octavo planeta y el más lejano del sistema solar: está 30 veces más lejos del Sol que la Tierra. Es el único planeta que no se ve a simple vista: hacen falta binoculares o un telescopio. Fue el primero encontrado con cálculos: Urbain Le Verrier predijo dónde tenía que estar y Johann Galle lo encontró en 1846, en su primera noche de búsqueda. Un día dura unas 16 horas y una vuelta al Sol, 165 años. Es el planeta con más viento: pasa los 2.000 km/h."
+      },
+      "sources": [
+        {
+          "label": "NASA Science, «Neptune: Facts»",
+          "url": "https://science.nasa.gov/neptune/facts/"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "NASA · Neptuno"
+          },
+          "url": "https://science.nasa.gov/neptune/"
+        },
+        {
+          "label": {
+            "es": "Wikipedia · Neptuno"
+          },
+          "url": "https://es.wikipedia.org/wiki/Neptuno_(planeta)"
+        }
+      ]
+    },
     "sirius": {
       "type": "star",
       "summary": {

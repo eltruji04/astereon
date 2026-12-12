@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import texts from "../../src/i18n/es.js";
-import { BODY_IDS } from "../../src/astro/solarSystem.js";
+import { BODY_IDS, FAINT_PLANET_IDS } from "../../src/astro/solarSystem.js";
 import { MAX_RESULTS, buildSearchIndex, matchRank, normalize, searchObjects } from "../../src/ui/search.js";
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf-8"));
@@ -75,8 +75,12 @@ describe("searchObjects", () => {
   it("lists bodies first, then the brightest stars, when nothing is typed", () => {
     const found = searchObjects(index, "");
     expect(found).toHaveLength(MAX_RESULTS);
-    expect(found.slice(0, BODY_IDS.length).every((entry) => entry.kind === "body")).toBe(true);
-    expect(found[BODY_IDS.length].name).toBe("Sirio");
+    // Uranus and Neptune need binoculars: they come after the brightest stars
+    const nakedEye = BODY_IDS.filter((id) => !FAINT_PLANET_IDS.includes(id));
+    expect(found.slice(0, nakedEye.length).map((entry) => entry.id)).toEqual(nakedEye);
+    expect(found[nakedEye.length].name).toBe("Sirio");
+    expect(names("ura")[0]).toBe("Urano");
+    expect(names("neptune")[0]).toBe("Neptuno");
   });
 
   it("finds nothing for a name that is not there", () => {

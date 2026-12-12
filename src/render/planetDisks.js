@@ -103,8 +103,9 @@ const MARS_CAP_DEG = 14; // polar caps (their real size changes with the seasons
 /**
  * Radius of a planet's enlarged disk, in CSS pixels: 0 far away, and from
  * about 10° of field on the phone a disk that grows with the zoom. Sizes keep
- * the real order (Jupiter > Venus > Saturn > Mars > Mercury), compressed
- * (power 0.6) so that the small ones still show something.
+ * the real order (Jupiter > Venus > Saturn > Mars > the rest), compressed
+ * (power 0.6) and never under 8 px at the deepest zoom, so that the small
+ * ones still show something.
  *
  * @param {number} angRadiusArcsec real apparent radius
  * @param {number} pxPerDeg pixels per degree at the screen's center
@@ -112,7 +113,9 @@ const MARS_CAP_DEG = 14; // polar caps (their real size changes with the seasons
 export function planetDiskRadius(angRadiusArcsec, pxPerDeg) {
   // 75 px per degree: the phone (375 px wide) at the deepest zoom (5°)
   const zoom = Math.min(1.4, Math.max(0, (pxPerDeg - 8) / (75 - 8)));
-  return zoom * 22 * (angRadiusArcsec / 22) ** 0.6;
+  // At least 8 px at the deepest zoom, so the smallest (Mercury, Uranus,
+  // Neptune: 1″ to 3″) still look like disks (step 40)
+  return zoom * Math.max(8, 22 * (angRadiusArcsec / 22) ** 0.6);
 }
 
 /**
@@ -138,8 +141,8 @@ export function diskAxes(frame, directions) {
 }
 
 /** Far away: a dot like a star, with the planet's tint and the same soft glow. */
-export function drawPlanetDot(ctx, x, y, mag, color, alpha = 1) {
-  const radius = starRadius(mag);
+export function drawPlanetDot(ctx, x, y, mag, color, alpha = 1, minRadius = 0) {
+  const radius = Math.max(starRadius(mag), minRadius);
   ctx.save();
   ctx.globalAlpha *= alpha;
   if (mag < 1.5) {

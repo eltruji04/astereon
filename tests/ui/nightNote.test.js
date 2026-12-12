@@ -118,7 +118,8 @@ describe("with the real night of December 11, 2026", () => {
     expect(content.note).toBe("Cielo cubierto, Luna muy fina (9 %) y 6 h de oscuridad total (21:38 a 03:38).");
     expect(content.best).toBe("Sin horas despejadas y oscuras");
     // Moon first, then the planets in the order they show up during the night
-    expect(content.items.map((item) => item.target?.id)).toEqual(["Moon", "Saturn", "Jupiter", "Mars", "Venus"]);
+    expect(content.items.map((item) => item.target?.id)).toEqual(["Moon", "Saturn", "Uranus", "Neptune", "Jupiter", "Mars", "Venus"]);
+    expect(content.highlights).toContain("con binoculares");
     expect(content.highlights).toContain("se pone a las 22:13");
   });
 });

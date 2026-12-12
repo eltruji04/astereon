@@ -35,7 +35,8 @@ export const STEP_MIN = 10;
 /** A planet must be visible at least this long to be listed. */
 export const MIN_VISIBLE_MIN = 30;
 
-const PLANETS = ["Mercury", "Venus", "Mars", "Jupiter", "Saturn"];
+// Uranus and Neptune too (step 40): the summary says they need binoculars
+const PLANETS = ["Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune"];
 
 /**
  * @typedef {{date: Date, altDeg: number, azDeg: number}} SkyPoint

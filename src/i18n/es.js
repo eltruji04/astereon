@@ -52,6 +52,8 @@ export default {
     Mars: "Marte",
     Jupiter: "Júpiter",
     Saturn: "Saturno",
+    Uranus: "Urano",
+    Neptune: "Neptuno",
   },
   /** Clock time in 24 h format, like "01:49", in the given time zone. */
   formatTime: (date, timeZone) =>
@@ -237,7 +239,7 @@ export default {
     // Conjunctions
     conjunction: (a, b) => `${a} y ${b}, muy juntos`,
     conjunctionDetail: (deg, direction, alt) => `a ${deg}° uno del otro · al ${direction}, a ${alt}° de altura`,
-    bodyNames: { Moon: "La Luna", Mercury: "Mercurio", Venus: "Venus", Mars: "Marte", Jupiter: "Júpiter", Saturn: "Saturno" },
+    bodyNames: { Moon: "La Luna", Mercury: "Mercurio", Venus: "Venus", Mars: "Marte", Jupiter: "Júpiter", Saturn: "Saturno", Uranus: "Urano", Neptune: "Neptuno" },
     // ISS
     issPass: "Pasa la ISS",
     issPassDetail: (start, end, deg, direction) => `de ${start} a ${end} · hasta ${deg}° · por el ${direction}`,
@@ -335,6 +337,8 @@ export default {
     highlightsTitle: "Para ver",
     nothing: "Esta noche no se ven la Luna ni los planetas.",
     planetDetail: (from, to, direction, alt) => `de ${from} a ${to} · al ${direction}, hasta ${alt}°`,
+    // Step 40: Uranus and Neptune
+    withBinoculars: "con binoculares",
     moonTitle: (waxing, pct) => `Luna ${waxing ? "creciente" : "menguante"} (${pct} %)`,
     moonDetail: (from, to, direction) => `de ${from} a ${to} · al ${direction}`,
     moonSets: (time, direction) => `se pone a las ${time}, al ${direction}`,
@@ -381,6 +385,8 @@ export default {
       Mars: "Planeta",
       Jupiter: "Planeta",
       Saturn: "Planeta",
+      Uranus: "Planeta",
+      Neptune: "Planeta",
     },
     // Deep-sky objects (step 26), by the type in deepsky.json
     deepSkyTypes: {

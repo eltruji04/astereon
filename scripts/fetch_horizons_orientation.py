@@ -24,7 +24,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "tests" / "fixtures" / "horizons-orientation.json"
 API_URL = "https://ssd.jpl.nasa.gov/api/horizons.api"
 
-BODIES = {"Moon": "301", "Mercury": "199", "Venus": "299", "Mars": "499", "Jupiter": "599", "Saturn": "699"}
+BODIES = {"Moon": "301", "Mercury": "199", "Venus": "299", "Mars": "499", "Jupiter": "599", "Saturn": "699",
+          "Uranus": "799", "Neptune": "899"}
 MOMENTS = ["2026-12-13 00:00", "2027-02-20 03:00", "2027-08-01 06:00"]
 
 

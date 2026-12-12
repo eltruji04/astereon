@@ -37,6 +37,8 @@ export const SKY_STYLE = {
       Mars: "#ffb08a",
       Jupiter: "#f3dcc0",
       Saturn: "#f0dca0",
+      Uranus: "#c4ecee",
+      Neptune: "#8fb2ee",
     },
     // Step 39: far away, planets are dots like the stars, with these tints
     dots: {
@@ -45,6 +47,8 @@ export const SKY_STYLE = {
       Mars: "rgb(255, 190, 150)",
       Jupiter: "rgb(250, 236, 214)",
       Saturn: "rgb(246, 228, 180)",
+      Uranus: "rgb(200, 238, 240)",
+      Neptune: "rgb(165, 195, 245)",
     },
     // Step 39: up close, style B ("soft"), see src/render/planetDisks.js
     disk: {
@@ -66,6 +70,9 @@ export const SKY_STYLE = {
         craterHalo: "rgba(247, 246, 241, 0.4)",
       },
       Mercury: { base: "#bdb4a8" },
+      // Step 40: the blue-green of methane (Uranus) and a deeper blue (Neptune)
+      Uranus: { base: "#bfe6e8" },
+      Neptune: { base: "#6f97dd" },
       Venus: { base: "#f6ecd2" },
       Mars: {
         base: "#d9804f",

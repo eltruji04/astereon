@@ -29,6 +29,12 @@ const DISK_RADIUS_DEG = 0.27;
 const DOT_TO_DISK_PX = 4;
 
 /**
+ * Smallest dot for a planet: Uranus (5.7) and Neptune (7.8) are fainter
+ * than every star in the catalog, but they are always drawn (step 40).
+ */
+const MIN_PLANET_DOT_PX = 1.2;
+
+/**
  * @param {CanvasRenderingContext2D} ctx
  * @param {{width: number, height: number}} size
  * @param {ReturnType<import("./projection.js").fitView>} frame
@@ -63,6 +69,7 @@ export function drawBodies(ctx, size, frame, bodies, style, names, options = {})
   const realDiskRadius = frame.scale * radiusForAngle(DISK_RADIUS_DEG);
   const astroObserver = date && observer ? toObserver(observer) : null;
   const hits = [];
+  const labels = [];
   ctx.save();
 
   for (const body of bodies) {
@@ -108,10 +115,7 @@ export function drawBodies(ctx, size, frame, bodies, style, names, options = {})
     }
 
     if (showNames && body.id !== selectedId) {
-      ctx.font = style.label.font;
-      ctx.fillStyle = style.label.color;
-      ctx.textBaseline = "middle";
-      ctx.fillText(names[body.id], point.x + radius + style.label.gap, point.y);
+      labels.push({ text: names[body.id], x: point.x + radius + style.label.gap, y: point.y, mag: body.mag });
     }
 
     hits.push({
@@ -125,8 +129,39 @@ export function drawBodies(ctx, size, frame, bodies, style, names, options = {})
     });
   }
 
+  if (labels.length) drawBodyLabels(ctx, labels, style.label);
   ctx.restore();
   return hits;
+}
+
+/** How far a name may move down or up to stay clear of another one (step 40). */
+const LABEL_SHIFTS_PX = [0, 14, -14];
+const LABEL_HEIGHT_PX = 14;
+
+/**
+ * Names to the right of each body. Two bodies can be close in the sky (Saturn
+ * and Neptune were 3° apart in December 2026): the brighter one keeps its
+ * place, the other one moves a line down or up, or is left out (it shows
+ * again when zooming in).
+ */
+function drawBodyLabels(ctx, labels, style) {
+  ctx.font = style.font;
+  ctx.fillStyle = style.color;
+  ctx.textBaseline = "middle";
+  const placed = [];
+  for (const label of [...labels].sort((a, b) => a.mag - b.mag)) {
+    const width = ctx.measureText(label.text).width;
+    for (const shift of LABEL_SHIFTS_PX) {
+      const box = { x: label.x, y: label.y + shift - LABEL_HEIGHT_PX / 2, w: width, h: LABEL_HEIGHT_PX };
+      const clear = placed.every(
+        (other) => box.x >= other.x + other.w || other.x >= box.x + box.w || box.y >= other.y + other.h || other.y >= box.y + box.h,
+      );
+      if (!clear) continue;
+      placed.push(box);
+      ctx.fillText(label.text, label.x, label.y + shift);
+      break;
+    }
+  }
 }
 
 /**
@@ -134,12 +169,12 @@ export function drawBodies(ctx, size, frame, bodies, style, names, options = {})
  * @returns {number} how far it reaches from its center (Saturn: its rings)
  */
 function drawPlanet(ctx, point, body, pxPerDeg, style, turned) {
-  const dotRadius = starRadius(body.mag);
+  const dotRadius = Math.max(starRadius(body.mag), MIN_PLANET_DOT_PX);
   const view = turned(planetDiskRadius(angRadiusArcsec(body), pxPerDeg));
   const diskRadius = view ? planetDiskRadius(view.orientation.angRadiusArcsec, pxPerDeg) : 0;
   const diskShare = Math.min(1, Math.max(0, (diskRadius - dotRadius * 0.9) / DOT_TO_DISK_PX));
 
-  if (diskShare < 1) drawPlanetDot(ctx, point.x, point.y, body.mag, style.dots[body.id], 1 - diskShare);
+  if (diskShare < 1) drawPlanetDot(ctx, point.x, point.y, body.mag, style.dots[body.id], 1 - diskShare, MIN_PLANET_DOT_PX);
   if (diskShare === 0) return dotRadius;
 
   const radius = Math.max(diskRadius, dotRadius);

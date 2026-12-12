@@ -12,6 +12,8 @@
  * and the satellites of step 27 ("ISS", "Estación Espacial Internacional").
  */
 
+import { FAINT_PLANET_IDS } from "../astro/solarSystem.js";
+
 /** Most results shown at once: they fit on a phone screen above the keyboard. */
 export const MAX_RESULTS = 8;
 
@@ -46,8 +48,9 @@ export function buildSearchIndex(stars, bodies, texts, constellations = [], deep
     id,
     name: texts.bodies[id],
     keys: [normalize(texts.bodies[id]), normalize(id)],
-    // Bodies first when the search is empty or ties: the Sun, Moon and planets are what people look for most
-    mag: -100 + order,
+    // Bodies first when the search is empty or ties: the Sun, Moon and planets are what people look for most.
+    // Uranus and Neptune (binoculars only, step 40) go after the brightest stars
+    mag: FAINT_PLANET_IDS.includes(id) ? 10 + order : -100 + order,
   }));
   for (const star of stars) {
     const name = texts.pick(star.name);

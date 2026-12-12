@@ -6,6 +6,7 @@
  */
 
 import { compassIndex } from "../astro/angles.js";
+import { FAINT_PLANET_IDS } from "../astro/solarSystem.js";
 import { nightHours } from "../services/weather.js";
 import { EVENT_ICONS, describeEvent, svg } from "./eventText.js";
 
@@ -85,7 +86,8 @@ export function tonightContent({ sky, note, forecast, isTonight }, texts, locati
   }
   for (const planet of sky.planets) {
     const { from, to, best } = planet;
-    const detail = t.planetDetail(clock(from), clock(to), direction(best.azDeg), number(Math.round(best.altDeg)));
+    let detail = t.planetDetail(clock(from), clock(to), direction(best.azDeg), number(Math.round(best.altDeg)));
+    if (FAINT_PLANET_IDS.includes(planet.id)) detail += ` · ${t.withBinoculars}`;
     add(from, TONIGHT_ICONS.planet, texts.bodies[planet.id], detail, best.date, { kind: "body", id: planet.id });
   }
   for (const event of sky.events) {

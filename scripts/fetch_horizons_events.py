@@ -34,6 +34,8 @@ BODIES = {
     "Mars": "499",
     "Jupiter": "599",
     "Saturn": "699",
+    "Uranus": "799",  # step 40
+    "Neptune": "899",
 }
 
 # Each window covers one day, starting in the evening in Montevideo (UTC−3)
