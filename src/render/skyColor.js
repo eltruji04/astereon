@@ -70,6 +70,18 @@ export function starFade(mag, limitMag) {
 }
 
 /**
+ * How strongly constellation lines and names are drawn. A constellation is
+ * a drawing between stars, so it comes out with them: hidden while only
+ * stars brighter than magnitude 2 show (the Sun higher than about −8°),
+ * fully drawn once stars of magnitude 4 do (the Sun at −12°). At night,
+ * with the "Color del cielo" switch off and in red mode, limitMag is
+ * Infinity: always fully drawn.
+ */
+export function constellationFade(limitMag) {
+  return Math.min(1, Math.max(0, (limitMag - 2) / 2));
+}
+
+/**
  * The three key colors of the sky with the Sun at this altitude: straight
  * up, at the horizon away from the Sun, and the glow toward the Sun.
  *

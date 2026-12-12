@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  constellationFade,
   landscapeDaylight,
   mixGround,
   mixLandscape,
@@ -134,5 +135,25 @@ describe("mixLandscape and mixGround", () => {
 describe("night mode", () => {
   it("has no day colors: its sky stays black", () => {
     expect(NIGHT_SKY_STYLE.daylight).toBeUndefined();
+  });
+});
+
+describe("constellationFade", () => {
+  it("hides constellations while only the brightest stars show, and draws them fully at night", () => {
+    expect(constellationFade(starLimitMag(30))).toBe(0); // daytime
+    expect(constellationFade(starLimitMag(-6))).toBe(0); // end of civil twilight: magnitude 1
+    expect(constellationFade(starLimitMag(-9))).toBeCloseTo(0.25); // magnitude 2.5
+    expect(constellationFade(starLimitMag(-12))).toBe(1); // magnitude 4
+    expect(constellationFade(starLimitMag(-20))).toBe(1);
+    expect(constellationFade(Infinity)).toBe(1); // switch off or red mode
+  });
+
+  it("fades in steadily as the sky darkens", () => {
+    let last = -1;
+    for (let sunAltDeg = 0; sunAltDeg >= -18; sunAltDeg -= 0.5) {
+      const alpha = constellationFade(starLimitMag(sunAltDeg));
+      expect(alpha).toBeGreaterThanOrEqual(last);
+      last = alpha;
+    }
   });
 });

@@ -13,6 +13,7 @@ import { drawSatellites, satellitesAt } from "./satellites.js";
 import { drawLabel, drawSelection } from "./selection.js";
 import { fitView } from "./projection.js";
 import {
+  constellationFade,
   drawSkyBackground,
   landscapeDaylight,
   mixGround,
@@ -104,8 +105,27 @@ export function drawSky(ctx, size, scene) {
   // whatever part is below the horizon
   const showConstellations = layers.constellations && scene.constellations?.length > 0;
   const selectedConstellation = selected?.kind === "constellation" ? selected.id : null;
+  // By day and in twilight they fade out with their stars; one chosen in the
+  // search is always drawn, fully (like any selected object)
+  const constellationAlpha = constellationFade(limitMag);
+  const withConstellationFade = (draw) => {
+    if (constellationAlpha >= 1) {
+      draw(scene.constellations);
+      return;
+    }
+    if (constellationAlpha > 0) {
+      ctx.save();
+      ctx.globalAlpha = constellationAlpha;
+      draw(scene.constellations.filter((constellation) => constellation.id !== selectedConstellation));
+      ctx.restore();
+    }
+    const chosen = scene.constellations.filter((constellation) => constellation.id === selectedConstellation);
+    if (chosen.length) draw(chosen);
+  };
   if (showConstellations) {
-    drawConstellationLines(ctx, size, frame, scene.constellations, sky, style.constellations, selectedConstellation);
+    withConstellationFade((list) =>
+      drawConstellationLines(ctx, size, frame, list, sky, style.constellations, selectedConstellation),
+    );
   }
 
   // Galaxies, clusters and nebulae are patches of sky: under the stars too
@@ -242,12 +262,14 @@ export function drawSky(ctx, size, scene) {
         const { x, y, radius } = hit;
         return { x: x - radius - 2, y: y - radius - 2, w: 2 * radius + 4 + nameWidth(hit), h: 2 * radius + 4 };
       });
-    drawConstellationNames(ctx, size, frame, scene.constellations, sky, style.constellations, {
-      name: texts.constellationName,
-      selectedId: selectedConstellation,
-      isHidden: hidden,
-      taken: [...objects, ...starNameBoxes, ...deepSkyNameBoxes],
-    });
+    withConstellationFade((list) =>
+      drawConstellationNames(ctx, size, frame, list, sky, style.constellations, {
+        name: texts.constellationName,
+        selectedId: selectedConstellation,
+        isHidden: hidden,
+        taken: [...objects, ...starNameBoxes, ...deepSkyNameBoxes],
+      }),
+    );
   }
 
   if (layers.landscape) {
