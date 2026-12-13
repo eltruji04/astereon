@@ -103,6 +103,11 @@ describe("cardInfo", () => {
     expect(info.sections.map((section) => section.title)).toEqual(["Qué es", "Su nombre"]);
   });
 
+  it("offers to draw the path tonight (step 42), except for satellites", () => {
+    expect(cardInfo(star("canopus"), TONIGHT, FING, texts).path).toBe(true);
+    expect(cardInfo({ kind: "body", id: "Jupiter" }, TONIGHT, FING, texts).path).toBe(true);
+  });
+
   it("keeps 'Estrella sin nombre' for the few with no catalog number", () => {
     const unnamed = stars.find((s) => s.name === null && s.hip === null && !s.hr);
     expect(cardInfo({ kind: "star", star: unnamed }, TONIGHT, FING, texts).title).toBe("Estrella sin nombre");
@@ -160,6 +165,8 @@ describe("cardInfo for satellites (step 27)", () => {
     expect(info.title).toBe("Estación Espacial Internacional");
     expect(info.subtitle).toMatch(/^Estación espacial · en órbita a 4\d\d km$/);
     expect(info.icon).toEqual({ kind: "satellite", id: "iss", lit: true });
+    // It goes round the Earth many times a night: no path (step 42)
+    expect(info.path).toBeUndefined();
     const facts = factsOf(info);
     expect(facts["Altura a las 22:59"]).toBe("17° · sur");
     expect(facts["Luz del Sol"]).toBe("le da el Sol");

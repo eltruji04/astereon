@@ -206,6 +206,23 @@ export const SKY_STYLE = {
     },
   },
   // Ring around the tapped object (like the mockup)
+  // Step 42 (option B): an object's path during the night (src/render/skyPath.js)
+  path: {
+    line: "rgba(167, 139, 250, 0.7)",
+    pastLine: "rgba(167, 139, 250, 0.3)",
+    width: 2,
+    dot: "#a78bfa",
+    dotRadius: 2.5,
+    label: { font: `600 11px ${FONT}`, color: "#ddd6fe" },
+    pastLabel: "rgba(221, 214, 254, 0.45)",
+  },
+  // ...and the star trails while the night plays (src/render/trails.js)
+  trails: {
+    alpha: 0.55,
+    maxMag: 3.5, // only the bright stars: with all of them the sky turns into a gray blur
+    minWidth: 0.8,
+    maxWidth: 3,
+  },
   selection: {
     ring: "#8b5cf6",
     outerRing: "rgba(139, 92, 246, 0.35)",
@@ -296,6 +313,15 @@ export function nightSkyStyle(red) {
       fingWindow: shade(0.6),
       fingPilotis: "rgba(4, 0, 0, 0.9)",
     },
+    path: {
+      ...SKY_STYLE.path,
+      line: shade(0.7),
+      pastLine: shade(0.3),
+      dot: solid,
+      label: { ...SKY_STYLE.path.label, color: shade(0.9) },
+      pastLabel: shade(0.45),
+    },
+    trails: SKY_STYLE.trails,
     selection: {
       ...SKY_STYLE.selection,
       ring: solid,

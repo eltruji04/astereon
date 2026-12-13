@@ -34,7 +34,8 @@ const KM_PER_AU = 149_597_870.7;
  *   howTo: string[],
  *   passes?: {title: string, items: Array<{day: string, text: string}>, empty: string | null, note: string},
  *   sections?: Array<{title: string, text: string}>,
- * }} sections: for stars (step 41), "Qué es" and "Su nombre", after "Cómo observarlo"
+ *   path?: boolean,
+ * }} path: whether the card offers to draw its path tonight (step 42) sections: for stars (step 41), "Qué es" and "Su nombre", after "Cómo observarlo"
  */
 export function cardInfo(object, date, location, texts, { simulated = false } = {}) {
   const t = texts.card;
@@ -130,6 +131,8 @@ export function cardInfo(object, date, location, texts, { simulated = false } = 
     icon: info.icon,
     facts,
     howTo,
+    // Step 42: its path during the night can be drawn (not for satellites, which go round many times)
+    path: true,
     ...(info.details ? { sections: info.details.sections } : {}),
   };
 }

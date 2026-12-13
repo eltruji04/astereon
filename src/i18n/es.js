@@ -78,6 +78,9 @@ export default {
     panel: "Control del tiempo",
     now: "Ahora",
     nowLabel: "Volver a la hora actual",
+    // Step 42: the night in 20 seconds
+    play: "Reproducir la noche",
+    pause: "Pausar",
     live: "ahora",
     simulated: "hora simulada",
     previousDay: "Día anterior",
@@ -477,6 +480,8 @@ export default {
     licenses: { "public-domain": "Dominio público", CC0: "CC0 (dominio público)" },
     learnMore: "Aprender más",
     newTab: "(se abre en otra pestaña)",
+    // Step 42: the object's path during the night, drawn on the sky
+    path: { show: "Ver su camino esta noche", hide: "Ocultar su camino" },
 
     // What a star is and where its name comes from (step 41, option B)
     star: {

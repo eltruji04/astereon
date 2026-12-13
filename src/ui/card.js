@@ -16,22 +16,27 @@ import { createSheet } from "./sheet.js";
  * @param {object} options.texts from i18n
  * @param {object} options.style SKY_STYLE, for the icon colors
  * @param {() => void} options.onClose called once the card has closed
+ * @param {() => void} [options.onPath] step 42: the "see its path tonight" button was pressed
  * @returns {{show: (info: ReturnType<import("./cardInfo.js").cardInfo>, content?: object | null) => void,
  *   close: () => void, readonly isOpen: boolean}}
  */
-export function createCard(element, { texts, style, onClose }) {
+export function createCard(element, { texts, style, onClose, onPath }) {
   element.setAttribute("aria-labelledby", "card-title");
   const sheet = createSheet(element, { id: "card", onClose });
+  element.addEventListener("click", (event) => {
+    if (event.target.closest("[data-action='path']")) onPath?.();
+  });
 
   /**
    * Shows the card, or updates it if already open.
    * @param {object} info computed facts, from cardInfo()
    * @param {object | null} [content] photo, text and links from cards.json, if the object has them
+   * @param {{pathShown?: boolean}} [state] step 42: whether its path is on the sky
    */
-  function show(info, content = null) {
+  function show(info, content = null, { pathShown = false } = {}) {
     // Keep the reading position when the facts refresh every minute
     const scrollTop = element.querySelector(".card-body")?.scrollTop ?? 0;
-    element.innerHTML = template(info, content, texts, style);
+    element.innerHTML = template(info, content, texts, style, pathShown);
     // Without internet, a photo never seen before cannot load (step 29: only
     // the photos already opened are kept): the card goes on without it
     element.querySelector(".card-photo img")?.addEventListener("error", (event) => {
@@ -130,7 +135,16 @@ function passesHtml({ title, items, empty, note }) {
       <p class="card-note">${escapeHtml(note)}</p>`;
 }
 
-function template(info, content, texts, style) {
+const PATH_ICON =
+  '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 18c4-9 14-9 18 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="7" cy="12.5" r="1.6" fill="currentColor"/><circle cx="12" cy="10.2" r="1.6" fill="currentColor"/><circle cx="17" cy="12.5" r="1.6" fill="currentColor"/></svg>';
+
+/** Step 42: shows or hides the object's path for tonight on the sky. */
+function pathButtonHtml(texts, pathShown) {
+  const label = pathShown ? texts.card.path.hide : texts.card.path.show;
+  return `<button class="card-path${pathShown ? " is-on" : ""}" type="button" data-action="path" aria-pressed="${pathShown}">${PATH_ICON}<span>${escapeHtml(label)}</span></button>`;
+}
+
+function template(info, content, texts, style, pathShown) {
   const facts = info.facts
     .map(
       ({ label, value }) =>
@@ -153,6 +167,7 @@ function template(info, content, texts, style) {
       <dl class="card-facts">${facts}</dl>
       <h3>${escapeHtml(texts.card.howToTitle)}</h3>
       <p class="card-text">${info.howTo.map(escapeHtml).join(" ")}</p>
+      ${info.path ? pathButtonHtml(texts, pathShown) : ""}
       ${(info.sections ?? []).map(({ title, text }) => `<h3>${escapeHtml(title)}</h3><p class="card-text">${escapeHtml(text)}</p>`).join("")}
       ${info.passes ? passesHtml(info.passes) : ""}
       ${content?.links?.length ? linksHtml(content.links, texts) : ""}

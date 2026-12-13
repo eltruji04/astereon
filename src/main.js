@@ -13,7 +13,8 @@ import texts from "./i18n/es.js";
 import { DEG_TO_RAD } from "./astro/angles.js";
 import { createSkyContext, starToHorizontal } from "./astro/coordinates.js";
 import { satellitePosition } from "./astro/satellites.js";
-import { BODY_IDS, solarSystemPositions } from "./astro/solarSystem.js";
+import { BODY_IDS, bodyPosition, solarSystemPositions, toObserver } from "./astro/solarSystem.js";
+import { playRange, playTime, samplePath, wholeHours } from "./astro/paths.js";
 import { setupCanvas } from "./render/canvas.js";
 import { screenScale } from "./render/projection.js";
 import { drawSky } from "./render/sky.js";
@@ -29,6 +30,7 @@ import { loadNews } from "./services/news.js";
 import { loadMeteors } from "./services/meteors.js";
 import { REFRESH_MS, loadWeather } from "./services/weather.js";
 import { buildPanorama, panoramaLayout, sceneItems, skylineOf } from "./render/landscape3d.js";
+import { createTrails, resetTrails } from "./render/trails.js";
 import { createCard } from "./ui/card.js";
 import { isShown, layerOf, loadLayers, saveLayers } from "./ui/layers.js";
 import { loadLandscapeChoice, saveLandscapeChoice } from "./ui/landscapeChoice.js";
@@ -160,6 +162,11 @@ applyNightMode(night);
 let selected = null; // tapped object: { kind: "star" | "body" | "deepsky" | "satellite", id }, or a constellation chosen in the search
 let timeState = liveState(); // the moment shown (step 23): now, or one the user picked
 const timePanelElement = document.getElementById("time-panel");
+// Step 42 (option B): the night playing in 20 seconds, its star trails, and an object's path
+let playback = null; // while playing: { range, startedAt, refreshedAt }
+const trails = createTrails(() => document.createElement("canvas"));
+let pathTarget = null; // { kind, id } whose path tonight is drawn, chosen in its card
+let pathCache = { key: "", path: null };
 
 /** Height covered by the time control at the bottom of the screen. */
 const coveredBottom = () => screenSize.height - timePanelElement.getBoundingClientRect().top;
@@ -187,8 +194,84 @@ const { redraw } = setupCanvas(canvas, (ctx, size) => {
     deepSky,
     satellites,
     landscape: layers.landscape ? currentLandscape(skyStyle(), day) : null,
+    path: currentPath(date),
+    trails,
   });
 });
+
+/**
+ * Step 42: the chosen object's path during the night of the moment shown
+ * (the coming night, by day), every 5 minutes, with its position at each
+ * whole hour and the time written every 2 hours. Computed once per night,
+ * object and place.
+ */
+function currentPath(date) {
+  if (!pathTarget || !isShown(pathTarget, layers)) return null;
+  const night = nightAround(date, place);
+  const key = `${pathTarget.kind}:${pathTarget.id}:${+night.sunset}:${placeKey(place)}`;
+  if (pathCache.key !== key) {
+    const target = pathTarget;
+    const positionAt = (moment) => positionOf(target, moment, { exact: true });
+    const hours = wholeHours(night.sunset, night.sunrise, place.timeZone).map(({ date: moment, hour }) => ({
+      date: moment,
+      ...positionAt(moment),
+      label: hour % 2 === 0 ? texts.formatTime(moment, place.timeZone) : null,
+    }));
+    pathCache = { key, path: { points: samplePath(positionAt, night.sunset, night.sunrise), hours } };
+  }
+  return pathCache.path;
+}
+
+/** Whether the object's path is the one on the sky. */
+const isPathOf = (object) => Boolean(pathTarget && object && pathTarget.kind === object.kind && pathTarget.id === object.id);
+
+/** ▶ in the time control: plays the night (to sunrise) in 20 seconds; ❚❚ pauses it. */
+function togglePlay() {
+  if (playback) {
+    stopPlaying();
+    return;
+  }
+  const from = currentTime(timeState);
+  const range = playRange(from, place);
+  // From another moment (by day, it jumps to sunset): the old trails do not belong to it.
+  // From where it was paused, they go on.
+  if (+range.start !== +from) resetTrails(trails);
+  timeState = pickTime(range.start);
+  trails.recording = true;
+  playback = { range, startedAt: performance.now(), refreshedAt: 0 };
+  requestAnimationFrame(playFrame);
+}
+
+/** Stops the night where it is; the trails stay until the view or the time changes. */
+function stopPlaying() {
+  if (!playback) return;
+  playback = null;
+  trails.recording = false;
+  timePanel.update();
+  weatherPanel.update();
+  tonightScreen.update();
+  if (card.isOpen && selected) showCard();
+}
+
+/** One frame of the night playing. */
+function playFrame(now) {
+  if (!playback) return;
+  const date = playTime(playback.range, now - playback.startedAt);
+  timeState = pickTime(date);
+  redraw();
+  timePanel.update();
+  // The weather summary and the card's facts, twice a second
+  if (now - playback.refreshedAt > 500) {
+    playback.refreshedAt = now;
+    weatherPanel.update();
+    if (card.isOpen && selected) showCard();
+  }
+  if (+date >= +playback.range.end) {
+    stopPlaying();
+    return;
+  }
+  requestAnimationFrame(playFrame);
+}
 
 // Gestures can fire many times per frame; draw at most once per frame.
 let frameRequested = false;
@@ -209,6 +292,14 @@ const card = createCard(document.getElementById("card"), {
     selected = null;
     requestRedraw();
   },
+  // Step 42: draws or hides its path tonight; the path stays after the card
+  // closes, until it is hidden from the card or another object's is shown
+  onPath() {
+    if (!selected) return;
+    pathTarget = isPathOf(selected) ? null : { kind: selected.kind, id: selected.id };
+    showCard();
+    requestRedraw();
+  },
 });
 
 /** Fills the card with the selected object's facts for this moment. */
@@ -222,7 +313,7 @@ function showCard() {
           ? { kind: "satellite", id: selected.id, record: satellitesById.get(selected.id).record }
           : { kind: "body", id: selected.id };
   const info = cardInfo(object, currentTime(timeState), place, texts, { simulated: !timeState.live });
-  card.show(info, cards[cardKey(selected)] ?? null);
+  card.show(info, cards[cardKey(selected)] ?? null, { pathShown: isPathOf(selected) });
 }
 
 // Installing the app (step 29): a button at the bottom of the layers panel when the browser allows it
@@ -318,7 +409,10 @@ const timePanel = createTimePanel(timePanelElement, {
   texts,
   location: place,
   getState: () => timeState,
+  isPlaying: () => Boolean(playback),
+  onPlay: togglePlay,
   onChange(state, settled) {
+    stopPlaying(); // the user takes the time over
     timeState = state;
     requestRedraw();
     weatherPanel.update();
@@ -338,6 +432,7 @@ const weatherPanel = createWeatherPanel(
     getForecast: () => forecast,
     getTime: () => currentTime(timeState),
     onPickTime(date) {
+      stopPlaying();
       timeState = pickTime(date);
       timePanel.update();
       weatherPanel.update();
@@ -367,8 +462,16 @@ let flight = null; // the view flying to a searched object: { from, to, start, t
  * A search entry brings the star, object or constellation; a bare
  * {kind, id} (the selection) finds it by id.
  */
-function whereIs({ kind, id, star, constellation, object }) {
-  const date = currentTime(timeState);
+function whereIs(target) {
+  return positionOf(target, currentTime(timeState));
+}
+
+/**
+ * Where an object is at any moment. With `exact`, the Sun, Moon and planets
+ * are computed for that very moment (for a path, step 42) instead of taken
+ * from the positions kept for drawing.
+ */
+function positionOf({ kind, id, star, constellation, object }, date, { exact = false } = {}) {
   star ??= kind === "star" ? starsById.get(id) : undefined;
   object ??= kind === "deepsky" ? deepSkyById.get(id) : undefined;
   constellation ??= kind === "constellation" ? constellations.find((c) => c.id === id) : undefined;
@@ -382,6 +485,7 @@ function whereIs({ kind, id, star, constellation, object }) {
     // SGP4 can fail (very old orbit data): then it counts as below the horizon
     return satellitePosition(satellitesById.get(id).record, date, place) ?? { altDeg: -90, azDeg: 0 };
   }
+  if (exact) return bodyPosition(id, date, toObserver(place));
   return currentBodies(date).find((body) => body.id === id);
 }
 
@@ -491,6 +595,7 @@ const eventsPanel = createEventsPanel(
  * @param {object | null} event the event, for a meteor shower (target null)
  */
 function showMoment(date, target, event) {
+  stopPlaying();
   timeState = pickTime(date);
   timePanel.update();
   weatherPanel.update();
@@ -509,6 +614,7 @@ function showMoment(date, target, event) {
  * happening right now (step 34), like the ISS passing.
  */
 function showLive(target) {
+  stopPlaying();
   timeState = liveState();
   timePanel.update();
   weatherPanel.update();

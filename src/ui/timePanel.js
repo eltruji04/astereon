@@ -7,6 +7,9 @@
  * fully dark part, and where the real "now" is.
  *
  * Keyboard: on the bar, ← → move 10 minutes, Page Up / Page Down one hour.
+ *
+ * Step 42: a ▶ button plays the night in 20 seconds (main.js moves the
+ * time); while it plays it shows ❚❚ to pause.
  */
 
 import { nightsBetween } from "../astro/events.js";
@@ -25,9 +28,15 @@ const LABEL_EVERY_HOURS = 3;
  * @param {() => {live: boolean, time: Date}} options.getState
  * @param {(state: object, settled: boolean) => void} options.onChange settled is
  *   false while the bar is being dragged (redraw the sky only), true once it is done
+ * @param {() => boolean} [options.isPlaying] step 42: whether the night is playing
+ * @param {() => void} [options.onPlay] step 42: ▶ or ❚❚ was pressed
  * @returns {{update: () => void}} update: show the current state again (e.g. every minute)
  */
-export function createTimePanel(element, { texts, location, getState, onChange }) {
+const PLAY_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+const PAUSE_ICON =
+  '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
+
+export function createTimePanel(element, { texts, location, getState, onChange, isPlaying = () => false, onPlay }) {
   const t = texts.time;
   const clock = (date) => texts.formatTime(date, location.timeZone);
   element.setAttribute("aria-label", t.panel);
@@ -49,6 +58,9 @@ export function createTimePanel(element, { texts, location, getState, onChange }
   }
 
   function render() {
+    // While the night plays the panel is drawn again every frame: keep the
+    // keyboard focus on ▶/❚❚ if it was there
+    const playFocused = document.activeElement?.matches?.("[data-play]") && element.contains(document.activeElement);
     const state = getState();
     const time = currentTime(state);
     const at = (date) => barPosition(date, time) * 100;
@@ -98,6 +110,8 @@ export function createTimePanel(element, { texts, location, getState, onChange }
           <span class="time-badge ${state.live ? "is-live" : ""}">${state.live ? t.live : t.simulated}</span>
         </div>
         <button class="time-day" type="button" data-day="1" aria-label="${t.nextDay}">›</button>
+        <button class="time-play${isPlaying() ? " is-playing" : ""}" type="button" data-play
+          aria-label="${isPlaying() ? t.pause : t.play}">${isPlaying() ? PAUSE_ICON : PLAY_ICON}</button>
         <button class="time-now" type="button" data-now aria-label="${t.nowLabel}" ${state.live ? "disabled" : ""}>${t.now}</button>
       </div>
       <div class="time-bar" role="slider" tabindex="0" aria-label="${t.slider}"
@@ -112,6 +126,7 @@ export function createTimePanel(element, { texts, location, getState, onChange }
         </div>
         <div class="bar-needle" aria-hidden="true"></div>
       </div>`;
+    if (playFocused) element.querySelector("[data-play]").focus({ preventScroll: true });
   }
 
   function change(state, settled = true) {
@@ -123,6 +138,10 @@ export function createTimePanel(element, { texts, location, getState, onChange }
     const day = event.target.closest("[data-day]");
     if (day) change(shiftDays(getState(), Number(day.dataset.day)));
     else if (event.target.closest("[data-now]")) change(liveState());
+    else if (event.target.closest("[data-play]")) {
+      onPlay?.();
+      render();
+    }
   });
 
   // Dragging the bar moves the time; tapping it brings that hour to the center

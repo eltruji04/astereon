@@ -24,6 +24,8 @@ import {
 } from "./skyColor.js";
 import { starColor, starRadius } from "./starStyle.js";
 import { starLabel } from "../ui/starText.js";
+import { drawSkyPath } from "./skyPath.js";
+import { addTrailStep, drawTrails, prepareTrails } from "./trails.js";
 
 /** Layers shown when nothing else is said: all of them, in the order the layers panel lists them. */
 export const ALL_LAYERS = {
@@ -62,6 +64,10 @@ export const ALL_LAYERS = {
  * @param {{skyline: {stepDeg: number, altDeg: number[]}, panorama: HTMLCanvasElement | null} | null}
  *   [scene.landscape] the 3D landscape (step 20): its panorama is drawn on the horizon, and
  *   whatever is behind its skyline is hidden, like in the real sky
+ * @param {{points: Array, hours: Array} | null} [scene.path] step 42: an object's path during
+ *   the night (see src/render/skyPath.js), drawn under the ground and the landscape
+ * @param {object | null} [scene.trails] step 42: star trails while the night plays (see
+ *   src/render/trails.js); with `recording`, this frame adds a step to them
  * @param {{names: boolean, planets: boolean, stars: boolean, constellations: boolean, deepsky: boolean,
  *   satellites: boolean, landscape: boolean, skyColor: boolean}} [scene.layers]
  *   what to show (step 18); everything by default. Without the landscape,
@@ -144,6 +150,10 @@ export function drawSky(ctx, size, scene) {
   hits.push(...deepSkyHits);
 
   const starLabels = [];
+  // Step 42: where the bright stars and the planets are, for the trails
+  const trails = scene.trails ?? null;
+  const trailPoints = [];
+  const trailWidth = (radius) => Math.min(style.trails.maxWidth, Math.max(style.trails.minWidth, radius * 0.9));
   for (const star of layers.stars ? stars : []) {
     const { altDeg, azDeg } = starToHorizontal(star, sky);
     if (hidden(altDeg, azDeg)) continue; // behind the ground or the landscape
@@ -183,6 +193,10 @@ export function drawSky(ctx, size, scene) {
     ctx.fill();
     ctx.globalAlpha = 1;
 
+    if (trails?.recording && star.mag < style.trails.maxMag && fade > 0.5) {
+      trailPoints.push({ key: star.id, x: point.x, y: point.y, width: trailWidth(radius), color });
+    }
+
     if (layers.names && star.name && star.mag < style.starNames.maxMag && fade > 0.5) {
       starLabels.push({ x: point.x, y: point.y, radius, id: star.id, text: texts.pick(star.name) });
     }
@@ -217,6 +231,24 @@ export function drawSky(ctx, size, scene) {
       }),
     );
   }
+
+  // Step 42: the trails (under the names, the ground and the landscape) and the chosen object's path
+  if (trails) {
+    const ratio = ctx.getTransform().a;
+    const key = [view.azDeg, view.altDeg, view.fovDeg, size.width, size.height, style.background,
+      observer.latDeg, observer.lonDeg, layers.stars, layers.planets].join("|");
+    prepareTrails(trails, key, date, Math.round(size.width * ratio), Math.round(size.height * ratio));
+    if (trails.recording) {
+      for (const hit of hits) {
+        if (hit.kind !== "body" || hit.id === "Sun") continue;
+        const color = style.bodies.dots?.[hit.id] ?? style.bodies.colors[hit.id];
+        trailPoints.push({ key: hit.id, x: hit.x, y: hit.y, width: trailWidth(hit.radius), color });
+      }
+      addTrailStep(trails, trailPoints, date, ratio, style.trails, size.width * 0.2);
+    }
+    drawTrails(ctx, size, trails);
+  }
+  if (scene.path) drawSkyPath(ctx, frame, scene.path, date, style.path);
 
   // Satellites go over everything else in the sky: they are much closer
   if (layers.satellites && scene.satellites?.length) {
