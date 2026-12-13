@@ -6,6 +6,9 @@
  * screens. Step 38 (design "B", chosen by Santiago) puts it in one screen:
  *
  * - "En el cielo": a grid of buttons with an icon, one per kind of object.
+ * - "Para aprender" (step 43, option C): the celestial equator, the
+ *   ecliptic, the meridian and the altitude and azimuth grid, four
+ *   buttons in one row.
  * - "Vista": the landscape, the sky's color and the red night mode.
  *   A button is lit (violet) when it is on. The line under the grid shows
  *   the description of the last one tapped, so nothing is lost from the
@@ -54,6 +57,12 @@ const ICONS = {
   satellites: svg(
     '<rect x="9" y="9" width="6" height="6" rx="1" transform="rotate(45 12 12)"/><path d="M3 9l4-4 3 3-4 4zM21 15l-4 4-3-3 4-4z"/>',
   ),
+  // Step 43: a globe with its equator; the Sun on a tilted path; an arc over
+  // the horizon through the zenith; circles and lines of the grid
+  equator: svg('<circle cx="12" cy="12" r="8.5"/><path d="M2 12h20"/><path d="M12 3.5v2M12 18.5v2"/>'),
+  ecliptic: svg('<path d="M2.5 18.5L21.5 5.5"/><circle cx="12" cy="12" r="3.2"/><circle cx="5.5" cy="16.4" r="1"/><circle cx="18.5" cy="7.6" r="1"/>'),
+  meridian: svg('<path d="M2 19h20M4 19a8 8 0 0116 0"/><circle cx="12" cy="11" r="1.6"/>'),
+  altAzGrid: svg('<path d="M2 19h20M5 19a7 7 0 0114 0M8.5 19a3.5 3.5 0 017 0M12 8v11M6.5 12.5L9.6 16M17.5 12.5L14.4 16"/>'),
   landscape: svg('<path d="M2 20h20M4 20v-6h4v6M10 20V7h5v13M17 20v-9h3v9"/>'),
   skyColor: svg('<path d="M3 18h18M7 18a5 5 0 0110 0M12 5v3M5.6 8.6l2 2M18.4 8.6l-2 2M3 13.5h2M19 13.5h2"/>'),
   night: svg(
@@ -126,7 +135,7 @@ export function createLayersPanel(
 
   const group = (key, ids) => `
     <h3 class="layers-group" id="layers-group-${key}">${t.groups[key]}</h3>
-    <div class="layer-tiles" role="group" aria-labelledby="layers-group-${key}">${ids.map(tile).join("")}</div>`;
+    <div class="layer-tiles layer-tiles-${key}" role="group" aria-labelledby="layers-group-${key}">${ids.map(tile).join("")}</div>`;
 
   const tip = () => {
     if (!tipFor) return t.tipHint;
@@ -176,6 +185,7 @@ export function createLayersPanel(
       </header>
       <div class="card-body layer-list">
         ${group("sky", LAYER_GROUPS.sky)}
+        ${group("learn", LAYER_GROUPS.learn)}
         ${group("view", [...LAYER_GROUPS.view, "night"])}
         <p class="layers-tip" aria-live="polite">${tip()}</p>
         ${where()}

@@ -205,7 +205,20 @@ export const SKY_STYLE = {
       fingPilotis: "rgba(40, 40, 50, 0.9)",
     },
   },
-  // Ring around the tapped object (like the mockup)
+  // Step 43 (option C): the lines that teach, each with its own color:
+  // the ecliptic golden like the Sun, the equator light blue, the meridian
+  // pink and the grid a faint gray (see src/render/referenceLines.js)
+  referenceLines: {
+    equator: { color: "rgba(96, 165, 250, 0.6)", label: "rgba(96, 165, 250, 0.9)", width: 1.2 },
+    ecliptic: { color: "rgba(251, 191, 36, 0.6)", label: "rgba(251, 191, 36, 0.9)", width: 1.2 },
+    meridian: { color: "rgba(244, 114, 182, 0.5)", label: "rgba(244, 114, 182, 0.9)", width: 1.2 },
+    grid: { color: "rgba(200, 210, 235, 0.16)", label: "rgba(200, 210, 235, 0.55)", width: 0.8 },
+    font: `600 10px ${FONT}`,
+    letterSpacing: "1.2px",
+    gridFont: `500 10px ${FONT}`,
+    markFont: `600 11px ${FONT}`,
+    monthDotRadius: 2.6,
+  },
   // Step 42 (option B): an object's path during the night (src/render/skyPath.js)
   path: {
     line: "rgba(167, 139, 250, 0.7)",
@@ -223,6 +236,7 @@ export const SKY_STYLE = {
     minWidth: 0.8,
     maxWidth: 3,
   },
+  // Ring around the tapped object (like the mockup)
   selection: {
     ring: "#8b5cf6",
     outerRing: "rgba(139, 92, 246, 0.35)",
@@ -322,6 +336,14 @@ export function nightSkyStyle(red) {
       pastLabel: shade(0.45),
     },
     trails: SKY_STYLE.trails,
+    // Step 43: without colors, the lines are told apart by their dashes
+    referenceLines: {
+      ...SKY_STYLE.referenceLines,
+      equator: { color: shade(0.5), label: shade(0.8), width: 1.2, dash: [8, 6] },
+      ecliptic: { color: shade(0.55), label: shade(0.85), width: 2, dash: [1.5, 5] },
+      meridian: { color: shade(0.45), label: shade(0.8), width: 1.2, dash: [14, 6] },
+      grid: { color: shade(0.14), label: shade(0.5), width: 0.8 },
+    },
     selection: {
       ...SKY_STYLE.selection,
       ring: solid,

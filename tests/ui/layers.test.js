@@ -8,6 +8,11 @@ const ALL = {
   constellations: true,
   deepsky: true,
   satellites: true,
+  // Step 43: the lines that teach start hidden
+  equator: false,
+  ecliptic: false,
+  meridian: false,
+  altAzGrid: false,
   landscape: true,
   skyColor: true,
 };
@@ -19,7 +24,7 @@ function memoryStorage() {
 }
 
 describe("parseLayers", () => {
-  it("shows everything the first time (nothing saved)", () => {
+  it("shows every kind of object the first time (nothing saved), without the lines of step 43", () => {
     expect(parseLayers(null)).toEqual(ALL);
   });
 
@@ -29,6 +34,11 @@ describe("parseLayers", () => {
 
   it("shows the constellations to someone who saved their layers before step 24", () => {
     expect(parseLayers('{"names":true,"planets":true,"stars":false,"landscape":true}')).toEqual({ ...ALL, stars: false });
+  });
+
+  it("hides the lines of step 43 to someone who saved their layers before, and remembers them once on", () => {
+    expect(parseLayers('{"names":true,"stars":false,"skyColor":true}')).toEqual({ ...ALL, stars: false });
+    expect(parseLayers('{"ecliptic":true,"altAzGrid":true}')).toEqual({ ...ALL, ecliptic: true, altAzGrid: true });
   });
 
   it("ignores anything unexpected", () => {
@@ -82,7 +92,7 @@ describe("isShown", () => {
 
 describe("LAYER_GROUPS (step 38)", () => {
   it("puts every layer in exactly one group of the panel", () => {
-    const grouped = [...LAYER_GROUPS.sky, ...LAYER_GROUPS.view];
+    const grouped = [...LAYER_GROUPS.sky, ...LAYER_GROUPS.learn, ...LAYER_GROUPS.view];
     expect([...grouped].sort()).toEqual([...LAYER_IDS].sort());
     expect(new Set(grouped).size).toBe(grouped.length);
   });
@@ -90,5 +100,9 @@ describe("LAYER_GROUPS (step 38)", () => {
   it("keeps three buttons per row: six in the sky, and the view's two with the night mode", () => {
     expect(LAYER_GROUPS.sky).toHaveLength(6);
     expect(LAYER_GROUPS.view).toHaveLength(2);
+  });
+
+  it("has the four lines of step 43 in their own group, in one row", () => {
+    expect(LAYER_GROUPS.learn).toEqual(["equator", "ecliptic", "meridian", "altAzGrid"]);
   });
 });

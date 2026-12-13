@@ -1,0 +1,122 @@
+{
+  "meta": {
+    "description": "The Sun seen from the FING on the 1st of each month of 2027: apparent RA/Dec of date, airless azimuth/elevation and ecliptic longitude/latitude of date, from JPL Horizons",
+    "source": "NASA/JPL Horizons API, https://ssd.jpl.nasa.gov/horizons/",
+    "generatedBy": "scripts/fetch_horizons_ecliptic.py",
+    "site": {
+      "latDeg": -34.91973,
+      "lonDeg": -56.16687,
+      "heightKm": 0.037
+    }
+  },
+  "sun": [
+    {
+      "utc": "2027-01-01T12:00:00Z",
+      "raDeg": 281.779657903,
+      "decDeg": -22.995188574,
+      "azDeg": 92.487694233,
+      "altDeg": 39.374693151,
+      "eclLonDeg": 280.8317952,
+      "eclLatDeg": 0.0006676
+    },
+    {
+      "utc": "2027-02-01T12:00:00Z",
+      "raDeg": 314.852714706,
+      "decDeg": -17.083441104,
+      "azDeg": 87.467254197,
+      "altDeg": 34.430030336,
+      "eclLonDeg": 312.3895782,
+      "eclLatDeg": 0.000416
+    },
+    {
+      "utc": "2027-03-01T12:00:00Z",
+      "raDeg": 342.159158762,
+      "decDeg": -7.565329009,
+      "azDeg": 77.933245181,
+      "altDeg": 29.398656392,
+      "eclLonDeg": 340.6695613,
+      "eclLatDeg": 0.0003756
+    },
+    {
+      "utc": "2027-04-01T12:00:00Z",
+      "raDeg": 10.608180363,
+      "decDeg": 4.56366398,
+      "azDeg": 65.890443076,
+      "altDeg": 23.44219507,
+      "eclLonDeg": 11.5378461,
+      "eclLatDeg": 0.0006319
+    },
+    {
+      "utc": "2027-05-01T12:00:00Z",
+      "raDeg": 38.478196716,
+      "decDeg": 15.096916041,
+      "azDeg": 56.467403683,
+      "altDeg": 17.449868208,
+      "eclLonDeg": 40.9023697,
+      "eclLatDeg": 0.0010308
+    },
+    {
+      "utc": "2027-06-01T12:00:00Z",
+      "raDeg": 69.207120734,
+      "decDeg": 22.063220033,
+      "azDeg": 51.541543982,
+      "altDeg": 12.359033506,
+      "eclLonDeg": 70.7922255,
+      "eclLatDeg": 0.0015068
+    },
+    {
+      "utc": "2027-07-01T12:00:00Z",
+      "raDeg": 100.285512491,
+      "decDeg": 23.102302766,
+      "azDeg": 51.822292161,
+      "altDeg": 10.643189037,
+      "eclLonDeg": 99.452766,
+      "eclLatDeg": 0.0018588
+    },
+    {
+      "utc": "2027-08-01T12:00:00Z",
+      "raDeg": 131.470538143,
+      "decDeg": 17.997405551,
+      "azDeg": 55.944132417,
+      "altDeg": 13.834769217,
+      "eclLonDeg": 129.037731,
+      "eclLatDeg": 0.0020036
+    },
+    {
+      "utc": "2027-09-01T12:00:00Z",
+      "raDeg": 160.452409936,
+      "decDeg": 8.255262627,
+      "azDeg": 62.231335708,
+      "altDeg": 21.675270609,
+      "eclLonDeg": 158.8436964,
+      "eclLatDeg": 0.0019268
+    },
+    {
+      "utc": "2027-10-01T12:00:00Z",
+      "raDeg": 187.43374058,
+      "decDeg": -3.208356305,
+      "azDeg": 69.952748443,
+      "altDeg": 31.187059437,
+      "eclLonDeg": 188.0929729,
+      "eclLatDeg": 0.0017294
+    },
+    {
+      "utc": "2027-11-01T12:00:00Z",
+      "raDeg": 216.45269257,
+      "decDeg": -14.442415819,
+      "azDeg": 79.883187278,
+      "altDeg": 39.117552062,
+      "eclLonDeg": 218.8373476,
+      "eclLatDeg": 0.0014329
+    },
+    {
+      "utc": "2027-12-01T12:00:00Z",
+      "raDeg": 247.357632958,
+      "decDeg": -21.804893375,
+      "azDeg": 89.054475775,
+      "altDeg": 41.798937596,
+      "eclLonDeg": 249.0572894,
+      "eclLatDeg": 0.0011161
+    }
+  ]
+}

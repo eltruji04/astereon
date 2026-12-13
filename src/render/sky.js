@@ -25,9 +25,13 @@ import {
 import { starColor, starRadius } from "./starStyle.js";
 import { starLabel } from "../ui/starText.js";
 import { drawSkyPath } from "./skyPath.js";
+import { anyReferenceLine, drawReferenceLabels, drawReferenceLines } from "./referenceLines.js";
 import { addTrailStep, drawTrails, prepareTrails } from "./trails.js";
 
-/** Layers shown when nothing else is said: all of them, in the order the layers panel lists them. */
+/**
+ * Layers when nothing else is said, in the order the layers panel lists
+ * them: every kind of object shown; the lines that teach (step 43) hidden.
+ */
 export const ALL_LAYERS = {
   names: true,
   planets: true,
@@ -35,6 +39,11 @@ export const ALL_LAYERS = {
   constellations: true,
   deepsky: true,
   satellites: true,
+  // Step 43: the celestial equator, the ecliptic, the meridian and the altitude and azimuth grid
+  equator: false,
+  ecliptic: false,
+  meridian: false,
+  altAzGrid: false,
   landscape: true,
   // Not a layer of objects: the sky's color by the Sun's altitude (step 36)
   skyColor: true,
@@ -69,8 +78,10 @@ export const ALL_LAYERS = {
  * @param {object | null} [scene.trails] step 42: star trails while the night plays (see
  *   src/render/trails.js); with `recording`, this frame adds a step to them
  * @param {{names: boolean, planets: boolean, stars: boolean, constellations: boolean, deepsky: boolean,
- *   satellites: boolean, landscape: boolean, skyColor: boolean}} [scene.layers]
- *   what to show (step 18); everything by default. Without the landscape,
+ *   satellites: boolean, equator: boolean, ecliptic: boolean, meridian: boolean, altAzGrid: boolean,
+ *   landscape: boolean, skyColor: boolean}} [scene.layers]
+ *   what to show (step 18); by default every kind of object, without the
+ *   lines of step 43 (see ALL_LAYERS). Without the landscape,
  *   objects below the horizon are drawn too. With `skyColor` (step 36) the
  *   sky takes its color from the Sun's altitude and only the objects bright
  *   enough for that sky are drawn (night mode's style has no day colors:
@@ -134,6 +145,18 @@ export function drawSky(ctx, size, scene) {
       drawConstellationLines(ctx, size, frame, list, sky, style.constellations, selectedConstellation),
     );
   }
+
+  // Step 43: the equator, the ecliptic, the meridian and the grid, under
+  // the stars too (by day as well: they are guides, not things to see)
+  const referenceLines = anyReferenceLine(layers)
+    ? drawReferenceLines(
+        ctx,
+        size,
+        frame,
+        { date, observer, layers, isHidden: hidden, fovDeg: view.fovDeg },
+        style.referenceLines,
+      )
+    : null;
 
   // Galaxies, clusters and nebulae are patches of sky: under the stars too
   // (by day only the selected one, if any)
@@ -310,6 +333,18 @@ export function drawSky(ctx, size, scene) {
     );
   }
 
+  // Step 43: the lines' names, the grid's degrees and the marks, where nothing else is written
+  if (referenceLines) {
+    ctx.font = style.bodies.label.font;
+    const bodyBoxes = hits
+      .filter((hit) => hit.kind === "body" || (hit.kind === "star" && hit.mag < 1.5))
+      .map(({ x, y, radius }) => ({ x: x - radius - 2, y: y - radius - 2, w: 2 * radius + 4, h: 2 * radius + 4 }));
+    drawReferenceLabels(ctx, size, frame, referenceLines, style.referenceLines, texts.referenceLines, {
+      isHidden: hidden,
+      view,
+      taken: [...bodyBoxes, ...starNameBoxes, ...deepSkyNameBoxes],
+    });
+  }
   if (layers.landscape) {
     drawGround(ctx, size, frame, horizonStyle);
     if (landscape?.panorama) drawPanorama(ctx, size, frame, landscape.panorama);

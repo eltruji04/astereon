@@ -14,23 +14,27 @@ export const STORAGE_KEY = "astereon.layers.v1";
 export const LAYER_IDS = Object.keys(ALL_LAYERS);
 
 /**
- * The two groups of buttons in the panel (step 38): what is drawn on the
- * sky, and how the view looks (the red night mode joins this second group,
- * but it is a setting of its own: see nightMode.js).
+ * The groups of buttons in the panel (step 38): what is drawn on the sky,
+ * the lines that teach (step 43) and how the view looks (the red night
+ * mode joins this last group, but it is a setting of its own: see
+ * nightMode.js).
  */
 export const LAYER_GROUPS = {
   sky: ["names", "planets", "stars", "constellations", "deepsky", "satellites"],
+  learn: ["equator", "ecliptic", "meridian", "altAzGrid"],
   view: ["landscape", "skyColor"],
 };
 
 /**
- * Layers saved earlier, over the defaults (everything shown). Anything
+ * Layers saved earlier, over the defaults (see ALL_LAYERS). Anything
  * unexpected in storage (an old format, a typo) is ignored.
  *
  * @param {string | null} saved what localStorage returned
  * @returns {{names: boolean, planets: boolean, stars: boolean, constellations: boolean, deepsky: boolean,
- *   satellites: boolean, landscape: boolean, skyColor: boolean}}
- *   (`skyColor`, step 36, is the sky's color by the Sun: saved with the layers)
+ *   satellites: boolean, equator: boolean, ecliptic: boolean, meridian: boolean, altAzGrid: boolean,
+ *   landscape: boolean, skyColor: boolean}}
+ *   (`skyColor`, step 36, is the sky's color by the Sun: saved with the layers;
+ *   the lines of step 43 start hidden, also for those who saved layers before)
  */
 export function parseLayers(saved) {
   const layers = { ...ALL_LAYERS };

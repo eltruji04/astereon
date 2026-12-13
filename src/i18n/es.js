@@ -128,7 +128,8 @@ export default {
     button: "Capas",
     title: "Capas",
     // The three groups of the panel (step 38)
-    groups: { sky: "En el cielo", view: "Vista", where: "Desde dónde mirás" },
+    // Step 43 added "Para aprender", with the lines that teach
+    groups: { sky: "En el cielo", learn: "Para aprender", view: "Vista", where: "Desde dónde mirás" },
     // Under the buttons: what the last one tapped shows (its description), or how they work
     tipHint: "Tocá un botón para prenderlo o apagarlo.",
     tipName: (name, on) => `${name}${on ? "" : " (apagado)"}:`,
@@ -139,6 +140,27 @@ export default {
       constellations: { name: "Constelaciones", description: "líneas y nombres de las 88" },
       deepsky: { name: "Cielo profundo", description: "galaxias, cúmulos de estrellas y nebulosas" },
       satellites: { name: "Satélites", description: "la ISS, la estación china Tiangong y el telescopio Hubble" },
+      // Step 43: the lines that teach
+      equator: {
+        name: "Ecuador",
+        description:
+          "el ecuador de la Tierra proyectado en el cielo; corta el horizonte justo en el este y en el oeste. La cruz es el polo, el punto alrededor del cual gira todo el cielo",
+      },
+      ecliptic: {
+        name: "Eclíptica",
+        description:
+          "el camino del Sol entre las estrellas durante el año, con dónde está el primer día de cada mes; la Luna y los planetas andan siempre cerca de ella",
+      },
+      meridian: {
+        name: "Meridiano",
+        description:
+          "la línea de norte a sur que pasa justo por arriba de tu cabeza (el cenit); cada astro llega a lo más alto cuando la cruza",
+      },
+      altAzGrid: {
+        name: "Cuadrícula",
+        description:
+          "la altura sobre el horizonte (círculos) y el acimut, la dirección contada desde el norte hacia el este (líneas), en grados",
+      },
       landscape: {
         name: "Paisaje",
         description: "la rambla en 3D, con sus edificios; sin él se ve lo que está bajo el horizonte",
@@ -184,6 +206,21 @@ export default {
       button: "Instalar app",
       label: "Instalar Astereon: se abre como una app y el cielo funciona sin internet",
     },
+  },
+
+  // Step 43: names and marks of the lines that teach, written on the sky
+  referenceLines: {
+    equator: "ECUADOR CELESTE",
+    ecliptic: "ECLÍPTICA · camino del Sol",
+    meridian: "MERIDIANO · lo más alto",
+    southPole: "Polo sur celeste",
+    northPole: "Polo norte celeste",
+    zenith: "Cenit",
+    /** Where the Sun is on the 1st of a month (0 = January): "☉ ene" */
+    month: (month) =>
+      `☉ ${["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"][month]}`,
+    /** Grid degrees: "30°" */
+    degrees: (deg) => `${deg}°`,
   },
 
   // Search button and panel (step 25)
