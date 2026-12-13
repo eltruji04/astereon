@@ -24,7 +24,7 @@ describe("cardInfo", () => {
   it("describes Canopus", () => {
     const info = cardInfo(star("canopus"), TONIGHT, FING, texts);
     expect(info.title).toBe("Canopus");
-    expect(info.subtitle).toBe("Estrella · en la Quilla");
+    expect(info.subtitle).toBe("Supergigante blanco amarillenta · en la Quilla");
     expect(info.icon.kind).toBe("star");
     // Highest point: 90° − |−34.9° − (−52.7°)| = 72°, as it crosses the meridian
     expect(factsOf(info)).toEqual({
@@ -32,6 +32,9 @@ describe("cardInfo", () => {
       "Altura ahora": "51° · sureste",
       Visible: "toda la noche",
       "Punto más alto": "01:49 · 72°",
+      // Step 41: 94.79 pc; F0 in Mamajek's table, 7220 K
+      Distancia: "310 años luz",
+      Temperatura: "7.000 °C",
     });
     expect(info.howTo).toEqual([
       "Ahora está al sureste, a 51° sobre el horizonte.",
@@ -91,11 +94,18 @@ describe("cardInfo", () => {
     for (const symbol of found) expect(texts.constellations[symbol]).toBeDefined();
   });
 
-  it("names a star without a proper name", () => {
-    const unnamed = stars.find((s) => s.name === null);
-    expect(cardInfo({ kind: "star", star: unnamed }, TONIGHT, FING, texts).title).toBe(
-      "Estrella sin nombre",
-    );
+  it("names a star without a proper name by its catalog name (step 41)", () => {
+    const info = cardInfo(star("hip-2021"), TONIGHT, FING, texts);
+    expect(info.title).toBe("Beta Hydri");
+    expect(info.subtitle).toBe("Subgigante amarilla · en la Hidra Macho");
+    // Distance and temperature after the usual facts; "Qué es" and "Su nombre" after "Cómo observarlo"
+    expect(info.facts.slice(-2).map((fact) => fact.label)).toEqual(["Distancia", "Temperatura"]);
+    expect(info.sections.map((section) => section.title)).toEqual(["Qué es", "Su nombre"]);
+  });
+
+  it("keeps 'Estrella sin nombre' for the few with no catalog number", () => {
+    const unnamed = stars.find((s) => s.name === null && s.hip === null && !s.hr);
+    expect(cardInfo({ kind: "star", star: unnamed }, TONIGHT, FING, texts).title).toBe("Estrella sin nombre");
   });
 });
 

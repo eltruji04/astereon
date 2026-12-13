@@ -29,9 +29,22 @@ describe("matchRank", () => {
 });
 
 describe("searchObjects", () => {
-  it("indexes the Sun, the Moon, the planets, every named star, the 88 constellations and the deep sky", () => {
-    const named = stars.filter((star) => texts.pick(star.name)).length;
-    expect(index).toHaveLength(BODY_IDS.length + named + 88 + deepSky.length);
+  it("indexes the Sun, the Moon, the planets, every star, the 88 constellations and the deep sky", () => {
+    expect(index).toHaveLength(BODY_IDS.length + stars.length + 88 + deepSky.length);
+  });
+
+  it("finds a star by its catalog name, written in several ways (step 41)", () => {
+    for (const query of ["beta hydri", "Bet Hyi", "β Hyi", "hr 98", "hip 2021"]) {
+      expect(searchObjects(index, query)[0], query).toMatchObject({ kind: "star", id: "hip-2021", name: "Beta Hydri" });
+    }
+    expect(searchObjects(index, "29 ori")[0].name).toBe("29 Orionis");
+    expect(searchObjects(index, "HR 3803")[0].id).toBe("hip-46701");
+    expect(searchObjects(index, "gamma velorum")[0].name).toBe("Gamma² Velorum");
+  });
+
+  it("finds a named star by its catalog name too", () => {
+    expect(searchObjects(index, "alfa centauri")[0].name).toBe("Rigil Kentaurus");
+    expect(searchObjects(index, "alfa carinae")[0].name).toBe("Canopus");
   });
 
   it("works before the constellations load", () => {

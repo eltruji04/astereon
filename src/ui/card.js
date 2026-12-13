@@ -153,6 +153,7 @@ function template(info, content, texts, style) {
       <dl class="card-facts">${facts}</dl>
       <h3>${escapeHtml(texts.card.howToTitle)}</h3>
       <p class="card-text">${info.howTo.map(escapeHtml).join(" ")}</p>
+      ${(info.sections ?? []).map(({ title, text }) => `<h3>${escapeHtml(title)}</h3><p class="card-text">${escapeHtml(text)}</p>`).join("")}
       ${info.passes ? passesHtml(info.passes) : ""}
       ${content?.links?.length ? linksHtml(content.links, texts) : ""}
     </div>`;

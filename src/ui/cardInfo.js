@@ -10,6 +10,7 @@ import { constellationOf, nearestCulmination, tonight } from "../astro/events.js
 import { MAX_ELEMENTS_AGE_DAYS, elementsAgeDays, findPasses, satellitePosition } from "../astro/satellites.js";
 import { bodyPosition, toObserver } from "../astro/solarSystem.js";
 import { placeName } from "./placeChoice.js";
+import { starDetails, starTitle } from "./starText.js";
 
 const KM_PER_AU = 149_597_870.7;
 
@@ -32,7 +33,8 @@ const KM_PER_AU = 149_597_870.7;
  *   facts: Array<{label: string, value: string}>,
  *   howTo: string[],
  *   passes?: {title: string, items: Array<{day: string, text: string}>, empty: string | null, note: string},
- * }}
+ *   sections?: Array<{title: string, text: string}>,
+ * }} sections: for stars (step 41), "Qué es" and "Su nombre", after "Cómo observarlo"
  */
 export function cardInfo(object, date, location, texts, { simulated = false } = {}) {
   const t = texts.card;
@@ -49,9 +51,15 @@ export function cardInfo(object, date, location, texts, { simulated = false } = 
   let info;
   if (object.kind === "star") {
     const { star } = object;
+    // Step 41: every star gets a name (its catalog one if it has no proper
+    // name), its kind, distance and temperature
+    const details = starDetails(star, date, texts);
     info = {
-      title: texts.pick(star.name) ?? t.unnamedStar,
-      subtitle: t.starSubtitle(constellation),
+      title: starTitle(star, texts),
+      subtitle: details.subtitleKind
+        ? t.star.subtitle(details.subtitleKind, constellation)
+        : t.starSubtitle(constellation),
+      details,
       icon: { kind: "star", colorIndex: star.colorIndex },
       position: starToHorizontal(star, createSkyContext(date, location)),
       mag: star.mag,
@@ -114,7 +122,16 @@ export function cardInfo(object, date, location, texts, { simulated = false } = 
     howTo.push(culmination.past ? t.highestPast(time) : t.highestNext(time));
   }
 
-  return { title: info.title, subtitle: info.subtitle, icon: info.icon, facts, howTo };
+  if (info.details) facts.push(...info.details.facts);
+
+  return {
+    title: info.title,
+    subtitle: info.subtitle,
+    icon: info.icon,
+    facts,
+    howTo,
+    ...(info.details ? { sections: info.details.sections } : {}),
+  };
 }
 
 function riseSetFact(event, t, clock) {

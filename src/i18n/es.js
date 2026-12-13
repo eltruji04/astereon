@@ -7,6 +7,7 @@
 // { "es": "Sirio", "en": "Sirius" }: pick() chooses this file's language.
 
 import constellations from "./constellations.es.js";
+import constellationGenitives from "./constellationGenitives.js";
 
 const LOCALE = "es-UY";
 
@@ -114,6 +115,8 @@ export default {
   constellations,
   /** The name on its own, without the article, to write it on the sky or list it: Car -> "Quilla". */
   constellationName: (abbreviation) => constellations[abbreviation].replace(/^(el|la|los|las) /, ""),
+  // Latin genitives, for catalog names like "Beta Hydri" (step 41)
+  constellationGenitives,
   // Compass directions every 45°, starting at north and going east
   directions: ["norte", "noreste", "este", "sureste", "sur", "suroeste", "oeste", "noroeste"],
 
@@ -474,5 +477,102 @@ export default {
     licenses: { "public-domain": "Dominio público", CC0: "CC0 (dominio público)" },
     learnMore: "Aprender más",
     newTab: "(se abre en otra pestaña)",
+
+    // What a star is and where its name comes from (step 41, option B)
+    star: {
+      /**
+       * The Greek letters of HYG's catalog names ("Bet" in "Bet Hyi"), in
+       * alphabet order: symbol and Spanish name, written as in the star
+       * articles of Spanish Wikipedia ("Ji Carinae", "Ni Puppis", "Fi Velorum",
+       * "Ípsilon Carinae", "Ómicron Velorum", "Épsilon Centauri").
+       */
+      greek: {
+        Alp: ["α", "Alfa"], Bet: ["β", "Beta"], Gam: ["γ", "Gamma"], Del: ["δ", "Delta"],
+        Eps: ["ε", "Épsilon"], Zet: ["ζ", "Zeta"], Eta: ["η", "Eta"], The: ["θ", "Theta"],
+        Iot: ["ι", "Iota"], Kap: ["κ", "Kappa"], Lam: ["λ", "Lambda"], Mu: ["μ", "Mu"],
+        Nu: ["ν", "Ni"], Xi: ["ξ", "Xi"], Omi: ["ο", "Ómicron"], Pi: ["π", "Pi"],
+        Rho: ["ρ", "Rho"], Sig: ["σ", "Sigma"], Tau: ["τ", "Tau"], Ups: ["υ", "Ípsilon"],
+        Phi: ["φ", "Fi"], Chi: ["χ", "Ji"], Psi: ["ψ", "Psi"], Ome: ["ω", "Omega"],
+      },
+      /** Place of each letter in the Greek alphabet (same order as `greek`) */
+      ordinals: [
+        "primera", "segunda", "tercera", "cuarta", "quinta", "sexta", "séptima", "octava",
+        "novena", "décima", "undécima", "duodécima", "decimotercera", "decimocuarta",
+        "decimoquinta", "decimosexta", "decimoséptima", "decimoctava", "decimonovena",
+        "vigésima", "vigesimoprimera", "vigesimosegunda", "vigesimotercera", "vigesimocuarta",
+      ],
+      /** Superscripts for "Gamma² Velorum" */
+      superscripts: ["⁰", "¹", "²", "³", "⁴", "⁵", "⁶", "⁷", "⁸", "⁹"],
+      /** Catalog names: "29 Orionis", "29 Ori"; "HR 3803"; "HIP 46701" */
+      flamsteed: (number, constellation) => `${number} ${constellation}`,
+      hr: (number) => `HR ${number}`,
+      hip: (number) => `HIP ${number}`,
+      /** Color by spectral class (feminine: "una gigante anaranjada") */
+      colors: {
+        O: "azul",
+        B: "blanco azulada",
+        A: "blanca",
+        F: "blanco amarillenta",
+        G: "amarilla",
+        K: "anaranjada",
+        M: "roja",
+      },
+      /** What it is by luminosity class; "V" depends on the color: "enana amarilla", "estrella blanca" */
+      kinds: {
+        I: "supergigante",
+        II: "gigante brillante",
+        III: "gigante",
+        IV: "subgigante",
+        V: (letter) => ("GKM".includes(letter) ? "enana" : "estrella"),
+      },
+      /** "Gigante anaranjada", "Estrella blanca" (subtitle, with "· en Orión") */
+      kindColor: (kind, color) => (color ? `${kind} ${color}` : kind),
+      subtitle: (kind, constellation) => `${kind} · en ${constellation}`,
+      lives: {
+        I: "Las supergigantes tienen mucha más masa que el Sol y viven poco: unas decenas de millones de años o menos.",
+        II: "Es más grande y luminosa que una gigante común, pero menos que una supergigante.",
+        III: "Ya gastó el hidrógeno de su centro y se infló hasta muchas veces el tamaño del Sol.",
+        IV: "Se le está terminando el hidrógeno de su centro y empieza a agrandarse: con el tiempo será una gigante.",
+        V: "Está en la etapa más larga de su vida, como el Sol: transforma hidrógeno en helio en su centro.",
+      },
+      whatTitle: "Qué es",
+      /** "Es una gigante anaranjada (tipo K5 III)." */
+      whatIs: (kindColor, code) => `Es una ${kindColor}${code ? ` (tipo ${code})` : ""}.`,
+      /** The Sun's surface, for comparison: 5772 K (IAU 2015 Resolution B3), about 5500 °C */
+      sunC: 5500,
+      surface: (temp, comparison, color) =>
+        `Su superficie está a unos ${temp} °C, ${comparison}${color ? `: por eso se ve ${color}` : ""}.`,
+      likeSun: "casi como la del Sol",
+      colderThanSun: "más fría que la del Sol (unos 5.500 °C)",
+      hotterThanSun: "más caliente que la del Sol (unos 5.500 °C)",
+      light: (years, year) => `La luz que ves salió de ella hace unos ${years} años, hacia ${year}.`,
+      farLight:
+        "Está tan lejos que su distancia no se conoce bien: a más de 1.000 años luz. La luz que ves salió de ella hace más de mil años.",
+      /** Facts */
+      temperature: "Temperatura",
+      celsius: (value) => `${value} °C`,
+      lightYears: (value) => `${value} años luz`,
+      farLightYears: "más de 1.000 años luz",
+      nameTitle: "Su nombre",
+      catalogNameTitle: "Su nombre de catálogo",
+      /** For a star with a proper name: "Su nombre de catálogo es α Carinae (Alfa Carinae)." */
+      catalogName: (written, long) => (written === long ? `Su nombre de catálogo es ${long}.` : `Su nombre de catálogo es ${written} (${long}).`),
+      noProperName: "No tiene nombre propio ni letra griega:",
+      greekLetter: (symbol, name, ordinal) => `${symbol} (${name.toLowerCase()}) es la ${ordinal} letra del alfabeto griego.`,
+      /** "de la Quilla", "de Orión", "del Centauro" (not "de el Centauro") */
+      of: (constellation) => `de ${constellation}`.replace(/^de el /, "del "),
+      superscript: (sup, ofConstellation) =>
+        `El ${sup} la distingue de otra estrella ${ofConstellation} con la misma letra.`,
+      bayer:
+        "Las estrellas de cada constelación se nombran con letras griegas, en general de la más brillante a la menos brillante: lo empezó Johann Bayer en 1603 y Nicolas-Louis de Lacaille lo completó en el cielo del sur, en el siglo XVIII.",
+      flamsteedText: (number) =>
+        `${number} es su número en el catálogo de John Flamsteed, publicado en 1725, que numera las estrellas de cada constelación de oeste a este.`,
+      /** "Hydri quiere decir «de la Hidra Macho» en latín." */
+      latin: (genitive, ofConstellation) => `${genitive} quiere decir «${ofConstellation}» en latín.`,
+      hrText: (number) =>
+        `No tiene nombre propio: se la conoce por números de catálogo. HR ${number} es su número en el Catálogo de Estrellas Brillantes, que reúne todas las que se ven a simple vista (HR viene de Harvard Revised, el catálogo de Harvard de 1908 en que se basa).`,
+      hipText: (number) =>
+        `No tiene nombre propio: HIP ${number} es su número en el catálogo del satélite Hipparcos, publicado en 1997.`,
+    },
   },
 };

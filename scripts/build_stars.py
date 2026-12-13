@@ -4,7 +4,8 @@ Downloads two pinned source files, keeps the stars brighter than a
 magnitude limit and writes them in the format the app reads.
 
 Sources:
-- HYG v4.4 (positions, magnitudes, colors, constellations, IAU names).
+- HYG v4.4 (positions, magnitudes, colors, constellations, IAU names and,
+  since step 41, catalog designations, distances and spectral types).
   License: CC BY-SA 4.0. https://codeberg.org/astronexus/hyg
 - d3-celestial starnames.json (Spanish names for a few stars, e.g. "Sirio").
   License: BSD-3-Clause. https://github.com/ofrohn/d3-celestial
@@ -99,6 +100,40 @@ def parse_float(value):
     return float(value) if value.strip() else None
 
 
+# HYG keeps a distance of 100 000 pc when the star has no parallax
+NO_DISTANCE_PC = 100_000
+
+
+def parse_int(value):
+    return int(float(value)) if value.strip() else None
+
+
+def designation_fields(row):
+    """Step 41: what a star without a proper name is called by.
+
+    - bayer: Greek letter, as in HYG ("Bet", "Gam-2" for gamma-2);
+    - flamsteed: Flamsteed number ("29" in 29 Orionis);
+    - hr: Yale Bright Star Catalogue number (HR 3803);
+    - distPc: distance in parsecs (Hipparcos, van Leeuwen 2007), none
+      without a parallax;
+    - spect: spectral type, like "G2IV" or "B0.5III".
+    Only the fields the star has are written, to keep the file small.
+    """
+    fields = {}
+    if row["bayer"].strip():
+        fields["bayer"] = row["bayer"].strip()
+    if parse_int(row["flam"]) is not None:
+        fields["flamsteed"] = parse_int(row["flam"])
+    if parse_int(row["hr"]) is not None:
+        fields["hr"] = parse_int(row["hr"])
+    dist = parse_float(row["dist"])
+    if dist is not None and 0 < dist < NO_DISTANCE_PC:
+        fields["distPc"] = round(dist, 2)
+    if row["spect"].strip():
+        fields["spect"] = row["spect"].strip()
+    return fields
+
+
 def load_spanish_names(path):
     """Map Hipparcos number -> Spanish name, only where d3-celestial has one."""
     names = json.loads(path.read_text(encoding="utf-8"))
@@ -143,6 +178,7 @@ def build_stars(hyg_path, spanish_names, max_mag):
                     "mag": round(mag, 2),
                     "colorIndex": round(color_index, 3) if color_index is not None else None,
                     "constellation": row["con"].strip() or None,
+                    **designation_fields(row),
                 }
             )
 

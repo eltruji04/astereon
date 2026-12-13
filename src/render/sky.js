@@ -23,6 +23,7 @@ import {
   starLimitMag,
 } from "./skyColor.js";
 import { starColor, starRadius } from "./starStyle.js";
+import { starLabel } from "../ui/starText.js";
 
 /** Layers shown when nothing else is said: all of them, in the order the layers panel lists them. */
 export const ALL_LAYERS = {
@@ -193,7 +194,8 @@ export function drawSky(ctx, size, scene) {
       y: point.y,
       radius,
       mag: star.mag,
-      name: texts.pick(star.name),
+      // Step 41: a star without a proper name goes by its catalog name ("β Hyi")
+      name: starLabel(star, texts),
     });
   }
 

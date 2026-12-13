@@ -4,15 +4,17 @@
  * Pure functions, tested without a screen. The panel (searchPanel.js)
  * shows what searchObjects() returns.
  *
- * What can be found: the Sun, the Moon, the planets, every star with a
- * proper name, by any of its names (Spanish or English, like "Sirio" or
- * "Sirius"), the 88 constellations (step 24), by their Spanish or
+ * What can be found: the Sun, the Moon, the planets, every star by any of
+ * its names (Spanish or English, like "Sirio" or "Sirius") and, since
+ * step 41, by its catalog name ("Alfa Canis Majoris", "β Hyi", "29 Ori",
+ * "HR 3803"), the 88 constellations (step 24), by their Spanish or
  * Latin name ("Cruz del Sur" or "Crux"), and the galaxies, clusters and
  * nebulae of step 26, by name or catalog number ("Laguna", "M8", "NGC 6523"),
  * and the satellites of step 27 ("ISS", "Estación Espacial Internacional").
  */
 
 import { FAINT_PLANET_IDS } from "../astro/solarSystem.js";
+import { starDesignation, starTitle } from "./starText.js";
 
 /** Most results shown at once: they fit on a phone screen above the keyboard. */
 export const MAX_RESULTS = 8;
@@ -53,9 +55,12 @@ export function buildSearchIndex(stars, bodies, texts, constellations = [], deep
     mag: FAINT_PLANET_IDS.includes(id) ? 10 + order : -100 + order,
   }));
   for (const star of stars) {
-    const name = texts.pick(star.name);
-    if (!name) continue;
-    const keys = [...new Set(Object.values(star.name).filter(Boolean).map(normalize))];
+    // Step 41: every star, also by its catalog name ("Beta Hydri", "bet hyi",
+    // "29 Ori", "HR 3803"); a proper name still comes first
+    const designation = starDesignation(star, texts);
+    const name = starTitle(star, texts);
+    const names = [...(star.name ? Object.values(star.name) : []), ...(designation?.keys ?? [])].filter(Boolean);
+    const keys = [...new Set(names.map(normalize))];
     entries.push({ kind: "star", id: star.id, name, keys, mag: star.mag, star });
   }
   for (const constellation of constellations) {
