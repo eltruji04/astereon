@@ -59,4 +59,18 @@ function strategyFor(pathname, base) {
   return "cache-first";
 }
 
-export { CHANGING_FILES, IMAGE_CACHE, SHELL_CACHE_PREFIX, isPrecached, strategyFor };
+/**
+ * Whether an answer from the internet can be kept and used. On 13/12/2026
+ * GitHub Pages published some files empty (0 bytes, with status 200: the
+ * page and stars.json among them), and the phone kept those empty copies:
+ * the app showed nothing, then no stars. An empty file of the app is never
+ * right, so it is treated like no answer.
+ *
+ * @param {{ok: boolean}} response
+ * @param {number} byteLength size of its body
+ */
+function isUsable(response, byteLength) {
+  return response.ok && byteLength > 0;
+}
+
+export { CHANGING_FILES, IMAGE_CACHE, SHELL_CACHE_PREFIX, isPrecached, isUsable, strategyFor };

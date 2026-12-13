@@ -9,7 +9,7 @@
  * strategy.js, then this code. So here those names already exist.
  * Written by hand, without libraries (decided in step 29).
  */
-/* global BASE, VERSION, PRECACHE, SHELL_CACHE_PREFIX, IMAGE_CACHE, strategyFor */
+/* global BASE, VERSION, PRECACHE, SHELL_CACHE_PREFIX, IMAGE_CACHE, strategyFor, isUsable */
 
 const SHELL_CACHE = SHELL_CACHE_PREFIX + VERSION;
 
@@ -19,15 +19,36 @@ const SHELL_CACHE = SHELL_CACHE_PREFIX + VERSION;
 const FIND = { ignoreSearch: true, ignoreVary: true };
 
 // Installing: keep a copy of every file of the app ("cache: reload" skips the
-// browser's own short-term copies, so these are the ones just published)
+// browser's own short-term copies, so these are the ones just published).
+// If any file comes back empty or with an error, the installation fails and
+// the version already on the phone stays: better an older app than a broken one.
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches
-      .open(SHELL_CACHE)
-      .then((cache) => cache.addAll(PRECACHE.map((file) => new Request(BASE + file, { cache: "reload" }))))
-      .then(() => self.skipWaiting()),
+    (async () => {
+      const cache = await caches.open(SHELL_CACHE);
+      try {
+        await Promise.all(
+          PRECACHE.map(async (file) => {
+            const request = new Request(BASE + file, { cache: "reload" });
+            const response = await fetch(request);
+            if (!(await usable(response))) throw new Error(`${file} came back empty or with an error`);
+            await cache.put(request, response);
+          }),
+        );
+      } catch (error) {
+        await caches.delete(SHELL_CACHE); // nothing half-kept
+        throw error;
+      }
+      await self.skipWaiting();
+    })(),
   );
 });
+
+/** Whether a response can be kept: not an error and not empty (see isUsable in strategy.js). */
+async function usable(response) {
+  if (!response.ok) return false;
+  return isUsable(response, (await response.clone().arrayBuffer()).byteLength);
+}
 
 // Activating: the new version takes over and the older copies are deleted
 // (the photos stay: their names never change)
@@ -59,17 +80,24 @@ async function answer(strategy, request) {
     // Opening the app: the newest page if there is internet, the kept one if
     // not. "no-cache" skips the browser's own short-term copy, which could be
     // an older page pointing to code files that are no longer kept
+    // An empty page from the internet counts as no internet
+    const kept = () => caches.match(BASE + "index.html", FIND);
     try {
-      return await fetch(request, { cache: "no-cache" });
+      const response = await fetch(request, { cache: "no-cache" });
+      if (await usable(response)) return response;
+      return (await kept()) ?? response;
     } catch {
-      return (await caches.match(BASE + "index.html", FIND)) ?? Response.error();
+      return (await kept()) ?? Response.error();
     }
   }
   if (strategy === "network-first") {
     try {
       const response = await fetch(request);
-      if (response.ok) (await caches.open(SHELL_CACHE)).put(request, response.clone());
-      return response;
+      if (await usable(response)) {
+        (await caches.open(SHELL_CACHE)).put(request, response.clone());
+        return response;
+      }
+      return (await caches.match(request, FIND)) ?? response;
     } catch {
       return (await caches.match(request, FIND)) ?? Response.error();
     }
@@ -79,7 +107,7 @@ async function answer(strategy, request) {
     const kept = await cache.match(request, FIND);
     if (kept) return kept;
     const response = await fetch(request);
-    if (response.ok) cache.put(request, response.clone());
+    if (await usable(response)) cache.put(request, response.clone());
     return response;
   }
   // cache-first

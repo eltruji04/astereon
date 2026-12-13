@@ -40,3 +40,12 @@ describe("strategyFor", () => {
     expect(strategyFor("/other-site/", BASE)).toBe("none");
   });
 });
+
+describe("isUsable (13/12/2026: GitHub Pages published empty files)", () => {
+  it("keeps only answers that are not errors and not empty", async () => {
+    const { isUsable } = await import("../../src/pwa/strategy.js");
+    expect(isUsable({ ok: true }, 372446)).toBe(true);
+    expect(isUsable({ ok: true }, 0)).toBe(false); // an empty stars.json or page
+    expect(isUsable({ ok: false }, 120)).toBe(false); // a 404 page
+  });
+});
