@@ -12,7 +12,6 @@ import {
   WHERE_IDS,
   askPosition,
   chosenWhere,
-  gpsAlreadyAllowed,
   hasLandscape,
   loadPlaceChoice,
   placeKey,
@@ -127,16 +126,6 @@ describe("askPosition", () => {
     for (const reason of ["unsupported", "denied", "unavailable", "polar"]) {
       expect(texts.layers.place.errors[reason]).toBeTruthy();
     }
-  });
-});
-
-describe("gpsAlreadyAllowed", () => {
-  it("is true only when the browser already allows it", async () => {
-    const permissions = (state) => ({ query: async () => ({ state }) });
-    expect(await gpsAlreadyAllowed(permissions("granted"))).toBe(true);
-    expect(await gpsAlreadyAllowed(permissions("prompt"))).toBe(false);
-    expect(await gpsAlreadyAllowed(permissions("denied"))).toBe(false);
-    expect(await gpsAlreadyAllowed(undefined)).toBe(false);
   });
 });
 

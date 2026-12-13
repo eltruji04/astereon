@@ -5,10 +5,10 @@
  * remembered between visits like the layers (see layers.js).
  *
  * Decided by Santiago:
- * - The GPS is asked only when "Mi ubicación" is tapped (or "Actualizar").
- *   When the app opens with "Mi ubicación" it uses the place kept last
- *   time, and asks the GPS again only if the browser already has the
- *   permission (no prompt when opening the app).
+ * - Since 13/12/2026 the GPS is asked every time the app opens (before,
+ *   only when "Mi ubicación" was tapped): the sky starts at the place kept
+ *   last time and moves when the GPS answers. Refused or without signal,
+ *   it stays (the FING for a first visit). Also asked on "Actualizar".
  * - The place is kept rounded to 0.01° (about 1 km): see roundCoordDeg().
  * - With "Mi ubicación" times are shown in the phone's time zone.
  * - Farther than MONTEVIDEO_RADIUS_KM from the FING the rambla is not
@@ -144,16 +144,4 @@ export function askPosition(geolocation = globalThis.navigator?.geolocation) {
       { enableHighAccuracy: false, timeout: 20_000, maximumAge: 10 * 60_000 },
     );
   });
-}
-
-/**
- * Whether the browser already lets the app use the GPS without asking (so
- * it can be refreshed quietly when the app opens).
- */
-export async function gpsAlreadyAllowed(permissions = globalThis.navigator?.permissions) {
-  try {
-    return (await permissions.query({ name: "geolocation" })).state === "granted";
-  } catch {
-    return false; // no Permissions API (older Safari): do not ask on opening
-  }
 }

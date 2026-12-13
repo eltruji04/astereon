@@ -34,7 +34,6 @@ import { isShown, layerOf, loadLayers, saveLayers } from "./ui/layers.js";
 import { loadLandscapeChoice, saveLandscapeChoice } from "./ui/landscapeChoice.js";
 import {
   askPosition,
-  gpsAlreadyAllowed,
   hasLandscape,
   loadPlaceChoice,
   placeKey,
@@ -298,19 +297,17 @@ function applyPlace(choice) {
 }
 
 /**
- * Asks the GPS where the phone is, and uses it if it answers. "quiet":
- * when the app opens, with the permission already given; nothing is shown
- * while it searches or if it fails, and the place kept last time stays.
+ * Asks the GPS where the phone is, and uses it if it answers. While it
+ * searches, or if it fails, the place kept last time stays and the layers
+ * panel says what happened.
  */
-function askGps({ quiet = false } = {}) {
+function askGps() {
   const request = ++placeRequest;
-  if (!quiet) {
-    placeStatus = "searching";
-    layersPanel.refresh();
-  }
+  placeStatus = "searching";
+  layersPanel.refresh();
   askPosition().then((answer) => {
-    if (request !== placeRequest) return; // Montevideo was chosen meanwhile
-    placeStatus = answer.ok || quiet ? null : answer.reason;
+    if (request !== placeRequest) return; // Parque Rodó or Pocitos was chosen meanwhile
+    placeStatus = answer.ok ? null : answer.reason;
     if (answer.ok && placeKey(placeLocation(answer.choice)) !== placeKey(place)) applyPlace(answer.choice);
     layersPanel.refresh();
   });
@@ -637,14 +634,12 @@ Promise.allSettled([weatherLoaded, meteorsLoaded, satellitesLoaded]).then(() => 
 // The 3D landscape comes after the stars: the sky never waits for it
 prepareLandscape(landscapeId);
 
-// "Mi ubicación" (step 35): the place kept last time is used right away; if
-// the browser already allows the GPS, ask it again quietly (the phone may have
-// traveled since). Without the permission, nothing is asked when opening.
-if (placeChoice.mode === "gps") {
-  gpsAlreadyAllowed().then((allowed) => {
-    if (allowed) askGps({ quiet: true });
-  });
-}
+// Every time the app opens it asks the GPS (asked by Santiago on 13/12): the
+// sky starts where it was last time (the GPS place kept then, or the FING)
+// and moves to the phone's place when the GPS answers. The browser asks for
+// the permission the first time; if it is refused or there is no signal, the
+// sky stays at the FING and the layers panel says why.
+askGps();
 
 // Card content is not needed to draw the sky: load it afterwards, and
 // refresh the card if one was opened before it arrived.
