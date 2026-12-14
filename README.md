@@ -118,16 +118,15 @@ Astereon is also a learning project in web development, built one step at a time
 - **Tonight's summary:** the night is sampled every 10 minutes from sunset to sunrise. A planet counts as visible when it is at least 10° high with the Sun at least 6° below the horizon (the same rule as the ISS's passes). The verdict is the app's own rule, not an official scale: it looks at the forecast's hours of full darkness (Sun below −18°); an hour is clear with at most 30 % cloud cover and 30 % chance of rain, and the Moon spoils it when it is at least half lit and up during at least half of the dark hours.
 - **Pointing the phone:** the browser's orientation sensors (the W3C DeviceOrientation events) give three angles; `src/ui/orientation.js` turns them into where the camera looks and how the screen is tilted, and the projection gained a roll so the sky turns with the phone. The compass finds magnetic north: in Montevideo it is turned to true north with the magnetic declination, −11.8° (the International Geomagnetic Reference Field, IGRF-14, from the [British Geological Survey](https://geomag.bgs.ac.uk)); elsewhere, and for the phone's own compass errors, "Ajustar" does it by hand. Over the camera, the sky is drawn at the camera's field of view, estimated for a typical main camera (about 26 mm equivalent), since browsers do not say what a camera sees. The camera's picture never leaves the phone.
 - **What it teaches about the web:** canvas drawing, touch gestures, working with APIs and JSON, progressive web apps, Git and GitHub, and continuous deployment.
-- **Tests:** 1,291 automated tests with [Vitest](https://vitest.dev/), run before every publication.
+- **Tests:** 1,346 automated tests with [Vitest](https://vitest.dev/), run before every publication.
 
 ### Versions
 
+Astereon follows [Semantic Versioning](https://semver.org/). While the version starts with 0 the app is in its initial development and anything may change; 1.0.0 will mark the first version considered stable. From then on, a new **minor** version (1.1.0) adds features, a **patch** (1.0.1) only fixes things, and a new **major** version (2.0.0) means a change that breaks what people already rely on, such as settings saved on the phone or the format of a shared link.
+
 | Version | Main features |
 | --- | --- |
-| **v1** | The sky at the current moment: bright stars, Sun, Moon with its phase, planets, drag and zoom, object cards, layers, red mode, Parque Rodó landscape |
-| **v2** | Constellations, time control, search, deep-sky objects, ISS and satellites, Rambla de Pocitos landscape, installable and offline |
-| **v3** | Tonight's summary, weather and cloud cover, events, news, reminders, GPS location |
-| **Since v3** | The sky's color by the Sun, satellite silhouettes, detailed planets, Uranus and Neptune, catalog names and facts for every star, the night timelapse and object paths, the lines that teach, pointing the phone at the sky, and the sky of a special date with pictures to share |
+| **0.1.0** | The first public release. The sky at the current moment from Montevideo or from wherever you are: stars, the Sun, the Moon and all the planets with detail when zooming in, constellations, deep-sky objects, the ISS and two other satellites, object cards with photos, layers and the lines that teach, red mode, the Parque Rodó and Pocitos landscapes, time control with the night timelapse, search, tonight's summary, weather, events, news, alerts, installable and offline, pointing the phone at the sky, and the sky of a special date with pictures to share |
 
 ### Run it locally
 
@@ -221,4 +220,6 @@ Una app que enseña tiene que estar bien. Pruebas automáticas comparan las posi
 
 ### Cómo está hecha
 
-Todo corre en el navegador, sin servidor propio, y se publica gratis en GitHub Pages. Está escrita en JavaScript con Vite, y los datos se preparan con scripts de Python. Además de una herramienta para observar, es un proyecto para aprender astronomía y programación paso a paso: cada función está pensada alrededor de un concepto real, y 1.261 pruebas automáticas cuidan que todo siga funcionando. El código está bajo licencia MIT, y cada dato y cada foto mantienen el crédito y la licencia de su fuente.
+Todo corre en el navegador, sin servidor propio, y se publica gratis en GitHub Pages. Está escrita en JavaScript con Vite, y los datos se preparan con scripts de Python. Además de una herramienta para observar, es un proyecto para aprender astronomía y programación paso a paso: cada función está pensada alrededor de un concepto real, y 1.346 pruebas automáticas cuidan que todo siga funcionando. El código está bajo licencia MIT, y cada dato y cada foto mantienen el crédito y la licencia de su fuente.
+
+Las versiones siguen el [versionado semántico](https://semver.org/lang/es/). Mientras empiecen con 0 (la primera es la **0.1.0**), la app está en desarrollo inicial y cualquier cosa puede cambiar; la 1.0.0 será la primera versión estable.
