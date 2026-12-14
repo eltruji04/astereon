@@ -1,51 +1,104 @@
 # Astereon
 
-**Tonight's sky from Montevideo.** A web app for stargazing and for learning astronomy, built mobile-first.
+**Tonight's sky, open to everyone.** A free web app that shows the sky above you right now, helps you recognize what you see, and explains it along the way. Made in Montevideo, mobile-first, and usable anywhere.
 
-🔭 **Live:** [eltruji04.github.io/astereon](https://eltruji04.github.io/astereon/)
+🔭 **Open it now:** [eltruji04.github.io/astereon](https://eltruji04.github.io/astereon/). No download, no account and nothing to pay.
 
-> **Status: version 3.** The sky from Montevideo (or from wherever you are, with the GPS) at any moment: stars, Sun, Moon and planets, constellations, galaxies and clusters, the ISS and other satellites, object cards, search, layers, a sky that changes color with the Sun (it can be turned off), a red night mode and 3D landscapes of the Rambla del Parque Rodó and the Rambla de Pocitos. A summary of tonight, the cloud forecast, the coming events with calendar reminders, and astronomy news. It can be installed on a phone and works without internet.
+*[Leer en español más abajo.](#en-español)*
 
-*[Resumen en español más abajo.](#resumen-en-español)*
-
-| The sky tonight | An object card | Layers and red mode |
+| The sky tonight | Tonight in 30 seconds | An object card |
 | --- | --- | --- |
-| ![The sky from Montevideo, with the Facultad de Ingeniería on the horizon](docs/screenshots/phone-sky.jpg) | ![Saturn's card, with a Cassini photo and its text](docs/screenshots/phone-card.jpg) | ![The layers panel, with the red night mode switch](docs/screenshots/phone-layers.jpg) |
+| ![The sky from Montevideo at night, with Sirius, Canopus and the Magellanic Clouds over the Facultad de Ingeniería](docs/screenshots/phone-sky.jpg) | ![Tonight's summary: a verdict, the clouds hour by hour and what can be seen](docs/screenshots/phone-tonight.jpg) | ![Saturn zoomed in, with its rings, and its card with a Cassini photo](docs/screenshots/phone-card.jpg) |
+| **Lines that teach** | **The night in 20 seconds** | **Layers** |
+| ![The ecliptic with Saturn, Neptune and Uranus on it and where the Sun is each month, the celestial equator, the meridian and the altitude grid](docs/screenshots/phone-lines.jpg) | ![Star trails circling the south celestial pole, like a long-exposure photo](docs/screenshots/phone-trails.jpg) | ![The layers panel with the "Para aprender" group](docs/screenshots/phone-layers.jpg) |
 
-![On a computer: Achernar's card next to the sky and the landscape](docs/screenshots/desktop.jpg)
+![On a computer: Saturn's card next to the sky, with the ecliptic, the Moon and the Sun's place each month](docs/screenshots/desktop.jpg)
 
 ---
 
-## What it does
+## Why Astereon
 
-- **Shows the sky right now** as seen from Montevideo: 1,637 stars with their real colors, the Sun, the Moon with its phase, and the planets, with the cardinal points.
-- **Drag and pinch** to look around and zoom, with a finger or a mouse.
-- **Travel in time:** drag a 12-hour bar whose center is always the time shown, like turning a dial; it marks sunset, sunrise and the fully dark hours (Sun more than 18° below the horizon). Arrows change the day, and "Ahora" comes back to the present. **▶ plays the night** (sunset to sunrise) in 20 seconds, and the bright stars and planets leave trails like a long-exposure photo: looking south, they draw circles around the south celestial pole.
-- **Tap any object** to open its card: how bright it is, where it is now, when it rises or sets tonight, when it is highest, and, for 41 objects, a photo, a short text and links to learn more. Every star has a name (its catalog one if it has no proper name, like "Beta Hydri" or "HR 3803"), its distance, temperature and kind ("subgigante amarilla"), and where its name comes from. "Ver su camino esta noche" draws the object's path across the sky during the night, with the time every 2 hours.
-- **Feels local:** the horizon is a 3D model of the Rambla del Parque Rodó with the Facultad de Ingeniería behind, or of the Rambla de Pocitos (choose it under "Paisaje" in the layers panel), built from OpenStreetMap. Buildings and trees hide what is behind them, like in the real sky.
-- **Satellites:** the International Space Station, the Chinese station Tiangong and the Hubble Space Telescope move across the sky in real time, drawn empty when they are in the Earth's shadow. Their cards list the next visible passes over Montevideo.
-- **Layers:** show or hide names, planets, stars, constellations, deep-sky objects, satellites and the landscape (without it, you can see what is below the horizon).
-- **Lines that teach** ("Para aprender" in the layers panel, off by default): the **celestial equator** (with the celestial pole, the point the whole sky turns around), the **ecliptic**, the Sun's yearly path, with where the Sun is on the 1st of each month (the Moon and the planets are always near it), the **meridian** from north to south through the zenith, where every object is highest, and an **altitude and azimuth grid** in degrees, finer when zooming in. Each line has its own color and its name written along it.
-- **Tonight in 30 seconds:** the first time the app is opened each night, a welcome screen sums the night up: a verdict ("Muy buena noche"…) and one sentence that mixes the clouds, the Moon and the hours of full darkness, the clouds hour by hour, and what can be seen and when (the Moon, the planets, the ISS's passes, and that night's meteor showers, conjunctions or eclipses). Tapping one shows the sky at that moment; "Ver el cielo" goes to the sky.
-- **Is it worth going out?** A small summary at the top left shows the forecast for the hour the sky shows (clouds, chance of rain, temperature); tapping it opens the night's summary again, and from there the whole night hour by hour, with wind; tapping an hour shows the sky at that time. Forecast by [Open-Meteo](https://open-meteo.com).
-- **What's coming:** the "Eventos" button lists the next 3 months as seen from Montevideo: meteor showers (with how many meteors to expect here, and whether the Moon gets in the way), full and new Moons, eclipses, conjunctions and the ISS's next passes. Tapping one shows the sky at that moment, looking toward it.
-- **Reminders:** each event has an "add to calendar" button (Google Calendar, or an .ics file for the iPhone and other calendars, with an alarm: 15 minutes before an ISS pass, an hour before an eclipse, at sunset for conjunctions and meteor showers), so the phone reminds you even with the app closed. While the app is open, a notice at the top says what is coming ("En 12 min pasa la ISS") and "Ver" shows it in the sky. No server and no notification permission needed.
-- **News:** a second tab in the same panel, "Novedades", lists the latest astronomy news in Spanish from [NASA Ciencia](https://ciencia.nasa.gov), [ESO](https://www.eso.org/public/spain/) and [NOIRLab](https://noirlab.edu/public/es/), refreshed automatically; tapping one opens the full article on its site.
-- **Install it, use it offline:** on Android, "Instalar Astereon" in the layers panel puts it on the home screen (on an iPhone: Share → Add to Home Screen). Once opened, the sky works without internet; card photos are kept once seen.
-- **Anywhere:** every time the app opens it asks the phone's GPS and moves the sky there ("Mi ubicación"), up to 65° of latitude; without permission or signal it stays in Montevideo. "Parque Rodó" and "Pocitos" in the layers panel go back to Montevideo. The sky, the times (in the phone's time zone), the forecast, the events and the satellite passes follow; far from Montevideo the horizon is flat ground. The place is kept rounded to 0.01° (about 1 km), only on the phone.
-- **Works outside at night:** a red mode that keeps your eyes adapted to the dark, with no blue flash when the app opens.
+Anyone can look up at night and wonder what that bright point is, why the stars turn, or where the Sun will set next month. Astronomy is one of the oldest and most shared human curiosities, yet the tools to explore it are often paid, packed with ads, or written for people who already know the vocabulary.
 
-## Roadmap
+Astereon wants to close that gap. Its goal is to bring more people to astronomy and to the simple pleasure of observing the sky, freely and with no barriers:
 
-| Version | Main features |
+- **Free and open.** The app costs nothing, has no ads, needs no account and keeps no analytics. Its code is open source (MIT) and its data comes from public, citable sources, credited below.
+- **Learning by looking.** Every object tells its own story: what it is, how far away it is, why it has that color, where its name comes from, and how to find it tonight. The concepts appear when you need them, not before.
+- **Made to go outside.** A summary of tonight, a cloud forecast and a red mode that protects your night vision turn the phone into an observing companion, even without internet.
+- **Rooted in a place.** The horizon is a 3D model of Montevideo's waterfront, the Rambla del Parque Rodó with the Facultad de Ingeniería or the Rambla de Pocitos, so the sky on the screen looks like the one you see from the street. With the phone's GPS, the sky follows you anywhere up to 65° of latitude.
+
+## What you can do with it
+
+### Find out if tonight is worth it
+
+- **Tonight in 30 seconds.** The first time you open the app each night, a welcome screen sums it up: a verdict ("Muy buena noche"…), a sentence that weighs the clouds, the Moon and the hours of full darkness, the clouds hour by hour, and what can be seen and when (the Moon, the planets, passes of the International Space Station, and that night's meteor showers, conjunctions or eclipses).
+- **Is it cloudy?** A small summary at the top left shows the forecast for the hour on screen; tapping it opens the night hour by hour, with wind. Forecast by [Open-Meteo](https://open-meteo.com).
+
+### Look up and recognize what you see
+
+- **The sky right now**, drawn as you see it: 1,637 stars with their real colors, the Sun, the Moon with its phase, the planets from Mercury to Neptune, the 88 constellations, and 12 galaxies, star clusters and nebulae visible without a telescope from the southern sky (the Magellanic Clouds, Omega Centauri, the Orion and Carina nebulae…).
+- **Satellites live:** the International Space Station, China's Tiangong station and the Hubble Space Telescope cross the sky in real time, each drawn with its own silhouette, and empty when it enters the Earth's shadow.
+- **Search** for a planet, a star or a constellation ("Saturno", "Cruz del Sur", "M42") and the view flies to it. If the horizon or a building hides it, the app says so.
+- **Drag and pinch** to look around and zoom. Up close, the planets show their disks: Jupiter's bands, Saturn's rings, the phases of Venus and the seas of the Moon.
+
+### Learn as you explore
+
+- **Tap any object** to open its card: how bright it is, where it is now, when it rises, culminates and sets. 46 objects have a text written for Astereon and links to learn more, 37 of them with a photo. Every star, even those without a proper name, gets its catalog name ("Beta Hydri", "HR 3803"), its distance in light years, its temperature, what kind of star it is and the story of its name.
+- **Lines that teach** ("Para aprender" in the layers panel): the **celestial equator** with the pole the whole sky turns around; the **ecliptic**, the Sun's yearly path, marked with where the Sun stands on the first day of each month, which shows why the Moon and the planets always appear near it; the **meridian**, where every object reaches its highest point; and an **altitude and azimuth grid** in degrees.
+- **Watch the sky move.** ▶ plays a whole night in 20 seconds and the stars leave trails, as in a long-exposure photo: looking south, they draw circles around the south celestial pole. From any card, "Ver su camino esta noche" draws that object's path across the sky, with the time every two hours.
+- **Day and dusk, too.** The sky changes color with the Sun's altitude and only the objects bright enough for that sky are drawn, so you learn when each one becomes visible.
+
+### Plan ahead
+
+- **Travel in time** with a 12-hour bar that turns like a dial. It marks sunset, sunrise and the fully dark hours; arrows change the day, and "Ahora" returns to the present.
+- **What's coming:** the "Eventos" panel lists the next three months, as seen from where you are: meteor showers (with how many meteors to expect here and whether the Moon will get in the way), full and new Moons, eclipses, conjunctions and the ISS's next passes. Tapping one shows the sky at that moment.
+- **Reminders without a server:** add any event to your calendar (Google Calendar, or an .ics file with an alarm), so the phone reminds you even with the app closed. While the app is open, a notice says what is about to happen ("En 12 min pasa la ISS").
+- **News:** a "Novedades" tab gathers the latest astronomy news in Spanish from [NASA Ciencia](https://ciencia.nasa.gov), [ESO](https://www.eso.org/public/spain/) and [NOIRLab](https://noirlab.edu/public/es/), refreshed automatically.
+
+### Take it outside
+
+- **Red mode** turns the whole app red, the light that least disturbs the eyes' adaptation to the dark, with no white flash when it opens.
+- **Install it** on the home screen (on Android, "Instalar app" in the layers panel; on an iPhone, Share → Add to Home Screen). Once opened, the sky works without internet.
+- **Anywhere:** the app asks the GPS each time it opens and computes the sky, the times, the forecast, the events and the satellite passes where you are. Your position is rounded to about 1 km and stays on your phone; only that rounded position is sent to Open-Meteo for the forecast.
+
+## Your first night with Astereon
+
+1. Open the app at dusk and read the welcome screen: it tells you whether the night is good for observing and what to look for.
+2. Tap "Ver el cielo", hold the phone toward the horizon you are facing and drag until the cardinal points match.
+3. Tap the brightest point you see. If it does not twinkle, it is probably a planet: its card says which one and when it sets.
+4. Open the layers panel, turn on **Eclíptica** and notice that the planets and the Moon line up along it.
+5. Before going outside, turn on **Modo rojo**, and give your eyes about twenty minutes to adapt to the dark.
+
+## Concepts you will meet
+
+| Concept | Where it shows up |
 | --- | --- |
-| **v1** ✅ | Sky for the current moment: bright stars, Sun, Moon with its phase, planets, drag and zoom, object cards, layers, red mode, Parque Rodó landscape |
-| **v2** ✅ | Constellations, time control, search, deep-sky objects, ISS and satellites, Rambla de Pocitos horizon, installable and offline |
-| **v3** ✅ | "Tonight in 30 seconds" summary, weather and cloud cover, events, news, alerts, GPS location |
+| Horizontal coordinates (altitude and azimuth) | Where to look: the altitude and azimuth grid, and how high and in which direction each card places its object |
+| Equatorial coordinates and the celestial poles | The celestial equator layer; star trails circling the south pole |
+| The ecliptic and the zodiac | The ecliptic layer, with the Sun's place each month |
+| The Earth's rotation and sidereal time | The time bar and the night timelapse |
+| Apparent magnitude | Star sizes, and which objects survive twilight or city light |
+| Star color, temperature and distance | Every star card |
+| Moon phases and twilight | The Moon's drawing, the dark hours on the time bar, tonight's verdict |
+| Ephemerides and conjunctions | Planet positions, the events panel |
+| Satellite orbits (orbital elements, SGP4) | The ISS, Tiangong and Hubble, and their passes |
+| Meteor showers and radiants | The events panel |
 
-## How it works
+## Accurate on purpose
 
-Everything runs in the browser: there is no backend. Positions are computed on the device at the selected time and drawn on a canvas.
+An app that teaches has to be right. The goal is to place every object within 0.1° of where it really is, and automated tests compare the app with professional references:
+
+- **Stars:** within **0.008°** of [Astropy](https://www.astropy.org) (IAU SOFA/ERFA algorithms) for 22 bright stars at 5 dates, and about 20″ from Stellarium Web.
+- **Sun, Moon and planets:** within **0.005°** of NASA's [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/); from Madrid, Sydney and Reykjavik, within **0.004°**. Rise, transit and set times within 2 minutes (Horizons gives whole minutes).
+- **Twilight:** the start and end of full darkness within 1 second of Horizons.
+- **Satellites:** visible passes over Montevideo within 3 seconds of [Heavens-Above](https://www.heavens-above.com); the ISS's position within 0.05° of Horizons on the day of its orbital data.
+- **Events:** the partial solar eclipse of 2027 February 6 seen from Montevideo matches NASA's (Fred Espenak's) tables within a minute and 1 % of obscuration; full and new Moons are within 2 minutes of the US Naval Observatory; meteor-shower maxima within an hour of the International Meteor Organization's calendars; conjunction separations within 0.02° of Horizons.
+- **Teaching lines:** the ecliptic passes within 15″ of the Sun as Horizons places it from Montevideo on the first day of each month of 2027.
+- **Stars' facts:** distances checked against Gaia DR3 (half of them within 3.3 %) and temperatures against Gaia DR3 (half within 135 K for cooler stars).
+
+## Under the hood
+
+Astereon is also a learning project in web development, built one step at a time, with code commented to be read and followed. Everything runs in the browser, with no backend: positions are computed on the device at the selected time and drawn on a canvas.
 
 - **Built with:** modern JavaScript (ES modules) and [Vite](https://vite.dev/).
 - **Hosting:** GitHub Pages, published automatically by GitHub Actions on every push to `main`.
@@ -60,17 +113,19 @@ Everything runs in the browser: there is no backend. Positions are computed on t
 - **Weather:** [Open-Meteo](https://open-meteo.com)'s free forecast API (no key, data under CC BY 4.0), asked by each phone at most once an hour; the last forecast is kept in the browser, so it also shows offline.
 - **Events:** eclipses, Moon phases and conjunctions are computed with Astronomy Engine for the next 90 days; meteor showers come from the IMO's Meteor Shower Calendar, whose maxima are given as solar longitudes (J2000.0) that the app turns into moments for any year. Expected meteors per hour from Montevideo: the ZHR times the sine of the radiant's highest altitude in the dark; showers whose radiant never rises here (the Quadrantids, the Ursids) are left out.
 - **Tonight's summary:** the night is sampled every 10 minutes from sunset to sunrise. A planet counts as visible when it is at least 10° high with the Sun at least 6° below the horizon (the same rule as the ISS's passes). The verdict is the app's own rule, not an official scale: it looks at the forecast's hours of full darkness (Sun below −18°); an hour is clear with at most 30 % cloud cover and 30 % chance of rain, and the Moon spoils it when it is at least half lit and up during at least half of the dark hours.
-- **Tests:** 1,260 automated tests with [Vitest](https://vitest.dev/), run before every publication.
-- **Accuracy:** the goal is 0.1°. Automated tests compare the app with the worked examples in Meeus' *Astronomical Algorithms* and with [Astropy](https://www.astropy.org) (IAU SOFA/ERFA algorithms): 22 bright stars at 5 dates from Montevideo agree within **0.008°**. The Sun, Moon and planets are compared with NASA's [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) and agree within **0.005°**. Rise, transit and set times agree with Horizons within 2 minutes (Horizons gives whole minutes), and star times with the classic formulas in Meeus within 30 seconds. The start and end of full darkness (astronomical twilight) agree with Horizons within 1 second. Eclipses agree with NASA's (Fred Espenak's) tables: for the partial solar eclipse of 2027 February 6 seen from Montevideo, begin, maximum and end within a minute and the obscured fraction (86 %) within 1 %. Full and new Moons agree with the US Naval Observatory within 2 minutes, shower maxima with the IMO calendars' times within an hour, and conjunction separations with JPL Horizons within 0.02°. In tonight's summary, the stretch when each planet can be seen is checked against its rise and set times from Horizons (it starts and ends 30 to 90 minutes from them, while the planet climbs to or sinks from 10°). Satellite passes over the FING agree with [Heavens-Above](https://www.heavens-above.com) within 3 seconds, and satellite positions with Horizons within 0.05° for the ISS on the day of its orbital data (a few days later, both follow the same path within 0.02°, about a second apart). Away from Montevideo (for the GPS), the Sun, Moon, Jupiter and Saturn seen from Madrid, Sydney and Reykjavik (near the 65° limit) agree with Horizons within **0.004°**, and their rise, transit and set times within a minute. The ecliptic drawn in the sky passes within 15″ of the Sun as JPL Horizons places it from the FING on the 1st of each month of 2027, and its month marks are within 10″ of Horizons' ecliptic longitude of the Sun.
+- **What it teaches about the web:** canvas drawing, touch gestures, working with APIs and JSON, progressive web apps, Git and GitHub, and continuous deployment.
+- **Tests:** 1,261 automated tests with [Vitest](https://vitest.dev/), run before every publication.
 
-## What this project teaches
+### Versions
 
-Each feature is built around a real concept:
+| Version | Main features |
+| --- | --- |
+| **v1** | The sky at the current moment: bright stars, Sun, Moon with its phase, planets, drag and zoom, object cards, layers, red mode, Parque Rodó landscape |
+| **v2** | Constellations, time control, search, deep-sky objects, ISS and satellites, Rambla de Pocitos landscape, installable and offline |
+| **v3** | Tonight's summary, weather and cloud cover, events, news, reminders, GPS location |
+| **Since v3** | The sky's color by the Sun, satellite silhouettes, detailed planets, Uranus and Neptune, catalog names and facts for every star, the night timelapse and object paths, and the lines that teach |
 
-- **Astronomy:** equatorial and horizontal coordinates (and the lines that show them: celestial equator, ecliptic, meridian, altitude and azimuth grid), sidereal time, map projections, apparent magnitude, star color and temperature, ephemerides, lunar phases and twilight, satellite orbits (TLE and SGP4).
-- **Web development:** canvas drawing, touch gestures, working with APIs and JSON, progressive web apps, Git and GitHub, and continuous deployment.
-
-## Run it locally
+### Run it locally
 
 You need [Node.js](https://nodejs.org/) 26 or newer.
 
@@ -82,7 +137,7 @@ npm run preview  # serve the built site locally
 npm test         # run the automated tests
 ```
 
-The reference positions used by the tests come from Astropy. To regenerate them (only needed if the stars or dates change):
+The reference positions used by the tests come from Astropy and JPL Horizons (scripts in `scripts/`). To regenerate the Astropy ones (only needed if the stars or dates change):
 
 ```bash
 python3 -m venv scripts/.venv
@@ -90,11 +145,12 @@ scripts/.venv/bin/pip install -r scripts/requirements.txt
 scripts/.venv/bin/python scripts/make_reference_positions.py
 ```
 
-## Observing location
+### Observing location
 
 Until the GPS answers (or if it cannot), the sky is computed for the Faculty of Engineering (Universidad de la República), Parque Rodó, Montevideo: latitude −34.91973°, longitude −56.16687°. Time is shown in the `America/Montevideo` time zone.
 
-Every time the app opens it asks the phone's GPS ("Mi ubicación" in the layers panel) and, if it answers, the sky is computed for that position instead, rounded to 0.01° (about 1 km; it moves the stars by 0.01° at most), at sea level, with times in the phone's time zone. The position is kept only in the browser (`localStorage`) and sent only to Open-Meteo for the forecast. Places closer to the poles than 65° are not used yet: there the Sun can stay up or down for whole days, and the app counts on a sunset every night. More than 20 km from the FING the 3D landscape is replaced by flat ground.
+With the GPS, the sky is computed for the phone's position instead, rounded to 0.01° (about 1 km; it moves the stars by 0.01° at most), at sea level, with times in the phone's time zone. The position is kept only in the browser (`localStorage`) and sent only to Open-Meteo for the forecast. Places closer to the poles than 65° are not used yet: there the Sun can stay up or down for whole days, and the app counts on a sunset every night. More than 20 km from the FING the 3D landscape is replaced by flat ground.
+
 
 ## Data
 
@@ -122,20 +178,39 @@ python3 scripts/fetch_satellites.py          # satellite orbits (the workflow ru
 | `public/data/meteors.json` | 17 main meteor showers: activity, maximum (solar longitude), radiant, speed, ZHR, made by `scripts/build_meteors.py` | International Meteor Organization, [2027 Meteor Shower Calendar](https://www.imo.net/files/meteor-shower/cal2027.pdf) (J. Rendtel, ed.), Table 5 | Facts, with their source |
 | Weather forecast (not stored in the repository: asked by the app) | Hourly cloud cover, chance of rain, temperature and wind for the FING, a week ahead | [Open-Meteo.com](https://open-meteo.com) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), credited in the app's weather panel |
 | `public/data/news.json` | Latest news (title, date, link, a short summary and the picture each site publishes with it), refreshed by `scripts/fetch_news.py` from the sources' RSS feeds | [NASA Ciencia](https://ciencia.nasa.gov/feed/), [ESO](https://www.eso.org/public/spain/news/feed/) and [NOIRLab](https://noirlab.edu/public/es/news/feed/), in Spanish | NASA: public domain (US government work); ESO and NOIRLab: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credited in the app; pictures are shown from the sources' sites |
-| `src/i18n/constellations.es.js` | Spanish names of the 88 constellations | José Luis Comellas, *Astronomía*, as listed in [Spanish Wikipedia](https://es.wikipedia.org/w/index.php?title=Anexo:Constelaciones&oldid=175202297) | Names (facts) |
 
 ## License
 
-The code is under the [MIT](LICENSE) license. Data files in `public/data/` keep the license of their sources, and each photo in `public/images/` keeps its own license (see [Data](#data)).
+The code is under the [MIT](LICENSE) license: you are free to use it, study it and build on it. Data files in `public/data/` keep the license of their sources, and each photo in `public/images/` keeps its own license (see [Data](#data)).
 
 ---
 
-## Resumen en español
+## En español
 
-**Astereon** es una app web para observar el cielo de esta noche desde Montevideo y aprender astronomía, pensada primero para el celular. El nombre mezcla *astro* y *estéreo*.
+**Astereon** es una app web gratuita para mirar el cielo de esta noche, reconocer lo que se ve y aprender astronomía mientras se explora. Nació en Montevideo, está pensada primero para el celular y funciona en cualquier lugar. El nombre une *astro* y *estéreo*: el cielo y la música.
 
-Muestra el cielo de este momento con 1.637 estrellas, el Sol, la Luna con su fase y los planetas. Si tocás un objeto, se abre su ficha: cuánto brilla, dónde está, cuándo sale o se pone y, para 41 objetos, una foto, un texto corto y enlaces para aprender más. En el horizonte está la rambla del Parque Rodó con la Facultad de Ingeniería en 3D, o la Rambla de Pocitos, armadas con datos de OpenStreetMap. Dibuja las figuras y los nombres de las 88 constelaciones y 12 galaxias, cúmulos y nebulosas que se ven sin telescopio, cada uno con su ficha. Muestra en vivo la Estación Espacial Internacional, la estación china Tiangong y el telescopio Hubble, con sus próximas pasadas visibles desde Montevideo. Además tiene un buscador que lleva la vista hasta cualquier objeto o constelación, capas para mostrar u ocultar cosas, un cielo que cambia de color con el Sol (celeste de día, naranja al atardecer; se puede apagar), líneas que enseñan (el ecuador celeste con el polo, la eclíptica con dónde está el Sol cada mes, el meridiano con el cenit y una cuadrícula de altura y acimut, en el grupo "Para aprender" de Capas), un modo rojo para usar afuera de noche y una barra de horas para ver el cielo en cualquier momento, con la hora siempre en el centro y las horas de oscuridad total marcadas. Con ▶ la noche entera pasa en 20 segundos y las estrellas dejan estelas, como en una foto de larga exposición; desde la ficha de cada objeto se puede dibujar su camino durante la noche.
+🔭 **Abrila ahora:** [eltruji04.github.io/astereon](https://eltruji04.github.io/astereon/). No hay que descargar nada, crear una cuenta ni pagar.
 
-**Estado:** versión 3. La v2 sumó control del tiempo, buscador, constelaciones, cielo profundo, satélites, paisaje de Pocitos, y se instala en el celular y funciona sin internet. La v3 empezó con el clima, los eventos (los próximos 3 meses: lluvias de meteoros, eclipses, conjunciones, lunas llena y nueva, y pasadas de la ISS) y "Esta noche en 30 segundos": la primera vez que abrís la app cada noche, una pantalla de bienvenida te dice si es buena noche para mirar (nubes, Luna y horas de oscuridad), las nubes hora por hora y qué se ve y cuándo. Se vuelve a abrir tocando el clima, arriba a la izquierda (pronóstico de Open-Meteo). También tiene novedades: en el mismo panel que los eventos, una pestaña con las últimas noticias de astronomía en español de NASA Ciencia, ESO y NOIRLab, que se actualizan solas. Y alertas: cada evento se puede agregar al calendario del celular (que avisa aunque la app esté cerrada), y con la app abierta un aviso arriba dice lo que se viene, como "En 12 min pasa la ISS". Y desde la v3, ubicación por GPS: cada vez que abrís la app pide tu ubicación ("Mi ubicación" en Capas) y el cielo, las horas (en la hora del celular), el clima, los eventos y las pasadas de los satélites se calculan donde estés, hasta 65° de latitud; lejos de Montevideo el horizonte es un suelo liso. La ubicación se guarda redondeada (unos 1 km) y solo en el celular.
+### Por qué existe
 
-Todo corre en el navegador, sin servidor propio, y se publica gratis en GitHub Pages. Cada función está pensada para aprender un concepto real de astronomía o de programación.
+Cualquiera puede mirar hacia arriba de noche y preguntarse qué es ese punto brillante, por qué giran las estrellas o dónde se va a poner el Sol el mes que viene. La astronomía es una de las curiosidades más antiguas y compartidas, pero muchas de sus herramientas son pagas, están llenas de publicidad o dan por sabido el vocabulario.
+
+Astereon quiere acercar a más personas a la astronomía y al placer de observar el cielo, **de forma libre y gratuita**: sin publicidad, sin cuentas, sin estadísticas de uso y con el código abierto. Busca que el conocimiento sea **didáctico, accesible y divertido**: cada concepto aparece en el momento en que hace falta, al lado de lo que se está mirando.
+
+### Qué se puede hacer
+
+- **Saber si vale la pena salir.** La primera vez que abrís la app cada noche, una pantalla de bienvenida te dice si es buena noche para mirar (combina nubes, Luna y horas de oscuridad total), muestra las nubes hora por hora y qué se ve y cuándo: la Luna, los planetas, las pasadas de la Estación Espacial Internacional y las lluvias de meteoros, conjunciones o eclipses de esa noche.
+- **Reconocer lo que ves.** El cielo de este momento con 1.637 estrellas con su color real, el Sol, la Luna con su fase, los planetas de Mercurio a Neptuno, las 88 constelaciones y 12 galaxias, cúmulos y nebulosas que se ven sin telescopio. La ISS, la estación china Tiangong y el telescopio Hubble pasan en vivo. El buscador lleva la vista hasta cualquier objeto.
+- **Aprender explorando.** Al tocar un objeto se abre su ficha: cuánto brilla, dónde está, cuándo sale, cuándo está más alto y cuándo se pone. 46 objetos tienen un texto propio y enlaces para seguir aprendiendo, 37 con foto, y toda estrella muestra su distancia, su temperatura, qué tipo de estrella es y de dónde viene su nombre. En Capas, el grupo **"Para aprender"** dibuja el ecuador celeste con el polo, la eclíptica con el lugar del Sol cada mes, el meridiano con el cenit y una cuadrícula de altura y acimut.
+- **Ver moverse el cielo.** Con ▶ la noche entera pasa en 20 segundos y las estrellas dejan estelas, como en una foto de larga exposición. Desde cada ficha se puede dibujar el camino del objeto durante la noche.
+- **Planificar.** Una barra de horas permite ver el cielo en cualquier momento. El panel de eventos muestra los próximos tres meses (lluvias de meteoros, eclipses, conjunciones, lunas llena y nueva, pasadas de la ISS), que se pueden agregar al calendario del celular. La pestaña "Novedades" reúne noticias de astronomía en español de NASA Ciencia, ESO y NOIRLab.
+- **Salir afuera.** El modo rojo cuida la adaptación de la vista a la oscuridad. La app se instala en el celular y el cielo funciona sin internet. Con el GPS, el cielo se calcula donde estés; la ubicación se guarda redondeada (unos 1 km) y solo en el celular.
+- **Sentirlo propio.** En el horizonte está la rambla del Parque Rodó con la Facultad de Ingeniería, o la Rambla de Pocitos, en 3D, armadas con datos de OpenStreetMap.
+
+### Precisión
+
+Una app que enseña tiene que estar bien. Pruebas automáticas comparan las posiciones con referencias profesionales (Astropy, JPL Horizons de la NASA, Heavens-Above, el Observatorio Naval de EE. UU. y la International Meteor Organization). Las estrellas coinciden con Astropy a menos de 0,008° y el Sol, la Luna y los planetas con JPL Horizons a menos de 0,005°.
+
+### Cómo está hecha
+
+Todo corre en el navegador, sin servidor propio, y se publica gratis en GitHub Pages. Está escrita en JavaScript con Vite, y los datos se preparan con scripts de Python. Además de una herramienta para observar, es un proyecto para aprender astronomía y programación paso a paso: cada función está pensada alrededor de un concepto real, y 1.261 pruebas automáticas cuidan que todo siga funcionando. El código está bajo licencia MIT, y cada dato y cada foto mantienen el crédito y la licencia de su fuente.
