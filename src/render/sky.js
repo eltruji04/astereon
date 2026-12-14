@@ -77,6 +77,9 @@ export const ALL_LAYERS = {
  *   the night (see src/render/skyPath.js), drawn under the ground and the landscape
  * @param {object | null} [scene.trails] step 42: star trails while the night plays (see
  *   src/render/trails.js); with `recording`, this frame adds a step to them
+ * @param {boolean} [scene.overCamera] step 44: drawn over the phone's camera, so the
+ *   background and the ground stay transparent (the camera shows the real ones); the
+ *   horizon is a dashed line, and what is below it stays hidden with the landscape layer on
  * @param {{names: boolean, planets: boolean, stars: boolean, constellations: boolean, deepsky: boolean,
  *   satellites: boolean, equator: boolean, ecliptic: boolean, meridian: boolean, altAzGrid: boolean,
  *   landscape: boolean, skyColor: boolean}} [scene.layers]
@@ -102,7 +105,13 @@ export function drawSky(ctx, size, scene) {
   // twilight, a lighter sky where fainter objects fade away
   const sun = layers.skyColor && style.daylight ? bodies.find((body) => body.id === "Sun") : null;
   const daySky = sun && sun.altDeg > nightFrom(style.daylight.keys) ? sun : null;
-  if (daySky) {
+  if (scene.overCamera) {
+    ctx.clearRect(0, 0, size.width, size.height);
+    // Over a light picture (by day, or the city's glow) names and lines need a dark edge
+    ctx.save();
+    ctx.shadowColor = "rgba(0, 0, 0, 0.8)";
+    ctx.shadowBlur = 3;
+  } else if (daySky) {
     drawSkyBackground(ctx, size, frame, daySky, style.daylight);
   } else {
     ctx.fillStyle = style.background;
@@ -345,7 +354,9 @@ export function drawSky(ctx, size, scene) {
       taken: [...bodyBoxes, ...starNameBoxes, ...deepSkyNameBoxes],
     });
   }
-  if (layers.landscape) {
+  if (scene.overCamera) {
+    drawHorizonLine(ctx, frame, style.horizon);
+  } else if (layers.landscape) {
     drawGround(ctx, size, frame, horizonStyle);
     if (landscape?.panorama) drawPanorama(ctx, size, frame, landscape.panorama);
   } else {
@@ -364,6 +375,7 @@ export function drawSky(ctx, size, scene) {
   ) {
     drawHiddenSelection(ctx, size, frame, sky, scene, style);
   }
+  if (scene.overCamera) ctx.restore(); // the dark edge
 
   return hits;
 }

@@ -247,6 +247,38 @@ export default {
     closeMessage: "Cerrar el mensaje",
   },
 
+  // Pointing the phone at the sky (step 44, option C): the sky follows the
+  // phone, over the app's drawing or over the camera
+  pointing: {
+    button: "Apuntar al cielo",
+    close: "Dejar de apuntar",
+    adjust: "Ajustar",
+    done: "Listo",
+    /** "Dibujo | Cámara": what is behind the sky */
+    modesLabel: "Fondo",
+    modes: { drawing: "Dibujo", camera: "Cámara" },
+    /** At the top: where the phone points, "ENE 68°" and "altura 34°" */
+    headingLabel: (direction, azDeg, altDeg) => `Apuntás al ${direction}, ${azDeg}°, a ${altDeg}° de altura`,
+    azimuth: (direction, deg) => `${direction} ${deg}°`,
+    altitude: (deg) => `altura ${deg}°`,
+    directions: ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"],
+    /** Under the circle in the middle: what is there */
+    centerLabel: "En el centro",
+    waiting: "Mové un poco el celular…",
+    hint: "Mové el celular · dos dedos para acercar",
+    hintCamera: "Tocá una estrella para ver su ficha",
+    farAway: "Lejos de Montevideo la brújula puede errar más: tocá Ajustar",
+    noNorth: "Este navegador no dice dónde está el norte: tocá Ajustar",
+    /** "Ajustar": the finger drags the drawing onto the real sky */
+    adjusting: "Arrastrá el dibujo hasta que la Luna o una estrella brillante quede sobre la de verdad",
+    adjustingNoCamera: "Arrastrá el dibujo hasta que coincida con lo que ves alrededor del celular",
+    adjusted: (deg) => (deg === 0 ? "Listo: la brújula estaba bien" : `Listo: la brújula estaba corrida ${deg}°`),
+    noSensor: "Este dispositivo no tiene brújula: no se puede apuntar al cielo.",
+    sensorDenied: "Sin permiso para los sensores de movimiento no se puede apuntar al cielo.",
+    cameraDenied: "Sin permiso para la cámara: queda el dibujo.",
+    noCamera: "No se pudo abrir la cámara: queda el dibujo.",
+  },
+
   // Events (step 31): the next 3 months seen from the chosen place. Since step 33
   // the panel also has the news, in a second tab.
   events: {

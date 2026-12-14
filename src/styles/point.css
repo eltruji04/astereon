@@ -1,0 +1,259 @@
+/*
+ * Pointing the phone at the sky (step 44, option C): the button that
+ * starts it, and what shows over the sky while pointing (src/ui/pointMode.js).
+ */
+
+/* "Apuntar al cielo": bottom right, just above the time control (src/main.js sets `bottom`).
+   Under the panels and messages, which cover it when open */
+.point-button {
+  position: fixed;
+  z-index: 7;
+  right: 16px;
+  bottom: 160px;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--color-text);
+}
+.point-button[hidden] {
+  display: none;
+}
+
+/* While pointing, the rest of the buttons step aside: the sky is "now", and the
+   card still opens when an object is tapped */
+body.pointing .time-panel,
+body.pointing .fab-bar,
+body.pointing .weather-chip,
+body.pointing .notice,
+body.pointing .point-button {
+  display: none;
+}
+
+/* The camera's picture, behind the sky; the sky is drawn transparent over it */
+.camera-feed {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+}
+.camera-feed[hidden] {
+  display: none;
+}
+/* Red mode: the picture only in red, and darker, so it dazzles less */
+[data-night] .camera-feed {
+  filter: url(#night-red) brightness(0.55);
+}
+
+.point-hud {
+  position: fixed;
+  inset: 0;
+  z-index: 8; /* over the sky, under the card (10) and the messages */
+  pointer-events: none; /* taps go to the sky, except on the buttons */
+  color: var(--color-text);
+}
+.point-hud[hidden] {
+  display: none;
+}
+.point-hud button,
+.point-hud .point-modes {
+  pointer-events: auto;
+}
+
+.point-top {
+  position: absolute;
+  top: calc(16px + env(safe-area-inset-top));
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.point-close {
+  flex: none;
+  width: 48px;
+  padding: 0;
+  border-radius: 50%;
+}
+.point-adjust {
+  flex: none;
+  gap: 6px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+.point-adjust[hidden] {
+  display: none;
+}
+/* Where the phone points: "ENE 68°" and under it "altura 34°" */
+.point-heading {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  font-family: var(--font-mono);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.point-heading[hidden] {
+  visibility: hidden;
+}
+.point-heading strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+.point-heading span {
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+/* While adjusting: what to do, under the top row */
+.point-prompt {
+  position: absolute;
+  top: calc(76px + env(safe-area-inset-top));
+  left: 16px;
+  right: 16px;
+  margin: 0 auto;
+  max-width: 420px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-accent-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  font-size: 14px;
+  text-align: center;
+}
+.point-prompt[hidden] {
+  display: none;
+}
+
+/* The circle in the middle of the screen, and the name of what is in it */
+.point-reticle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  /* Light with a thin dark edge: visible over the night, the blue day sky and the camera */
+  border: 2px solid var(--color-text);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 35%), inset 0 0 0 1px rgb(0 0 0 / 35%);
+  opacity: 0.85;
+}
+.point-reticle::before,
+.point-reticle::after {
+  content: "";
+  position: absolute;
+  background: var(--color-text);
+}
+/* Four short ticks outside the circle */
+.point-reticle::before {
+  left: 50%;
+  top: -9px;
+  bottom: -9px;
+  width: 2px;
+  margin-left: -1px;
+  clip-path: polygon(0 0, 100% 0, 100% 9px, 0 9px, 0 calc(100% - 9px), 100% calc(100% - 9px), 100% 100%, 0 100%);
+}
+.point-reticle::after {
+  top: 50%;
+  left: -9px;
+  right: -9px;
+  height: 2px;
+  margin-top: -1px;
+  clip-path: polygon(0 0, 9px 0, 9px 100%, 0 100%, 0 0, calc(100% - 9px) 0, 100% 0, 100% 100%, calc(100% - 9px) 100%);
+}
+.point-center {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 36px);
+  transform: translateX(-50%);
+  padding: 3px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.point-center:empty {
+  display: none;
+}
+
+.point-bottom {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.point-hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  text-align: center;
+  text-shadow: 0 1px 3px #000;
+}
+.point-hint[hidden] {
+  display: none;
+}
+/* "Dibujo | Cámara" */
+.point-modes {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.point-modes[hidden] {
+  display: none;
+}
+.point-modes button,
+.point-done {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  color: var(--color-text-muted);
+  font: 600 14px var(--font-sans);
+  background: none;
+  cursor: pointer;
+}
+.point-modes button[aria-checked="true"],
+.point-done {
+  color: #fff;
+  background: var(--color-accent);
+}
+[data-night] .point-modes button[aria-checked="true"],
+[data-night] .point-done {
+  color: #000;
+}
+.point-done {
+  padding: 0 32px;
+}
+.point-done[hidden] {
+  display: none;
+}
+.point-hud button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}

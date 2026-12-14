@@ -38,6 +38,8 @@
     </script>
   </head>
   <body>
+    <!-- Step 44: the camera's picture, behind the sky, while pointing the phone with "Cámara" -->
+    <video id="camera" class="camera-feed" playsinline muted autoplay hidden></video>
     <canvas id="sky"></canvas>
     <!-- Night mode filter for photos and icons: brightness shown as red only -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -51,6 +53,9 @@
       <button id="search-button" class="fab" type="button"></button>
       <button id="layers-button" class="fab" type="button"></button>
     </div>
+    <!-- Pointing the phone at the sky (step 44): its button, and what shows while pointing -->
+    <button id="point-button" class="fab point-button" type="button" hidden></button>
+    <div id="point-hud" class="point-hud" hidden></div>
     <!-- Notices while the app is open (step 34): "En 12 min pasa la ISS" -->
     <div id="notice" class="notice" hidden></div>
     <!-- Short message after the search, like "Saturno está bajo el horizonte" -->

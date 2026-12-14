@@ -30,20 +30,31 @@ const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
  * A view looking at (altDeg, azDeg). Precomputes the three axes of the
  * "camera": forward, right and up, so each star only needs three dot products.
  *
- * @param {{altDeg: number, azDeg: number}} center
+ * Step 44: pointing the phone at the sky, the phone can also be tilted to
+ * one side. `rollDeg` turns the screen around the direction we look: with
+ * a positive roll the screen's right edge goes up (counterclockwise), so
+ * the horizon looks tilted the other way, like through a tilted window.
+ *
+ * @param {{altDeg: number, azDeg: number, rollDeg?: number}} center
  */
 export function createView(center) {
   const az = center.azDeg * DEG_TO_RAD;
   const forward = directionVector(center.altDeg, center.azDeg);
-  // Right is always horizontal, 90° clockwise from where we look
-  // (looking east, right is south). This also works looking straight up.
-  const right = [Math.cos(az), -Math.sin(az), 0];
+  // Without roll, right is always horizontal, 90° clockwise from where we
+  // look (looking east, right is south). This also works looking straight up.
+  const level = [Math.cos(az), -Math.sin(az), 0];
   // Up = right × forward
-  const up = [
-    right[1] * forward[2],
-    -right[0] * forward[2],
-    right[0] * forward[1] - right[1] * forward[0],
+  const levelUp = [
+    level[1] * forward[2],
+    -level[0] * forward[2],
+    level[0] * forward[1] - level[1] * forward[0],
   ];
+  const roll = (center.rollDeg ?? 0) * DEG_TO_RAD;
+  if (roll === 0) return { center, forward, right: level, up: levelUp };
+  const cos = Math.cos(roll);
+  const sin = Math.sin(roll);
+  const right = level.map((value, i) => value * cos + levelUp[i] * sin);
+  const up = levelUp.map((value, i) => value * cos - level[i] * sin);
   return { center, forward, right, up };
 }
 
@@ -100,14 +111,15 @@ export function altitudeForHorizonAt({ width, height }, fovDeg, horizonAt) {
 
 /**
  * Fits a view to the screen: looking at (altDeg, azDeg) with a given
- * horizontal field of view.
+ * horizontal field of view, and the screen turned by `rollDeg` (step 44,
+ * pointing the phone; 0 otherwise).
  *
  * @param {{width: number, height: number}} size screen size in CSS pixels
- * @param {{azDeg: number, altDeg: number, fovDeg: number}} viewState
+ * @param {{azDeg: number, altDeg: number, fovDeg: number, rollDeg?: number}} viewState
  */
-export function fitView({ width, height }, { azDeg, altDeg, fovDeg }) {
+export function fitView({ width, height }, { azDeg, altDeg, fovDeg, rollDeg = 0 }) {
   const scale = screenScale(width, fovDeg);
-  const view = createView({ azDeg, altDeg });
+  const view = createView({ azDeg, altDeg, rollDeg });
 
   return {
     view,

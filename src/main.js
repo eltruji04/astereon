@@ -9,6 +9,7 @@ import "./styles/weather.css";
 import "./styles/events.css";
 import "./styles/tonight.css";
 import "./styles/notice.css";
+import "./styles/point.css";
 import texts from "./i18n/es.js";
 import { DEG_TO_RAD } from "./astro/angles.js";
 import { createSkyContext, starToHorizontal } from "./astro/coordinates.js";
@@ -56,6 +57,7 @@ import { currentTime, liveState, pickTime } from "./ui/timeState.js";
 import { createWeatherPanel } from "./ui/weatherPanel.js";
 import { createEventsPanel } from "./ui/eventsPanel.js";
 import { createNoticeBar } from "./ui/noticeBar.js";
+import { createPointMode } from "./ui/pointMode.js";
 import { createToast } from "./ui/toast.js";
 import { eventTarget } from "./ui/tonightContent.js";
 import { createTonightScreen } from "./ui/tonightScreen.js";
@@ -168,12 +170,46 @@ const trails = createTrails(() => document.createElement("canvas"));
 let pathTarget = null; // { kind, id } whose path tonight is drawn, chosen in its card
 let pathCache = { key: "", path: null };
 
-/** Height covered by the time control at the bottom of the screen. */
-const coveredBottom = () => screenSize.height - timePanelElement.getBoundingClientRect().top;
+/** Height covered at the bottom of the screen: the time control (or, pointing the phone, its buttons). */
+const coveredBottom = () =>
+  pointMode.isOn ? pointMode.coveredBottom() : screenSize.height - timePanelElement.getBoundingClientRect().top;
+
+// Step 44 (option C): point the phone at the sky, over the drawing or the camera
+const pointButton = document.getElementById("point-button");
+const pointMode = createPointMode(
+  { button: pointButton, hud: document.getElementById("point-hud"), video: document.getElementById("camera") },
+  {
+    texts,
+    location: place,
+    onEnter() {
+      // The sky shown is the real one, now
+      stopPlaying();
+      flight = null;
+      toast.hide();
+      if (!timeState.live) {
+        timeState = liveState();
+        timePanel.update();
+        weatherPanel.update();
+      }
+      requestRedraw();
+    },
+    onExit() {
+      requestRedraw();
+    },
+    onChange: () => requestRedraw(),
+    onMessage: (text) => toast.show(text),
+  },
+);
+let shownView = null; // the view drawn last: the normal one, or the phone's while pointing
 
 const { redraw } = setupCanvas(canvas, (ctx, size) => {
   screenSize = size;
-  if (!userMoved) view = initialView(size, coveredBottom());
+  if (!userMoved && !pointMode.isOn) view = initialView(size, coveredBottom());
+  // Pointing the phone (step 44): its view, once the sensors have answered;
+  // over the camera the sky is transparent and the real buildings replace the landscape
+  const pointing = pointMode.isOn;
+  shownView = (pointing && pointMode.view(size)) || view;
+  const overCamera = pointing && pointMode.camera;
   const date = currentTime(timeState);
   const bodiesNow = currentBodies(date);
   // How lit the landscape is (step 36); always night with the switch off or in night mode
@@ -184,7 +220,8 @@ const { redraw } = setupCanvas(canvas, (ctx, size) => {
     bodies: bodiesNow,
     date,
     observer: place,
-    view,
+    view: shownView,
+    overCamera,
     style: skyStyle(),
     texts,
     selected,
@@ -193,10 +230,15 @@ const { redraw } = setupCanvas(canvas, (ctx, size) => {
     constellations,
     deepSky,
     satellites,
-    landscape: layers.landscape ? currentLandscape(skyStyle(), day) : null,
+    landscape: layers.landscape && !overCamera ? currentLandscape(skyStyle(), day) : null,
     path: currentPath(date),
-    trails,
+    trails: pointing ? null : trails,
   });
+  if (pointing) {
+    pointMode.update(hits, size, shownView, selectableMagLimit(screenScale(size.width, shownView.fovDeg) * DEG_TO_RAD));
+  } else {
+    pointButton.style.bottom = `${coveredBottom() + 12}px`;
+  }
 });
 
 /**
@@ -646,12 +688,20 @@ const tonightScreen = createTonightScreen(document.getElementById("tonight-scree
 
 attachGestures(canvas, {
   onDrag(dx, dy) {
+    if (pointMode.isOn) {
+      pointMode.drag(dx, dy, screenSize); // the phone moves the view; only "Ajustar" uses the finger
+      return;
+    }
     flight = null; // the user takes over
     userMoved = true;
     view = dragView(view, dx, dy, screenSize.width);
     requestRedraw();
   },
   onZoom(factor) {
+    if (pointMode.isOn) {
+      pointMode.zoom(factor);
+      return;
+    }
     flight = null;
     userMoved = true;
     view = zoomView(view, factor);
@@ -659,7 +709,7 @@ attachGestures(canvas, {
   },
   onTap(point) {
     // How spread out the sky is on this screen, in pixels per degree
-    const pxPerDeg = screenScale(screenSize.width, view.fovDeg) * DEG_TO_RAD;
+    const pxPerDeg = screenScale(screenSize.width, (shownView ?? view).fovDeg) * DEG_TO_RAD;
     const hit = pickObject(hits, point, { maxStarMag: selectableMagLimit(pxPerDeg) });
     if (hit) {
       selected = { kind: hit.kind, id: hit.id };

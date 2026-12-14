@@ -57,6 +57,7 @@ Astereon wants to close that gap. Its goal is to bring more people to astronomy 
 
 ### Take it outside
 
+- **Point your phone at the sky.** On a phone, the round button at the bottom right ("Apuntar al cielo") makes the sky follow the phone with its compass and tilt sensors: a circle in the middle names what you are pointing at, and tapping any object opens its card. "Dibujo | Cámara" puts the camera's picture behind the stars instead of the drawing, and "Ajustar" fixes the compass by dragging the drawing onto the real sky.
 - **Red mode** turns the whole app red, the light that least disturbs the eyes' adaptation to the dark, with no white flash when it opens.
 - **Install it** on the home screen (on Android, "Instalar app" in the layers panel; on an iPhone, Share → Add to Home Screen). Once opened, the sky works without internet.
 - **Anywhere:** the app asks the GPS each time it opens and computes the sky, the times, the forecast, the events and the satellite passes where you are. Your position is rounded to about 1 km and stays on your phone; only that rounded position is sent to Open-Meteo for the forecast.
@@ -64,7 +65,7 @@ Astereon wants to close that gap. Its goal is to bring more people to astronomy 
 ## Your first night with Astereon
 
 1. Open the app at dusk and read the welcome screen: it tells you whether the night is good for observing and what to look for.
-2. Tap "Ver el cielo", hold the phone toward the horizon you are facing and drag until the cardinal points match.
+2. Tap "Ver el cielo", then the round button at the bottom right, and hold the phone up: the sky on the screen follows it. If the drawing does not sit on the real sky, tap "Ajustar".
 3. Tap the brightest point you see. If it does not twinkle, it is probably a planet: its card says which one and when it sets.
 4. Open the layers panel, turn on **Eclíptica** and notice that the planets and the Moon line up along it.
 5. Before going outside, turn on **Modo rojo**, and give your eyes about twenty minutes to adapt to the dark.
@@ -83,6 +84,7 @@ Astereon wants to close that gap. Its goal is to bring more people to astronomy 
 | Ephemerides and conjunctions | Planet positions, the events panel |
 | Satellite orbits (orbital elements, SGP4) | The ISS, Tiangong and Hubble, and their passes |
 | Meteor showers and radiants | The events panel |
+| Magnetic and true north (magnetic declination) | Pointing the phone: in Montevideo the compass points almost 12° west of true north, and the app corrects it |
 
 ## Accurate on purpose
 
@@ -113,8 +115,9 @@ Astereon is also a learning project in web development, built one step at a time
 - **Weather:** [Open-Meteo](https://open-meteo.com)'s free forecast API (no key, data under CC BY 4.0), asked by each phone at most once an hour; the last forecast is kept in the browser, so it also shows offline.
 - **Events:** eclipses, Moon phases and conjunctions are computed with Astronomy Engine for the next 90 days; meteor showers come from the IMO's Meteor Shower Calendar, whose maxima are given as solar longitudes (J2000.0) that the app turns into moments for any year. Expected meteors per hour from Montevideo: the ZHR times the sine of the radiant's highest altitude in the dark; showers whose radiant never rises here (the Quadrantids, the Ursids) are left out.
 - **Tonight's summary:** the night is sampled every 10 minutes from sunset to sunrise. A planet counts as visible when it is at least 10° high with the Sun at least 6° below the horizon (the same rule as the ISS's passes). The verdict is the app's own rule, not an official scale: it looks at the forecast's hours of full darkness (Sun below −18°); an hour is clear with at most 30 % cloud cover and 30 % chance of rain, and the Moon spoils it when it is at least half lit and up during at least half of the dark hours.
+- **Pointing the phone:** the browser's orientation sensors (the W3C DeviceOrientation events) give three angles; `src/ui/orientation.js` turns them into where the camera looks and how the screen is tilted, and the projection gained a roll so the sky turns with the phone. The compass finds magnetic north: in Montevideo it is turned to true north with the magnetic declination, −11.8° (the International Geomagnetic Reference Field, IGRF-14, from the [British Geological Survey](https://geomag.bgs.ac.uk)); elsewhere, and for the phone's own compass errors, "Ajustar" does it by hand. Over the camera, the sky is drawn at the camera's field of view, estimated for a typical main camera (about 26 mm equivalent), since browsers do not say what a camera sees. The camera's picture never leaves the phone.
 - **What it teaches about the web:** canvas drawing, touch gestures, working with APIs and JSON, progressive web apps, Git and GitHub, and continuous deployment.
-- **Tests:** 1,261 automated tests with [Vitest](https://vitest.dev/), run before every publication.
+- **Tests:** 1,291 automated tests with [Vitest](https://vitest.dev/), run before every publication.
 
 ### Versions
 
@@ -123,7 +126,7 @@ Astereon is also a learning project in web development, built one step at a time
 | **v1** | The sky at the current moment: bright stars, Sun, Moon with its phase, planets, drag and zoom, object cards, layers, red mode, Parque Rodó landscape |
 | **v2** | Constellations, time control, search, deep-sky objects, ISS and satellites, Rambla de Pocitos landscape, installable and offline |
 | **v3** | Tonight's summary, weather and cloud cover, events, news, reminders, GPS location |
-| **Since v3** | The sky's color by the Sun, satellite silhouettes, detailed planets, Uranus and Neptune, catalog names and facts for every star, the night timelapse and object paths, and the lines that teach |
+| **Since v3** | The sky's color by the Sun, satellite silhouettes, detailed planets, Uranus and Neptune, catalog names and facts for every star, the night timelapse and object paths, the lines that teach, and pointing the phone at the sky |
 
 ### Run it locally
 
@@ -204,7 +207,7 @@ Astereon quiere acercar a más personas a la astronomía y al placer de observar
 - **Aprender explorando.** Al tocar un objeto se abre su ficha: cuánto brilla, dónde está, cuándo sale, cuándo está más alto y cuándo se pone. 46 objetos tienen un texto propio y enlaces para seguir aprendiendo, 37 con foto, y toda estrella muestra su distancia, su temperatura, qué tipo de estrella es y de dónde viene su nombre. En Capas, el grupo **"Para aprender"** dibuja el ecuador celeste con el polo, la eclíptica con el lugar del Sol cada mes, el meridiano con el cenit y una cuadrícula de altura y acimut.
 - **Ver moverse el cielo.** Con ▶ la noche entera pasa en 20 segundos y las estrellas dejan estelas, como en una foto de larga exposición. Desde cada ficha se puede dibujar el camino del objeto durante la noche.
 - **Planificar.** Una barra de horas permite ver el cielo en cualquier momento. El panel de eventos muestra los próximos tres meses (lluvias de meteoros, eclipses, conjunciones, lunas llena y nueva, pasadas de la ISS), que se pueden agregar al calendario del celular. La pestaña "Novedades" reúne noticias de astronomía en español de NASA Ciencia, ESO y NOIRLab.
-- **Salir afuera.** El modo rojo cuida la adaptación de la vista a la oscuridad. La app se instala en el celular y el cielo funciona sin internet. Con el GPS, el cielo se calcula donde estés; la ubicación se guarda redondeada (unos 1 km) y solo en el celular.
+- **Salir afuera.** En el celular, el botón redondo de abajo a la derecha ("Apuntar al cielo") hace que el cielo siga al celular: un círculo en el centro nombra lo que apuntás, y "Dibujo | Cámara" pone la cámara detrás de las estrellas. "Ajustar" corrige la brújula arrastrando el dibujo sobre el cielo real. El modo rojo cuida la adaptación de la vista a la oscuridad. La app se instala en el celular y el cielo funciona sin internet. Con el GPS, el cielo se calcula donde estés; la ubicación se guarda redondeada (unos 1 km) y solo en el celular.
 - **Sentirlo propio.** En el horizonte está la rambla del Parque Rodó con la Facultad de Ingeniería, o la Rambla de Pocitos, en 3D, armadas con datos de OpenStreetMap.
 
 ### Precisión

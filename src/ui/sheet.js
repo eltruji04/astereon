@@ -89,6 +89,26 @@ export function createSheet(element, { id, onClose = () => {} }) {
   };
 }
 
+/**
+ * Closes whatever panel is open, and resolves once its step in the history
+ * is gone (step 44: pointing the phone adds its own step after it).
+ *
+ * @returns {Promise<void>}
+ */
+export function closeOpenSheet() {
+  const open = sheets.find((sheet) => sheet.isOpen);
+  if (!open) return Promise.resolve();
+  if (history.state?.astereonSheet !== open.id) {
+    open.finishClose();
+    return Promise.resolve();
+  }
+  return new Promise((resolve) => {
+    // The listener at the top of this file closes the panel first
+    window.addEventListener("popstate", () => resolve(), { once: true });
+    history.back();
+  });
+}
+
 /** Dragging the handle moves the panel down; far enough closes it. */
 function attachHandleDrag(element, close) {
   let startY = null;

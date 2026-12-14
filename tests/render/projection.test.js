@@ -86,3 +86,32 @@ describe("fitView", () => {
     expect(frame.toScreen(0, 90).x).toBeLessThan(frame.toScreen(0, 180).x);
   });
 });
+
+describe("roll (step 44: the phone tilted to one side)", () => {
+  it("without roll is the same view as before", () => {
+    const plain = createView({ altDeg: 30, azDeg: 112.5 });
+    const zero = createView({ altDeg: 30, azDeg: 112.5, rollDeg: 0 });
+    expect(zero.right).toEqual(plain.right);
+    expect(zero.up).toEqual(plain.up);
+  });
+
+  it("turns the screen around the direction we look", () => {
+    // Right edge a quarter turn up: what is higher in the sky shows to the right
+    const turned = createView({ altDeg: 0, azDeg: 0, rollDeg: 90 });
+    const higher = project(10, 0, turned);
+    expect(higher.x).toBeGreaterThan(0);
+    expect(higher.y).toBeCloseTo(0, 10);
+    // The center stays the center, and distances do not change
+    expect(project(0, 0, turned).x).toBeCloseTo(0, 10);
+    expect(Math.hypot(higher.x, higher.y)).toBeCloseTo(radiusForAngle(10), 10);
+  });
+
+  it("tilts the horizon the other way on screen", () => {
+    // Right edge 20° up: the horizon goes down to the right, by 20°
+    const frame = fitView({ width: 400, height: 800 }, { azDeg: 90, altDeg: 0, fovDeg: 60, rollDeg: 20 });
+    const left = frame.toScreen(0, 80);
+    const right = frame.toScreen(0, 100);
+    const slopeDeg = (Math.atan2(right.y - left.y, right.x - left.x) * 180) / Math.PI;
+    expect(slopeDeg).toBeCloseTo(20, 0);
+  });
+});
