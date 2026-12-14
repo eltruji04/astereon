@@ -213,6 +213,8 @@ export default {
     equator: "ECUADOR CELESTE",
     ecliptic: "ECLÍPTICA · camino del Sol",
     meridian: "MERIDIANO · lo más alto",
+    // Shorter names, where the long ones do not fit
+    short: { equator: "ECUADOR", ecliptic: "ECLÍPTICA", meridian: "MERIDIANO" },
     southPole: "Polo sur celeste",
     northPole: "Polo norte celeste",
     zenith: "Cenit",

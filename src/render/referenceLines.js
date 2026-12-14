@@ -110,7 +110,7 @@ const insideScreen = (box, size, margin) =>
  * Where to write a line's name: along the line, turned with it, on a
  * stretch that is on screen, not behind the landscape and not on top of
  * anything already written. Tries the middle of the visible part first,
- * then further out.
+ * then further out; at each spot, just above the line and then just below.
  *
  * @param {Array<Array<{x: number, y: number, hidden: boolean}>>} runs
  * @param {number} width text width
@@ -147,16 +147,19 @@ export function placeAlongLine(runs, width, height, size, taken) {
     // Never upside down
     if (angle > Math.PI / 2) angle -= Math.PI;
     if (angle < -Math.PI / 2) angle += Math.PI;
-    // The text sits just above the line: its middle, `height` / 2 + 3 px away
-    const offset = height / 2 + 3;
-    const x = candidate.p.x + Math.sin(angle) * offset;
-    const y = candidate.p.y - Math.cos(angle) * offset;
     const halfW = (Math.abs(Math.cos(angle)) * width + Math.abs(Math.sin(angle)) * height) / 2;
     const halfH = (Math.abs(Math.sin(angle)) * width + Math.abs(Math.cos(angle)) * height) / 2;
-    const box = { x: x - halfW, y: y - halfH, w: 2 * halfW, h: 2 * halfH };
-    if (!insideScreen(box, size, 4)) continue;
-    if (taken.some((other) => overlaps(box, other))) continue;
-    return { x, y, angle, box };
+    // The text sits just above the line (its middle, `height` / 2 + 3 px
+    // away) or, if that place is taken, just below it
+    for (const side of [1, -1]) {
+      const offset = side * (height / 2 + 3);
+      const x = candidate.p.x + Math.sin(angle) * offset;
+      const y = candidate.p.y - Math.cos(angle) * offset;
+      const box = { x: x - halfW, y: y - halfH, w: 2 * halfW, h: 2 * halfH };
+      if (!insideScreen(box, size, 4)) continue;
+      if (taken.some((other) => overlaps(box, other))) continue;
+      return { x, y, angle, box };
+    }
   }
   return null;
 }
@@ -269,8 +272,17 @@ export function drawReferenceLabels(ctx, size, frame, prepared, style, texts, { 
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   for (const [id, lineRuns] of Object.entries(runs)) {
-    const text = texts[id];
-    const spot = placeAlongLine(lineRuns, ctx.measureText(text).width, 12, size, used);
+    // The full name ("ECLÍPTICA · camino del Sol") or, where it does not
+    // fit (the month marks and the planets crowd the ecliptic), the short one
+    let text = null;
+    let spot = null;
+    for (const candidate of [texts[id], texts.short[id]]) {
+      spot = placeAlongLine(lineRuns, ctx.measureText(candidate).width, 12, size, used);
+      if (spot) {
+        text = candidate;
+        break;
+      }
+    }
     if (!spot) continue;
     ctx.save();
     ctx.translate(spot.x, spot.y);

@@ -55,6 +55,13 @@ describe("placeAlongLine (step 43)", () => {
     expect(placeAlongLine(allHidden, 100, 12, size, [])).toBeNull();
   });
 
+  it("writes it just below the line when the place above is taken", () => {
+    const aboveTaken = [{ x: 0, y: 280, w: 375, h: 19 }];
+    const spot = placeAlongLine(horizontal, 100, 12, size, aboveTaken);
+    expect(spot.y).toBeGreaterThan(300);
+    expect(spot.box.y).toBeGreaterThanOrEqual(299);
+  });
+
   it("never writes upside down", () => {
     const backwards = [horizontal[0].slice().reverse()];
     expect(Math.abs(placeAlongLine(backwards, 100, 12, size, []).angle)).toBeLessThanOrEqual(Math.PI / 2);
