@@ -10,15 +10,18 @@ import "./styles/events.css";
 import "./styles/tonight.css";
 import "./styles/notice.css";
 import "./styles/point.css";
+import "./styles/date.css";
 import texts from "./i18n/es.js";
-import { DEG_TO_RAD } from "./astro/angles.js";
+import { DEG_TO_RAD, compassIndex } from "./astro/angles.js";
 import { createSkyContext, starToHorizontal } from "./astro/coordinates.js";
 import { satellitePosition } from "./astro/satellites.js";
-import { BODY_IDS, bodyPosition, solarSystemPositions, toObserver } from "./astro/solarSystem.js";
+import { BODY_IDS, FAINT_PLANET_IDS, bodyPosition, solarSystemPositions, toObserver } from "./astro/solarSystem.js";
+import { eclipseEvents } from "./astro/skyEvents.js";
 import { playRange, playTime, samplePath, wholeHours } from "./astro/paths.js";
 import { setupCanvas } from "./render/canvas.js";
 import { screenScale } from "./render/projection.js";
-import { drawSky } from "./render/sky.js";
+import { ALL_LAYERS, drawSky } from "./render/sky.js";
+import { EXPORT_FORMATS, SKY_SCALE, drawExport } from "./render/exportImage.js";
 import { FONT, NIGHT_SKY_STYLE, SKY_STYLE } from "./render/theme.js";
 import { landscapeDaylight, mixLandscape } from "./render/skyColor.js";
 import { cardKey, loadCards } from "./services/cards.js";
@@ -29,6 +32,8 @@ import { loadLandscape } from "./services/landscape.js";
 import { loadSatellites } from "./services/satellites.js";
 import { loadNews } from "./services/news.js";
 import { loadMeteors } from "./services/meteors.js";
+import { loadHistory } from "./services/history.js";
+import { findPlaceName } from "./services/placeName.js";
 import { REFRESH_MS, loadWeather } from "./services/weather.js";
 import { buildPanorama, panoramaLayout, sceneItems, skylineOf } from "./render/landscape3d.js";
 import { createTrails, resetTrails } from "./render/trails.js";
@@ -40,6 +45,7 @@ import {
   hasLandscape,
   loadPlaceChoice,
   placeKey,
+  placeLabel,
   placeLocation,
   placeName,
   savePlaceChoice,
@@ -61,6 +67,11 @@ import { createPointMode } from "./ui/pointMode.js";
 import { createToast } from "./ui/toast.js";
 import { eventTarget } from "./ui/tonightContent.js";
 import { createTonightScreen } from "./ui/tonightScreen.js";
+import { createDatePanel } from "./ui/datePanel.js";
+import { createExportScreen } from "./ui/exportScreen.js";
+import { isoDay, zonedParts } from "./ui/dateChoice.js";
+import { historyFor } from "./ui/dayHistory.js";
+import { FAMOUS, importantTarget, separationDeg } from "./ui/exportTarget.js";
 import { isNewNight, markNightSeen } from "./ui/tonightSeen.js";
 import { nightAround } from "./astro/events.js";
 import {
@@ -425,6 +436,7 @@ function applyPlace(choice) {
   tonightScreen.update();
   eventsPanel.refresh();
   noticeBar.update();
+  datePanel.update();
   if (card.isOpen && selected) showCard();
   requestRedraw();
 }
@@ -453,6 +465,7 @@ const timePanel = createTimePanel(timePanelElement, {
   getState: () => timeState,
   isPlaying: () => Boolean(playback),
   onPlay: togglePlay,
+  onPickDate: () => datePanel.open(), // step 45
   onChange(state, settled) {
     stopPlaying(); // the user takes the time over
     timeState = state;
@@ -686,6 +699,190 @@ const tonightScreen = createTonightScreen(document.getElementById("tonight-scree
   onShowHours: () => weatherPanel.open(),
 });
 
+// The sky of a special date (step 45): the date of the time control opens a
+// panel to pick any date from 1600 to 2400, see what happened that day in
+// the sky and in the history of astronomy, and make three pictures (postal,
+// chart and story) to download or share
+let dayFacts = []; // what happened on each day (history.json), loaded after the stars
+let dateView = null; // the view right after going to a date: if the user moves it, the pictures follow
+const datePanel = createDatePanel(document.getElementById("date-panel"), {
+  texts,
+  location: place,
+  getSources: () => ({ showers, history: dayFacts }),
+  getState: () => timeState,
+  placeText: () => placeLabel(texts, place),
+  onGo(date) {
+    stopPlaying();
+    timeState = pickTime(date);
+    timePanel.update();
+    weatherPanel.update();
+    tonightScreen.update();
+    // Look at the most important part of that moment's sky (the same as the pictures)
+    flyTo(importantAt(date).target, null);
+    dateView = flight?.to ?? view;
+  },
+  onChoose: ({ date, target, event }) => showMoment(date, target, event),
+  onMakeImage: () => makeImages(),
+});
+const exportScreen = createExportScreen(document.getElementById("export-screen"), { texts });
+
+/** What goes in the middle of the pictures at a moment (exportTarget.js), and the bodies then. */
+function importantAt(date) {
+  const bodiesThen = solarSystemPositions(date, place);
+  const sky = createSkyContext(date, place);
+  const centers = constellations
+    .filter((c) => FAMOUS.includes(c.id))
+    .map((c) => ({ id: c.id, ...starToHorizontal({ raHours: c.center[0], decDeg: c.center[1] }, sky) }));
+  const halfDay = 12 * 3_600_000;
+  const events = eclipseEvents(new Date(date - halfDay), new Date(+date + halfDay), place);
+  return { target: importantTarget({ date, bodies: bodiesThen, events, constellations: centers }), bodies: bodiesThen };
+}
+
+function makeImages() {
+  const date = currentTime(timeState);
+  const moved =
+    dateView && view && ["azDeg", "altDeg", "fovDeg"].some((key) => Math.abs(view[key] - dateView[key]) > 0.5);
+  const userView = moved ? { ...view } : null;
+  const title = texts.exportImage.title(texts.specialDate.plainDate(date, place.timeZone));
+  exportScreen.open({ title, make: () => buildImages(date, userView) });
+}
+
+let logoImage = null;
+function loadLogo() {
+  logoImage ??= new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = reject;
+    image.src = `${import.meta.env.BASE_URL}favicon.svg`;
+  });
+  return logoImage;
+}
+
+/** The three pictures, as JPEG files. */
+async function buildImages(date, userView) {
+  await Promise.all(
+    ['700 64px "Inter Variable"', '400 28px "Inter Variable"', '400 26px "JetBrains Mono Variable"'].map((font) =>
+      document.fonts.load(font).catch(() => null),
+    ),
+  );
+  const [logo, found] = await Promise.all([loadLogo(), findPlaceName({ ...place }, texts)]);
+  const { target, bodies: bodiesThen } = importantAt(date);
+  const center = userView ?? target;
+  const content = exportContent(date, target, userView, bodiesThen, found, logo);
+  const images = [];
+  for (const format of EXPORT_FORMATS) {
+    const picture = Object.assign(document.createElement("canvas"), { width: format.width, height: format.height });
+    drawExport(picture.getContext("2d"), format.id, content, (ctx, box, kind) =>
+      drawExportSky(ctx, box, kind, { date, bodies: bodiesThen, center, userView }),
+    );
+    const blob = await new Promise((resolve) => picture.toBlob(resolve, "image/jpeg", 0.92));
+    images.push({ id: format.id, blob, fileName: texts.exportImage.fileName(isoDay(date, place.timeZone), format.id) });
+  }
+  return {
+    images,
+    shareText: texts.exportImage.shareText(content.date, found.name),
+    credit: found.source === "osm" ? texts.exportImage.placeCredit : null,
+  };
+}
+
+/** The chart is cleaner (asked by Santiago): only the stars that are easy to see. */
+const CHART_MAX_MAG = 4.2;
+const clampTo = (value, min, max) => Math.min(max, Math.max(min, value));
+
+/** Draws the sky of the moment inside a picture's box, in the normal colors. */
+function drawExportSky(ctx, box, kind, { date, bodies: bodiesThen, center, userView }) {
+  const scale = SKY_SCALE[kind];
+  const size = { width: box.width / scale, height: box.height / scale };
+  const sky = Object.assign(document.createElement("canvas"), { width: Math.round(box.width), height: Math.round(box.height) });
+  const skyCtx = sky.getContext("2d");
+  skyCtx.setTransform(scale, 0, 0, scale, 0, 0);
+  const chart = kind === "chart";
+  const story = kind === "story";
+  const exportView = chart
+    ? { azDeg: 180, altDeg: 90, fovDeg: 180 } // the whole sky, north at the top
+    : {
+        azDeg: center.azDeg,
+        altDeg: clampTo(center.altDeg, story ? 30 : 25, 65),
+        fovDeg: userView ? clampTo(userView.fovDeg * (story ? 1.1 : 1), 30, 110) : story ? 80 : 72,
+      };
+  const exportLayers = { ...ALL_LAYERS, satellites: false, deepsky: !chart, landscape: !chart };
+  const sun = bodiesThen.find((body) => body.id === "Sun");
+  const day = sun ? landscapeDaylight(sun.altDeg) : 0;
+  drawSky(skyCtx, size, {
+    stars: chart ? stars.filter((star) => star.mag <= CHART_MAX_MAG) : stars,
+    bodies: chart ? bodiesThen.filter((body) => !FAINT_PLANET_IDS.includes(body.id)) : bodiesThen,
+    date,
+    observer: place,
+    view: exportView,
+    style: SKY_STYLE,
+    texts,
+    selected: null,
+    selectedPosition: null,
+    layers: exportLayers,
+    constellations,
+    deepSky,
+    satellites: [],
+    landscape: exportLayers.landscape ? currentLandscape(SKY_STYLE, day) : null,
+    path: null,
+    trails: null,
+  });
+  ctx.drawImage(sky, box.x, box.y, box.width, box.height);
+}
+
+/** The words of the pictures. */
+function exportContent(date, target, userView, bodiesThen, found, logo) {
+  const e = texts.exportImage;
+  const tz = place.timeZone;
+  const direction = (azDeg) => texts.directions[compassIndex(azDeg)];
+  const body = (id) => bodiesThen.find((b) => b.id === id);
+  const near = () => {
+    if (target.ids.length < 2) return "";
+    const [a, b] = target.ids.map(body);
+    return ` · ${e.near(texts.bodies[b.id], texts.formatNumber(Math.round(separationDeg(a, b)), 0))}`;
+  };
+  let what;
+  if (userView) what = e.toward(direction(userView.azDeg));
+  else if (target.reason === "eclipse") what = e.eclipse[target.ids[0] === "Sun" ? "solarEclipse" : "lunarEclipse"];
+  else if (target.reason === "moon") {
+    const moon = body("Moon");
+    const later = bodyPosition("Moon", new Date(+date + 3_600_000), toObserver(place)).phaseFraction;
+    const pct = texts.formatNumber(Math.round(moon.phaseFraction * 100), 0);
+    what = e.moon(later > moon.phaseFraction, pct, direction(moon.azDeg)) + near();
+  } else if (target.reason === "planet") {
+    const main = body(target.ids[0]);
+    what = e.body(texts.bodies[main.id], direction(main.azDeg)) + near();
+  } else if (target.reason === "constellation") {
+    const name = texts.constellations[target.ids[0]];
+    what = e.constellation(name.charAt(0).toUpperCase() + name.slice(1));
+  } else what = e.toward(direction(target.azDeg));
+
+  const facts = historyFor(dayFacts, date, tz);
+  const exact = facts.exact[0];
+  const other = facts.sameDay.at(-1); // the most recent one
+  let historyLine = null;
+  if (exact) historyLine = { title: exact.title, text: exact.text, line: e.thatDay(exact.title) };
+  else if (other) {
+    const title = e.otherYear(Number(other.date.slice(0, 4)), other.title);
+    historyLine = { title, text: other.text, line: title };
+  }
+  const parts = zonedParts(date, tz);
+  const pad = (value) => String(value).padStart(2, "0");
+  return {
+    date: texts.specialDate.plainDate(date, tz),
+    weekday: date.toLocaleDateString(texts.locale, { timeZone: tz, weekday: "long" }),
+    time: texts.formatTime(date, tz),
+    place: found.name,
+    coords: texts.place.coords(place.latDeg, place.lonDeg),
+    skyOf: e.skyOf(found.name),
+    what,
+    history: historyLine,
+    specialDate: e.specialDate,
+    shortDate: `${pad(parts.day)} · ${pad(parts.month)} · ${parts.year}`,
+    logo,
+    brand: e.brand,
+  };
+}
+
 attachGestures(canvas, {
   onDrag(dx, dy) {
     if (pointMode.isOn) {
@@ -723,6 +920,7 @@ attachGestures(canvas, {
       searchPanel.close();
       weatherPanel.close();
       eventsPanel.close();
+      datePanel.close();
     }
     requestRedraw();
   },
@@ -758,6 +956,16 @@ const weatherLoaded = refreshWeather();
 const meteorsLoaded = loadMeteors().then((loaded) => {
   showers = loaded;
 });
+
+// What happened on each day, for the date panel (step 45)
+loadHistory()
+  .then((loaded) => {
+    dayFacts = loaded;
+    datePanel.update();
+  })
+  .catch(() => {
+    // Without it the date panel says nothing happened; the rest works
+  });
 
 // News for the events panel (step 33)
 loadNews()
@@ -848,3 +1056,4 @@ if ("serviceWorker" in navigator && import.meta.env.PROD) {
   if (document.readyState === "complete") register();
   else window.addEventListener("load", register);
 }
+

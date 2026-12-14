@@ -1,0 +1,337 @@
+/*
+ * The sky of a special date (step 45): the date panel (a .card, like the
+ * object card: from the bottom on phones, at the top right on computers)
+ * and the screen to choose a picture (full screen, like "Esta noche").
+ * The lists reuse the events panel's rows (events.css).
+ */
+
+/* A little shorter than the layers panel: the sky of that day stays in sight above */
+.date-panel {
+  max-height: 72vh;
+  max-height: 72dvh;
+}
+.date-panel .card-header {
+  align-items: flex-start;
+}
+.date-panel h2 {
+  font-size: 22px;
+}
+.date-change {
+  min-height: 32px;
+  margin-top: 4px;
+  padding: 0;
+  border: none;
+  color: var(--color-text);
+  font: 500 13px var(--font-sans);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent-border);
+  text-underline-offset: 3px;
+  background: none;
+  cursor: pointer;
+}
+.date-body {
+  padding-bottom: 4px;
+}
+
+/* Pick: day, month, year and time */
+.date-fields {
+  display: grid;
+  grid-template-columns: 0.9fr 1.8fr 1.2fr;
+  gap: 10px 8px;
+}
+.date-field-time {
+  grid-column: 1 / span 2;
+}
+.date-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.date-field select,
+.date-field input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  color: var(--color-text);
+  font: 500 16px var(--font-mono); /* 16 px: phones do not zoom in when typing */
+  letter-spacing: 0;
+  text-transform: none;
+  background: var(--color-fill-strong);
+  color-scheme: dark;
+}
+.date-field select:focus-visible,
+.date-field input:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+.date-message {
+  min-height: 18px;
+  margin: 8px 0 4px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+.date-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.date-shortcut {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  color: var(--color-text);
+  font: 500 13px var(--font-sans);
+  background: var(--color-fill);
+  cursor: pointer;
+}
+.date-shortcut:hover {
+  background: var(--color-fill-hover);
+}
+.date-go {
+  width: 100%;
+  height: 48px;
+  border: none;
+  border-radius: 14px;
+  color: #ffffff;
+  font: 600 15px var(--font-sans);
+  background: var(--color-accent);
+  cursor: pointer;
+}
+[data-night] .date-go,
+[data-night] .date-make {
+  color: #000000;
+}
+.date-shortcut:focus-visible,
+.date-go:focus-visible,
+.date-change:focus-visible,
+.history-link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Day: what happened in the sky and in history */
+.date-section {
+  margin: 14px 0 2px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.date-section:first-child {
+  margin-top: 2px;
+}
+.date-group {
+  margin: 10px 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+.history-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px 8px;
+}
+.history-item .event-icon {
+  color: #f0b45a;
+  background: rgb(240 180 90 / 16%);
+}
+[data-night] .history-item .event-icon {
+  color: rgb(var(--night-red));
+  background: rgb(var(--night-red) / 16%);
+}
+.history-link {
+  align-self: flex-start;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--color-text);
+  text-decoration-color: var(--color-accent-border);
+  text-underline-offset: 3px;
+}
+
+/* The big, clear button to make the pictures (Santiago asked for it to be obvious) */
+.date-make {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 16px;
+  color: #ffffff;
+  text-align: left;
+  font: inherit;
+  background: var(--color-accent);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 45%);
+  cursor: pointer;
+}
+.date-make:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+.date-make-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 18%);
+}
+.date-make-text b {
+  display: block;
+  font-size: 15px;
+}
+.date-make-text small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.35;
+  opacity: 0.88;
+}
+
+/* The pictures: made at once, one chosen to download or share */
+.export-inner {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 460px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: calc(24px + env(safe-area-inset-top)) 20px calc(16px + env(safe-area-inset-bottom));
+}
+.export-close {
+  position: absolute;
+  top: calc(12px + env(safe-area-inset-top));
+  right: 12px;
+}
+.export-inner .tonight-kicker {
+  margin: 8px 56px 0 0;
+}
+.export-making {
+  margin: 40px 0;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+.export-preview {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+.export-preview img {
+  display: block;
+  max-width: 100%;
+  max-height: 56vh;
+  max-height: 56dvh;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+.export-hint {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+.export-thumbs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+.export-thumb {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: none;
+  color: var(--color-text-muted);
+  font: 500 12px var(--font-sans);
+  background: none;
+  cursor: pointer;
+}
+.export-thumb img {
+  width: 72px;
+  height: 90px;
+  object-fit: contain; /* the whole picture, also the tall story */
+  background: var(--color-bg);
+  border: 2px solid transparent;
+  border-radius: 8px;
+}
+.export-thumb.is-on {
+  color: var(--color-text);
+  font-weight: 700;
+}
+.export-thumb.is-on img {
+  border-color: var(--color-accent);
+}
+.export-thumb:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.export-actions {
+  display: flex;
+  gap: 10px;
+}
+.export-button {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  height: 48px;
+  border: none;
+  border-radius: 14px;
+  color: var(--color-text);
+  font: 600 15px var(--font-sans);
+  text-decoration: none;
+  background: var(--color-fill-strong);
+  cursor: pointer;
+}
+.export-share,
+.export-actions .export-download:only-child {
+  color: #ffffff;
+  background: var(--color-accent);
+}
+[data-night] .export-share,
+[data-night] .export-actions .export-download:only-child {
+  color: #000000;
+}
+.export-button:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+.export-credit {
+  margin: 0;
+  text-align: center;
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+/* Red night mode: the pictures keep their colors (they are to keep), but are seen in red here */
+[data-night] .export-preview img,
+[data-night] .export-thumb img {
+  filter: url(#night-red);
+}
+
+@media (min-width: 900px) {
+  .date-panel {
+    width: 400px;
+  }
+}

@@ -30,15 +30,24 @@ const LABEL_EVERY_HOURS = 3;
  *   false while the bar is being dragged (redraw the sky only), true once it is done
  * @param {() => boolean} [options.isPlaying] step 42: whether the night is playing
  * @param {() => void} [options.onPlay] step 42: ▶ or ❚❚ was pressed
+ * @param {() => void} [options.onPickDate] step 45: the date was tapped
  * @returns {{update: () => void}} update: show the current state again (e.g. every minute)
  */
+// Step 45: the date is a button that opens the date panel
+const EDIT_ICON =
+  '<svg class="time-edit" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
 const PLAY_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
 const PAUSE_ICON =
   '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
 
-export function createTimePanel(element, { texts, location, getState, onChange, isPlaying = () => false, onPlay }) {
+export function createTimePanel(element, { texts, location, getState, onChange, isPlaying = () => false, onPlay, onPickDate }) {
   const t = texts.time;
   const clock = (date) => texts.formatTime(date, location.timeZone);
+  // Step 45: a date of another year says its year ("sáb 20 jul 1969")
+  const yearOf = (date) => {
+    const year = date.toLocaleDateString(texts.locale, { timeZone: location.timeZone, year: "numeric" });
+    return year === new Date().toLocaleDateString(texts.locale, { timeZone: location.timeZone, year: "numeric" }) ? "" : ` ${year}`;
+  };
   element.setAttribute("aria-label", t.panel);
   element.setAttribute("role", "group");
 
@@ -104,11 +113,15 @@ export function createTimePanel(element, { texts, location, getState, onChange, 
     element.innerHTML = `
       <div class="time-row">
         <button class="time-day" type="button" data-day="-1" aria-label="${t.previousDay}">‹</button>
-        <div class="time-when" aria-live="polite">
-          <span class="time-date">${texts.formatDay(time, location.timeZone)}</span>
-          <span class="time-clock">${clock(time)}</span>
-          <span class="time-badge ${state.live ? "is-live" : ""}">${state.live ? t.live : t.simulated}</span>
-        </div>
+        <button class="time-when" type="button" data-pick-date aria-haspopup="dialog"
+          title="${texts.specialDate.editDate}">
+          <span class="time-when-text" aria-live="polite">
+            <span class="time-date">${texts.formatDay(time, location.timeZone)}${yearOf(time)}${EDIT_ICON}</span>
+            <span class="time-clock">${clock(time)}</span>
+            <span class="time-badge ${state.live ? "is-live" : ""}">${state.live ? t.live : t.simulated}</span>
+          </span>
+          <span class="visually-hidden">${texts.specialDate.editDate}</span>
+        </button>
         <button class="time-day" type="button" data-day="1" aria-label="${t.nextDay}">›</button>
         <button class="time-play${isPlaying() ? " is-playing" : ""}" type="button" data-play
           aria-label="${isPlaying() ? t.pause : t.play}">${isPlaying() ? PAUSE_ICON : PLAY_ICON}</button>
@@ -138,6 +151,7 @@ export function createTimePanel(element, { texts, location, getState, onChange, 
     const day = event.target.closest("[data-day]");
     if (day) change(shiftDays(getState(), Number(day.dataset.day)));
     else if (event.target.closest("[data-now]")) change(liveState());
+    else if (event.target.closest("[data-pick-date]")) onPickDate?.();
     else if (event.target.closest("[data-play]")) {
       onPlay?.();
       render();

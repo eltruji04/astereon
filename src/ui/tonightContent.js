@@ -34,7 +34,6 @@ export function tonightContent({ sky, note, forecast, isTonight }, texts, locati
   const clock = (date) => texts.formatTime(date, location.timeZone);
   const day = (date) => texts.formatDay(date, location.timeZone);
   const number = (value, digits = 0) => texts.formatNumber(value, digits);
-  const direction = (azDeg) => texts.directions[compassIndex(azDeg)];
   const { night, moon } = sky;
 
   // The note: clouds, Moon and darkness in one sentence
@@ -70,8 +69,35 @@ export function tonightContent({ sky, note, forecast, isTonight }, texts, locati
        <p class="tonight-legend">${t.cloudsLegend}</p>`
     : "";
 
-  // What is worth seeing, in the order it appears during the night: the
-  // Moon, the planets and tonight's events
+  const { highlights, items } = skyHighlights(sky, texts, location);
+
+  return {
+    title: isTonight ? t.title(day(night.sunset)) : t.titleOther(day(night.sunset)),
+    level: note.level,
+    verdict: note.level ? t.levels[note.level] : t.noForecast,
+    note: noteText,
+    best: note.level ? (note.best ? t.best(clock(note.best.from), clock(note.best.to)) : t.noBest) : "",
+    facts,
+    clouds,
+    highlights,
+    items,
+  };
+}
+
+/**
+ * What is worth seeing during a night, in the order it appears: the Moon,
+ * the planets and the night's events, as a list of buttons (data-item="i")
+ * and what each one shows when tapped. Also used by the date panel (step 45).
+ *
+ * @param {ReturnType<import("../astro/tonightSky.js").tonightSky>} sky
+ * @returns {{highlights: string, items: Array<{date: Date, target: object | null, event: object | null}>}}
+ */
+export function skyHighlights(sky, texts, location) {
+  const t = texts.tonight;
+  const clock = (date) => texts.formatTime(date, location.timeZone);
+  const number = (value, digits = 0) => texts.formatNumber(value, digits);
+  const direction = (azDeg) => texts.directions[compassIndex(azDeg)];
+  const { moon } = sky;
   const entries = [];
   const add = (from, icon, title, detail, date, target, event = null) =>
     entries.push({ from, icon, title, detail, date, target, event });
@@ -106,17 +132,7 @@ export function tonightContent({ sky, note, forecast, isTonight }, texts, locati
   );
   const highlights = `<ul class="events-list tonight-list">${rows.join("") || `<li class="weather-hint">${t.nothing}</li>`}</ul>`;
 
-  return {
-    title: isTonight ? t.title(day(night.sunset)) : t.titleOther(day(night.sunset)),
-    level: note.level,
-    verdict: note.level ? t.levels[note.level] : t.noForecast,
-    note: noteText,
-    best: note.level ? (note.best ? t.best(clock(note.best.from), clock(note.best.to)) : t.noBest) : "",
-    facts,
-    clouds,
-    highlights,
-    items,
-  };
+  return { highlights, items };
 }
 
 /**

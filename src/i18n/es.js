@@ -370,6 +370,77 @@ export default {
   },
 
   // Tonight in 30 seconds (step 32): the night's note and what is worth seeing
+  // The sky of a special date (step 45): the date panel and the pictures
+  specialDate: {
+    /** The date of the time control is a button that opens the panel */
+    editDate: "Elegir una fecha",
+    pickTitle: "Elegí una fecha",
+    pickHint: (minYear, maxYear) => `Para adelante o para atrás, de ${minYear} a ${maxYear}`,
+    day: "Día",
+    month: "Mes",
+    year: "Año",
+    time: "Hora",
+    months: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+    today: "Hoy",
+    hundredYears: "Hace 100 años",
+    nextEclipse: "Próximo eclipse",
+    noEclipse: "No hay eclipses visibles desde acá en los próximos 3 años",
+    badYear: (minYear, maxYear) => `El año tiene que estar entre ${minYear} y ${maxYear}`,
+    go: "Ir a esa fecha",
+    close: "Cerrar",
+    change: "Cambiar fecha",
+    /** "Domingo 20 de julio de 1969" */
+    longDate: (date, timeZone) => {
+      const text = date.toLocaleDateString(LOCALE, { timeZone, weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      return (text.charAt(0).toUpperCase() + text.slice(1)).replace(/,/g, "");
+    },
+    /** "20 de julio de 1969" */
+    plainDate: (date, timeZone) => date.toLocaleDateString(LOCALE, { timeZone, day: "numeric", month: "long", year: "numeric" }),
+    /** "20:30 · Montevideo" */
+    subtitle: (time, place) => `${time} · ${place}`,
+    skyTitle: "Ese día en el cielo",
+    historyTitle: "Ese día en la historia",
+    exact: "Ese mismo día",
+    /** "Un 20 de julio" */
+    sameDay: (day, month) => `Un ${day} de ${month}`,
+    nearbyTitle: "Cerca de esa fecha",
+    nearby: (days) => (Math.abs(days) === 1 ? (days > 0 ? "1 día después" : "1 día antes") : days > 0 ? `${days} días después` : `${-days} días antes`),
+    noHistory: "No encontramos nada importante en la historia de la astronomía cerca de esta fecha.",
+    readMore: "Leer más",
+    historySource: "Fechas comprobadas con Wikidata y las fuentes enlazadas",
+    makeImage: "Crear una imagen del cielo de ese día",
+    makeImageHint: "Postal, carta del cielo o historia, para guardar, imprimir o compartir",
+  },
+  exportImage: {
+    /** "El cielo del 20 de julio de 1969" */
+    title: (date) => `El cielo del ${date}`,
+    making: "Creando las imágenes…",
+    formats: { postal: "Postal", chart: "Carta", story: "Historia" },
+    formatHints: { postal: "4:5 · para redes", chart: "El cielo entero · para imprimir", story: "9:16 · estados e historias" },
+    choose: "Elegí cuál querés",
+    download: "Descargar",
+    share: "Compartir",
+    close: "Cerrar",
+    placeCredit: "Nombre del lugar: © colaboradores de OpenStreetMap",
+    shareText: (date, place) => `El cielo de ${place} el ${date}, con Astereon`,
+    brand: "Astereon",
+    /** "astereon-1969-07-20-postal.jpg" */
+    fileName: (day, format) => `astereon-${day}-${format}.jpg`,
+    // Inside the pictures
+    skyOf: (place) => `El cielo de ${place}`,
+    specialDate: "Una fecha especial",
+    thatDay: (title) => `Ese día: ${title}`,
+    /** "1976 · Viking 1 se posa en Marte" */
+    otherYear: (year, title) => `${year} · ${title}`,
+    /** What is in the middle of the picture */
+    moon: (waxing, pct, direction) => `Luna ${waxing ? "creciente" : "menguante"} (${pct} %), al ${direction}`,
+    body: (name, direction) => `${name}, al ${direction}`,
+    near: (name, deg) => `${name} a ${deg}° de distancia`,
+    eclipse: { solarEclipse: "Eclipse de Sol", lunarEclipse: "Eclipse de Luna" },
+    constellation: (name) => name,
+    /** The picture faces somewhere without anything special: "El cielo hacia el sur" */
+    toward: (direction) => `El cielo hacia el ${direction}`,
+  },
   tonight: {
     button: "Esta noche",
     /** "Esta noche · vie 11 dic" (the coming night) or "La noche del sáb 12 dic" (another one) */

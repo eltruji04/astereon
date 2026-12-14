@@ -301,7 +301,18 @@ export function drawSky(ctx, size, scene) {
   ctx.textBaseline = "middle";
   const unselected = starLabels.filter((l) => !(selected?.kind === "star" && selected.id === l.id));
   const starNameBoxes = [];
-  for (const label of placeLabels(unselected, (text) => ctx.measureText(text).width, style.bodies.label.gap)) {
+  // Step 45: they also keep away from the planets' names (Antares next to Mars)
+  const bodyNameBoxes = layers.names
+    ? hits
+        .filter((hit) => hit.kind === "body" && hit.name)
+        .map((hit) => ({
+          x: hit.x - hit.radius - 2,
+          y: hit.y - 9,
+          w: 2 * hit.radius + 4 + style.bodies.label.gap + ctx.measureText(hit.name).width,
+          h: 18,
+        }))
+    : [];
+  for (const label of placeLabels(unselected, (text) => ctx.measureText(text).width, style.bodies.label.gap, bodyNameBoxes)) {
     ctx.fillText(label.text, label.x, label.y);
     starNameBoxes.push({ x: label.x, y: label.y - 8, w: ctx.measureText(label.text).width, h: 16 });
   }
@@ -389,11 +400,14 @@ export function drawSky(ctx, size, scene) {
  * @param {Array<{x: number, y: number, radius: number, text: string}>} labels
  * @param {(text: string) => number} measure text width in CSS pixels
  * @param {number} gap space between a star and its name
+ * @param {Array<{x: number, y: number, w: number, h: number}>} [blocked] places taken
+ *   beforehand, like the planets' names (step 45)
  * @returns {Array<{x: number, y: number, text: string}>} left end of each name to draw
  */
-export function placeLabels(labels, measure, gap) {
+export function placeLabels(labels, measure, gap, blocked = []) {
   const HEIGHT = 14;
   const taken = labels.map((l) => box(l.x - l.radius - 2, l.y - l.radius - 2, 2 * l.radius + 4, 2 * l.radius + 4));
+  taken.push(...blocked);
   const placed = [];
   for (const label of labels) {
     const width = measure(label.text);

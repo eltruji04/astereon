@@ -59,15 +59,38 @@
   outline-offset: 2px;
 }
 
+/* Step 45: the date is a button that opens the date panel */
 .time-when {
   flex: 1;
   min-width: 0;
+  min-height: 44px;
+  padding: 2px 4px;
+  border: none;
+  border-radius: 12px;
+  color: var(--color-text);
+  font: inherit;
+  background: none;
+  cursor: pointer;
+}
+.time-when:hover {
+  background: var(--color-fill);
+}
+.time-when:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.time-when-text {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: center;
   column-gap: 6px;
   text-align: center;
+}
+.time-edit {
+  margin-left: 4px;
+  vertical-align: -1px;
+  color: var(--color-accent);
 }
 .time-date {
   color: var(--color-text-muted);

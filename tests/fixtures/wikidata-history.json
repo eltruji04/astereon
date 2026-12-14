@@ -1,0 +1,1723 @@
+{
+ "Q1041962": {
+  "P620": [
+   {
+    "date": "2014-11-12",
+    "gregorian": true,
+    "precision": 11
+   },
+   {
+    "date": "2014-11-12",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q105209621": {
+  "P619": [
+   {
+    "date": "2021-09-16",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q1061879": {
+  "P620": [
+   {
+    "date": "2013-12-14",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q10944018": {
+  "P619": [
+   {
+    "date": "2020-11-23",
+    "gregorian": true,
+    "precision": 11
+   }
+  ],
+  "P620": [
+   {
+    "date": "2020-12-01",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q113169": {
+  "P619": [
+   {
+    "date": "2018-10-20",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q1159895": {
+  "P619": [
+   {
+    "date": "1966-03-31",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q1159913": {
+  "P619": [
+   {
+    "date": "1959-01-02",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q1159927": {
+  "P619": [
+   {
+    "date": "1959-09-12",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q1159933": {
+  "P620": [
+   {
+    "date": "1966-02-03",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q129091": {
+  "P619": [
+   {
+    "date": "2007-08-04",
+    "gregorian": true,
+    "precision": 11
+   }
+  ],
+  "P620": [
+   {
+    "date": "2008-05-25",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q1323537": {
+  "P619": [
+   {
+    "date": "2018-04-18",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q15034": {
+  "P575": [
+   {
+    "date": "1789-09-17",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q15037": {
+  "P575": [
+   {
+    "date": "1848-09-16",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q15047": {
+  "P575": [
+   {
+    "date": "1684-03-21",
+    "gregorian": true,
+    "precision": 11
+   },
+   {
+    "date": "1684-00-00",
+    "gregorian": true,
+    "precision": 9
+   }
+  ]
+ },
+ "Q15050": {
+  "P575": [
+   {
+    "date": "1672-12-23",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q152500": {
+  "P619": [
+   {
+    "date": "1961-02-12",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q152800": {
+  "P620": [
+   {
+    "date": "1970-12-15",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q15586": {
+  "P575": [
+   {
+    "date": "2002-06-04",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q156081": {
+  "P619": [
+   {
+    "date": "1990-10-06",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q15610": {
+  "P575": [
+   {
+    "date": "2003-11-14",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q15611": {
+  "P575": [
+   {
+    "date": "1977-10-18",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q15637513": {
+  "P619": [
+   {
+    "date": "2024-10-14",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q16076": {
+  "P575": [
+   {
+    "date": "1949-05-01",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q16081": {
+  "P575": [
+   {
+    "date": "1989-06-16",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q165585": {
+  "P619": [
+   {
+    "date": "1997-10-15",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q1660590": {
+  "P619": [
+   {
+    "date": "2018-05-05",
+    "gregorian": true,
+    "precision": 11
+   }
+  ],
+  "P620": [
+   {
+    "date": "2018-11-26",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q166596": {
+  "P619": [
+   {
+    "date": "1970-02-11",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q166940": {
+  "P575": [
+   {
+    "date": "1786-01-17",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q16711": {
+  "P575": [
+   {
+    "date": "1898-08-13",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q16741": {
+  "P575": [
+   {
+    "date": "1996-01-30",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q176276": {
+  "P619": [
+   {
+    "date": "2003-06-10",
+    "gregorian": true,
+    "precision": 11
+   }
+  ],
+  "P620": [
+   {
+    "date": "2004-01-04",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q178871": {
+  "P619": [
+   {
+    "date": "1971-01-31",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q17958": {
+  "P575": [
+   {
+    "date": "1671-10-25",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q17975": {
+  "P575": [
+   {
+    "date": "1898-08-16",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q180971": {
+  "P619": [
+   {
+    "date": "1972-12-07",
+    "gregorian": true,
+    "precision": 11
+   }
+  ],
+  "P620": [
+   {
+    "date": "1972-12-19",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q182252": {
+  "P619": [
+   {
+    "date": "1970-04-11",
+    "gregorian": true,
+    "precision": 11
+   }
+  ],
+  "P620": [
+   {
+    "date": "1970-04-17",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q182524": {
+  "P619": [
+   {
+    "date": "1961-04-12",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q182539": {
+  "P619": [
+   {
+    "date": "2004-08-03",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q183160": {
+  "P619": [
+   {
+    "date": "2005-08-12",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q18325885": {
+  "P575": [
+   {
+    "date": "2014-06-26",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q18346001": {
+  "P619": [
+   {
+    "date": "2024-05-03",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q184201": {
+  "P619": [
+   {
+    "date": "1968-12-21",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q186447": {
+  "P619": [
+   {
+    "date": "2021-12-25",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q188168": {
+  "P619": [
+   {
+    "date": "1972-04-16",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q188433": {
+  "P619": [
+   {
+    "date": "1969-11-14",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q188486": {
+  "P619": [
+   {
+    "date": "1968-10-11",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q19050": {
+  "P619": [
+   {
+    "date": "1986-01-28",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q190555": {
+  "P619": [
+   {
+    "date": "1957-11-03",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q190776": {
+  "P619": [
+   {
+    "date": "1973-05-14",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q191746": {
+  "P619": [
+   {
+    "date": "1969-05-18",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q193538": {
+  "P619": [
+   {
+    "date": "2003-07-08",
+    "gregorian": true,
+    "precision": 11
+   }
+  ],
+  "P620": [
+   {
+    "date": "2004-01-25",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q194068": {
+  "P619": [
+   {
+    "date": "1971-07-26",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q19706": {
+  "P619": [
+   {
+    "date": "1975-04-19",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q201771": {
+  "P619": [
+   {
+    "date": "1996-12-04",
+    "gregorian": true,
+    "precision": 11
+   }
+  ],
+  "P620": [
+   {
+    "date": "1997-07-04",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q201953": {
+  "P619": [
+   {
+    "date": "2003-08-25",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q203651": {
+  "P619": [
+   {
+    "date": "1969-03-03",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q203801": {
+  "P619": [
+   {
+    "date": "1971-05-30",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q203805": {
+  "P619": [
+   {
+    "date": "1964-11-28",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q205672": {
+  "P619": [
+   {
+    "date": "2003-06-02",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q205747": {
+  "P619": [
+   {
+    "date": "1999-02-07",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q206300": {
+  "P619": [
+   {
+    "date": "1996-11-07",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q20726281": {
+  "P575": [
+   {
+    "date": "2015-07-23",
+    "gregorian": true,
+    "precision": 11
+   },
+   {
+    "date": "2015-08-00",
+    "gregorian": true,
+    "precision": 10
+   }
+  ]
+ },
+ "Q208231": {
+  "P619": [
+   {
+    "date": "2005-01-12",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q208984": {
+  "P619": [
+   {
+    "date": "1962-08-27",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q209630": {
+  "P619": [
+   {
+    "date": "2009-05-14",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q210199": {
+  "P619": [
+   {
+    "date": "1975-08-20",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q21027958": {
+  "P619": [
+   {
+    "date": "2020-07-19",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q21076293": {
+  "P619": [
+   {
+    "date": "2021-10-16",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q21079313": {
+  "P619": [
+   {
+    "date": "2023-10-13",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q211254": {
+  "P619": [
+   {
+    "date": "1967-04-23",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q2113134": {
+  "P619": [
+   {
+    "date": "2014-12-03",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q211761": {
+  "P619": [
+   {
+    "date": "1971-04-19",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q212131": {
+  "P619": [
+   {
+    "date": "1975-09-09",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q2156739": {
+  "P619": [
+   {
+    "date": "2013-11-05",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q217188": {
+  "P620": [
+   {
+    "date": "2001-02-12",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q217543": {
+  "P619": [
+   {
+    "date": "1981-04-12",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q221678": {
+  "P619": [
+   {
+    "date": "1961-08-06",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q23580572": {
+  "P619": [
+   {
+    "date": "2020-07-23",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q236071": {
+  "P619": [
+   {
+    "date": "1967-11-09",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q23773226": {
+  "P620": [
+   {
+    "date": "2024-01-19",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q242309": {
+  "P575": [
+   {
+    "date": "1995-10-06",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q2513": {
+  "P619": [
+   {
+    "date": "1990-04-24",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q25271": {
+  "P619": [
+   {
+    "date": "1998-11-20",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q2565": {
+  "P575": [
+   {
+    "date": "1655-03-25",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q261052": {
+  "P620": [
+   {
+    "date": "1970-11-17",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q26692445": {
+  "P575": [
+   {
+    "date": "2016-08-24",
+    "gregorian": true,
+    "precision": 11
+   },
+   {
+    "date": "2016-08-00",
+    "gregorian": true,
+    "precision": 10
+   }
+  ]
+ },
+ "Q269668": {
+  "P619": [
+   {
+    "date": "1963-06-16",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q272085": {
+  "P575": [
+   {
+    "date": "1999-11-05",
+    "gregorian": true,
+    "precision": 11
+   },
+   {
+    "date": "2000-01-00",
+    "gregorian": true,
+    "precision": 10
+   }
+  ]
+ },
+ "Q274106": {
+  "P619": [
+   {
+    "date": "2001-06-30",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q3002": {
+  "P575": [
+   {
+    "date": "1802-03-28",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q3009": {
+  "P575": [
+   {
+    "date": "1804-09-01",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q3030": {
+  "P575": [
+   {
+    "date": "1807-03-29",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q3076": {
+  "P575": [
+   {
+    "date": "1993-03-24",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q309080": {
+  "P619": [
+   {
+    "date": "2011-07-08",
+    "gregorian": true,
+    "precision": 11
+   }
+  ],
+  "P620": [
+   {
+    "date": "2011-07-21",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q3169": {
+  "P575": [
+   {
+    "date": "1610-01-07",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q320638": {
+  "P619": [
+   {
+    "date": "1995-12-02",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q324": {
+  "P575": [
+   {
+    "date": "1781-03-13",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q325065": {
+  "P619": [
+   {
+    "date": "2019-07-22",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q3257": {
+  "P575": [
+   {
+    "date": "1892-09-09",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q327075": {
+  "P619": [
+   {
+    "date": "2013-11-18",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q3303": {
+  "P575": [
+   {
+    "date": "1789-08-28",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q331778": {
+  "P619": [
+   {
+    "date": "2009-06-18",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q332": {
+  "P575": [
+   {
+    "date": "1846-09-23",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q3322": {
+  "P575": [
+   {
+    "date": "1787-01-11",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q3343": {
+  "P575": [
+   {
+    "date": "1851-10-24",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q3352": {
+  "P575": [
+   {
+    "date": "1948-02-16",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q3359": {
+  "P575": [
+   {
+    "date": "1846-10-10",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q3389152": {
+  "P619": [
+   {
+    "date": "2022-11-16",
+    "gregorian": true,
+    "precision": 11
+   }
+  ],
+  "P620": [
+   {
+    "date": "2022-12-11",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q339": {
+  "P575": [
+   {
+    "date": "1930-02-18",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q372064": {
+  "P619": [
+   {
+    "date": "1981-10-30",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q378306": {
+  "P619": [
+   {
+    "date": "1965-12-15",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q378417": {
+  "P619": [
+   {
+    "date": "2003-10-15",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q382494": {
+  "P619": [
+   {
+    "date": "2010-02-11",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q41519": {
+  "P619": [
+   {
+    "date": "1991-04-05",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q43653": {
+  "P619": [
+   {
+    "date": "1969-07-16",
+    "gregorian": true,
+    "precision": 11
+   }
+  ],
+  "P620": [
+   {
+    "date": "1969-07-24",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q4662": {
+  "P575": [
+   {
+    "date": "1773-08-10",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q466932": {
+  "P619": [
+   {
+    "date": "1989-05-04",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q47246047": {
+  "P619": [
+   {
+    "date": "2020-05-30",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q47272": {
+  "P619": [
+   {
+    "date": "2009-03-07",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q47304": {
+  "P575": [
+   {
+    "date": "2011-12-05",
+    "gregorian": true,
+    "precision": 11
+   },
+   {
+    "date": "2012-02-00",
+    "gregorian": true,
+    "precision": 10
+   }
+  ]
+ },
+ "Q47482008": {
+  "P619": [
+   {
+    "date": "2021-11-24",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q48461": {
+  "P619": [
+   {
+    "date": "2006-01-19",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q48469": {
+  "P619": [
+   {
+    "date": "1977-09-05",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q48475": {
+  "P619": [
+   {
+    "date": "1977-08-20",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q48485": {
+  "P619": [
+   {
+    "date": "2011-11-26",
+    "gregorian": true,
+    "precision": 11
+   }
+  ],
+  "P620": [
+   {
+    "date": "2012-08-06",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q48546": {
+  "P619": [
+   {
+    "date": "2011-08-05",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q48558": {
+  "P619": [
+   {
+    "date": "2007-09-27",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q48572": {
+  "P619": [
+   {
+    "date": "2004-03-02",
+    "gregorian": true,
+    "precision": 11
+   }
+  ],
+  "P620": [
+   {
+    "date": "2016-09-30",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q48604": {
+  "P619": [
+   {
+    "date": "1986-02-19",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q49002": {
+  "P619": [
+   {
+    "date": "1999-07-23",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q49011": {
+  "P619": [
+   {
+    "date": "2008-10-22",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q49445": {
+  "P619": [
+   {
+    "date": "1989-11-18",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q49678": {
+  "P619": [
+   {
+    "date": "1970-04-24",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q498533": {
+  "P619": [
+   {
+    "date": "1962-02-20",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q49901": {
+  "P619": [
+   {
+    "date": "1958-02-01",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q555846": {
+  "P619": [
+   {
+    "date": "1989-08-08",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q578497": {
+  "P619": [
+   {
+    "date": "2023-07-01",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q59113": {
+  "P619": [
+   {
+    "date": "1973-04-06",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q59131": {
+  "P619": [
+   {
+    "date": "1973-11-03",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q596": {
+  "P575": [
+   {
+    "date": "1801-01-01",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q604": {
+  "P575": [
+   {
+    "date": "2005-03-31",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q604428": {
+  "P619": [
+   {
+    "date": "2016-09-08",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q617651": {
+  "P619": [
+   {
+    "date": "1966-03-16",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q623903": {
+  "P619": [
+   {
+    "date": "1961-05-05",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q63350": {
+  "P619": [
+   {
+    "date": "2023-04-14",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q648581": {
+  "P620": [
+   {
+    "date": "1971-06-30",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q65049774": {
+  "P619": [
+   {
+    "date": "2023-07-14",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q653731": {
+  "P619": [
+   {
+    "date": "2020-02-10",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q660356": {
+  "P619": [
+   {
+    "date": "1985-07-02",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q6604": {
+  "P575": [
+   {
+    "date": "1978-06-22",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q672135": {
+  "P619": [
+   {
+    "date": "2016-03-14",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q676802": {
+  "P619": [
+   {
+    "date": "1958-03-17",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q693552": {
+  "P619": [
+   {
+    "date": "2009-12-14",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q69854": {
+  "P575": [
+   {
+    "date": "1995-07-23",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q714789": {
+  "P620": [
+   {
+    "date": "2005-01-14",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q718908": {
+  "P620": [
+   {
+    "date": "1971-12-02",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q719613": {
+  "P620": [
+   {
+    "date": "1967-10-18",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q722791": {
+  "P619": [
+   {
+    "date": "1965-03-18",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q723045": {
+  "P620": [
+   {
+    "date": "2019-01-03",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q724913": {
+  "P619": [
+   {
+    "date": "1983-01-26",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q726648": {
+  "P619": [
+   {
+    "date": "2008-06-11",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q728292": {
+  "P620": [
+   {
+    "date": "1975-10-22",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q734688": {
+  "P619": [
+   {
+    "date": "1983-06-18",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q747769": {
+  "P619": [
+   {
+    "date": "1965-06-03",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q751132": {
+  "P619": [
+   {
+    "date": "1962-07-10",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q7548": {
+  "P575": [
+   {
+    "date": "1877-08-12",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q767805": {
+  "P619": [
+   {
+    "date": "2013-12-19",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q80811": {
+  "P619": [
+   {
+    "date": "1957-10-04",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q823456": {
+  "P619": [
+   {
+    "date": "1960-08-19",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q837488": {
+  "P619": [
+   {
+    "date": "2004-11-20",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q837692": {
+  "P620": [
+   {
+    "date": "1966-06-02",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q858293": {
+  "P620": [
+   {
+    "date": "1970-09-20",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q862558": {
+  "P619": [
+   {
+    "date": "1964-07-28",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q87749354": {
+  "P619": [
+   {
+    "date": "2020-07-30",
+    "gregorian": true,
+    "precision": 11
+   }
+  ],
+  "P620": [
+   {
+    "date": "2021-02-18",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q899091": {
+  "P619": [
+   {
+    "date": "2018-08-12",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q90776919": {
+  "P575": [
+   {
+    "date": "2020-03-27",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ },
+ "Q942814": {
+  "P619": [
+   {
+    "date": "1959-10-04",
+    "gregorian": true,
+    "precision": 11
+   }
+  ]
+ }
+}
