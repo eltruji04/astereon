@@ -35,6 +35,33 @@ function horizonPoints(frame) {
   return points;
 }
 
+/** Below this view altitude (in degrees, either way) the horizon is drawn as a straight line. */
+const LEVEL_ALT_DEG = 1e-6;
+
+/**
+ * When the view looks exactly at the horizon, the horizon goes through the
+ * middle of the screen as a straight line (a great circle through the
+ * view's center): its two ends far off the screen, and the half-plane below
+ * it as a polygon. Null otherwise.
+ */
+export function levelHorizon(size, frame) {
+  const { altDeg, azDeg } = frame.view.center;
+  if (Math.abs(altDeg) >= LEVEL_ALT_DEG) return null;
+  // Two horizon points 90° to each side of the center: always on the plane
+  const a = frame.toScreen(0, azDeg - 90);
+  const b = frame.toScreen(0, azDeg + 90);
+  const down = frame.toScreen(-10, azDeg);
+  const length = Math.hypot(b.x - a.x, b.y - a.y);
+  const d = { x: (b.x - a.x) / length, y: (b.y - a.y) / length };
+  let n = { x: -d.y, y: d.x };
+  if (n.x * (down.x - a.x) + n.y * (down.y - a.y) < 0) n = { x: -n.x, y: -n.y };
+  const far = 4 * (size.width + size.height);
+  const from = { x: a.x - d.x * far, y: a.y - d.y * far };
+  const to = { x: b.x + d.x * far, y: b.y + d.y * far };
+  const shift = (p) => ({ x: p.x + n.x * far, y: p.y + n.y * far });
+  return { from, to, below: [from, to, shift(to), shift(from)] };
+}
+
 /**
  * @param {CanvasRenderingContext2D} ctx
  * @param {{width: number, height: number}} size
@@ -51,16 +78,27 @@ export function drawGround(ctx, size, frame, style) {
   if (points.length < 3) return;
 
   const horizonPath = new Path2D();
-  points.forEach((p, i) => (i === 0 ? horizonPath.moveTo(p.x, p.y) : horizonPath.lineTo(p.x, p.y)));
-  horizonPath.closePath();
-
-  // Ground fill: outside the horizon circle when looking up (normal case),
-  // inside it when looking down.
   const ground = new Path2D();
-  if (frame.view.center.altDeg >= 0) {
-    ground.rect(0, 0, size.width, size.height);
+  const level = levelHorizon(size, frame);
+  if (level) {
+    // Looking exactly at the horizon (a tour can do it on a small phone,
+    // step 46): the horizon is a straight line through the middle and its
+    // "circle" has no inside. The ground is the half below the line.
+    horizonPath.moveTo(level.from.x, level.from.y);
+    horizonPath.lineTo(level.to.x, level.to.y);
+    level.below.forEach((p, i) => (i === 0 ? ground.moveTo(p.x, p.y) : ground.lineTo(p.x, p.y)));
+    ground.closePath();
+  } else {
+    points.forEach((p, i) => (i === 0 ? horizonPath.moveTo(p.x, p.y) : horizonPath.lineTo(p.x, p.y)));
+    horizonPath.closePath();
+
+    // Ground fill: outside the horizon circle when looking up (normal case),
+    // inside it when looking down.
+    if (frame.view.center.altDeg >= 0) {
+      ground.rect(0, 0, size.width, size.height);
+    }
+    ground.addPath(horizonPath);
   }
-  ground.addPath(horizonPath);
 
   const straightAhead = frame.toScreen(0, frame.view.center.azDeg);
   if (style.groundBottom && straightAhead) {
