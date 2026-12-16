@@ -717,7 +717,7 @@ const tonightScreen = createTonightScreen(document.getElementById("tonight-scree
 // the sky and in the history of astronomy, and make three pictures (postal,
 // chart and story) to download or share
 let dayFacts = []; // what happened on each day (history.json), loaded after the stars
-let dateView = null; // the view right after going to a date: if the user moves it, the pictures follow
+let dateViewMoved = false; // dragged or zoomed after going to a date: then the pictures follow the user's view
 const datePanel = createDatePanel(document.getElementById("date-panel"), {
   texts,
   location: place,
@@ -732,7 +732,7 @@ const datePanel = createDatePanel(document.getElementById("date-panel"), {
     tonightScreen.update();
     // Look at the most important part of that moment's sky (the same as the pictures)
     flyTo(importantAt(date).target, null);
-    dateView = flight?.to ?? view;
+    dateViewMoved = false;
   },
   onChoose: ({ date, target, event }) => showMoment(date, target, event),
   onMakeImage: () => makeImages(),
@@ -753,9 +753,7 @@ function importantAt(date) {
 
 function makeImages() {
   const date = currentTime(timeState);
-  const moved =
-    dateView && view && ["azDeg", "altDeg", "fovDeg"].some((key) => Math.abs(view[key] - dateView[key]) > 0.5);
-  const userView = moved ? { ...view } : null;
+  const userView = dateViewMoved && view ? { ...view } : null;
   const title = texts.exportImage.title(texts.specialDate.plainDate(date, place.timeZone));
   exportScreen.open({ title, make: () => buildImages(date, userView) });
 }
@@ -798,8 +796,12 @@ async function buildImages(date, userView) {
   };
 }
 
-/** The chart is cleaner (asked by Santiago): only the stars that are easy to see. */
-const CHART_MAX_MAG = 4.2;
+/**
+ * The chart is clean (asked by Santiago twice): only the brightest stars,
+ * no names but those of the 3 brightest things up in the sky then.
+ */
+const CHART_MAX_MAG = 3;
+const CHART_NAMES = 3;
 const clampTo = (value, min, max) => Math.min(max, Math.max(min, value));
 
 /** Draws the sky of the moment inside a picture's box, in the normal colors. */
@@ -818,10 +820,17 @@ function drawExportSky(ctx, box, kind, { date, bodies: bodiesThen, center, userV
         altDeg: clampTo(center.altDeg, story ? 30 : 25, 65),
         fovDeg: userView ? clampTo(userView.fovDeg * (story ? 1.1 : 1), 30, 110) : story ? 80 : 72,
       };
-  const exportLayers = { ...ALL_LAYERS, satellites: false, deepsky: !chart, landscape: !chart };
-  const sun = bodiesThen.find((body) => body.id === "Sun");
-  const day = sun ? landscapeDaylight(sun.altDeg) : 0;
-  drawSky(skyCtx, size, {
+  // Always the night sky, also by day (asked by Santiago): the pictures are
+  // about the stars, and the daylight sky would hide them
+  const exportLayers = {
+    ...ALL_LAYERS,
+    satellites: false,
+    deepsky: !chart,
+    landscape: !chart,
+    skyColor: false,
+    names: !chart,
+  };
+  const exportHits = drawSky(skyCtx, size, {
     stars: chart ? stars.filter((star) => star.mag <= CHART_MAX_MAG) : stars,
     bodies: chart ? bodiesThen.filter((body) => !FAINT_PLANET_IDS.includes(body.id)) : bodiesThen,
     date,
@@ -835,11 +844,51 @@ function drawExportSky(ctx, box, kind, { date, bodies: bodiesThen, center, userV
     constellations,
     deepSky,
     satellites: [],
-    landscape: exportLayers.landscape ? currentLandscape(SKY_STYLE, day) : null,
+    landscape: exportLayers.landscape ? currentLandscape(SKY_STYLE, 0) : null,
     path: null,
     trails: null,
+    constellationNames: !chart,
   });
+  if (chart) drawBrightestNames(skyCtx, size, exportHits);
   ctx.drawImage(sky, box.x, box.y, box.width, box.height);
+}
+
+/**
+ * The round chart names only the 3 brightest things above the horizon (the
+ * Sun, the Moon, planets or stars), a little bigger than usual.
+ */
+function drawBrightestNames(ctx, size, hits) {
+  const r = size.width / 2;
+  const up = (hit) => Math.hypot(hit.x - r, hit.y - r) < r - 2; // inside the circle: above the horizon
+  const brightest = hits
+    .filter((hit) => (hit.kind === "star" || hit.kind === "body") && hit.name && up(hit))
+    .sort((a, b) => a.mag - b.mag)
+    .slice(0, CHART_NAMES);
+  ctx.save();
+  ctx.font = `600 13px ${FONT}`;
+  ctx.fillStyle = "#E8EAF2";
+  ctx.textBaseline = "middle";
+  const gap = SKY_STYLE.bodies.label.gap;
+  const height = 15;
+  const overlaps = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  const inside = (b) => b.x > 2 && b.x + b.w < 2 * r - 2 && Math.hypot(b.x + b.w / 2 - r, b.y + b.h / 2 - r) < r - 6;
+  // The objects themselves are taken; each name tries right, left, above and below
+  const taken = brightest.map(({ x, y, radius }) => ({ x: x - radius - 1, y: y - radius - 1, w: 2 * radius + 2, h: 2 * radius + 2 }));
+  for (const hit of brightest) {
+    const w = ctx.measureText(hit.name).width;
+    const { x, y, radius } = hit;
+    const spots = [
+      { x: x + radius + gap, y: y - height / 2 },
+      { x: x - radius - gap - w, y: y - height / 2 },
+      { x: x - w / 2, y: y - radius - gap - height },
+      { x: x - w / 2, y: y + radius + gap },
+    ].map((spot) => ({ ...spot, w, h: height }));
+    const spot = spots.find((b) => inside(b) && !taken.some((t) => overlaps(b, t)));
+    if (!spot) continue;
+    taken.push(spot);
+    ctx.fillText(hit.name, spot.x, spot.y + height / 2);
+  }
+  ctx.restore();
 }
 
 /** The words of the pictures. */
@@ -904,6 +953,7 @@ attachGestures(canvas, {
     }
     flight = null; // the user takes over
     userMoved = true;
+    dateViewMoved = true;
     view = dragView(view, dx, dy, screenSize.width);
     requestRedraw();
   },
@@ -914,6 +964,7 @@ attachGestures(canvas, {
     }
     flight = null;
     userMoved = true;
+    dateViewMoved = true;
     view = zoomView(view, factor);
     requestRedraw();
   },

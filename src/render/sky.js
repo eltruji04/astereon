@@ -332,7 +332,8 @@ export function drawSky(ctx, size, scene) {
   ctx.restore();
 
   // Constellation names go where there is no bright star, planet or star name
-  if (showConstellations) {
+  // (step 45: the round chart of a special date leaves them out, scene.constellationNames false)
+  if (showConstellations && scene.constellationNames !== false) {
     // Planets' names are written to their right (see bodies.js)
     ctx.font = style.bodies.label.font;
     const nameWidth = (hit) =>
