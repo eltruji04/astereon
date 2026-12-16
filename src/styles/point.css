@@ -3,18 +3,128 @@
  * starts it, and what shows over the sky while pointing (src/ui/pointMode.js).
  */
 
-/* "Apuntar al cielo": bottom right, just above the time control (src/main.js sets `bottom`).
-   Under the panels and messages, which cover it when open */
+/* "Apuntar": bottom right, just above the time control (src/main.js sets `bottom`).
+   A pill with a viewfinder and its name (16/12: the round icon alone did not say
+   what it did). Under the panels and messages, which cover it when open */
 .point-button {
   position: fixed;
   z-index: 7;
   right: 16px;
   bottom: 160px;
-  width: 52px;
-  height: 52px;
-  padding: 0;
-  border-radius: 50%;
+  height: 48px;
+  padding: 0 18px 0 14px;
+  gap: 8px;
+  border-radius: 999px;
   color: var(--color-text);
+  font: 600 15px var(--font-sans);
+}
+.point-button svg {
+  flex: none;
+}
+
+/* The first night: "¿Qué estrella es esa?", over the time control (src/ui/pointInvite.js).
+   Under the panels, the card and the night's screen, which cover it while open */
+.point-invite {
+  position: fixed;
+  z-index: 8;
+  left: 12px;
+  right: 12px;
+  bottom: 160px; /* moved above the time control by src/main.js */
+  box-sizing: border-box;
+  padding: 18px 18px 16px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgb(0 0 0 / 35%);
+}
+.point-invite[hidden],
+body.pointing .point-invite {
+  display: none;
+}
+.point-invite-row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.point-invite-art {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+.point-invite h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.point-invite p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+.point-invite-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.point-invite-buttons button {
+  flex: 1;
+  height: 46px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  color: var(--color-text);
+  font: 600 15px var(--font-sans);
+  background: transparent;
+  cursor: pointer;
+}
+.point-invite-buttons .point-invite-try {
+  color: #ffffff;
+  background: var(--color-accent);
+  border-color: transparent;
+}
+[data-night] .point-invite-buttons .point-invite-try {
+  color: #000000;
+}
+.point-invite-buttons button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+/* Narrow phones: smaller, so the sky still shows above it */
+@media (max-width: 360px) {
+  .point-invite {
+    padding: 14px 14px 12px;
+  }
+  .point-invite-art {
+    width: 48px;
+    height: 48px;
+  }
+  .point-invite h2 {
+    font-size: 16px;
+  }
+  .point-invite p {
+    font-size: 13px;
+  }
+  .point-invite-buttons {
+    margin-top: 12px;
+  }
+  .point-invite-buttons button {
+    height: 44px;
+  }
+}
+/* Wide screens have no sensors, but just in case (a tablet): a card, not a band */
+@media (min-width: 900px) {
+  .point-invite {
+    left: auto;
+    width: 420px;
+  }
 }
 .point-button[hidden] {
   display: none;

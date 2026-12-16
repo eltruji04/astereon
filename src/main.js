@@ -63,7 +63,8 @@ import { currentTime, liveState, pickTime } from "./ui/timeState.js";
 import { createWeatherPanel } from "./ui/weatherPanel.js";
 import { createEventsPanel } from "./ui/eventsPanel.js";
 import { createNoticeBar } from "./ui/noticeBar.js";
-import { createPointMode } from "./ui/pointMode.js";
+import { canPoint, createPointMode, pointIcon } from "./ui/pointMode.js";
+import { createPointInvite, inviteDone, shouldInvite } from "./ui/pointInvite.js";
 import { createToast } from "./ui/toast.js";
 import { eventTarget } from "./ui/tonightContent.js";
 import { createTonightScreen } from "./ui/tonightScreen.js";
@@ -193,6 +194,8 @@ const pointMode = createPointMode(
     texts,
     location: place,
     onEnter() {
+      // Pointing was found: the invitation is not needed any more
+      pointInvite.finish();
       // The sky shown is the real one, now
       stopPlaying();
       flight = null;
@@ -211,6 +214,14 @@ const pointMode = createPointMode(
     onMessage: (text) => toast.show(text),
   },
 );
+// The first night on a phone, an invitation to point it (16/12, chosen by Santiago)
+const pointInviteElement = document.getElementById("point-invite");
+const pointInvite = createPointInvite(pointInviteElement, {
+  texts,
+  icon: pointIcon(34),
+  onTry: () => pointMode.enter(), // right after the tap: iPhones ask for the sensors then
+  onLater: () => toast.show(texts.pointing.invite.laterMessage),
+});
 let shownView = null; // the view drawn last: the normal one, or the phone's while pointing
 
 const { redraw } = setupCanvas(canvas, (ctx, size) => {
@@ -249,6 +260,7 @@ const { redraw } = setupCanvas(canvas, (ctx, size) => {
     pointMode.update(hits, size, shownView, selectableMagLimit(screenScale(size.width, shownView.fovDeg) * DEG_TO_RAD));
   } else {
     pointButton.style.bottom = `${coveredBottom() + 12}px`;
+    if (pointInvite.isOpen) pointInviteElement.style.bottom = `${coveredBottom() + 12}px`;
   }
 });
 
@@ -552,7 +564,8 @@ function nameOf({ kind, id }) {
 // Short message after the search (like "Saturno está bajo el horizonte")
 const toast = createToast(document.getElementById("toast"), {
   closeLabel: texts.search.closeMessage,
-  coveredBottom,
+  // Above the "Apuntar" button too, when it shows: "Cuando quieras, tocá Apuntar" must not hide it
+  coveredBottom: () => coveredBottom() + (pointMode.isOn || pointButton.hidden ? 0 : pointButton.offsetHeight + 12),
 });
 
 /** One frame of the flight; at the end, the object is selected. */
@@ -990,9 +1003,23 @@ Promise.allSettled([weatherLoaded, meteorsLoaded, satellitesLoaded]).then(() => 
   noticeBar.update(); // the ISS and the meteor showers have arrived
   const { sunset } = nightAround(new Date(), place);
   const busy = userMoved || card.isOpen || layersPanel.isOpen || searchPanel.isOpen || weatherPanel.isOpen || eventsPanel.isOpen;
-  if (busy || !isNewNight(sunset)) return;
-  markNightSeen(sunset);
-  tonightScreen.open();
+  if (!busy && isNewNight(sunset)) {
+    markNightSeen(sunset);
+    tonightScreen.open();
+  }
+  // The first night on a phone, the invitation to point it (under tonight's
+  // screen, if it just opened: it shows when that one closes)
+  const invite = shouldInvite({
+    canPoint: canPoint(),
+    done: inviteDone(),
+    live: timeState.live,
+    sunAltDeg: bodyPosition("Sun", new Date(), toObserver(place)).altDeg,
+    busy: busy || pointMode.isOn,
+  });
+  if (invite) {
+    pointInvite.show();
+    requestRedraw(); // places it above the time control
+  }
 });
 
 // The 3D landscape comes after the stars: the sky never waits for it

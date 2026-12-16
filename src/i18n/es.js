@@ -250,7 +250,17 @@ export default {
   // Pointing the phone at the sky (step 44, option C): the sky follows the
   // phone, over the app's drawing or over the camera
   pointing: {
+    /** The button: its words, and its full name for screen readers */
+    buttonShort: "Apuntar",
     button: "Apuntar al cielo",
+    /** The first night, an invitation over the sky (src/ui/pointInvite.js) */
+    invite: {
+      title: "¿Qué estrella es esa?",
+      text: "Levantá el celular hacia el cielo y Astereon te dice el nombre de lo que estás mirando.",
+      try: "Probar",
+      later: "Ahora no",
+      laterMessage: "Cuando quieras, tocá Apuntar",
+    },
     close: "Dejar de apuntar",
     adjust: "Ajustar",
     done: "Listo",

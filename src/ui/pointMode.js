@@ -1,7 +1,10 @@
 /**
  * Step 44 (option C, chosen by Santiago): point the phone at the sky.
  *
- * A round button at the bottom right ("Apuntar al cielo") starts it. The
+ * A button at the bottom right, "Apuntar" with a viewfinder and a star
+ * (changed on 16/12 at Santiago's request: the round icon alone did not say
+ * what it did), starts it; the first night, an invitation offers it
+ * (src/ui/pointInvite.js). The
  * sky then follows the phone with its compass and tilt sensors. It starts
  * over the app's drawing (with the landscape), and "Dibujo | Cámara" at the
  * bottom puts the camera behind the stars instead. "Ajustar" fixes the
@@ -43,9 +46,14 @@ const CENTER_RADIUS_PX = 30;
 const svg = (paths, size = 20) =>
   `<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
 
+/** A camera viewfinder with a star in it: "point at a star and see its name". */
+export const pointIcon = (size) =>
+  svg(
+    '<path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M12 7.5l1.3 3.1 3.2.3-2.4 2.2.7 3.3-2.8-1.7-2.8 1.7.7-3.3-2.4-2.2 3.2-.3z"/>',
+    size,
+  );
+
 const ICONS = {
-  // A phone with an arrow pointing up from it
-  point: svg('<rect x="7" y="7" width="10" height="15" rx="2"/><path d="M12 2v7M9 4.5L12 2l3 2.5"/><path d="M10.5 19h3"/>', 22),
   close: svg('<path d="M6 6l12 12M18 6L6 18"/>'),
   adjust: svg('<circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>', 18),
   drawing: svg('<path d="M12 3l2.2 5.5L20 9l-4.5 3.8L17 19l-5-3.2L7 19l1.5-6.2L4 9l5.8-.5z"/>', 16),
@@ -62,7 +70,7 @@ export function canPoint(win = globalThis.window) {
 
 /**
  * @param {object} elements
- * @param {HTMLButtonElement} elements.button "Apuntar al cielo", over the sky
+ * @param {HTMLButtonElement} elements.button "Apuntar", over the sky
  * @param {HTMLElement} elements.hud empty container for what shows while pointing
  * @param {HTMLVideoElement} elements.video the camera's picture, behind the sky
  * @param {object} options
@@ -75,9 +83,8 @@ export function canPoint(win = globalThis.window) {
  */
 export function createPointMode({ button, hud, video }, { texts, location, onEnter, onExit, onChange, onMessage }) {
   const words = texts.pointing;
-  button.innerHTML = ICONS.point;
+  button.innerHTML = `${pointIcon(22)}<span>${words.buttonShort}</span>`;
   button.setAttribute("aria-label", words.button);
-  button.title = words.button;
   button.hidden = !canPoint();
 
   hud.innerHTML = `
@@ -392,6 +399,8 @@ export function createPointMode({ button, hud, video }, { texts, location, onEnt
     get adjusting() {
       return state.adjusting;
     },
+    /** Starts pointing, as the button does (the invitation's "Probar"). */
+    enter,
     view,
     update,
     exit,
