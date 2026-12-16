@@ -30,6 +30,7 @@ import { cardKey, loadCards } from "./services/cards.js";
 import { loadStars } from "./services/catalog.js";
 import { loadConstellations } from "./services/constellations.js";
 import { loadDeepSky } from "./services/deepsky.js";
+import { loadMilkyWay } from "./services/milkyWay.js";
 import { loadLandscape } from "./services/landscape.js";
 import { loadSatellites } from "./services/satellites.js";
 import { loadNews } from "./services/news.js";
@@ -113,6 +114,7 @@ let stars = [];
 let starsById = new Map();
 let constellations = []; // lines and names (step 24), loaded after the stars
 let deepSky = []; // galaxies, clusters and nebulae (step 26), loaded after the stars too
+let milkyWay = null; // the Milky Way's map and star dust (step 47), loaded after the stars too
 let deepSkyById = new Map();
 let satellites = []; // the ISS, Tiangong and Hubble (step 27), loaded after the stars too
 let satellitesById = new Map();
@@ -264,6 +266,7 @@ const { redraw } = setupCanvas(canvas, (ctx, size) => {
     layers,
     constellations,
     deepSky,
+    milkyWay,
     satellites,
     landscape: layers.landscape && !overCamera ? currentLandscape(skyStyle(), day) : null,
     path: currentPath(date),
@@ -956,6 +959,7 @@ function drawExportSky(ctx, box, kind, { date, bodies: bodiesThen, center, userV
     ...ALL_LAYERS,
     satellites: false,
     deepsky: !chart,
+    milkyWay: !chart, // step 47; the round chart stays clean
     landscape: !chart,
     skyColor: false,
     names: !chart,
@@ -973,6 +977,7 @@ function drawExportSky(ctx, box, kind, { date, bodies: bodiesThen, center, userV
     layers: exportLayers,
     constellations,
     deepSky,
+    milkyWay,
     satellites: [],
     landscape: exportLayers.landscape ? currentLandscape(SKY_STYLE, 0) : null,
     path: null,
@@ -1142,6 +1147,13 @@ loadDeepSky().then((loaded) => {
   rebuildSearch();
   requestRedraw();
 });
+// The Milky Way (step 47): without it the sky just has no glow
+loadMilkyWay()
+  .then((loaded) => {
+    milkyWay = loaded;
+    requestRedraw();
+  })
+  .catch(() => {});
 
 // The weather (step 30) comes after the stars too; asked again every hour
 const weatherLoaded = refreshWeather();

@@ -5,6 +5,8 @@ const ALL = {
   names: true,
   planets: true,
   stars: true,
+  // Step 47: shown by default
+  milkyWay: true,
   constellations: true,
   deepsky: true,
   satellites: true,
@@ -26,6 +28,10 @@ function memoryStorage() {
 describe("parseLayers", () => {
   it("shows every kind of object the first time (nothing saved), without the lines of step 43", () => {
     expect(parseLayers(null)).toEqual(ALL);
+  });
+
+  it("shows the Milky Way (step 47) to someone who saved their layers before it existed", () => {
+    expect(parseLayers('{"names":true,"stars":true,"deepsky":false}')).toEqual({ ...ALL, deepsky: false, milkyWay: true });
   });
 
   it("keeps what was saved", () => {
@@ -97,8 +103,9 @@ describe("LAYER_GROUPS (step 38)", () => {
     expect(new Set(grouped).size).toBe(grouped.length);
   });
 
-  it("keeps three buttons per row: six in the sky, and the view's two with the night mode", () => {
-    expect(LAYER_GROUPS.sky).toHaveLength(6);
+  it("keeps three buttons per row: seven in the sky (step 47 added the Milky Way), and the view's two with the night mode", () => {
+    expect(LAYER_GROUPS.sky).toHaveLength(7);
+    expect(LAYER_GROUPS.sky.indexOf("milkyWay")).toBe(LAYER_GROUPS.sky.indexOf("stars") + 1);
     expect(LAYER_GROUPS.view).toHaveLength(2);
   });
 

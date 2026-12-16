@@ -158,6 +158,21 @@ export const SKY_STYLE = {
     tapRadius: 14, // taps count this close to the middle, even on a big object
     label: { font: `500 11px ${FONT}`, color: "rgba(125, 211, 252, 0.6)" },
   },
+  // The Milky Way (step 47, style "C", star dust; see src/render/milkyWay.js):
+  // a bluish white glow, its strength `glowAlpha` · (value / 5)^`glowExponent`
+  // on a grid of one point every `gridPx`, and tiny points in three
+  // brightnesses (`dust`: their opacity and their size in CSS px)
+  milkyWay: {
+    color: [214, 218, 245],
+    glowAlpha: 0.2,
+    glowExponent: 0.85,
+    gridPx: 4,
+    dust: [
+      { alpha: 0.18, size: 0.9 },
+      { alpha: 0.3, size: 0.9 },
+      { alpha: 0.45, size: 1.2 },
+    ],
+  },
   // Satellites (step 27, style "B"): a silhouette of each one in mint
   // green, a color nothing else in the sky uses; dimmer and empty in the
   // Earth's shadow (see src/render/satellites.js). `cellColor`: the lines
@@ -301,6 +316,13 @@ export function nightSkyStyle(red) {
       ...SKY_STYLE.deepSky,
       color: shade(0.4),
       label: { ...SKY_STYLE.deepSky.label, color: shade(0.5) },
+    },
+    // The same red as the stars; a little stronger, since red looks darker
+    milkyWay: {
+      ...SKY_STYLE.milkyWay,
+      color: [...red],
+      glowAlpha: 0.24,
+      dust: SKY_STYLE.milkyWay.dust.map((dot) => ({ ...dot, alpha: Math.min(1, dot.alpha * 1.3) })),
     },
     satellites: {
       color: solid,

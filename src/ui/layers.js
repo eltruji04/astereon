@@ -20,7 +20,8 @@ export const LAYER_IDS = Object.keys(ALL_LAYERS);
  * nightMode.js).
  */
 export const LAYER_GROUPS = {
-  sky: ["names", "planets", "stars", "constellations", "deepsky", "satellites"],
+  // Step 47 added the Milky Way, after the stars
+  sky: ["names", "planets", "stars", "milkyWay", "constellations", "deepsky", "satellites"],
   learn: ["equator", "ecliptic", "meridian", "altAzGrid"],
   view: ["landscape", "skyColor"],
 };
@@ -30,7 +31,7 @@ export const LAYER_GROUPS = {
  * unexpected in storage (an old format, a typo) is ignored.
  *
  * @param {string | null} saved what localStorage returned
- * @returns {{names: boolean, planets: boolean, stars: boolean, constellations: boolean, deepsky: boolean,
+ * @returns {{names: boolean, planets: boolean, stars: boolean, milkyWay: boolean, constellations: boolean, deepsky: boolean,
  *   satellites: boolean, equator: boolean, ecliptic: boolean, meridian: boolean, altAzGrid: boolean,
  *   landscape: boolean, skyColor: boolean}}
  *   (`skyColor`, step 36, is the sky's color by the Sun: saved with the layers;

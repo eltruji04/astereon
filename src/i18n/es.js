@@ -137,6 +137,12 @@ export default {
       names: { name: "Nombres", description: "los planetas y las estrellas más brillantes" },
       planets: { name: "Planetas", description: "el Sol, la Luna y los planetas" },
       stars: { name: "Estrellas", description: "las 1.637 estrellas del catálogo" },
+      // Step 47
+      milkyWay: {
+        name: "Vía Láctea",
+        description:
+          "nuestra galaxia vista desde adentro: la luz de miles de millones de estrellas demasiado débiles para verlas una por una. Solo se ve con el cielo bien oscuro, lejos de las luces y sin Luna",
+      },
       constellations: { name: "Constelaciones", description: "líneas y nombres de las 88" },
       deepsky: { name: "Cielo profundo", description: "galaxias, cúmulos de estrellas y nebulosas" },
       satellites: { name: "Satélites", description: "la ISS, la estación china Tiangong y el telescopio Hubble" },

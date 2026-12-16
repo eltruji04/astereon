@@ -48,6 +48,10 @@ const ICONS = {
   stars: svg(
     '<path d="M12 3l1.8 5.6L19.5 10l-5.7 1.4L12 17l-1.8-5.6L4.5 10l5.7-1.4z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/>',
   ),
+  // Step 47: a curved band with a few dots of dust
+  milkyWay: svg(
+    '<path d="M2 17c5 0 8-3 10-6s5-6 10-6"/><path d="M2 21c6 0 9.5-3.5 11.5-7S17 9 22 9"/><circle cx="7" cy="17.4" r=".9"/><circle cx="12.6" cy="13.2" r=".9"/><circle cx="17.6" cy="8.6" r=".9"/>',
+  ),
   constellations: svg(
     '<path d="M4 18l6-5 4 3 6-10"/><circle cx="4" cy="18" r="1.6"/><circle cx="10" cy="13" r="1.6"/><circle cx="14" cy="16" r="1.6"/><circle cx="20" cy="6" r="1.6"/>',
   ),

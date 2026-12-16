@@ -27,6 +27,8 @@ import { starLabel } from "../ui/starText.js";
 import { drawSkyPath } from "./skyPath.js";
 import { anyReferenceLine, drawReferenceLabels, drawReferenceLines } from "./referenceLines.js";
 import { addTrailStep, drawTrails, prepareTrails } from "./trails.js";
+import { j2000Axes } from "../astro/milkyWay.js";
+import { drawMilkyWay, milkyWayVisibility } from "./milkyWay.js";
 
 /**
  * Layers when nothing else is said, in the order the layers panel lists
@@ -36,6 +38,8 @@ export const ALL_LAYERS = {
   names: true,
   planets: true,
   stars: true,
+  // Step 47
+  milkyWay: true,
   constellations: true,
   deepsky: true,
   satellites: true,
@@ -68,6 +72,8 @@ export const ALL_LAYERS = {
  *   (a constellation chosen in the search is highlighted by drawing it stronger)
  * @param {Array} [scene.constellations] from constellations.json (step 24); none until it loads
  * @param {Array} [scene.deepSky] from deepsky.json (step 26): galaxies, clusters and nebulae
+ * @param {{map: object, dust: object} | null} [scene.milkyWay] step 47: the Milky Way's map and star
+ *   dust (see src/services/milkyWay.js); none until it loads
  * @param {Array<{id: string, record: object}>} [scene.satellites] the ISS, Tiangong and Hubble (step 27),
  *   ready for SGP4 (see src/astro/satellites.js)
  * @param {{skyline: {stepDeg: number, altDeg: number[]}, panorama: HTMLCanvasElement | null} | null}
@@ -80,7 +86,7 @@ export const ALL_LAYERS = {
  * @param {boolean} [scene.overCamera] step 44: drawn over the phone's camera, so the
  *   background and the ground stay transparent (the camera shows the real ones); the
  *   horizon is a dashed line, and what is below it stays hidden with the landscape layer on
- * @param {{names: boolean, planets: boolean, stars: boolean, constellations: boolean, deepsky: boolean,
+ * @param {{names: boolean, planets: boolean, stars: boolean, milkyWay: boolean, constellations: boolean, deepsky: boolean,
  *   satellites: boolean, equator: boolean, ecliptic: boolean, meridian: boolean, altAzGrid: boolean,
  *   landscape: boolean, skyColor: boolean}} [scene.layers]
  *   what to show (step 18); by default every kind of object, without the
@@ -118,6 +124,15 @@ export function drawSky(ctx, size, scene) {
     ctx.fillRect(0, 0, size.width, size.height);
   }
   const limitMag = daySky ? starLimitMag(daySky.altDeg) : Infinity;
+  // Step 47: the Milky Way, behind everything else; not over the camera,
+  // which shows the real one
+  if (layers.milkyWay && scene.milkyWay && !scene.overCamera) {
+    const moon = bodies.find((body) => body.id === "Moon") ?? null;
+    const visibility = milkyWayVisibility(limitMag, moon);
+    if (visibility > 0) {
+      drawMilkyWay(ctx, size, frame, scene.milkyWay, j2000Axes(date, observer), style.milkyWay, visibility);
+    }
+  }
   const isSelected = (kind, id) => selected?.kind === kind && selected.id === id;
   // Galaxies, clusters and nebulae are faint patches: they need a darker
   // sky than stars of the same magnitude (fully shown from magnitude 5.5 on)
