@@ -247,6 +247,89 @@ export default {
     closeMessage: "Cerrar el mensaje",
   },
 
+  // Guided tours (step 46, design "A"): the app goes from one object to the
+  // next and says why each one is worth a look
+  tours: {
+    button: "Recorridos",
+    buttonLabel: "Recorridos guiados",
+    title: "Recorridos",
+    intro: "La app te lleva de un astro a otro y te cuenta por qué vale la pena mirarlo.",
+    seasonGroup: (place) => `Para esta época, desde ${place}`,
+    themesGroup: "Por tema",
+    /** Under the list's title when the tours show another time: by day, the coming night */
+    moment: (time) => `Con el cielo de esta noche a las ${time}.`,
+    momentOther: (day, time) => `Con el cielo del ${day} a las ${time}.`,
+    names: {
+      /** "El cielo de diciembre" */
+      season: (month) => `El cielo de ${month}`,
+      planets: "Los planetas de esta noche",
+      brightest: "Las estrellas más brillantes",
+      nearest: "Las estrellas más cercanas",
+      deepsky: "Nebulosas, cúmulos y galaxias",
+      colors: "Los colores de las estrellas",
+      pole: { south: "Cómo encontrar el sur", north: "Cómo encontrar el norte" },
+    },
+    /** Under the pole tour's name (the others list their first stops) */
+    poleDescription: { south: "Con la Cruz del Sur y los Punteros", north: "Con la Osa Mayor y la estrella Polar" },
+    /** The first stops' names: "Sirio, Canopus, Rigel…" */
+    examples: (names, more) => `${names.join(", ")}${more ? "…" : ""}`,
+    stops: (count) => (count === 1 ? "1 parada" : `${count} paradas`),
+    none: "Ahora no se ve ninguno",
+    /** The card */
+    count: (index, total) => `${index} / ${total}`,
+    progress: (index, total) => `Parada ${index} de ${total}`,
+    previous: "Anterior",
+    next: "Siguiente",
+    finish: "Terminar",
+    openCard: "Ver ficha",
+    close: "Salir del recorrido",
+    /** "Estrella · hacia el este · 42° de altura" (and " · a las 22:30" when the sky shows another time) */
+    where: (direction, altDeg) => `hacia el ${direction} · ${altDeg}° de altura`,
+    below: "bajo el horizonte",
+    atTime: (time) => `a las ${time}`,
+    point: "Punto del cielo",
+    /** Why now: when it is highest during the night (worded to fit any object: "las Pléyades", "la Luna") */
+    culminates: (time, altDeg) => `Su mejor momento esta noche: a las ${time}, cuando llega a lo más alto (${altDeg}° de altura).`,
+    culminated: (time, altDeg) => `Su mejor momento fue a las ${time}, a ${altDeg}° de altura: conviene no esperar.`,
+    falling: "Su mejor momento es al anochecer: conviene no esperar.",
+    rising: "Su mejor momento es de madrugada: cuanto más tarde, mejor.",
+    faint: "A simple vista no se ve: hacen falta binoculares.",
+    /** Brightest stars: magnitude like "−1,4" */
+    brightestFirst: (mag) =>
+      `La más brillante de las que se ven ahora: magnitud ${mag} (cuanto más bajo el número, más brillante).`,
+    brightestRank: (rank, mag) => `La ${rank}.ª más brillante de las que se ven ahora: magnitud ${mag}.`,
+    /** Nearest stars: distance like "8,6" */
+    nearestFirst: (lightYears) => `La más cercana de las que se ven ahora: está a ${lightYears} años luz.`,
+    nearestRank: (lightYears) => `Está a ${lightYears} años luz.`,
+    colorsFirst: "El color de una estrella dice qué tan caliente es su superficie: las azules son las más calientes y las rojas, las más frías.",
+    /** Finding the south or the north: titles and texts of each step */
+    pole: {
+      south: {
+        titles: ["La Cruz del Sur", "Los Punteros", "El polo sur celeste", "El sur"],
+        texts: [
+          () =>
+            "Cuatro estrellas brillantes en forma de cruz: es la más chica de las 88 constelaciones. Su palo largo, de Gacrux a Acrux, apunta hacia el polo sur del cielo.",
+          () =>
+            "Rigil Kentaurus y Hadar, al lado de la Cruz, son los Punteros: señalan dónde está. Sirven para no confundirla con la Falsa Cruz, un grupo de estrellas parecido y más grande, sin punteros.",
+          (altDeg) =>
+            `Prolongá el palo largo de la Cruz unas cuatro veces y media: llegás al polo sur celeste, un lugar sin estrellas brillantes alrededor del cual gira todo el cielo. Está a ${altDeg}° de altura, lo mismo que tu latitud.`,
+          () => "Bajá en línea recta desde el polo hasta el horizonte: ahí está el sur. Así lo podés encontrar sin brújula.",
+        ],
+      },
+      north: {
+        titles: ["La Osa Mayor", "Los Punteros", "La estrella Polar", "El norte"],
+        texts: [
+          () =>
+            "Siete estrellas brillantes de la Osa Mayor forman el Carro, también llamado la Cacerola. Dos de ellas sirven de guía para encontrar el norte.",
+          () => "Merak y Dubhe, el borde del Carro, son los Punteros: prolongá la línea que las une unas cinco veces.",
+          (altDeg) =>
+            `Llegás a la estrella Polar, a menos de 1° del polo norte celeste: mientras todo el cielo gira, ella casi no se mueve. Está a ${altDeg}° de altura, lo mismo que tu latitud.`,
+          () => "Bajá en línea recta desde la Polar hasta el horizonte: ahí está el norte. Así lo podés encontrar sin brújula.",
+        ],
+      },
+    },
+  },
+
   // Pointing the phone at the sky (step 44, option C): the sky follows the
   // phone, over the app's drawing or over the camera
   pointing: {
@@ -680,7 +763,7 @@ export default {
         II: "gigante brillante",
         III: "gigante",
         IV: "subgigante",
-        V: (letter) => ("GKM".includes(letter) ? "enana" : "estrella"),
+        V: (letter) => (letter && "GKM".includes(letter) ? "enana" : "estrella"), // no letter: the size is not known
       },
       /** "Gigante anaranjada", "Estrella blanca" (subtitle, with "· en Orión") */
       kindColor: (kind, color) => (color ? `${kind} ${color}` : kind),

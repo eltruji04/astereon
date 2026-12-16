@@ -1,0 +1,297 @@
+/*
+ * Guided tours (step 46, design "A"): the "Recorridos" button at the bottom
+ * left, the list of tours and the card that replaces the time control
+ * while a tour runs.
+ */
+
+/* The button: a pill like "Apuntar", across from it. Moved above the time control by src/main.js */
+.tours-button {
+  position: fixed;
+  z-index: 7;
+  left: 16px;
+  bottom: 160px;
+  height: 48px;
+  padding: 0 18px 0 14px;
+  border-radius: 999px;
+}
+.tours-button svg {
+  flex: none;
+}
+body.pointing .tours-button,
+body.touring .tours-button,
+body.touring .time-panel,
+body.touring .point-button,
+body.touring .point-invite {
+  display: none;
+}
+
+/* ---- The list ---- */
+.tours-panel {
+  max-height: 84vh;
+  max-height: 84dvh;
+}
+.tour-list {
+  overflow-y: auto;
+}
+.tour-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tour-intro {
+  margin: 0 0 4px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+.tour-list .layers-group {
+  margin: 14px 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.tour-item {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 6px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  background: var(--color-fill);
+  cursor: pointer;
+}
+.tour-item:hover {
+  background: var(--color-fill-hover);
+}
+.tour-item:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+.tour-item:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.tour-item:disabled:hover {
+  background: var(--color-fill);
+}
+.tour-item-big {
+  padding: 14px 12px;
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent-border);
+}
+.tour-item-big:hover {
+  background: var(--color-accent-hover);
+}
+.tour-item-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--color-fill-strong);
+}
+.tour-item-text {
+  flex: 1;
+  min-width: 0;
+}
+.tour-item-text b {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+.tour-item-text small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--color-text-muted);
+}
+.tour-item-count {
+  flex: none;
+  font: 500 12px var(--font-mono);
+  color: var(--color-text-muted);
+  text-align: right;
+}
+
+/* ---- The card during a tour: in the place of the time control ---- */
+.tour-card {
+  position: fixed;
+  z-index: 9; /* under the object card (10), which opens over it */
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  max-height: 60vh;
+  max-height: 60dvh;
+  overflow-y: auto;
+  padding: 14px 16px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgb(0 0 0 / 35%);
+}
+.tour-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+.tour-head svg {
+  flex: none;
+  color: var(--color-accent);
+}
+.tour-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-accent);
+}
+.tour-count {
+  font: 500 12px var(--font-mono);
+}
+.tour-exit {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -12px -12px -12px -4px;
+  border: none;
+  border-radius: 12px;
+  color: var(--color-text-muted);
+  background: none;
+  cursor: pointer;
+}
+.tour-exit:hover {
+  color: var(--color-text);
+}
+.tour-bar {
+  display: flex;
+  gap: 4px;
+  margin: 10px 0 12px;
+}
+.tour-bar span {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--color-fill-strong);
+}
+.tour-bar span.on {
+  background: var(--color-accent);
+}
+.tour-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.tour-meta {
+  margin: 4px 0 0;
+  font: 500 12.5px var(--font-mono);
+  color: var(--color-text-muted);
+}
+.tour-why {
+  margin: 10px 0 14px;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+.tour-buttons {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.tour-buttons button {
+  min-height: 44px;
+  white-space: nowrap;
+  padding: 0 14px;
+  border: none;
+  border-radius: 12px;
+  color: var(--color-text);
+  font: 600 15px var(--font-sans);
+  background: var(--color-fill-strong);
+  cursor: pointer;
+}
+.tour-buttons button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.tour-buttons .tour-previous {
+  width: 48px;
+  padding: 0;
+  font-size: 22px;
+  line-height: 1;
+}
+.tour-buttons .tour-previous:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.tour-buttons .tour-card-link {
+  color: var(--color-text-muted);
+  font-weight: 500;
+  background: none;
+}
+.tour-buttons .tour-card-link:hover {
+  color: var(--color-text);
+}
+.tour-buttons .tour-next {
+  margin-left: auto;
+  padding: 0 20px;
+  color: #fff;
+  background: var(--color-accent);
+}
+:root[data-night] .tour-buttons .tour-next {
+  color: #000;
+}
+
+@media (max-width: 359px) {
+  .tour-card {
+    padding: 12px 14px;
+  }
+  .tour-title {
+    font-size: 19px;
+  }
+  .tour-why {
+    font-size: 13.5px;
+  }
+  .tour-buttons button {
+    padding: 0 10px;
+  }
+  .tour-buttons .tour-next {
+    padding: 0 14px;
+  }
+}
+
+@media (min-width: 900px) {
+  .tour-card {
+    left: auto;
+    right: 16px;
+    width: 400px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tour-card:not([hidden]) {
+    animation: tour-in 220ms var(--ease-out);
+  }
+}
+@keyframes tour-in {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}

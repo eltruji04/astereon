@@ -114,3 +114,16 @@ describe("starDetails", () => {
     expect(section("hip-39953", "Qué es")).toMatch(/^Su superficie está a unos /);
   });
 });
+
+describe("stars whose size the catalog does not say (fixed on 16/12)", () => {
+  it("are a star of their color, not a dwarf: Sirius is not a white dwarf", () => {
+    expect(star("sirius").spect).toBe("A0m...");
+    expect(details("sirius").subtitleKind).toBe("Estrella blanca");
+  });
+
+  it("main-sequence G, K and M stars are still dwarfs", () => {
+    const ran = details("ran");
+    expect(star("ran").spect).toMatch(/^K2V/);
+    expect(ran.subtitleKind).toBe("Enana anaranjada");
+  });
+});

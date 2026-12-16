@@ -11,6 +11,7 @@ import "./styles/tonight.css";
 import "./styles/notice.css";
 import "./styles/point.css";
 import "./styles/date.css";
+import "./styles/tours.css";
 import texts from "./i18n/es.js";
 import { DEG_TO_RAD, compassIndex } from "./astro/angles.js";
 import { createSkyContext, starToHorizontal } from "./astro/coordinates.js";
@@ -18,6 +19,7 @@ import { satellitePosition } from "./astro/satellites.js";
 import { BODY_IDS, FAINT_PLANET_IDS, bodyPosition, solarSystemPositions, toObserver } from "./astro/solarSystem.js";
 import { eclipseEvents } from "./astro/skyEvents.js";
 import { playRange, playTime, samplePath, wholeHours } from "./astro/paths.js";
+import { buildTours, tourMoment } from "./astro/tours.js";
 import { setupCanvas } from "./render/canvas.js";
 import { screenScale } from "./render/projection.js";
 import { ALL_LAYERS, drawSky } from "./render/sky.js";
@@ -69,6 +71,9 @@ import { createToast } from "./ui/toast.js";
 import { eventTarget } from "./ui/tonightContent.js";
 import { createTonightScreen } from "./ui/tonightScreen.js";
 import { createDatePanel } from "./ui/datePanel.js";
+import { createToursPanel } from "./ui/toursPanel.js";
+import { createTourCard } from "./ui/tourCard.js";
+import { stopText, tourSummary } from "./ui/tourText.js";
 import { createExportScreen } from "./ui/exportScreen.js";
 import { isoDay, zonedParts } from "./ui/dateChoice.js";
 import { historyFor } from "./ui/dayHistory.js";
@@ -83,6 +88,7 @@ import {
   horizonViewAltitude,
   initialView,
   viewTowards,
+  viewTowardsUncovered,
   zoomView,
 } from "./ui/viewState.js";
 
@@ -183,8 +189,15 @@ let pathTarget = null; // { kind, id } whose path tonight is drawn, chosen in it
 let pathCache = { key: "", path: null };
 
 /** Height covered at the bottom of the screen: the time control (or, pointing the phone, its buttons). */
+// Guided tours (step 46): the "Recorridos" button and, while a tour runs,
+// its card, in the place of the time control
+const toursButton = document.getElementById("tours-button");
+const tourCardElement = document.getElementById("tour-card");
+let tour = null; // the tour running: { id, name, stops, index }
 const coveredBottom = () =>
-  pointMode.isOn ? pointMode.coveredBottom() : screenSize.height - timePanelElement.getBoundingClientRect().top;
+  pointMode.isOn
+    ? pointMode.coveredBottom()
+    : screenSize.height - (tourCardElement.hidden ? timePanelElement : tourCardElement).getBoundingClientRect().top;
 
 // Step 44 (option C): point the phone at the sky, over the drawing or the camera
 const pointButton = document.getElementById("point-button");
@@ -260,6 +273,7 @@ const { redraw } = setupCanvas(canvas, (ctx, size) => {
     pointMode.update(hits, size, shownView, selectableMagLimit(screenScale(size.width, shownView.fovDeg) * DEG_TO_RAD));
   } else {
     pointButton.style.bottom = `${coveredBottom() + 12}px`;
+    toursButton.style.bottom = `${coveredBottom() + 12}px`;
     if (pointInvite.isOpen) pointInviteElement.style.bottom = `${coveredBottom() + 12}px`;
   }
 });
@@ -354,7 +368,8 @@ const card = createCard(document.getElementById("card"), {
   texts,
   style: SKY_STYLE,
   onClose() {
-    selected = null;
+    // During a tour (step 46) the ring goes back to the stop
+    selected = tour ? tour.stops[tour.index].target : null;
     requestRedraw();
   },
   // Step 42: draws or hides its path tonight; the path stays after the card
@@ -538,7 +553,8 @@ function whereIs(target) {
  * are computed for that very moment (for a path, step 42) instead of taken
  * from the positions kept for drawing.
  */
-function positionOf({ kind, id, star, constellation, object }, date, { exact = false } = {}) {
+function positionOf({ kind, id, star, constellation, object, altDeg, azDeg }, date, { exact = false } = {}) {
+  if (kind === "point") return { altDeg, azDeg }; // a place in the sky with nothing in it (step 46)
   star ??= kind === "star" ? starsById.get(id) : undefined;
   object ??= kind === "deepsky" ? deepSkyById.get(id) : undefined;
   constellation ??= kind === "constellation" ? constellations.find((c) => c.id === id) : undefined;
@@ -556,8 +572,9 @@ function positionOf({ kind, id, star, constellation, object }, date, { exact = f
   return currentBodies(date).find((body) => body.id === id);
 }
 
-/** An object's name, as the search lists it. */
-function nameOf({ kind, id }) {
+/** An object's name, as the search lists it (a tour's point carries its own). */
+function nameOf({ kind, id, name }) {
+  if (kind === "point") return name ?? "";
   return searchIndex.find((entry) => entry.kind === kind && entry.id === id)?.name ?? "";
 }
 
@@ -565,7 +582,11 @@ function nameOf({ kind, id }) {
 const toast = createToast(document.getElementById("toast"), {
   closeLabel: texts.search.closeMessage,
   // Above the "Apuntar" button too, when it shows: "Cuando quieras, tocá Apuntar" must not hide it
-  coveredBottom: () => coveredBottom() + (pointMode.isOn || pointButton.hidden ? 0 : pointButton.offsetHeight + 12),
+  // and above "Recorridos" (step 46), which is always there (hidden while pointing or in a tour: 0 px)
+  coveredBottom: () => {
+    const button = pointMode.isOn ? 0 : Math.max(pointButton.offsetHeight, toursButton.offsetHeight);
+    return coveredBottom() + (button ? button + 12 : 0);
+  },
 });
 
 /** One frame of the flight; at the end, the object is selected. */
@@ -585,7 +606,7 @@ function flyFrame(now) {
   // A meteor shower's radiant (step 31) is just a direction: no target.
   const target = flight.target;
   flight = null;
-  if (!target || !layers.landscape) return;
+  if (!target || !layers.landscape || target.kind === "point") return;
   const { kind, id } = target;
   const position = whereIs(target);
   const hidden = kind === "constellation" ? position.altDeg < 0 : !hits.some((hit) => hit.kind === kind && hit.id === id);
@@ -614,12 +635,14 @@ const searchPanel = createSearchPanel(
  *
  * @param {{altDeg: number, azDeg: number}} position where to look
  * @param {{kind: string, id: string} | null} target the object to select, if any
+ * @param {{fovDeg?: number, uncovered?: boolean}} [options] fovDeg: zoom to this field;
+ *   uncovered: leave the object in the middle of what the bottom card does not cover (tours, step 46)
  */
-function flyTo(position, target) {
+function flyTo(position, target, { fovDeg = view.fovDeg, uncovered = false } = {}) {
   if (target) {
     // A hidden layer would hide the object: show it
     const layer = layerOf(target.kind);
-    if (!layers[layer]) {
+    if (layer && !layers[layer]) {
       layers = { ...layers, [layer]: true };
       saveLayers(layers);
     }
@@ -629,8 +652,11 @@ function flyTo(position, target) {
   toast.hide();
   // Below the horizon: look straight at it. Higher: keep the horizon where
   // the starting view has it, so a low object sits above the ground.
-  const lowest = position.altDeg < 0 ? MIN_ALT_DEG : horizonViewAltitude(screenSize, view.fovDeg, coveredBottom());
-  const to = viewTowards(view, position, lowest);
+  const lowest = position.altDeg < 0 ? MIN_ALT_DEG : horizonViewAltitude(screenSize, fovDeg, coveredBottom());
+  const zoomed = { ...view, fovDeg };
+  const to = uncovered
+    ? viewTowardsUncovered(zoomed, position, screenSize, coveredBottom(), lowest)
+    : viewTowards(zoomed, position, lowest);
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   flight = { from: view, to, start: performance.now() - (reduceMotion ? FLY_DURATION_MS : 0), target };
   requestAnimationFrame(flyFrame);
@@ -738,6 +764,110 @@ const datePanel = createDatePanel(document.getElementById("date-panel"), {
   onMakeImage: () => makeImages(),
 });
 const exportScreen = createExportScreen(document.getElementById("export-screen"), { texts });
+
+// Guided tours (step 46, design "A", chosen by Santiago): the app goes from
+// one object to the next and says why each one is worth a look. The list
+// opens from "Recorridos"; the tour's card takes the place of the time
+// control. The stops are chosen for the time shown or, by day, for the
+// coming night (src/astro/tours.js), and the texts are in src/ui/tourText.js.
+const TOUR_FOV_DEG = 70; // wide enough for the Magellanic Clouds, close enough to see what is pointed at
+
+const toursAt = (date) => buildTours({ date, location: place, stars, deepSky, constellations });
+const stopName = (stop) => nameOf(stop.target);
+const summaryOf = (found, date) =>
+  tourSummary(found, stopName, { texts, date, timeZone: place.timeZone, latDeg: place.latDeg });
+
+const toursPanel = createToursPanel(
+  { button: toursButton, panel: document.getElementById("tours-panel") },
+  {
+    texts,
+    getList() {
+      const shown = currentTime(timeState);
+      const moment = tourMoment(shown, place);
+      const tours = toursAt(moment.date);
+      const clock = texts.formatTime(moment.date, place.timeZone);
+      const momentLine = !moment.moved
+        ? null
+        : timeState.live
+          ? texts.tours.moment(clock)
+          : texts.tours.momentOther(texts.formatDay(moment.date, place.timeZone), clock);
+      return {
+        tours,
+        summaries: new Map(tours.map((found) => [found.id, summaryOf(found, moment.date)])),
+        groupPlace: placeName(texts, place),
+        momentLine,
+      };
+    },
+    onStart: (id) => startTour(id),
+  },
+);
+
+const tourCard = createTourCard(tourCardElement, {
+  texts,
+  onPrevious: () => goToStop(tour.index - 1),
+  onNext: () => goToStop(tour.index + 1),
+  onCard() {
+    const { target } = tour.stops[tour.index];
+    selected = { kind: target.kind, id: target.id };
+    showCard();
+  },
+  onExit() {
+    tour = null;
+    selected = null;
+    if (card.isOpen) card.close();
+    timePanel.update();
+    requestRedraw();
+  },
+});
+
+/** Starts a tour: at night now, by day the coming night (the sky moves to that time). */
+async function startTour(id) {
+  stopPlaying();
+  const moment = tourMoment(currentTime(timeState), place);
+  const found = toursAt(moment.date).find((candidate) => candidate.id === id);
+  if (!found || found.stops.length < 2) return;
+  if (moment.moved) {
+    timeState = pickTime(moment.date);
+    timePanel.update();
+    weatherPanel.update();
+  }
+  const name = summaryOf(found, moment.date).name;
+  // A point in the sky (the celestial pole) carries its name, for the ring
+  const stops = found.stops.map((stop, index) =>
+    stop.target.kind === "point"
+      ? { ...stop, target: { ...stop.target, name: texts.tours.pole[stop.hemisphere].titles[index] } }
+      : stop,
+  );
+  await tourCard.open();
+  tour = { id, name, stops, index: 0 };
+  goToStop(0);
+}
+
+/** The card's texts for the stop, at the time shown. */
+function showStop() {
+  const stop = tour.stops[tour.index];
+  const date = currentTime(timeState);
+  const text = stopText(tour, stop, positionOf(stop.target, date), {
+    texts,
+    date,
+    location: place,
+    cards,
+    starsById,
+    deepSkyById,
+    simulated: !timeState.live,
+  });
+  tourCard.show({ name: tour.name, index: tour.index, total: tour.stops.length, ...text });
+}
+
+/** Shows a stop and flies there; the object ends up above the card. */
+function goToStop(index) {
+  if (!tour || index < 0 || index >= tour.stops.length) return;
+  tour.index = index;
+  if (card.isOpen) card.close();
+  showStop();
+  const { target } = tour.stops[index];
+  flyTo(positionOf(target, currentTime(timeState)), target, { fovDeg: TOUR_FOV_DEG, uncovered: true });
+}
 
 /** What goes in the middle of the pictures at a moment (exportTarget.js), and the bodies then. */
 function importantAt(date) {
@@ -978,7 +1108,7 @@ attachGestures(canvas, {
     } else {
       // Tapping empty sky closes whatever panel is open; the card's onClose clears the selection
       // (a constellation chosen in the search has no card: clear it here)
-      if (selected?.kind === "constellation") selected = null;
+      if (selected?.kind === "constellation" && !tour) selected = null;
       card.close();
       layersPanel.close();
       searchPanel.close();
@@ -1088,6 +1218,7 @@ askGps();
 loadCards().then((loaded) => {
   cards = loaded;
   if (card.isOpen && selected) showCard();
+  if (tour) showStop();
 });
 
 // Canvas text (cardinal points, names) only uses Inter once it has loaded:
@@ -1103,6 +1234,7 @@ setInterval(() => {
   timePanel.update();
   weatherPanel.update();
   if (card.isOpen && selected) showCard();
+  if (tour) showStop();
 }, 60_000);
 
 // A satellite crosses the whole sky in a few minutes (the ISS moves about
@@ -1134,4 +1266,5 @@ if ("serviceWorker" in navigator && import.meta.env.PROD) {
   if (document.readyState === "complete") register();
   else window.addEventListener("load", register);
 }
+
 

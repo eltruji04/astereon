@@ -383,7 +383,8 @@ export function drawSky(ctx, size, scene) {
   } else if (
     selected &&
     scene.selectedPosition &&
-    hidden(scene.selectedPosition.altDeg, scene.selectedPosition.azDeg)
+    // A tour's point in the sky (step 46, the celestial pole) has nothing drawn there: a dashed ring marks it
+    (selected.kind === "point" || hidden(scene.selectedPosition.altDeg, scene.selectedPosition.azDeg))
   ) {
     drawHiddenSelection(ctx, size, frame, sky, scene, style);
   }

@@ -10,7 +10,7 @@
  */
 
 import { RAD_TO_DEG, normalizeDeg } from "../astro/angles.js";
-import { altitudeForHorizonAt, screenScale } from "../render/projection.js";
+import { altitudeForHorizonAt, angleForRadius, screenScale } from "../render/projection.js";
 
 /**
  * Starting view, like the mockup: facing east-southeast (NE to S on screen),
@@ -112,6 +112,26 @@ export function viewTowards(view, target, lowestAltDeg = MIN_ALT_DEG) {
     altDeg: clamp(Math.max(target.altDeg, lowestAltDeg), MIN_ALT_DEG, MAX_ALT_DEG),
     fovDeg: view.fovDeg,
   };
+}
+
+/**
+ * Like viewTowards, but the object ends up in the middle of the part of the
+ * screen that is not covered at the bottom (step 46: above the tour card),
+ * instead of the middle of the screen. Along the screen's vertical line
+ * through the center, a point `angle` away from the center is
+ * 2·tan(angle/2)·scale pixels away (the stereographic projection), so the
+ * view looks `angleForRadius(covered / 2 / scale)` lower than the object.
+ *
+ * @param {{azDeg: number, altDeg: number, fovDeg: number}} view
+ * @param {{altDeg: number, azDeg: number}} target
+ * @param {{width: number, height: number}} size
+ * @param {number} coveredBottomPx
+ * @param {number} [lowestAltDeg]
+ */
+export function viewTowardsUncovered(view, target, size, coveredBottomPx, lowestAltDeg = MIN_ALT_DEG) {
+  const scale = screenScale(size.width, view.fovDeg);
+  const shiftDeg = angleForRadius(Math.max(0, coveredBottomPx) / 2 / scale);
+  return viewTowards(view, { altDeg: target.altDeg - shiftDeg, azDeg: target.azDeg }, lowestAltDeg);
 }
 
 /**

@@ -10,6 +10,7 @@ import {
   flyView,
   horizonViewAltitude,
   viewTowards,
+  viewTowardsUncovered,
   initialView,
   zoomView,
 } from "../../src/ui/viewState.js";
@@ -120,5 +121,26 @@ describe("flying to an object (step 25)", () => {
     expect(easeInOut(0.1)).toBeLessThan(0.1);
     expect(easeInOut(0.5)).toBeCloseTo(0.5, 6);
     expect(easeInOut(0.9)).toBeGreaterThan(0.9);
+  });
+});
+
+describe("flying to a tour's stop (step 46)", () => {
+  const from = { azDeg: 100, altDeg: 30, fovDeg: 70 };
+
+  it("leaves the object in the middle of what the card does not cover", () => {
+    const covered = 330;
+    const to = viewTowardsUncovered(from, { azDeg: 80, altDeg: 45 }, size, covered);
+    const point = fitView(size, to).toScreen(45, 80);
+    expect(point.x).toBeCloseTo(size.width / 2, 6);
+    expect(point.y).toBeCloseTo((size.height - covered) / 2, 6);
+  });
+
+  it("is the same as viewTowards with nothing covered", () => {
+    expect(viewTowardsUncovered(from, { azDeg: 80, altDeg: 45 }, size, 0)).toEqual(viewTowards(from, { azDeg: 80, altDeg: 45 }));
+  });
+
+  it("still keeps the horizon above the card for a low object", () => {
+    const lowest = horizonViewAltitude(size, 70, 330);
+    expect(viewTowardsUncovered(from, { azDeg: 180, altDeg: 5 }, size, 330, lowest).altDeg).toBeCloseTo(lowest, 6);
   });
 });

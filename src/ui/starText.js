@@ -120,7 +120,8 @@ function roundCelsius(kelvin) {
  *   subtitleKind: string | null,
  *   facts: Array<{label: string, value: string}>,
  *   sections: Array<{title: string, text: string}>,
- * }} subtitleKind: like "Gigante anaranjada", instead of "Estrella"
+ *   parts: {whatIs?: string, surface?: string, light?: string, lightYears?: string},
+ * }} parts: some of the sentences of "Qué es" on their own (step 46). subtitleKind: like "Gigante anaranjada", instead of "Estrella"
  */
 export function starDetails(star, date, texts) {
   const s = texts.card.star;
@@ -138,7 +139,8 @@ export function starDetails(star, date, texts) {
 
   const facts = [];
   const what = [];
-  if (kindColor) what.push(s.whatIs(kindColor, type.code));
+  const parts = {}; // the same sentences by name, for the guided tours (step 46)
+  if (kindColor) what.push((parts.whatIs = s.whatIs(kindColor, type.code)));
   if (type?.lumClass) what.push(s.lives[type.lumClass]);
 
   const kelvin = temperatureK(star);
@@ -147,7 +149,7 @@ export function starDetails(star, date, texts) {
     facts.push({ label: s.temperature, value: s.celsius(number(celsius)) });
     const difference = celsius - s.sunC;
     const comparison = Math.abs(difference) <= 500 ? s.likeSun : difference < 0 ? s.colderThanSun : s.hotterThanSun;
-    what.push(s.surface(number(celsius), comparison, color));
+    what.push((parts.surface = s.surface(number(celsius), comparison, color)));
   }
 
   const ly = lightYears(star.distPc);
@@ -161,7 +163,8 @@ export function starDetails(star, date, texts) {
       // The year rounded like the distance: "hacia 1870", not "hacia 1866"
       const yearStep = Math.min(rounded.step, 10);
       const year = Math.round((date.getFullYear() - ly) / yearStep) * yearStep;
-      what.push(s.light(number(rounded.value, rounded.digits), year));
+      what.push((parts.light = s.light(number(rounded.value, rounded.digits), year)));
+      parts.lightYears = number(rounded.value, rounded.digits);
     }
   }
 
@@ -174,6 +177,7 @@ export function starDetails(star, date, texts) {
     subtitleKind: kindColor ? kindColor[0].toUpperCase() + kindColor.slice(1) : null,
     facts,
     sections,
+    parts,
   };
 }
 
