@@ -23,7 +23,8 @@ export const LAYER_GROUPS = {
   // Step 47 added the Milky Way, after the stars
   sky: ["names", "planets", "stars", "milkyWay", "constellations", "deepsky", "satellites"],
   learn: ["equator", "ecliptic", "meridian", "altAzGrid"],
-  view: ["landscape", "skyColor"],
+  // Step 48 added the city's sky
+  view: ["landscape", "skyColor", "city"],
 };
 
 /**
@@ -33,9 +34,10 @@ export const LAYER_GROUPS = {
  * @param {string | null} saved what localStorage returned
  * @returns {{names: boolean, planets: boolean, stars: boolean, milkyWay: boolean, constellations: boolean, deepsky: boolean,
  *   satellites: boolean, equator: boolean, ecliptic: boolean, meridian: boolean, altAzGrid: boolean,
- *   landscape: boolean, skyColor: boolean}}
+ *   landscape: boolean, skyColor: boolean, city: boolean}}
  *   (`skyColor`, step 36, is the sky's color by the Sun: saved with the layers;
- *   the lines of step 43 start hidden, also for those who saved layers before)
+ *   the lines of step 43 and the city's sky of step 48 start hidden, also for
+ *   those who saved layers before)
  */
 export function parseLayers(saved) {
   const layers = { ...ALL_LAYERS };

@@ -173,6 +173,11 @@ export const SKY_STYLE = {
       { alpha: 0.45, size: 1.2 },
     ],
   },
+  // The city's haze (step 48, style "C"; see src/render/cityGlow.js): a
+  // gray, a little warm, from `zenithAlpha` straight up to `horizonAlpha`
+  // at the horizon (times how bright the place's sky is), rising like
+  // (1 − sin altitude)^`power`; on a grid of one point every `gridPx`
+  cityGlow: { color: [150, 140, 150], zenithAlpha: 0.06, horizonAlpha: 0.3, power: 3, gridPx: 8 },
   // Satellites (step 27, style "B"): a silhouette of each one in mint
   // green, a color nothing else in the sky uses; dimmer and empty in the
   // Earth's shadow (see src/render/satellites.js). `cellColor`: the lines
@@ -324,6 +329,8 @@ export function nightSkyStyle(red) {
       glowAlpha: 0.24,
       dust: SKY_STYLE.milkyWay.dust.map((dot) => ({ ...dot, alpha: Math.min(1, dot.alpha * 1.3) })),
     },
+    // A dark red haze: the sky stays black, the horizon only a little lighter
+    cityGlow: { ...SKY_STYLE.cityGlow, color: [...red], zenithAlpha: 0.04, horizonAlpha: 0.18 },
     satellites: {
       color: solid,
       shadowColor: shade(0.45),

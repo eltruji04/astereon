@@ -29,6 +29,8 @@ import { anyReferenceLine, drawReferenceLabels, drawReferenceLines } from "./ref
 import { addTrailStep, drawTrails, prepareTrails } from "./trails.js";
 import { j2000Axes } from "../astro/milkyWay.js";
 import { drawMilkyWay, milkyWayVisibility } from "./milkyWay.js";
+import { cityGlowStrength, drawCityGlow } from "./cityGlow.js";
+import { limitAt } from "../astro/lightPollution.js";
 
 /**
  * Layers when nothing else is said, in the order the layers panel lists
@@ -51,6 +53,8 @@ export const ALL_LAYERS = {
   landscape: true,
   // Not a layer of objects: the sky's color by the Sun's altitude (step 36)
   skyColor: true,
+  // Step 48: the sky as the city's lights leave it (off: the sky of a dark place)
+  city: false,
 };
 
 /**
@@ -74,6 +78,8 @@ export const ALL_LAYERS = {
  * @param {Array} [scene.deepSky] from deepsky.json (step 26): galaxies, clusters and nebulae
  * @param {{map: object, dust: object} | null} [scene.milkyWay] step 47: the Milky Way's map and star
  *   dust (see src/services/milkyWay.js); none until it loads
+ * @param {{skyMag: number, limitMag: number} | null} [scene.city] step 48: the city's sky at the
+ *   place (citySky in src/astro/lightPollution.js), used with the `city` layer; none until it loads
  * @param {Array<{id: string, record: object}>} [scene.satellites] the ISS, Tiangong and Hubble (step 27),
  *   ready for SGP4 (see src/astro/satellites.js)
  * @param {{skyline: {stepDeg: number, altDeg: number[]}, panorama: HTMLCanvasElement | null} | null}
@@ -124,11 +130,24 @@ export function drawSky(ctx, size, scene) {
     ctx.fillRect(0, 0, size.width, size.height);
   }
   const limitMag = daySky ? starLimitMag(daySky.altDeg) : Infinity;
+  // Step 48: the city's sky. Its lights hide what is fainter than the
+  // limit of the place (lower near the horizon, where the light crosses
+  // more air); the twilight's limit still applies if it is lower
+  // (over the camera the real sky shows all that by itself)
+  const city = layers.city && scene.city && !scene.overCamera ? scene.city : null;
+  const cityLimitMag = city ? Math.min(limitMag, city.limitMag) : limitMag;
+  const starLimitAt = (altDeg) => (city ? Math.min(limitMag, limitAt(city.limitMag, altDeg)) : limitMag);
+  // Its haze (style "C"), stronger the brighter the sky; it comes out as
+  // the twilight ends (fully once stars of magnitude 5 show)
+  if (city) {
+    const twilight = Math.min(1, Math.max(0, (limitMag - 3) / 2));
+    drawCityGlow(ctx, size, frame, cityGlowStrength(city.skyMag) * twilight, style.cityGlow);
+  }
   // Step 47: the Milky Way, behind everything else; not over the camera,
   // which shows the real one
   if (layers.milkyWay && scene.milkyWay && !scene.overCamera) {
     const moon = bodies.find((body) => body.id === "Moon") ?? null;
-    const visibility = milkyWayVisibility(limitMag, moon);
+    const visibility = milkyWayVisibility(cityLimitMag, moon);
     if (visibility > 0) {
       drawMilkyWay(ctx, size, frame, scene.milkyWay, j2000Axes(date, observer), style.milkyWay, visibility);
     }
@@ -136,7 +155,7 @@ export function drawSky(ctx, size, scene) {
   const isSelected = (kind, id) => selected?.kind === kind && selected.id === id;
   // Galaxies, clusters and nebulae are faint patches: they need a darker
   // sky than stars of the same magnitude (fully shown from magnitude 5.5 on)
-  const deepSkyAlpha = Math.min(1, Math.max(0, (limitMag - 4) / 1.5));
+  const deepSkyAlpha = Math.min(1, Math.max(0, (cityLimitMag - 4) / 1.5));
   const landscapeDay = daySky ? landscapeDaylight(daySky.altDeg) : 0;
   const horizonStyle =
     landscapeDay > 0
@@ -149,7 +168,7 @@ export function drawSky(ctx, size, scene) {
   const selectedConstellation = selected?.kind === "constellation" ? selected.id : null;
   // By day and in twilight they fade out with their stars; one chosen in the
   // search is always drawn, fully (like any selected object)
-  const constellationAlpha = constellationFade(limitMag);
+  const constellationAlpha = constellationFade(cityLimitMag);
   const withConstellationFade = (draw) => {
     if (constellationAlpha >= 1) {
       draw(scene.constellations);
@@ -205,7 +224,8 @@ export function drawSky(ctx, size, scene) {
     const { altDeg, azDeg } = starToHorizontal(star, sky);
     if (hidden(altDeg, azDeg)) continue; // behind the ground or the landscape
     // Too faint for this sky (step 36), unless it is the selected one
-    const fade = isSelected("star", star.id) ? 1 : starFade(star.mag, limitMag);
+    // (step 48: and for the city's sky at its altitude)
+    const fade = isSelected("star", star.id) ? 1 : starFade(star.mag, starLimitAt(altDeg));
     if (fade <= 0) continue;
 
     const point = frame.toScreen(altDeg, azDeg);
@@ -265,7 +285,7 @@ export function drawSky(ctx, size, scene) {
     hits.push(
       ...drawBodies(ctx, size, frame, bodies.filter(
         // The Sun and the Moon always; planets once the sky is dark enough for them (step 36)
-        (body) => body.id === "Sun" || body.id === "Moon" || body.mag < limitMag || isSelected("body", body.id),
+        (body) => body.id === "Sun" || body.id === "Moon" || body.mag < cityLimitMag || isSelected("body", body.id),
       ), style.bodies, texts.bodies, {
         date,
         observer,

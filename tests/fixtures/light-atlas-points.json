@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "source": "Falchi et al. (2016), New World Atlas of Artificial Night Sky Brightness, https://doi.org/10.5880/gfz.1.4.2016.001 (CC BY-NC 4.0)",
+    "note": "artificial zenith brightness in mcd/m2 of the single 30-arcsecond pixel at each place",
+    "naturalMcd": 0.17061
+  },
+  "points": [
+    {
+      "id": "fing",
+      "name": "FING, Parque Rodó",
+      "latDeg": -34.91973,
+      "lonDeg": -56.16687,
+      "artificialMcd": 4.9784
+    },
+    {
+      "id": "plaza-independencia",
+      "name": "Plaza Independencia, Montevideo",
+      "latDeg": -34.9066,
+      "lonDeg": -56.1999,
+      "artificialMcd": 5.3505
+    },
+    {
+      "id": "pocitos",
+      "name": "Rambla de Pocitos",
+      "latDeg": -34.90951,
+      "lonDeg": -56.1425,
+      "artificialMcd": 5.6194
+    },
+    {
+      "id": "carrasco",
+      "name": "Carrasco",
+      "latDeg": -34.885,
+      "lonDeg": -56.05,
+      "artificialMcd": 3.4405
+    },
+    {
+      "id": "atlantida",
+      "name": "Atlántida",
+      "latDeg": -34.77,
+      "lonDeg": -55.76,
+      "artificialMcd": 1.8745
+    },
+    {
+      "id": "punta-del-diablo",
+      "name": "Punta del Diablo",
+      "latDeg": -34.05,
+      "lonDeg": -53.55,
+      "artificialMcd": 0.161
+    },
+    {
+      "id": "durazno-campo",
+      "name": "Countryside, Durazno",
+      "latDeg": -33.2,
+      "lonDeg": -56.0,
+      "artificialMcd": 0.0341
+    },
+    {
+      "id": "buenos-aires",
+      "name": "Buenos Aires, Obelisco",
+      "latDeg": -34.6037,
+      "lonDeg": -58.3816,
+      "artificialMcd": 14.0883
+    },
+    {
+      "id": "madrid",
+      "name": "Madrid, Puerta del Sol",
+      "latDeg": 40.4169,
+      "lonDeg": -3.7035,
+      "artificialMcd": 9.2654
+    }
+  ]
+}

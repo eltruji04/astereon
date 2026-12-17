@@ -31,6 +31,8 @@ import { loadStars } from "./services/catalog.js";
 import { loadConstellations } from "./services/constellations.js";
 import { loadDeepSky } from "./services/deepsky.js";
 import { loadMilkyWay } from "./services/milkyWay.js";
+import { loadLightMap } from "./services/lightPollution.js";
+import { citySky } from "./astro/lightPollution.js";
 import { loadLandscape } from "./services/landscape.js";
 import { loadSatellites } from "./services/satellites.js";
 import { loadNews } from "./services/news.js";
@@ -115,6 +117,15 @@ let starsById = new Map();
 let constellations = []; // lines and names (step 24), loaded after the stars
 let deepSky = []; // galaxies, clusters and nebulae (step 26), loaded after the stars too
 let milkyWay = null; // the Milky Way's map and star dust (step 47), loaded after the stars too
+let lightMap = null; // artificial sky brightness (step 48), loaded after the stars too
+let cityCache = { key: "", value: null };
+/** The city's sky at the place (step 48), computed again only when the place changes. */
+function currentCitySky() {
+  if (!lightMap) return null;
+  const key = `${place.latDeg},${place.lonDeg}`;
+  if (cityCache.key !== key) cityCache = { key, value: citySky(lightMap, place) };
+  return cityCache.value;
+}
 let deepSkyById = new Map();
 let satellites = []; // the ISS, Tiangong and Hubble (step 27), loaded after the stars too
 let satellitesById = new Map();
@@ -267,6 +278,7 @@ const { redraw } = setupCanvas(canvas, (ctx, size) => {
     constellations,
     deepSky,
     milkyWay,
+    city: layers.city ? currentCitySky() : null,
     satellites,
     landscape: layers.landscape && !overCamera ? currentLandscape(skyStyle(), day) : null,
     path: currentPath(date),
@@ -434,6 +446,7 @@ const layersPanel = createLayersPanel(
       requestRedraw();
     },
     getPlace: () => ({ location: place, status: placeStatus }),
+    getCitySky: currentCitySky,
     onPlaceChoose(id) {
       if (id === "gps") {
         if (placeChoice.mode !== "gps") askGps();
@@ -1151,6 +1164,15 @@ loadDeepSky().then((loaded) => {
 loadMilkyWay()
   .then((loaded) => {
     milkyWay = loaded;
+    requestRedraw();
+  })
+  .catch(() => {});
+
+// The city's lights (step 48): without the map, the "Cielo de ciudad" button just changes nothing
+loadLightMap()
+  .then((loaded) => {
+    lightMap = loaded;
+    layersPanel.refresh();
     requestRedraw();
   })
   .catch(() => {});

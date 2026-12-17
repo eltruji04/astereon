@@ -13,6 +13,23 @@ const LOCALE = "es-UY";
 
 const LANG = "es";
 
+/** Number with a decimal comma, like "4,2". */
+const formatNumber = (value, digits) =>
+  value.toLocaleString(LOCALE, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+
+// Step 48: the Bortle classes as "cielo …" (titles of the table in
+// Wikipedia's "Bortle scale", oldid 1391377361; class 4.5 counts as 4)
+const BORTLE_NAMES = {
+  1: "excelente, muy oscuro",
+  2: "oscuro de verdad",
+  3: "de campo",
+  4: "de campo con más luz",
+  5: "de suburbio",
+  6: "de suburbio luminoso",
+  7: "entre suburbio y ciudad",
+  8: "de ciudad",
+};
+
 export default {
   /** Language code, for <html lang> and for the texts inside data files. */
   lang: LANG,
@@ -22,9 +39,7 @@ export default {
    * @returns {string | null} null when the field is missing
    */
   pick: (field) => field?.[LANG] ?? null,
-  /** Number with a decimal comma, like "4,2". */
-  formatNumber: (value, digits) =>
-    value.toLocaleString(LOCALE, { minimumFractionDigits: digits, maximumFractionDigits: digits }),
+  formatNumber,
 
   sky: {
     /** "Cielo de esta noche visto desde Montevideo" (place from place.names) */
@@ -176,7 +191,15 @@ export default {
         name: "Color del cielo",
         description: "celeste de día y naranja al atardecer; apagado, el cielo queda siempre de noche",
       },
+      // Step 48: the sky as the city's lights leave it
+      city: {
+        name: "Cielo de ciudad",
+        description: "lo que dejan ver las luces, según el atlas mundial de contaminación lumínica; apagado, un cielo bien oscuro.",
+      },
     },
+    /** Step 48, after the city's sky description: "Acá: estrellas hasta magnitud 5,1, cielo de suburbio luminoso (Bortle 6)." */
+    cityHere: ({ limitMag, bortle }) =>
+      `Acá: estrellas hasta magnitud ${formatNumber(limitMag, 1)}, cielo ${BORTLE_NAMES[bortle]} (Bortle ${bortle}).`,
     // Red night mode (step 19), with the view buttons since step 38
     night: { name: "Modo rojo", description: "todo en rojo, para cuidar la vista en la oscuridad" },
     /** "Paisaje" description far from Montevideo (step 35), where there is no rambla */

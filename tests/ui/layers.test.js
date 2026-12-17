@@ -17,6 +17,8 @@ const ALL = {
   altAzGrid: false,
   landscape: true,
   skyColor: true,
+  // Step 48: the city's sky starts off
+  city: false,
 };
 
 /** A pretend localStorage, so the tests do not need a browser. */
@@ -45,6 +47,11 @@ describe("parseLayers", () => {
   it("hides the lines of step 43 to someone who saved their layers before, and remembers them once on", () => {
     expect(parseLayers('{"names":true,"stars":false,"skyColor":true}')).toEqual({ ...ALL, stars: false });
     expect(parseLayers('{"ecliptic":true,"altAzGrid":true}')).toEqual({ ...ALL, ecliptic: true, altAzGrid: true });
+  });
+
+  it("keeps the city's sky (step 48) off for someone who saved their layers before, and remembers it once on", () => {
+    expect(parseLayers('{"names":true,"milkyWay":true}').city).toBe(false);
+    expect(parseLayers('{"city":true}').city).toBe(true);
   });
 
   it("ignores anything unexpected", () => {
@@ -103,10 +110,10 @@ describe("LAYER_GROUPS (step 38)", () => {
     expect(new Set(grouped).size).toBe(grouped.length);
   });
 
-  it("keeps three buttons per row: seven in the sky (step 47 added the Milky Way), and the view's two with the night mode", () => {
+  it("keeps seven in the sky (step 47 added the Milky Way), and four in the view's row with the night mode (step 48)", () => {
     expect(LAYER_GROUPS.sky).toHaveLength(7);
     expect(LAYER_GROUPS.sky.indexOf("milkyWay")).toBe(LAYER_GROUPS.sky.indexOf("stars") + 1);
-    expect(LAYER_GROUPS.view).toHaveLength(2);
+    expect(LAYER_GROUPS.view).toEqual(["landscape", "skyColor", "city"]);
   });
 
   it("has the four lines of step 43 in their own group, in one row", () => {

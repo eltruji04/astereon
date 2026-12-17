@@ -328,11 +328,12 @@
 /* ---- Layers panel (step 38, design "B": buttons in a grid, all in one screen) ---- */
 
 /* Phones: the layers panel may be a little taller than the other sheets,
-   so its groups fit without scrolling since step 43 added "Para aprender"
-   (on computers the rule for .card further down wins) */
+   so its groups fit without scrolling since step 43 added "Para aprender";
+   87 % since step 48, whose "Cielo de ciudad" makes the view's row two
+   lines tall (on computers the rule for .card further down wins) */
 .layers-panel {
-  max-height: 84vh;
-  max-height: 84dvh;
+  max-height: 87vh;
+  max-height: 87dvh;
 }
 .layers-panel .card-header {
   padding-bottom: 2px;
@@ -403,12 +404,14 @@
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
-/* "Para aprender" (step 43): its four buttons in one row, a little lower */
-.layer-tiles-learn {
+/* "Para aprender" (step 43) and, since step 48, "Vista": four buttons in one row, a little lower */
+.layer-tiles-learn,
+.layer-tiles-view {
   grid-template-columns: repeat(4, 1fr);
   gap: 6px;
 }
-.layer-tiles-learn .layer-tile {
+.layer-tiles-learn .layer-tile,
+.layer-tiles-view .layer-tile {
   min-height: 56px;
   padding: 6px 2px;
   font-size: 12px;
@@ -418,7 +421,8 @@
   .layer-tile {
     font-size: 12px;
   }
-  .layer-tiles-learn .layer-tile {
+  .layer-tiles-learn .layer-tile,
+  .layer-tiles-view .layer-tile {
     font-size: 11px;
   }
 }
