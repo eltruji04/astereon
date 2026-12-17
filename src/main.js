@@ -13,7 +13,8 @@ import { createSkyContext, starToHorizontal } from "./astro/coordinates.js";
 import { nightAround } from "./astro/events.js";
 import { citySky } from "./astro/lightPollution.js";
 import { satellitePosition } from "./astro/satellites.js";
-import { BODY_IDS, bodyPosition, toObserver } from "./astro/solarSystem.js";
+import { tonightSky } from "./astro/tonightSky.js";
+import { BODY_IDS, FAINT_PLANET_IDS, bodyPosition, toObserver } from "./astro/solarSystem.js";
 import { createLandscapes } from "./app/landscapes.js";
 import { createObjectPath } from "./app/objectPath.js";
 import { createPictures } from "./app/pictures.js";
@@ -22,8 +23,8 @@ import { createPositions } from "./app/positions.js";
 import { createTours } from "./app/tours.js";
 import { registerServiceWorker } from "./pwa/register.js";
 import { setupCanvas } from "./render/canvas.js";
-import { screenScale } from "./render/projection.js";
-import { drawSky } from "./render/sky.js";
+import { fitView, screenScale } from "./render/projection.js";
+import { drawSky, skyLimits } from "./render/sky.js";
 import { landscapeDaylight } from "./render/skyColor.js";
 import { FONT, NIGHT_SKY_STYLE, SKY_STYLE } from "./render/theme.js";
 import { createTrails } from "./render/trails.js";
@@ -62,6 +63,9 @@ import { createPointInvite, inviteDone, shouldInvite } from "./ui/point/pointInv
 import { canPoint, createPointMode, pointIcon } from "./ui/point/pointMode.js";
 import { buildSearchIndex } from "./ui/search/search.js";
 import { createSearchPanel } from "./ui/search/searchPanel.js";
+import { createEdgeArrows, placeArrows } from "./ui/sky/edgeArrows.js";
+import { coachDone, shouldCoach } from "./ui/sky/coachSeen.js";
+import { createGestureCoach } from "./ui/sky/gestureCoach.js";
 import { attachGestures } from "./ui/sky/gestures.js";
 import { pickObject, selectableMagLimit } from "./ui/sky/picking.js";
 import {
@@ -75,6 +79,7 @@ import {
   viewTowardsUncovered,
   zoomView,
 } from "./ui/sky/viewState.js";
+import { markTarget, nightMarks } from "./ui/time/barMarks.js";
 import { createTimePanel } from "./ui/time/timePanel.js";
 import { currentTime, liveState, pickTime } from "./ui/time/timeState.js";
 import { createToast } from "./ui/toast.js";
@@ -174,6 +179,7 @@ const tourCardElement = document.getElementById("tour-card");
 const toursButton = document.getElementById("tours-button");
 const pointButton = document.getElementById("point-button");
 const pointInviteElement = document.getElementById("point-invite");
+const fabBar = document.querySelector(".fab-bar");
 
 /** Height covered at the bottom of the screen: the time control, a tour's card or, pointing the phone, its buttons. */
 const coveredBottom = () =>
@@ -209,6 +215,78 @@ const pointInvite = createPointInvite(pointInviteElement, {
   onLater: () => toast.show(texts.pointing.invite.laterMessage),
 });
 
+// ---------------------------------------------------------------------------
+// Arrows at the edge
+// ---------------------------------------------------------------------------
+
+/** Space left between the arrows and the edges of the free part of the screen. */
+const EDGE_MARGIN_PX = 22;
+
+// Toward what is out of view: tapping one flies there (and selects it)
+const edgeArrows = createEdgeArrows(document.getElementById("edge-arrows"), {
+  label: texts.sky.arrowLabel,
+  onChoose: ({ target }) => flyTo(whereIs(target), target),
+});
+
+/**
+ * The arrows for this frame: the chosen object, then the Moon and the
+ * planets that can be seen now (brightest first; not Uranus and Neptune,
+ * which need binoculars), if they are out of the free part of the screen.
+ */
+function arrowsNow(size, shown, bodies) {
+  // The free part of the screen: under the buttons at the top, above the
+  // time control (or a tour's card) and the buttons over it
+  const box = {
+    left: 0,
+    right: size.width,
+    top: fabBar.getBoundingClientRect().bottom,
+    bottom: size.height - coveredBottom() - toursButton.offsetHeight - 12,
+  };
+  if (box.bottom - box.top < 6 * EDGE_MARGIN_PX) return [];
+  const items = [];
+  if (selected) {
+    const position = whereIs(selected);
+    if (position)
+      items.push({
+        key: `${selected.kind}:${selected.id}`,
+        target: selected,
+        name: nameOf(selected),
+        chosen: true,
+        ...position,
+      });
+  }
+  if (layers.planets) {
+    const { cityLimitMag } = skyLimits({
+      bodies,
+      style: skyStyle(),
+      layers,
+      city: layers.city ? currentCitySky() : null,
+    });
+    const seen = bodies
+      .filter(
+        (body) =>
+          body.id !== "Sun" &&
+          !FAINT_PLANET_IDS.includes(body.id) &&
+          body.altDeg > 0 &&
+          (body.id === "Moon" || body.mag < cityLimitMag) &&
+          !(selected?.kind === "body" && selected.id === body.id),
+      )
+      .sort((a, b) => (a.id === "Moon" ? -1 : b.id === "Moon" ? 1 : a.mag - b.mag));
+    for (const body of seen) {
+      const target = { kind: "body", id: body.id };
+      items.push({
+        key: `body:${body.id}`,
+        target,
+        name: nameOf(target),
+        chosen: false,
+        altDeg: body.altDeg,
+        azDeg: body.azDeg,
+      });
+    }
+  }
+  return placeArrows(items, fitView(size, shown).toScreen, box, { inset: EDGE_MARGIN_PX });
+}
+
 const { redraw } = setupCanvas(canvas, (ctx, size) => {
   screenSize = size;
   if (!userMoved && !pointMode.isOn) view = initialView(size, coveredBottom());
@@ -243,6 +321,7 @@ const { redraw } = setupCanvas(canvas, (ctx, size) => {
     path: objectPath.current(date, layers),
     trails: pointing ? null : trails,
   });
+  edgeArrows.update(pointing ? [] : arrowsNow(size, shownView, bodies));
   if (pointing) {
     pointMode.update(hits, size, shownView, selectableMagLimit(screenScale(size.width, shownView.fovDeg) * DEG_TO_RAD));
   } else {
@@ -309,6 +388,16 @@ const timePanel = createTimePanel(timePanelElement, {
   isPlaying: () => playback.isPlaying,
   onPlay: () => playback.toggle(),
   onPickDate: () => datePanel.open(),
+  // What happens during each night, under the bar (the showers and the ISS arrive after the stars)
+  marksFor: (night) =>
+    nightMarks(
+      tonightSky(new Date((+night.sunset + +night.sunrise) / 2), place, {
+        showers: data.showers,
+        issRecord: data.satellitesById.get("iss")?.record ?? null,
+      }),
+    ),
+  // Tapping one shows that moment, looking toward it (like an event)
+  onMark: (mark) => showMoment(mark.date, markTarget(mark), mark.event ?? null),
   onChange(state, settled) {
     playback.stop(); // the user takes the time over
     timeState = state;
@@ -602,7 +691,17 @@ const tonightScreen = createTonightScreen(document.getElementById("tonight-scree
   getTime: () => currentTime(timeState),
   onChoose: ({ date, target, event }) => showMoment(date, target, event),
   onShowHours: () => weatherPanel.open(),
+  onClose() {
+    const next = afterTonight;
+    afterTonight = null;
+    // After the "back" that closed it is done: a panel opened during it would close too
+    if (next) setTimeout(next, 0);
+  },
 });
+let afterTonight = null; // what comes when tonight's screen closes the first time: the gestures' steps
+
+// How to move around the sky: three steps, once
+const gestureCoach = createGestureCoach(document.getElementById("coach-screen"), { texts });
 
 /**
  * Shows the sky at a moment, looking toward an object (selecting it), or
@@ -788,6 +887,7 @@ const weatherLoaded = refreshWeather(); // asked again every hour (see the timer
 
 const meteorsLoaded = loadMeteors().then((loaded) => {
   data.showers = loaded;
+  timePanel.refreshMarks();
 });
 
 // Without it the date panel says nothing happened; the rest works
@@ -809,6 +909,7 @@ const satellitesLoaded = loadSatellites().then((loaded) => {
   data.satellites = loaded;
   data.satellitesById = new Map(loaded.map((satellite) => [satellite.id, satellite]));
   rebuildSearch();
+  timePanel.refreshMarks(); // the ISS's passes
   requestRedraw();
 });
 
@@ -818,14 +919,17 @@ const satellitesLoaded = loadSatellites().then((loaded) => {
 Promise.allSettled([weatherLoaded, meteorsLoaded, satellitesLoaded]).then(() => {
   noticeBar.update();
   const { sunset } = nightAround(new Date(), place);
-  const busy =
-    userMoved || card.isOpen || layersPanel.isOpen || searchPanel.isOpen || weatherPanel.isOpen || eventsPanel.isOpen;
-  if (!busy && isNewNight(sunset)) {
-    markNightSeen(sunset);
-    tonightScreen.open();
-  }
-  // The first night on a phone, the invitation to point it (under tonight's
-  // screen, if it just opened: it shows when that one closes)
+  const isBusy = () =>
+    userMoved ||
+    card.isOpen ||
+    layersPanel.isOpen ||
+    searchPanel.isOpen ||
+    weatherPanel.isOpen ||
+    eventsPanel.isOpen ||
+    pointMode.isOn ||
+    tours.isRunning;
+  const busy = isBusy();
+  // The first night on a phone, the invitation to point it (after the gestures' steps, if they show)
   const invite = shouldInvite({
     canPoint: canPoint(),
     done: inviteDone(),
@@ -833,9 +937,25 @@ Promise.allSettled([weatherLoaded, meteorsLoaded, satellitesLoaded]).then(() => 
     sunAltDeg: bodyPosition("Sun", new Date(), toObserver(place)).altDeg,
     busy: busy || pointMode.isOn,
   });
-  if (invite) {
+  const showInvite = () => {
+    if (!invite || pointMode.isOn || tours.isRunning) return;
     pointInvite.show();
     requestRedraw(); // places it above the time control
+  };
+  // The first time ever, how to move around the sky; not to someone already moving it
+  const coachThen = () => {
+    if (shouldCoach({ done: coachDone(), moved: userMoved, busy: isBusy() })) gestureCoach.open(showInvite);
+    else showInvite();
+  };
+  if (!busy && isNewNight(sunset)) {
+    // Tonight's screen first; the rest when it closes
+    markNightSeen(sunset);
+    afterTonight = coachThen;
+    tonightScreen.open();
+  } else if (!busy) {
+    coachThen();
+  } else {
+    showInvite();
   }
 });
 

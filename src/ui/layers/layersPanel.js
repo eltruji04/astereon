@@ -3,6 +3,10 @@
  *
  * Everything fits in one phone screen:
  *
+ * - The modes, in the title's row (the title "Capas" stays for screen
+ *   readers): Simple, Observar or Aprender, three buttons that show a set
+ *   of layers at once (none is lit when the layers were chosen by hand).
+ *   In the header they add no row to the panel.
  * - "En el cielo": a grid of buttons with an icon, one per kind of object.
  * - "Para aprender": the celestial equator, the
  *   ecliptic, the meridian and the altitude and azimuth grid, four
@@ -23,7 +27,7 @@
  * on computers it opens below the button.
  */
 
-import { LAYER_GROUPS } from "./layers.js";
+import { LAYER_GROUPS, MODE_IDS, modeOf, withMode } from "./layers.js";
 import { WHERE_IDS, chosenWhere, hasLandscape, whereLine } from "../placeChoice.js";
 import { createSheet } from "../sheet.js";
 
@@ -137,6 +141,7 @@ export function createLayersPanel(
   /** Name and description of a button. Far from Montevideo the landscape is a flat ground. */
   const item = (id) => {
     if (id === "night") return t.night;
+    if (id.startsWith("mode:")) return t.modes[id.slice(5)];
     if (id === "landscape" && !hasLandscape(getPlace().location))
       return { ...t.items.landscape, description: t.flatGround };
     // What the city's lights leave at this place
@@ -144,7 +149,8 @@ export function createLayersPanel(
     if (city) return { ...t.items.city, description: `${t.items.city.description} ${t.cityHere(city)}` };
     return t.items[id];
   };
-  const isOn = (id) => (id === "night" ? getNight() : getLayers()[id]);
+  const isOn = (id) =>
+    id === "night" ? getNight() : id.startsWith("mode:") ? modeOf(getLayers()) === id.slice(5) : getLayers()[id];
 
   const tile = (id) => {
     const attribute = id === "night" ? 'data-setting="night"' : `data-layer="${id}"`;
@@ -158,7 +164,18 @@ export function createLayersPanel(
   const tip = () => {
     if (!tipFor) return t.tipHint;
     const { name, description } = item(tipFor);
+    if (tipFor.startsWith("mode:")) return `<b>${name}:</b> ${description}`;
     return `<b>${t.tipName(name, isOn(tipFor))}</b> ${description}`;
+  };
+
+  /** "Modo": Simple, Observar or Aprender; none lit when the layers were chosen by hand. */
+  const modes = () => {
+    const current = modeOf(getLayers());
+    const buttons = MODE_IDS.map(
+      (id) =>
+        `<button class="place-option" type="button" role="radio" aria-checked="${id === current}" data-mode="${id}">${t.modes[id].name}</button>`,
+    ).join("");
+    return `<div class="place-choice mode-choice" role="radiogroup" aria-label="${t.groups.mode}">${buttons}</div>`;
   };
 
   /** "Desde dónde mirás": three buttons and the line under them. */
@@ -199,6 +216,7 @@ export function createLayersPanel(
       <div class="card-handle" aria-hidden="true"><span></span></div>
       <header class="card-header">
         <div class="card-titles"><h2 id="layers-title">${t.title}</h2></div>
+        ${modes()}
         <button class="card-close" type="button" data-action="close" aria-label="${texts.card.close}">${CLOSE_ICON}</button>
       </header>
       <div class="card-body layer-list">
@@ -240,6 +258,13 @@ export function createLayersPanel(
     }
     if (event.target.closest('[data-action="refresh-place"]')) {
       onPlaceRefresh();
+      return;
+    }
+    const mode = event.target.closest("[data-mode]")?.dataset.mode;
+    if (mode) {
+      onChange(withMode(getLayers(), mode));
+      tipFor = `mode:${mode}`;
+      rerender(`[data-mode="${mode}"]`);
       return;
     }
     const where = event.target.closest("[data-where]")?.dataset.where;

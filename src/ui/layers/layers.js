@@ -26,6 +26,49 @@ export const LAYER_GROUPS = {
 };
 
 /**
+ * The modes: one tap shows a set of layers. "Observar" is what the app
+ * shows by default; "Simple" leaves only what a beginner needs; "Aprender"
+ * adds the lines that teach (not the grid, which fills the sky). A mode
+ * says nothing about the city's sky, the red night mode or the place:
+ * they stay as they are.
+ */
+const OBSERVE = {
+  names: true,
+  planets: true,
+  stars: true,
+  milkyWay: true,
+  constellations: true,
+  deepsky: true,
+  satellites: true,
+  equator: false,
+  ecliptic: false,
+  meridian: false,
+  altAzGrid: false,
+  landscape: true,
+  skyColor: true,
+};
+export const MODES = {
+  simple: { ...OBSERVE, milkyWay: false, deepsky: false, satellites: false },
+  observe: OBSERVE,
+  learn: { ...OBSERVE, equator: true, ecliptic: true, meridian: true },
+};
+export const MODE_IDS = Object.keys(MODES);
+
+/**
+ * The mode these layers match, or null if they were chosen by hand ("Personalizado").
+ *
+ * @returns {"simple" | "observe" | "learn" | null}
+ */
+export function modeOf(layers) {
+  return MODE_IDS.find((id) => Object.entries(MODES[id]).every(([layer, on]) => layers[layer] === on)) ?? null;
+}
+
+/** The layers of a mode, keeping what a mode does not touch (the city's sky). */
+export function withMode(layers, id) {
+  return { ...layers, ...MODES[id] };
+}
+
+/**
  * Layers saved earlier, over the defaults (see ALL_LAYERS). Anything
  * unexpected in storage (an old format, a typo) is ignored.
  *

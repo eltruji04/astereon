@@ -1,0 +1,207 @@
+/*
+ * How to move around the sky, the first time (src/ui/sky/gestureCoach.js):
+ * a card in the middle over the dimmed sky, three steps with a moving drawing.
+ */
+
+.coach-screen {
+  position: fixed;
+  z-index: 29; /* under tonight's screen (30), over the panels */
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgb(5 6 12 / 55%);
+  /* Closed: transparent and out of reach */
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 240ms var(--ease-out),
+    visibility 0s 240ms;
+}
+.coach-screen.open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 240ms var(--ease-out);
+}
+[data-night] .coach-screen {
+  background: rgb(0 0 0 / 65%);
+}
+
+.coach-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 340px;
+  padding: 22px 20px 16px;
+  color: var(--color-text);
+  text-align: center;
+  background: var(--color-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  box-shadow: 0 8px 30px rgb(0 0 0 / 35%);
+}
+.coach-card h2 {
+  margin: 14px 0 6px;
+  font-size: 19px;
+  font-weight: 650;
+}
+.coach-card p {
+  min-height: 3.9em; /* three lines: the card keeps its size from step to step */
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+/* Which step: a dash for this one, dots for the others */
+.coach-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.coach-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--color-handle);
+}
+.coach-dots i.on {
+  width: 20px;
+  background: var(--color-accent);
+}
+
+.coach-buttons {
+  display: flex;
+  gap: 8px;
+}
+.coach-buttons button {
+  flex: 1;
+  min-height: 46px;
+  border: none;
+  border-radius: 14px;
+  color: var(--color-text);
+  font: 600 15px var(--font-sans);
+  background: var(--color-fill-strong);
+  cursor: pointer;
+}
+.coach-buttons button:hover {
+  background: var(--color-fill-hover);
+}
+.coach-buttons .coach-next {
+  color: white;
+  background: var(--color-accent);
+}
+.coach-buttons .coach-next:hover {
+  background: var(--color-accent);
+  filter: brightness(1.1);
+}
+[data-night] .coach-buttons .coach-next {
+  color: #000000;
+}
+.coach-buttons button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* The drawing: one or two fingertips, moving */
+.coach-art {
+  position: relative;
+  width: 200px;
+  height: 90px;
+  margin: 0 auto;
+}
+.coach-art span {
+  position: absolute;
+  left: 50%;
+  top: 30px;
+  width: 30px;
+  height: 30px;
+  margin-left: -15px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 85%);
+  box-shadow: 0 0 0 8px var(--color-accent-border);
+}
+[data-night] .coach-art span {
+  background: rgb(var(--night-red) / 85%);
+}
+.coach-art span + span {
+  display: none;
+}
+/* Drag: back and forth along a dashed line */
+.coach-drag::before {
+  content: "";
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  top: 44px;
+  border-top: 2px dashed var(--color-accent-border);
+}
+.coach-drag span {
+  animation: coach-drag 2.2s ease-in-out infinite;
+}
+@keyframes coach-drag {
+  0%,
+  100% {
+    left: 25%;
+  }
+  50% {
+    left: 75%;
+  }
+}
+/* Pinch: two fingertips moving apart */
+.coach-pinch span + span {
+  display: block;
+}
+.coach-pinch span {
+  animation: coach-pinch-a 2s ease-in-out infinite;
+}
+.coach-pinch span + span {
+  animation-name: coach-pinch-b;
+}
+@keyframes coach-pinch-a {
+  0%,
+  100% {
+    transform: translate(-10px, 8px);
+  }
+  50% {
+    transform: translate(-42px, 26px);
+  }
+}
+@keyframes coach-pinch-b {
+  0%,
+  100% {
+    transform: translate(10px, -8px);
+  }
+  50% {
+    transform: translate(42px, -26px);
+  }
+}
+/* Tap: a fingertip and a ring that spreads */
+.coach-tap span + span {
+  display: block;
+  background: none;
+  box-shadow: 0 0 0 2px var(--color-accent);
+  animation: coach-tap 1.6s ease-out infinite;
+}
+@keyframes coach-tap {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coach-screen {
+    transition: none;
+  }
+  .coach-art span,
+  .coach-art span + span {
+    animation: none;
+  }
+}

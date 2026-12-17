@@ -111,7 +111,7 @@
 /* The bar: 12 hours, the moment shown always at the center (the needle) */
 .time-bar {
   position: relative;
-  height: 64px;
+  height: 98px; /* 64 px, and two lines with what happens during the night */
   margin: 6px 0 0;
   touch-action: none; /* the drag is handled in timePanel.js */
   cursor: grab;
@@ -207,6 +207,41 @@
 }
 .bar-events small {
   font: 400 10px var(--font-sans);
+}
+
+/* What happens during the night: a dot on the bar at each one... */
+.bar-dots i {
+  position: absolute;
+  top: 27px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--color-text);
+}
+/* ...and under the bar its icon and name ("Luna ↓"), or the time if several happen together;
+   a label that would touch the one before goes one line lower (top set in timePanel.js) */
+.bar-marks span {
+  position: absolute;
+  top: 64px;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  transform: translateX(-50%);
+  font: 500 10px var(--font-mono);
+  line-height: 16px;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+.bar-marks svg {
+  flex: none;
+}
+/* The ISS in the satellites' mint green (in red mode, like the rest) */
+.bar-marks .is-iss {
+  color: rgb(134 239 172);
+}
+[data-night] .bar-marks .is-iss {
+  color: var(--color-text);
 }
 
 /* The center: the moment shown */

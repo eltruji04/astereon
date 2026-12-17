@@ -2,12 +2,16 @@ import { describe, expect, it } from "vitest";
 import {
   LAYER_GROUPS,
   LAYER_IDS,
+  MODES,
+  MODE_IDS,
   STORAGE_KEY,
   isShown,
   layerOf,
   loadLayers,
+  modeOf,
   parseLayers,
   saveLayers,
+  withMode,
 } from "../../../src/ui/layers/layers.js";
 
 const ALL = {
@@ -134,5 +138,44 @@ describe("LAYER_GROUPS", () => {
 
   it("has the four teaching lines in their own group, in one row", () => {
     expect(LAYER_GROUPS.learn).toEqual(["equator", "ecliptic", "meridian", "altAzGrid"]);
+  });
+});
+
+describe("modes", () => {
+  it("says every layer but the city's sky", () => {
+    for (const id of MODE_IDS) {
+      expect(Object.keys(MODES[id]).sort()).toEqual(LAYER_IDS.filter((layer) => layer !== "city").sort());
+    }
+  });
+
+  it("calls the default layers Observar, also with the city's sky on", () => {
+    expect(modeOf(ALL)).toBe("observe");
+    expect(modeOf({ ...ALL, city: true })).toBe("observe");
+  });
+
+  it("Simple leaves the Milky Way, the deep sky and the satellites out", () => {
+    const simple = withMode(ALL, "simple");
+    expect(simple).toEqual({ ...ALL, milkyWay: false, deepsky: false, satellites: false });
+    expect(modeOf(simple)).toBe("simple");
+  });
+
+  it("Aprender adds the equator, the ecliptic and the meridian, not the grid", () => {
+    const learn = withMode(ALL, "learn");
+    expect(learn).toEqual({ ...ALL, equator: true, ecliptic: true, meridian: true });
+    expect(modeOf(learn)).toBe("learn");
+  });
+
+  it("keeps the city's sky as it was", () => {
+    expect(withMode({ ...ALL, city: true }, "simple").city).toBe(true);
+    expect(withMode({ ...ALL, city: false }, "learn").city).toBe(false);
+  });
+
+  it("finds no mode for layers chosen by hand", () => {
+    expect(modeOf({ ...ALL, landscape: false })).toBeNull();
+    expect(modeOf({ ...ALL, altAzGrid: true })).toBeNull();
+  });
+
+  it("goes back to Observar from any mode", () => {
+    expect(withMode(withMode(ALL, "learn"), "observe")).toEqual(ALL);
   });
 });

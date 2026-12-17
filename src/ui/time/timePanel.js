@@ -10,15 +10,34 @@
  *
  * A ▶ button plays the night in 20 seconds (main.js moves the
  * time); while it plays it shows ❚❚ to pause.
+ *
+ * Under the bar, a row with what happens during the night: the Moon
+ * rising and setting, the planets coming into view or going away, the
+ * ISS and the night's events (see barMarks.js), with a dot on the bar at
+ * each one. Tapping one takes the time there.
  */
 
 import { nightsBetween } from "../../astro/events.js";
 import { placeKey } from "../placeChoice.js";
-import { BAR_SPAN_MS, barPosition, currentTime, dragBar, liveState, shiftDays, shiftMinutes } from "./timeState.js";
+import { describeMark, groupMarks } from "./barMarks.js";
+import {
+  BAR_SPAN_MS,
+  barPosition,
+  currentTime,
+  dragBar,
+  liveState,
+  pickTime,
+  shiftDays,
+  shiftMinutes,
+} from "./timeState.js";
 
 const HOUR_MS = 3_600_000;
 const TAP_MAX_PX = 5; // a pointer that moves less than this is a tap, not a drag
 const LABEL_EVERY_HOURS = 3;
+
+/** How wide a mark's label is: its icons (12 px and a gap) and its letters (10 px JetBrains Mono: 0.6 em each). */
+const markWidth = (label, icons) => icons * 14 + label.length * 6 + 2;
+const escapeAttribute = (text) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 
 /**
  * @param {HTMLElement} element empty container
@@ -31,7 +50,12 @@ const LABEL_EVERY_HOURS = 3;
  * @param {() => boolean} [options.isPlaying] whether the night is playing
  * @param {() => void} [options.onPlay] ▶ or ❚❚ was pressed
  * @param {() => void} [options.onPickDate] the date was tapped
- * @returns {{update: () => void}} update: show the current state again (e.g. every minute)
+ * @param {(night: {sunset: Date, sunrise: Date}) => Array<{date: Date, kind: string}>} [options.marksFor]
+ *   what happens during a night (nightMarks in barMarks.js); kept until refreshMarks()
+ * @param {(mark: object) => void} [options.onMark] a mark was tapped (the first, if several are
+ *   together); without it, the time just moves there
+ * @returns {{update: () => void, refreshMarks: () => void}} update: show the current state again
+ *   (e.g. every minute); refreshMarks: compute the nights' marks again (new data arrived)
  */
 // The date is a button that opens the date panel
 const EDIT_ICON =
@@ -43,7 +67,7 @@ const PAUSE_ICON =
 
 export function createTimePanel(
   element,
-  { texts, location, getState, onChange, isPlaying = () => false, onPlay, onPickDate },
+  { texts, location, getState, onChange, isPlaying = () => false, onPlay, onPickDate, marksFor = () => [], onMark },
 ) {
   const t = texts.time;
   const clock = (date) => texts.formatTime(date, location.timeZone);
@@ -72,6 +96,20 @@ export function createTimePanel(
     return cache.nights;
   }
 
+  // A night's marks take a moment too (the planets are followed all night): keep them by night and place
+  let marksCache = new Map();
+  function marksOf(night) {
+    const key = `${placeKey(location)}|${+night.sunset}`;
+    if (!marksCache.has(key)) {
+      if (marksCache.size > 20) marksCache.clear(); // after going through many days
+      const marks = marksFor(night).map((mark) => ({ ...mark, ...describeMark(mark, texts, location) }));
+      marksCache.set(key, marks);
+    }
+    return marksCache.get(key);
+  }
+
+  let shownGroups = []; // the marks' labels drawn last, for taps
+
   function render() {
     // While the night plays the panel is drawn again every frame: keep the
     // keyboard focus on ▶/❚❚ if it was there
@@ -98,6 +136,20 @@ export function createTimePanel(
       if (night.darkFrom) events.push(label(night.darkFrom, t.dark), label(night.darkTo));
       events.push(label(night.sunrise, t.sunrise));
     }
+    // What happens during the night, in a row under the bar (labels that touch become one)
+    const width = element.querySelector(".bar-scale")?.clientWidth || 300;
+    const marks = nights.flatMap(marksOf);
+    const groups = groupMarks(marks, (date) => (at(date) / 100) * width, markWidth, clock).filter(
+      (group) => group.x > -group.width && group.x < width + group.width,
+    );
+    const dots = marks.filter((mark) => inView(mark.date)).map((mark) => `<i style="left:${pct(at(mark.date))}"></i>`);
+    shownGroups = groups;
+    const lane = groups.map(
+      (group, index) =>
+        `<span class="${group.marks.every((mark) => mark.kind === "issPass") ? "is-iss" : ""}" data-mark="${index}"
+          style="left:${group.x.toFixed(1)}px;top:${64 + group.row * 16}px" title="${escapeAttribute(group.text)}">${group.icons.join("")}${group.label}</span>`,
+    );
+
     const darkNow = nights.some((n) => n.darkFrom && time >= n.darkFrom && time <= n.darkTo);
 
     // Hour marks: a tick every hour, the time every 3 hours
@@ -144,6 +196,8 @@ export function createTimePanel(
           ${bands.join("")}
           ${nowMark}
           <div class="bar-events" aria-hidden="true">${events.join("")}</div>
+          <div class="bar-dots" aria-hidden="true">${dots.join("")}</div>
+          <div class="bar-marks" aria-hidden="true">${lane.join("")}</div>
         </div>
         <div class="bar-needle" aria-hidden="true"></div>
       </div>`;
@@ -176,6 +230,7 @@ export function createTimePanel(
     const box = element.querySelector(".time-bar").getBoundingClientRect();
     const start = getState();
     const startX = event.clientX;
+    const mark = shownGroups[event.target.closest("[data-mark]")?.dataset.mark]?.marks[0];
     let dragging = false;
     const move = (e) => {
       const dx = e.clientX - startX;
@@ -189,6 +244,12 @@ export function createTimePanel(
       element.removeEventListener("pointercancel", end);
       if (dragging || e.type === "pointercancel") {
         change(getState(), true);
+      } else if (mark) {
+        // A tap on a mark: its moment comes to the center (and the view turns to it)
+        if (onMark) {
+          onMark(mark);
+          render();
+        } else change(pickTime(mark.date), true);
       } else {
         // A tap: the tapped hour comes to the center
         change(dragBar(start, box.left + box.width / 2 - e.clientX, box.width), true);
@@ -210,7 +271,13 @@ export function createTimePanel(
   });
 
   render();
-  return { update: render };
+  return {
+    update: render,
+    refreshMarks() {
+      marksCache = new Map();
+      render();
+    },
+  };
 }
 
 /** "22:30" → 1350, for screen readers' slider value. */

@@ -1,5 +1,6 @@
 /* All the app's styles, in the order they must apply: the base first, then one file per panel. */
 @import "./main.css";
+@import "./sky.css";
 @import "./card.css";
 @import "./time.css";
 @import "./search.css";
@@ -10,3 +11,4 @@
 @import "./point.css";
 @import "./date.css";
 @import "./tours.css";
+@import "./coach.css";

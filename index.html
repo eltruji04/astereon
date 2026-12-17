@@ -47,6 +47,8 @@
     <!-- The camera's picture, behind the sky, while pointing the phone with "Cámara" -->
     <video id="camera" class="camera-feed" playsinline muted autoplay hidden></video>
     <canvas id="sky"></canvas>
+    <!-- Arrows at the edge toward what is out of view: the object chosen, the Moon and the planets -->
+    <div id="edge-arrows" class="edge-arrows"></div>
     <!-- Night mode filter for photos and icons: brightness shown as red only -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <filter id="night-red" color-interpolation-filters="sRGB">
@@ -78,6 +80,8 @@
     <section id="events-panel" class="weather-panel events-panel"></section>
     <!-- Tonight in 30 seconds: opens by itself the first time each night -->
     <section id="tonight-screen" class="tonight-screen"></section>
+    <!-- How to move around the sky: once, the first time -->
+    <section id="coach-screen" class="coach-screen"></section>
     <!-- The sky of a special date: the date panel, and the screen to choose a picture -->
     <section id="date-panel" class="card date-panel"></section>
     <section id="export-screen" class="tonight-screen export-screen"></section>

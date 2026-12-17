@@ -29,13 +29,17 @@ import { tonightContent } from "./tonightContent.js";
  * @param {(item: {date: Date, target: object | null, event: object | null}) => void} options.onChoose
  *   something of the list was tapped
  * @param {() => void} options.onShowHours the link to the night hour by hour was tapped
+ * @param {() => void} [options.onClose] it closed, however it closed
  * @returns {{open: () => void, update: () => void, close: () => void, readonly isOpen: boolean}}
  */
-export function createTonightScreen(element, { texts, location, getSources, getTime, onChoose, onShowHours }) {
+export function createTonightScreen(
+  element,
+  { texts, location, getSources, getTime, onChoose, onShowHours, onClose = () => {} },
+) {
   const t = texts.tonight;
   element.setAttribute("aria-labelledby", "tonight-verdict");
   element.setAttribute("aria-modal", "true");
-  const sheet = createSheet(element, { id: "tonight" });
+  const sheet = createSheet(element, { id: "tonight", onClose });
 
   // Working everything out takes a few hundredths of a second: kept while nothing changes
   let cache = { key: "", content: null };

@@ -1,0 +1,89 @@
+/*
+ * Over the sky itself: the arrows at the edge toward what is out of view.
+ */
+
+.edge-arrows {
+  position: fixed;
+  inset: 0;
+  z-index: 5; /* over the sky, under the time control (6) and the panels */
+  overflow: hidden;
+  pointer-events: none;
+  /* The chosen object's arrow: a lighter violet than the accent, to read over the sky */
+  --edge-chosen: #a78bfa;
+}
+[data-night] .edge-arrows {
+  --edge-chosen: var(--color-accent);
+}
+body.pointing .edge-arrows {
+  display: none;
+}
+
+/* Each arrow: a 44 px button centered on the triangle (moved by src/ui/sky/edgeArrows.js) */
+.edge-arrow {
+  position: absolute;
+  left: -22px;
+  top: -22px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  color: var(--color-text);
+  background: none;
+  pointer-events: auto;
+  cursor: pointer;
+  opacity: 0.85;
+}
+.edge-arrow.is-chosen {
+  color: var(--edge-chosen);
+  opacity: 1;
+}
+.edge-arrow:hover {
+  opacity: 1;
+}
+.edge-arrow:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -6px;
+}
+/* The triangle points to the right; turned toward the object */
+.edge-arrow i {
+  position: absolute;
+  left: 15px;
+  top: 14px;
+  width: 0;
+  height: 0;
+  border-left: 14px solid currentColor;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  filter: drop-shadow(0 0 3px rgb(0 0 0 / 80%));
+}
+/* The name, on the inner side of the arrow */
+.edge-arrow span {
+  position: absolute;
+  white-space: nowrap;
+  font: 600 12px var(--font-sans);
+  color: currentColor;
+  text-shadow:
+    0 0 4px #000000,
+    0 0 2px #000000;
+}
+.edge-arrow.side-right span {
+  right: 36px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.edge-arrow.side-left span {
+  left: 36px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.edge-arrow.side-top span {
+  top: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.edge-arrow.side-bottom span {
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+}

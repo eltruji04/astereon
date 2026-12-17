@@ -335,7 +335,27 @@
   max-height: 87dvh;
 }
 .layers-panel .card-header {
+  gap: 10px;
   padding-bottom: 2px;
+}
+/* The modes take the title's row (the title stays for screen readers):
+   like "Desde dónde mirás", without the inner padding, so they are as tall
+   as the close button and the panel gets no extra row */
+.layers-panel .card-titles {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.layers-panel .mode-choice {
+  flex: 1;
+  padding: 0;
+  gap: 2px;
+}
+.layers-panel .mode-choice .place-option {
+  border-radius: 12px;
 }
 .layer-list {
   display: flex;

@@ -114,8 +114,13 @@ export function drawSky(ctx, size, scene) {
 
   // The sky's color by the Sun's altitude: with the Sun up or in
   // twilight, a lighter sky where fainter objects fade away
-  const sun = layers.skyColor && style.daylight ? bodies.find((body) => body.id === "Sun") : null;
-  const daySky = sun && sun.altDeg > nightFrom(style.daylight.keys) ? sun : null;
+  const { daySky, limitMag, city, cityLimitMag } = skyLimits({
+    bodies,
+    style,
+    layers,
+    city: scene.city,
+    overCamera: scene.overCamera,
+  });
   if (scene.overCamera) {
     ctx.clearRect(0, 0, size.width, size.height);
     // Over a light picture (by day, or the city's glow) names and lines need a dark edge
@@ -128,13 +133,7 @@ export function drawSky(ctx, size, scene) {
     ctx.fillStyle = style.background;
     ctx.fillRect(0, 0, size.width, size.height);
   }
-  const limitMag = daySky ? starLimitMag(daySky.altDeg) : Infinity;
-  // The city's sky. Its lights hide what is fainter than the
-  // limit of the place (lower near the horizon, where the light crosses
-  // more air); the twilight's limit still applies if it is lower
-  // (over the camera the real sky shows all that by itself)
-  const city = layers.city && scene.city && !scene.overCamera ? scene.city : null;
-  const cityLimitMag = city ? Math.min(limitMag, city.limitMag) : limitMag;
+  // Stars use the city's limit at their own altitude (lower near the horizon)
   const starLimitAt = (altDeg) => (city ? Math.min(limitMag, limitAt(city.limitMag, altDeg)) : limitMag);
   // Its haze, stronger the brighter the sky; it comes out as
   // the twilight ends (fully once stars of magnitude 5 show)
@@ -450,6 +449,35 @@ export function drawSky(ctx, size, scene) {
   if (scene.overCamera) ctx.restore(); // the dark edge
 
   return hits;
+}
+
+/**
+ * How faint something can be and still be seen in this sky.
+ *
+ * - The sky's color: with the Sun up or in twilight (and the `skyColor`
+ *   layer on), only what is brighter than `limitMag` shows.
+ * - The city's sky: its lights hide what is fainter than the limit of
+ *   the place; the twilight's limit still applies if it is lower. Over the
+ *   camera the real sky shows all that by itself.
+ *
+ * @param {object} scene
+ * @param {Array} scene.bodies the Sun, Moon and planets
+ * @param {object} scene.style colors (only `daylight` is read)
+ * @param {object} scene.layers which layers are on (`skyColor`, `city`)
+ * @param {{limitMag: number} | null} [scene.city] the city's sky at the place
+ * @param {boolean} [scene.overCamera]
+ * @returns {{daySky: object | null, limitMag: number, city: object | null, cityLimitMag: number}}
+ *   daySky: the Sun, if it brightens the sky; limitMag: the twilight's limit
+ *   (Infinity at night); city: the city's sky if it applies; cityLimitMag:
+ *   the lower of both, at the zenith
+ */
+export function skyLimits({ bodies, style, layers, city = null, overCamera = false }) {
+  const sun = layers.skyColor && style.daylight ? bodies.find((body) => body.id === "Sun") : null;
+  const daySky = sun && sun.altDeg > nightFrom(style.daylight.keys) ? sun : null;
+  const limitMag = daySky ? starLimitMag(daySky.altDeg) : Infinity;
+  const cityShown = layers.city && city && !overCamera ? city : null;
+  const cityLimitMag = cityShown ? Math.min(limitMag, cityShown.limitMag) : limitMag;
+  return { daySky, limitMag, city: cityShown, cityLimitMag };
 }
 
 /**

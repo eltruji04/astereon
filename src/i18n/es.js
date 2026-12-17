@@ -44,6 +44,8 @@ export default {
   sky: {
     /** "Cielo de esta noche visto desde Montevideo" (place from place.names) */
     label: (place) => `Cielo de esta noche visto desde ${place}`,
+    /** The arrows at the edge, for screen readers: "Saturno, fuera de la pantalla: ir hasta ahí" */
+    arrowLabel: (name) => `${name}, fuera de la pantalla: ir hasta ahí`,
   },
 
   // Where the sky is computed from: Montevideo or the phone's GPS
@@ -93,6 +95,44 @@ export default {
       .replace(/[.,]/g, "")
       .replace(/ de /g, " "),
 
+  // How to move around the sky, the first time (src/ui/sky/gestureCoach.js)
+  coach: {
+    steps: {
+      drag: {
+        touch: {
+          title: "Mirá alrededor",
+          text: "Arrastrá con un dedo para girar el cielo, como si movieras la cabeza.",
+        },
+        mouse: {
+          title: "Mirá alrededor",
+          text: "Arrastrá con el mouse para girar el cielo, como si movieras la cabeza.",
+        },
+      },
+      pinch: {
+        touch: { title: "Acercá y alejá", text: "Pellizcá con dos dedos para acercarte a una parte del cielo." },
+        mouse: {
+          title: "Acercá y alejá",
+          text: "Usá la rueda del mouse (o dos dedos en el trackpad) para acercarte a una parte del cielo.",
+        },
+      },
+      tap: {
+        touch: {
+          title: "Tocá lo que veas",
+          text: "Tocá una estrella, un planeta o la Luna para ver su ficha: qué es, cuándo sale y cómo encontrarlo.",
+        },
+        mouse: {
+          title: "Hacé clic en lo que veas",
+          text: "Hacé clic en una estrella, un planeta o la Luna para ver su ficha: qué es, cuándo sale y cómo encontrarlo.",
+        },
+      },
+    },
+    /** For screen readers, on the dots: "Paso 1 de 3" */
+    stepOf: (step, total) => `Paso ${step} de ${total}`,
+    skip: "Saltar",
+    next: "Siguiente",
+    start: "Empezar",
+  },
+
   // Time control
   time: {
     panel: "Control del tiempo",
@@ -111,6 +151,24 @@ export default {
     sunrise: "salida",
     /** Read by screen readers on the slider, e.g. "22:30, noche cerrada". */
     sliderValue: (time, dark) => (dark ? `${time}, noche cerrada` : time),
+    // The row under the bar: what happens during the night (src/ui/time/barMarks.js).
+    // A planet's mark is when it gets 10° high (or goes below that) in a dark sky.
+    marks: {
+      moonShort: (rise) => `Luna ${rise ? "↑" : "↓"}`,
+      moonRise: (clock) => `${clock} · Sale la Luna`,
+      moonSet: (clock) => `${clock} · Se pone la Luna`,
+      planetShort: (name, rise) => `${name} ${rise ? "↑" : "↓"}`,
+      planetRise: (name, clock) => `${clock} · ${name} ya se ve (pasa los 10° de altura)`,
+      planetSet: (name, clock) => `${clock} · ${name} baja de los 10° de altura`,
+      // Short names under the bar; the others use the event's title ("Luna llena")
+      eventShort: {
+        issPass: "ISS",
+        meteors: "Meteoros",
+        solarEclipse: "Eclipse",
+        lunarEclipse: "Eclipse",
+        conjunction: "Juntos",
+      },
+    },
   },
 
   selection: {
@@ -148,9 +206,25 @@ export default {
     button: "Capas",
     title: "Capas",
     // The groups of the panel ("Para aprender" has the lines that teach)
-    groups: { sky: "En el cielo", learn: "Para aprender", view: "Vista", where: "Desde dónde mirás" },
+    groups: { mode: "Modo", sky: "En el cielo", learn: "Para aprender", view: "Vista", where: "Desde dónde mirás" },
+    // Modes: one tap shows a set of layers (src/ui/layers/layers.js)
+    modes: {
+      simple: {
+        name: "Simple",
+        description: "lo justo para empezar: estrellas, planetas, constelaciones y sus nombres.",
+      },
+      observe: {
+        name: "Observar",
+        description: "todo lo que hay en el cielo, también la Vía Láctea, el cielo profundo y los satélites.",
+      },
+      learn: {
+        name: "Aprender",
+        description:
+          "Observar más el ecuador, la eclíptica y el meridiano, las líneas que enseñan cómo se mueve el cielo.",
+      },
+    },
     // Under the buttons: what the last one tapped shows (its description), or how they work
-    tipHint: "Tocá un botón para prenderlo o apagarlo.",
+    tipHint: "Tocá un modo, o un botón para prenderlo o apagarlo.",
     tipName: (name, on) => `${name}${on ? "" : " (apagado)"}:`,
     items: {
       names: { name: "Nombres", description: "los planetas y las estrellas más brillantes" },
