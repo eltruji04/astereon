@@ -3,7 +3,7 @@
  *
  * The lines join the stars of each constellation's usual figure, like the
  * Southern Cross. They come from public/data/constellations.json (generated
- * by scripts/build_constellations.py from d3-celestial). Every point is a
+ * by scripts/data/build_constellations.py from d3-celestial). Every point is a
  * J2000 sky position, turned into altitude and azimuth like a star.
  */
 

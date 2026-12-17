@@ -23,7 +23,7 @@ import {
   starLimitMag,
 } from "./skyColor.js";
 import { starColor, starRadius } from "./starStyle.js";
-import { starLabel } from "../ui/starText.js";
+import { starLabel } from "../ui/card/starText.js";
 import { drawSkyPath } from "./skyPath.js";
 import { anyReferenceLine, drawReferenceLabels, drawReferenceLines } from "./referenceLines.js";
 import { addTrailStep, drawTrails, prepareTrails } from "./trails.js";
@@ -101,7 +101,7 @@ export const ALL_LAYERS = {
  *   sky takes its color from the Sun's altitude and only the objects bright
  *   enough for that sky are drawn (night mode's style has no day colors:
  *   its sky stays black)
- * @returns {import("../ui/picking.js").Hit[]} where each object was drawn, for taps
+ * @returns {import("../ui/sky/picking.js").Hit[]} where each object was drawn, for taps
  */
 export function drawSky(ctx, size, scene) {
   const { stars, bodies, date, observer, view, style, texts, selected = null } = scene;

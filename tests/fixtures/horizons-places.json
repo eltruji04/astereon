@@ -2,7 +2,7 @@
   "meta": {
     "description": "Positions (refracted azimuth and altitude) and rise/transit/set times (UTC, whole minutes) for places far from Montevideo, from JPL Horizons",
     "source": "NASA/JPL Horizons API, https://ssd.jpl.nasa.gov/horizons/",
-    "generatedBy": "scripts/fetch_horizons_places.py",
+    "generatedBy": "scripts/reference/fetch_horizons_places.py",
     "places": {
       "madrid": {
         "latDeg": 40.42,

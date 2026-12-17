@@ -5,7 +5,7 @@ import { createSkyContext, starToHorizontal } from "../../src/astro/coordinates.
 import { nearestCulmination } from "../../src/astro/events.js";
 import { TAP_MAG, nameSpots, screenRadius, skyAxes } from "../../src/render/deepsky.js";
 import { fitView } from "../../src/render/projection.js";
-import { pickObject } from "../../src/ui/picking.js";
+import { pickObject } from "../../src/ui/sky/picking.js";
 
 const { objects } = JSON.parse(readFileSync(new URL("../../public/data/deepsky.json", import.meta.url), "utf-8"));
 const find = (id) => objects.find((o) => o.id === id);

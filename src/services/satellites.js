@@ -1,6 +1,6 @@
 /**
  * Loads the satellites' orbits (step 27) from public/data/satellites.json,
- * written by scripts/fetch_satellites.py. In the published app that file is
+ * written by scripts/data/fetch_satellites.py. In the published app that file is
  * refreshed every 6 hours by GitHub Actions. They come after the stars, so
  * the sky never waits for them.
  */

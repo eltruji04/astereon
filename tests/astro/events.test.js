@@ -1,7 +1,7 @@
 /**
  * Rise, set and culmination times.
  * - Sun, Moon and planets: against NASA/JPL Horizons
- *   (tests/fixtures/horizons-events.json, from scripts/fetch_horizons_events.py).
+ *   (tests/fixtures/horizons-events.json, from scripts/reference/fetch_horizons_events.py).
  * - Stars: against the classic formula (Meeus, "Astronomical Algorithms",
  *   chapter 15) computed with this project's own sidereal time and
  *   precession, which were checked against Astropy.

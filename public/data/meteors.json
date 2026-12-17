@@ -3,7 +3,7 @@
     "description": "Main meteor showers: activity, maximum (solar longitude, J2000.0), radiant, speed, ZHR",
     "source": "International Meteor Organization, 2027 Meteor Shower Calendar (J. Rendtel, ed.), IMO INFO(3-26), Table 5: https://www.imo.net/files/meteor-shower/cal2027.pdf",
     "notes": "ZHR null = variable activity. Puppid-Velids: the maximum is only a reference date for the radiant. ZHR = meteors per hour for an ideal observer, limiting magnitude +6.5, radiant overhead.",
-    "generatedBy": "scripts/build_meteors.py"
+    "generatedBy": "scripts/data/build_meteors.py"
   },
   "showers": [
     {

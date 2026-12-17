@@ -1,7 +1,7 @@
 /**
  * Step 35: the sky from places far from Montevideo (the GPS), checked
  * against JPL Horizons (tests/fixtures/horizons-places.json, from
- * scripts/fetch_horizons_places.py): Madrid, Sydney and Reykjavik, close to
+ * scripts/reference/fetch_horizons_places.py): Madrid, Sydney and Reykjavik, close to
  * the 65° limit. Also the plain distance and rounding helpers.
  */
 import { readFileSync } from "node:fs";

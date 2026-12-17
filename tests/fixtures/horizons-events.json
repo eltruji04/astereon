@@ -2,7 +2,7 @@
   "meta": {
     "description": "Rise, transit and set times (UTC, whole minutes), from JPL Horizons",
     "source": "NASA/JPL Horizons API, https://ssd.jpl.nasa.gov/horizons/",
-    "generatedBy": "scripts/fetch_horizons_events.py",
+    "generatedBy": "scripts/reference/fetch_horizons_events.py",
     "site": {
       "latDeg": -34.91973,
       "lonDeg": -56.16687,

@@ -365,7 +365,7 @@ export default {
     /** The button: its words, and its full name for screen readers */
     buttonShort: "Apuntar",
     button: "Apuntar al cielo",
-    /** The first night, an invitation over the sky (src/ui/pointInvite.js) */
+    /** The first night, an invitation over the sky (src/ui/point/pointInvite.js) */
     invite: {
       title: "¿Qué estrella es esa?",
       text: "Levantá el celular hacia el cielo y Astereon te dice el nombre de lo que estás mirando.",

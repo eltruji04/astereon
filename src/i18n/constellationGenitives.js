@@ -3,7 +3,7 @@
 //
 // Source: d3-celestial data/constellations.json ("gen"), the same pinned
 // commit as the constellation lines (e4e8441, BSD-3-Clause, see
-// scripts/build_constellations.py). Three changed to the IAU's spelling,
+// scripts/data/build_constellations.py). Three changed to the IAU's spelling,
 // checked against the star articles of Spanish Wikipedia (2026-12-13):
 // Crux -> "Crucis" (Gamma Crucis), Coronae Austrini -> "Coronae Australis"
 // (Beta Coronae Australis), Boötis -> "Bootis" (Épsilon Bootis).

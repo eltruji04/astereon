@@ -1,7 +1,7 @@
 /**
  * What a star is (step 41): its spectral type, surface temperature and
  * distance, from the catalog (stars.json, made from HYG). Only numbers
- * here; the words are in src/ui/starText.js and src/i18n.
+ * here; the words are in src/ui/card/starText.js and src/i18n.
  */
 
 /** Light years in one parsec (IAU: 1 pc = 648 000/π au, 1 ly = 63 241.077 au). */

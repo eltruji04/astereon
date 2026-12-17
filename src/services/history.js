@@ -1,6 +1,6 @@
 /**
  * Loads what happened in astronomy and spaceflight on each day (step 45)
- * from public/data/history.json, made by scripts/build_history.py.
+ * from public/data/history.json, made by scripts/data/build_history.py.
  */
 
 /** @returns {Promise<Array<{date: string, kind: string, title: string, text: string, url: string}>>} */

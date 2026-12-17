@@ -1,3 +1,4 @@
-# Only for scripts/make_reference_positions.py (test reference data).
-# The app and the deploy workflow do not use these.
+# Only for two scripts; the app and the deploy workflow do not use these:
+# - scripts/reference/make_reference_positions.py (test reference data, Astropy)
+# - scripts/data/build_lightpollution.py (NumPy, installed with Astropy)
 astropy==8.0.3

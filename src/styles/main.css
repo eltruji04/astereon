@@ -54,7 +54,7 @@ body {
 
 /*
  * Night mode (step 19): every color becomes a red on black, so the eyes
- * keep their adaptation to the dark. Set by src/ui/nightMode.js with
+ * keep their adaptation to the dark. Set by src/ui/layers/nightMode.js with
  * <html data-night>.
  */
 [data-night] {

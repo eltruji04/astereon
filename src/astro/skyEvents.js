@@ -1,6 +1,6 @@
 /**
  * Sky events (step 31): what is coming in the next months, seen from the
- * FING. Only calculations; the panel is src/ui/eventsPanel.js.
+ * FING. Only calculations; the panel is src/ui/events/eventsPanel.js.
  *
  * - Meteor showers: from the IMO table (public/data/meteors.json). The
  *   maximum comes as a solar longitude; here it becomes a moment.

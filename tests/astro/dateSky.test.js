@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { FING } from "../../src/astro/location.js";
 import { dateSky, nextEclipse } from "../../src/astro/dateSky.js";
-import { zonedDate, zonedDayStart } from "../../src/ui/dateChoice.js";
+import { zonedDate, zonedDayStart } from "../../src/ui/date/dateChoice.js";
 
 const MVD = FING.timeZone;
 const at = (year, month, day, hour, minute = 0) => zonedDate({ year, month, day, hour, minute }, MVD);

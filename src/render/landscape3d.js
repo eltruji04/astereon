@@ -1,7 +1,7 @@
 /**
  * The 3D landscape (step 20): the Rambla del Parque Rodó with the Facultad
  * de Ingeniería behind, seen from the Rambla Wilson. The model comes from
- * OpenStreetMap through scripts/build_landscape.py (buildings, trees and
+ * OpenStreetMap through scripts/data/build_landscape.py (buildings, trees and
  * the kind of ground around), in meters east (x) and north (y) of the
  * viewpoint.
  *
@@ -22,7 +22,7 @@ import { DEG_TO_RAD, RAD_TO_DEG } from "../astro/angles.js";
 /** Eye height of a person standing on the rambla. */
 export const EYE_HEIGHT_M = 1.6;
 
-/** Height of one floor, as in scripts/build_landscape.py. */
+/** Height of one floor, as in scripts/data/build_landscape.py. */
 const FLOOR_M = 3.2;
 
 /** The panorama strip: pixels per degree, and the altitudes it covers. */

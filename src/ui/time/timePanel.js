@@ -1,0 +1,213 @@
+/**
+ * The time control (step 23): a panel at the bottom with the date and time
+ * shown, arrows to change the day, an "Ahora" button, and a bar of 12 hours
+ * whose center is always the moment shown. Dragging the bar moves the
+ * hours under the center, like turning a dial; tapping it brings the tapped
+ * hour to the center. The bar marks the night (sunset to sunrise) and the
+ * fully dark part, and where the real "now" is.
+ *
+ * Keyboard: on the bar, ← → move 10 minutes, Page Up / Page Down one hour.
+ *
+ * Step 42: a ▶ button plays the night in 20 seconds (main.js moves the
+ * time); while it plays it shows ❚❚ to pause.
+ */
+
+import { nightsBetween } from "../../astro/events.js";
+import { placeKey } from "../placeChoice.js";
+import { BAR_SPAN_MS, barPosition, currentTime, dragBar, liveState, shiftDays, shiftMinutes } from "./timeState.js";
+
+const HOUR_MS = 3_600_000;
+const TAP_MAX_PX = 5; // a pointer that moves less than this is a tap, not a drag
+const LABEL_EVERY_HOURS = 3;
+
+/**
+ * @param {HTMLElement} element empty container
+ * @param {object} options
+ * @param {object} options.texts from i18n
+ * @param {{latDeg: number, lonDeg: number, timeZone: string}} options.location
+ * @param {() => {live: boolean, time: Date}} options.getState
+ * @param {(state: object, settled: boolean) => void} options.onChange settled is
+ *   false while the bar is being dragged (redraw the sky only), true once it is done
+ * @param {() => boolean} [options.isPlaying] step 42: whether the night is playing
+ * @param {() => void} [options.onPlay] step 42: ▶ or ❚❚ was pressed
+ * @param {() => void} [options.onPickDate] step 45: the date was tapped
+ * @returns {{update: () => void}} update: show the current state again (e.g. every minute)
+ */
+// Step 45: the date is a button that opens the date panel
+const EDIT_ICON =
+  '<svg class="time-edit" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+const PLAY_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+const PAUSE_ICON =
+  '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
+
+export function createTimePanel(element, { texts, location, getState, onChange, isPlaying = () => false, onPlay, onPickDate }) {
+  const t = texts.time;
+  const clock = (date) => texts.formatTime(date, location.timeZone);
+  // Step 45: a date of another year says its year ("sáb 20 jul 1969")
+  const yearOf = (date) => {
+    const year = date.toLocaleDateString(texts.locale, { timeZone: location.timeZone, year: "numeric" });
+    return year === new Date().toLocaleDateString(texts.locale, { timeZone: location.timeZone, year: "numeric" }) ? "" : ` ${year}`;
+  };
+  element.setAttribute("aria-label", t.panel);
+  element.setAttribute("role", "group");
+
+  // Finding sunsets takes a moment: keep the nights around the bar, and look
+  // for more only when the bar moves past them
+  // (or when the place changes, step 35)
+  let cache = { from: 0, to: 0, place: "", nights: [] };
+  function nightsNear(center) {
+    const from = +center - BAR_SPAN_MS;
+    const to = +center + BAR_SPAN_MS;
+    if (from < cache.from || to > cache.to || cache.place !== placeKey(location)) {
+      const margin = 12 * HOUR_MS;
+      cache = { from: from - margin, to: to + margin, place: placeKey(location) };
+      cache.nights = nightsBetween(new Date(cache.from), new Date(cache.to), location);
+    }
+    return cache.nights;
+  }
+
+  function render() {
+    // While the night plays the panel is drawn again every frame: keep the
+    // keyboard focus on ▶/❚❚ if it was there
+    const playFocused = document.activeElement?.matches?.("[data-play]") && element.contains(document.activeElement);
+    const state = getState();
+    const time = currentTime(state);
+    const at = (date) => barPosition(date, time) * 100;
+    const inView = (date) => at(date) > -15 && at(date) < 115;
+    const pct = (value) => `${value.toFixed(2)}%`;
+    const band = (from, to, className) =>
+      `<div class="${className}" style="left:${pct(at(from))};width:${pct(at(to) - at(from))}"></div>`;
+    const label = (date, word = "") =>
+      inView(date) ? `<span style="left:${pct(at(date))}">${clock(date)}${word ? `<br><small>${word}</small>` : ""}</span>` : "";
+
+    const nights = nightsNear(time);
+    const bands = [];
+    const events = [];
+    for (const night of nights) {
+      bands.push(band(night.sunset, night.sunrise, "bar-night"));
+      if (night.darkFrom) bands.push(band(night.darkFrom, night.darkTo, "bar-dark"));
+      events.push(label(night.sunset, t.sunset));
+      if (night.darkFrom) events.push(label(night.darkFrom, t.dark), label(night.darkTo));
+      events.push(label(night.sunrise, t.sunrise));
+    }
+    const darkNow = nights.some((n) => n.darkFrom && time >= n.darkFrom && time <= n.darkTo);
+
+    // Hour marks: a tick every hour, the time every 3 hours
+    const hours = [];
+    const firstHour = Math.ceil((+time - BAR_SPAN_MS / 2) / HOUR_MS) * HOUR_MS;
+    for (let ms = firstHour; ms <= +time + BAR_SPAN_MS / 2; ms += HOUR_MS) {
+      const hour = new Date(ms);
+      const text = clock(hour);
+      const labeled = Number(text.slice(0, 2)) % LABEL_EVERY_HOURS === 0;
+      hours.push(`<i class="${labeled ? "major" : ""}" style="left:${pct(at(hour))}"></i>`);
+      if (labeled) hours.push(`<b style="left:${pct(at(hour))}">${text}</b>`);
+    }
+
+    // Where the real "now" is, when another time is shown
+    const now = new Date();
+    const nowMark =
+      !state.live && inView(now)
+        ? `<div class="bar-now" style="left:${pct(at(now))}"><span>${t.live}</span></div>`
+        : "";
+
+    element.innerHTML = `
+      <div class="time-row">
+        <button class="time-day" type="button" data-day="-1" aria-label="${t.previousDay}">‹</button>
+        <button class="time-when" type="button" data-pick-date aria-haspopup="dialog"
+          title="${texts.specialDate.editDate}">
+          <span class="time-when-text" aria-live="polite">
+            <span class="time-date">${texts.formatDay(time, location.timeZone)}${yearOf(time)}${EDIT_ICON}</span>
+            <span class="time-clock">${clock(time)}</span>
+            <span class="time-badge ${state.live ? "is-live" : ""}">${state.live ? t.live : t.simulated}</span>
+          </span>
+          <span class="visually-hidden">${texts.specialDate.editDate}</span>
+        </button>
+        <button class="time-day" type="button" data-day="1" aria-label="${t.nextDay}">›</button>
+        <button class="time-play${isPlaying() ? " is-playing" : ""}" type="button" data-play
+          aria-label="${isPlaying() ? t.pause : t.play}">${isPlaying() ? PAUSE_ICON : PLAY_ICON}</button>
+        <button class="time-now" type="button" data-now aria-label="${t.nowLabel}" ${state.live ? "disabled" : ""}>${t.now}</button>
+      </div>
+      <div class="time-bar" role="slider" tabindex="0" aria-label="${t.slider}"
+        aria-valuemin="0" aria-valuemax="1439" aria-valuenow="${minutesOfDay(clock(time))}"
+        aria-valuetext="${t.sliderValue(clock(time), darkNow)}">
+        <div class="bar-scale">
+          <div class="bar-hours" aria-hidden="true">${hours.join("")}</div>
+          <div class="bar-track"></div>
+          ${bands.join("")}
+          ${nowMark}
+          <div class="bar-events" aria-hidden="true">${events.join("")}</div>
+        </div>
+        <div class="bar-needle" aria-hidden="true"></div>
+      </div>`;
+    if (playFocused) element.querySelector("[data-play]").focus({ preventScroll: true });
+  }
+
+  function change(state, settled = true) {
+    onChange(state, settled);
+    render();
+  }
+
+  element.addEventListener("click", (event) => {
+    const day = event.target.closest("[data-day]");
+    if (day) change(shiftDays(getState(), Number(day.dataset.day)));
+    else if (event.target.closest("[data-now]")) change(liveState());
+    else if (event.target.closest("[data-pick-date]")) onPickDate?.();
+    else if (event.target.closest("[data-play]")) {
+      onPlay?.();
+      render();
+    }
+  });
+
+  // Dragging the bar moves the time; tapping it brings that hour to the center
+  element.addEventListener("pointerdown", (event) => {
+    if (!event.target.closest(".time-bar")) return;
+    event.preventDefault();
+    // The panel is drawn again on every move, which replaces the bar:
+    // follow the pointer from the panel itself, which stays
+    element.setPointerCapture(event.pointerId);
+    const box = element.querySelector(".time-bar").getBoundingClientRect();
+    const start = getState();
+    const startX = event.clientX;
+    let dragging = false;
+    const move = (e) => {
+      const dx = e.clientX - startX;
+      if (!dragging && Math.abs(dx) < TAP_MAX_PX) return;
+      dragging = true;
+      change(dragBar(start, dx, box.width), false);
+    };
+    const end = (e) => {
+      element.removeEventListener("pointermove", move);
+      element.removeEventListener("pointerup", end);
+      element.removeEventListener("pointercancel", end);
+      if (dragging || e.type === "pointercancel") {
+        change(getState(), true);
+      } else {
+        // A tap: the tapped hour comes to the center
+        change(dragBar(start, box.left + box.width / 2 - e.clientX, box.width), true);
+      }
+    };
+    element.addEventListener("pointermove", move);
+    element.addEventListener("pointerup", end);
+    element.addEventListener("pointercancel", end);
+  });
+
+  element.addEventListener("keydown", (event) => {
+    if (!event.target.closest(".time-bar")) return;
+    const state = getState();
+    const steps = { ArrowLeft: -10, ArrowDown: -10, ArrowRight: 10, ArrowUp: 10, PageDown: -60, PageUp: 60 };
+    if (!(event.key in steps)) return;
+    event.preventDefault();
+    change(shiftMinutes(state, steps[event.key]));
+    element.querySelector(".time-bar").focus();
+  });
+
+  render();
+  return { update: render };
+}
+
+/** "22:30" → 1350, for screen readers' slider value. */
+function minutesOfDay(text) {
+  const [hours, minutes] = text.split(":").map(Number);
+  return hours * 60 + minutes;
+}
+

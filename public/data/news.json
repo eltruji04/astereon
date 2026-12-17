@@ -2,7 +2,7 @@
   "meta": {
     "description": "Latest astronomy news in Spanish for the app's news tab",
     "fetchedUtc": "2026-12-11T18:33:28Z",
-    "generatedBy": "scripts/fetch_news.py",
+    "generatedBy": "scripts/data/fetch_news.py",
     "sources": [
       {
         "id": "nasa",

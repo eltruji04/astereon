@@ -53,13 +53,13 @@ jobs:
       # public/data/satellites.json (only for this build: nothing is committed).
       # If CelesTrak does not answer, the copy in the repository is used.
       - name: Update satellite orbits
-        run: python3 scripts/fetch_satellites.py
+        run: python3 scripts/data/fetch_satellites.py
 
       # Latest news from NASA Ciencia, ESO and NOIRLab (in Spanish), into
       # public/data/news.json (only for this build: nothing is committed).
       # A source that does not answer keeps its news from the repository's copy.
       - name: Update news
-        run: python3 scripts/fetch_news.py
+        run: python3 scripts/data/fetch_news.py
 
       - name: Build
         run: npm run build

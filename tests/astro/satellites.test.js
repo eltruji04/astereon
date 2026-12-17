@@ -3,7 +3,7 @@
  * and Hubble over the FING, from the orbital elements CelesTrak published on
  * 2026-12-10 (tests/fixtures/celestrak-gp-2026-12-10.json).
  * - Positions: against NASA/JPL Horizons (tests/fixtures/horizons-satellites.json,
- *   from scripts/fetch_horizons_satellites.py).
+ *   from scripts/reference/fetch_horizons_satellites.py).
  * - Visible passes: against Heavens-Above (tests/fixtures/heavens-above-passes.json,
  *   copied by hand from its pass tables).
  */

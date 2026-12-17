@@ -3,7 +3,7 @@
  * (from its B−V color index).
  */
 
-/** Faintest magnitude in the catalog (see scripts/build_stars.py). */
+/** Faintest magnitude in the catalog (see scripts/data/build_stars.py). */
 const FAINTEST_MAG = 5;
 
 /**

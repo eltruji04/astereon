@@ -1,7 +1,7 @@
 /**
  * Sun, Moon and planets vs NASA/JPL Horizons.
  * Reference data: tests/fixtures/horizons-positions.json,
- * downloaded by scripts/fetch_horizons.py.
+ * downloaded by scripts/reference/fetch_horizons.py.
  */
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";

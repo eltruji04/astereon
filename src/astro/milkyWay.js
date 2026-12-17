@@ -1,6 +1,6 @@
 /**
  * The Milky Way (step 47): where it is on the sky and how bright, read from
- * the map that scripts/build_milkyway.py makes (public/data/milkyway.png).
+ * the map that scripts/data/build_milkyway.py makes (public/data/milkyway.png).
  *
  * The map is equirectangular in J2000 coordinates: across, right ascension
  * from 0h at the left edge to 24h at the right one; down, declination from

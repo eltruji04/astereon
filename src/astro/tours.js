@@ -1,7 +1,7 @@
 /**
  * Guided tours (step 46, design "A", chosen by Santiago): which objects each
  * tour visits, seen from a place at a moment. Only calculations: the texts
- * are in src/ui/tourText.js and the card in src/ui/tourCard.js.
+ * are in src/ui/tours/tourText.js and the card in src/ui/tours/tourCard.js.
  *
  * - "season": the best of this time of the year from this place. A fixed
  *   list of highlights (every object with a card: deep-sky objects, the

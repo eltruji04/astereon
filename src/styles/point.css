@@ -1,6 +1,6 @@
 /*
  * Pointing the phone at the sky (step 44, option C): the button that
- * starts it, and what shows over the sky while pointing (src/ui/pointMode.js).
+ * starts it, and what shows over the sky while pointing (src/ui/point/pointMode.js).
  */
 
 /* "Apuntar": bottom right, just above the time control (src/main.js sets `bottom`).
@@ -22,7 +22,7 @@
   flex: none;
 }
 
-/* The first night: "¿Qué estrella es esa?", over the time control (src/ui/pointInvite.js).
+/* The first night: "¿Qué estrella es esa?", over the time control (src/ui/point/pointInvite.js).
    Under the panels, the card and the night's screen, which cover it while open */
 .point-invite {
   position: fixed;

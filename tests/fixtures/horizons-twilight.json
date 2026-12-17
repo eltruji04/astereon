@@ -2,7 +2,7 @@
   "meta": {
     "description": "When the Sun's center is 18\u00b0 below the horizon (no refraction), from JPL Horizons; crossing between two minutes found by linear interpolation",
     "source": "NASA/JPL Horizons API, https://ssd.jpl.nasa.gov/horizons/",
-    "generatedBy": "scripts/fetch_horizons_twilight.py"
+    "generatedBy": "scripts/reference/fetch_horizons_twilight.py"
   },
   "crossings": [
     {

@@ -4,7 +4,7 @@
  * darker and darker until the night's background. Stars fade in as the sky
  * darkens, and the landscape is lit by day.
  *
- * Like the verdict of the night (src/ui/nightNote.js), these colors and
+ * Like the verdict of the night (src/ui/tonight/nightNote.js), these colors and
  * limits are the app's own rule, chosen by eye: not a model of the
  * atmosphere. They only lean on the three twilights of the USNO ("Rise,
  * Set, and Twilight Definitions", aa.usno.navy.mil/faq/RST_defs): civil

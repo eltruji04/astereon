@@ -1,5 +1,5 @@
 /**
- * Checks public/data/deepsky.json (step 26), made by scripts/build_deepsky.py
+ * Checks public/data/deepsky.json (step 26), made by scripts/data/build_deepsky.py
  * from OpenNGC. The positions are checked against two independent sources:
  * SIMBAD, and Astronomy Engine (each object must fall inside the
  * constellation OpenNGC says).

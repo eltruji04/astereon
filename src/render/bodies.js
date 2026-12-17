@@ -53,7 +53,7 @@ const MIN_PLANET_DOT_PX = 1.2;
  *   (when the landscape is hidden)
  * @param {(altDeg: number, azDeg: number) => boolean} [options.isHidden] true for
  *   a position behind the landscape (step 20)
- * @returns {import("../ui/picking.js").Hit[]} where each body was drawn
+ * @returns {import("../ui/sky/picking.js").Hit[]} where each body was drawn
  */
 export function drawBodies(ctx, size, frame, bodies, style, names, options = {}) {
   const {

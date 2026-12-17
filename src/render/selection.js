@@ -6,7 +6,7 @@
 /**
  * @param {CanvasRenderingContext2D} ctx
  * @param {{width: number, height: number}} size screen size, to keep the name on screen
- * @param {import("../ui/picking.js").Hit} hit the selected object, where it was drawn
+ * @param {import("../ui/sky/picking.js").Hit} hit the selected object, where it was drawn
  * @param {object} style SKY_STYLE.selection
  * @param {string} label text next to the ring
  * @param {{hidden?: boolean}} [options] hidden: the object is behind the

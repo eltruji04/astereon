@@ -1,7 +1,7 @@
 {
   "meta": {
     "description": "Reference positions from Astropy for the FING, Montevideo",
-    "generatedBy": "scripts/make_reference_positions.py",
+    "generatedBy": "scripts/reference/make_reference_positions.py",
     "astropy": "8.0.3",
     "erfa": "2.0.1.5",
     "location": {

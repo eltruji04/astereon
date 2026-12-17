@@ -1,5 +1,5 @@
 // The Milky Way map (step 47), public/data/milkyway.png, made by
-// scripts/build_milkyway.py from d3-celestial's outlines. Checked against
+// scripts/data/build_milkyway.py from d3-celestial's outlines. Checked against
 // an independent definition: the galactic plane of the IAU, which runs
 // along the middle of the Milky Way.
 import { readFileSync } from "node:fs";

@@ -2,7 +2,7 @@
   "meta": {
     "description": "Moon phases (UT, to the minute) from December 2026, from the US Naval Observatory",
     "source": "USNO Astronomical Applications API, https://aa.usno.navy.mil/api/moon/phases/date?date=2026-12-01&nump=60",
-    "generatedBy": "scripts/fetch_usno_moon_phases.py"
+    "generatedBy": "scripts/reference/fetch_usno_moon_phases.py"
   },
   "phases": [
     {

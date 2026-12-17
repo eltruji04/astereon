@@ -1,6 +1,6 @@
 {
   "meta": {
-    "description": "Object card content: short texts written for Astereon from the sources listed in each card, links to learn more and (added by scripts/fetch_images.py) photos with credit and license.",
+    "description": "Object card content: short texts written for Astereon from the sources listed in each card, links to learn more and (added by scripts/data/fetch_images.py) photos with credit and license.",
     "texts": "Written for Astereon (MIT, like the code). Facts come from NASA and NASA Science fact pages and English Wikipedia (pinned revisions), as listed in each card's sources; Montevideo-specific facts are computed by the app.",
     "photos": "Each photo keeps its own license, shown in its card; see image.license and image.sourceUrl."
   },

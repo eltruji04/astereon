@@ -4,7 +4,7 @@
     "source": "CelesTrak, https://celestrak.org (data from the US Space Force, space-track.org)",
     "url": "https://celestrak.org/NORAD/elements/gp.php?CATNR=<number>&FORMAT=JSON",
     "fetchedUtc": "2026-12-11T02:05:00Z",
-    "generatedBy": "scripts/fetch_satellites.py"
+    "generatedBy": "scripts/data/fetch_satellites.py"
   },
   "satellites": [
     {

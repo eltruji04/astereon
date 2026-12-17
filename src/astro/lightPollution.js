@@ -3,7 +3,7 @@
  * sky at a place, and what that leaves to the naked eye.
  *
  * 1. The light: public/data/lightpollution.png, made by
- *    scripts/build_lightpollution.py from the New World Atlas of Artificial
+ *    scripts/data/build_lightpollution.py from the New World Atlas of Artificial
  *    Night Sky Brightness (Falchi et al. 2016, CC BY-NC 4.0). One byte per
  *    0.1° block (from 85° N to 60° S): 0 if the artificial light is under
  *    1 % of the natural sky, else 1 + 25 · (log10(artificial / natural) + 2).
@@ -19,7 +19,7 @@
 /** The natural night sky at the zenith, mag/arcsec² (no Moon, no lights). */
 export const NATURAL_SKY_MAG = 22.0;
 
-// Must match scripts/build_lightpollution.py
+// Must match scripts/data/build_lightpollution.py
 const LOG_MIN = -2;
 const PER_DECADE = 25;
 const MAP_WEST_DEG = -180;

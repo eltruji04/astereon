@@ -15,7 +15,7 @@ import {
 
 const atlas = JSON.parse(readFileSync(new URL("../fixtures/light-atlas-points.json", import.meta.url), "utf8"));
 
-/** Decodes the 8-bit grayscale PNG that scripts/build_lightpollution.py writes (rows filtered with Sub or Up). */
+/** Decodes the 8-bit grayscale PNG that scripts/data/build_lightpollution.py writes (rows filtered with Sub or Up). */
 function readGrayPng(path) {
   const file = readFileSync(path);
   let offset = 8;

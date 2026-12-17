@@ -7,7 +7,7 @@
  *   (obliquity) and 13.a (ecliptic to equatorial);
  * - JPL Horizons: the Sun seen from the FING on the 1st of each month of
  *   2027 (tests/fixtures/horizons-ecliptic.json, from
- *   scripts/fetch_horizons_ecliptic.py). The ecliptic must pass through
+ *   scripts/reference/fetch_horizons_ecliptic.py). The ecliptic must pass through
  *   it, and the month marks must be where it is.
  */
 

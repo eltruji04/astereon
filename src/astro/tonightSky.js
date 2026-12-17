@@ -1,8 +1,8 @@
 /**
  * "Tonight in 30 seconds" (step 32): what is worth looking at during one
  * night, seen from the FING. Only calculations; the panel is
- * src/ui/tonightPanel.js and the night's note (which adds the weather) is
- * src/ui/nightNote.js.
+ * src/ui/tonight/tonightScreen.js and the night's note (which adds the weather) is
+ * src/ui/tonight/nightNote.js.
  *
  * - The night: sunset, full darkness (Sun below −18°) and sunrise, from
  *   nightAround() in events.js.

@@ -2,7 +2,7 @@
   "meta": {
     "description": "Satellite azimuth and altitude (no refraction) seen from the FING, from JPL Horizons",
     "source": "NASA/JPL Horizons API, https://ssd.jpl.nasa.gov/horizons/ (TLE-based trajectories, revised 2026-12-10)",
-    "generatedBy": "scripts/fetch_horizons_satellites.py",
+    "generatedBy": "scripts/reference/fetch_horizons_satellites.py",
     "site": {
       "latDeg": -34.91973,
       "lonDeg": -56.16687,

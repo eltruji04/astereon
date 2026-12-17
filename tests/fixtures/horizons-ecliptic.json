@@ -2,7 +2,7 @@
   "meta": {
     "description": "The Sun seen from the FING on the 1st of each month of 2027: apparent RA/Dec of date, airless azimuth/elevation and ecliptic longitude/latitude of date, from JPL Horizons",
     "source": "NASA/JPL Horizons API, https://ssd.jpl.nasa.gov/horizons/",
-    "generatedBy": "scripts/fetch_horizons_ecliptic.py",
+    "generatedBy": "scripts/reference/fetch_horizons_ecliptic.py",
     "site": {
       "latDeg": -34.91973,
       "lonDeg": -56.16687,

@@ -42,9 +42,9 @@ import { findPlaceName } from "./services/placeName.js";
 import { REFRESH_MS, loadWeather } from "./services/weather.js";
 import { buildPanorama, panoramaLayout, sceneItems, skylineOf } from "./render/landscape3d.js";
 import { createTrails, resetTrails } from "./render/trails.js";
-import { createCard } from "./ui/card.js";
-import { isShown, layerOf, loadLayers, saveLayers } from "./ui/layers.js";
-import { loadLandscapeChoice, saveLandscapeChoice } from "./ui/landscapeChoice.js";
+import { createCard } from "./ui/card/card.js";
+import { isShown, layerOf, loadLayers, saveLayers } from "./ui/layers/layers.js";
+import { loadLandscapeChoice, saveLandscapeChoice } from "./ui/layers/landscapeChoice.js";
 import {
   askPosition,
   hasLandscape,
@@ -55,33 +55,33 @@ import {
   placeName,
   savePlaceChoice,
 } from "./ui/placeChoice.js";
-import { createLayersPanel } from "./ui/layersPanel.js";
-import { createInstaller } from "./ui/install.js";
-import { buildSearchIndex } from "./ui/search.js";
-import { createSearchPanel } from "./ui/searchPanel.js";
-import { applyNightMode, loadNightMode, saveNightMode } from "./ui/nightMode.js";
-import { cardInfo } from "./ui/cardInfo.js";
-import { attachGestures } from "./ui/gestures.js";
-import { pickObject, selectableMagLimit } from "./ui/picking.js";
-import { createTimePanel } from "./ui/timePanel.js";
-import { currentTime, liveState, pickTime } from "./ui/timeState.js";
-import { createWeatherPanel } from "./ui/weatherPanel.js";
-import { createEventsPanel } from "./ui/eventsPanel.js";
-import { createNoticeBar } from "./ui/noticeBar.js";
-import { canPoint, createPointMode, pointIcon } from "./ui/pointMode.js";
-import { createPointInvite, inviteDone, shouldInvite } from "./ui/pointInvite.js";
+import { createLayersPanel } from "./ui/layers/layersPanel.js";
+import { createInstaller } from "./ui/layers/install.js";
+import { buildSearchIndex } from "./ui/search/search.js";
+import { createSearchPanel } from "./ui/search/searchPanel.js";
+import { applyNightMode, loadNightMode, saveNightMode } from "./ui/layers/nightMode.js";
+import { cardInfo } from "./ui/card/cardInfo.js";
+import { attachGestures } from "./ui/sky/gestures.js";
+import { pickObject, selectableMagLimit } from "./ui/sky/picking.js";
+import { createTimePanel } from "./ui/time/timePanel.js";
+import { currentTime, liveState, pickTime } from "./ui/time/timeState.js";
+import { createWeatherPanel } from "./ui/tonight/weatherPanel.js";
+import { createEventsPanel } from "./ui/events/eventsPanel.js";
+import { createNoticeBar } from "./ui/events/noticeBar.js";
+import { canPoint, createPointMode, pointIcon } from "./ui/point/pointMode.js";
+import { createPointInvite, inviteDone, shouldInvite } from "./ui/point/pointInvite.js";
 import { createToast } from "./ui/toast.js";
-import { eventTarget } from "./ui/tonightContent.js";
-import { createTonightScreen } from "./ui/tonightScreen.js";
-import { createDatePanel } from "./ui/datePanel.js";
-import { createToursPanel } from "./ui/toursPanel.js";
-import { createTourCard } from "./ui/tourCard.js";
-import { stopText, tourSummary } from "./ui/tourText.js";
-import { createExportScreen } from "./ui/exportScreen.js";
-import { isoDay, zonedParts } from "./ui/dateChoice.js";
-import { historyFor } from "./ui/dayHistory.js";
-import { FAMOUS, importantTarget, separationDeg } from "./ui/exportTarget.js";
-import { isNewNight, markNightSeen } from "./ui/tonightSeen.js";
+import { eventTarget } from "./ui/tonight/tonightContent.js";
+import { createTonightScreen } from "./ui/tonight/tonightScreen.js";
+import { createDatePanel } from "./ui/date/datePanel.js";
+import { createToursPanel } from "./ui/tours/toursPanel.js";
+import { createTourCard } from "./ui/tours/tourCard.js";
+import { stopText, tourSummary } from "./ui/tours/tourText.js";
+import { createExportScreen } from "./ui/date/exportScreen.js";
+import { isoDay, zonedParts } from "./ui/date/dateChoice.js";
+import { historyFor } from "./ui/date/dayHistory.js";
+import { FAMOUS, importantTarget, separationDeg } from "./ui/date/exportTarget.js";
+import { isNewNight, markNightSeen } from "./ui/tonight/tonightSeen.js";
 import { nightAround } from "./astro/events.js";
 import {
   FLY_DURATION_MS,
@@ -93,7 +93,7 @@ import {
   viewTowards,
   viewTowardsUncovered,
   zoomView,
-} from "./ui/viewState.js";
+} from "./ui/sky/viewState.js";
 
 const canvas = document.getElementById("sky");
 
@@ -785,7 +785,7 @@ const exportScreen = createExportScreen(document.getElementById("export-screen")
 // one object to the next and says why each one is worth a look. The list
 // opens from "Recorridos"; the tour's card takes the place of the time
 // control. The stops are chosen for the time shown or, by day, for the
-// coming night (src/astro/tours.js), and the texts are in src/ui/tourText.js.
+// coming night (src/astro/tours.js), and the texts are in src/ui/tours/tourText.js.
 const TOUR_FOV_DEG = 70; // wide enough for the Magellanic Clouds, close enough to see what is pointed at
 
 const toursAt = (date) => buildTours({ date, location: place, stars, deepSky, constellations });

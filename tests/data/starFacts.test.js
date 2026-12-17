@@ -1,11 +1,11 @@
 // Step 41: the distances, temperatures and catalog names of the stars,
-// checked against Gaia (scripts/fetch_gaia_stars.py) and against what the
+// checked against Gaia (scripts/reference/fetch_gaia_stars.py) and against what the
 // catalog should contain.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import texts from "../../src/i18n/es.js";
 import { lightYears, parseSpectralType, temperatureK, usesTypeTable } from "../../src/astro/stellar.js";
-import { MAX_DISTANCE_LY, starDesignation } from "../../src/ui/starText.js";
+import { MAX_DISTANCE_LY, starDesignation } from "../../src/ui/card/starText.js";
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf-8"));
 const { stars } = read("../../public/data/stars.json");

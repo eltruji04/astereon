@@ -1,6 +1,6 @@
 /**
  * The sky of a special date (step 45): what happened in the sky that day.
- * Only calculations; the panel is src/ui/datePanel.js.
+ * Only calculations; the panel is src/ui/date/datePanel.js.
  *
  * It is "Tonight in 30 seconds" (tonightSky.js, step 32) for the night of
  * the chosen moment (the Moon, the planets that could be seen, and the
@@ -21,7 +21,7 @@ const SAME_EVENT_MS = 60_000;
  * @param {object} [sources]
  * @param {Array} [sources.showers] meteor showers from meteors.json
  * @param {Date} [dayStart] midnight at the start of the chosen day, on the
- *   place's clocks (src/ui/dateChoice.js); daytime events count from there
+ *   place's clocks (src/ui/date/dateChoice.js); daytime events count from there
  * @returns {ReturnType<typeof tonightSky>} with the day's events added
  */
 export function dateSky(date, location, { showers = [] } = {}, dayStart = null) {

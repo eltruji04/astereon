@@ -1,5 +1,5 @@
 // The history of each day (step 45): public/data/history.json, written by
-// scripts/build_history.py, against the Wikidata values it read
+// scripts/data/build_history.py, against the Wikidata values it read
 // (tests/fixtures/wikidata-history.json).
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";

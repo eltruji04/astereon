@@ -1,6 +1,6 @@
 /**
  * News (step 33): what the app keeps from public/data/news.json, and that
- * the copy in the repository (written by scripts/fetch_news.py) is sound.
+ * the copy in the repository (written by scripts/data/fetch_news.py) is sound.
  */
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
