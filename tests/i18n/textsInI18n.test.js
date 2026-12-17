@@ -1,5 +1,5 @@
 /**
- * Step 21: every text the user sees lives in src/i18n, so the app can be
+ * Every text the user sees lives in src/i18n, so the app can be
  * translated by adding one file. These checks catch a text written straight
  * into the code by mistake.
  */

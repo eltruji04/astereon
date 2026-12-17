@@ -1,6 +1,6 @@
 /**
- * Which landscape is on the horizon (step 28): the Rambla del Parque Rodó
- * with the Facultad (step 20) or the Rambla de Pocitos. Chosen with two
+ * Which landscape is on the horizon: the Rambla del Parque Rodó
+ * with the Facultad or the Rambla de Pocitos. Chosen with two
  * buttons under "Paisaje" in the layers panel, and remembered between
  * visits like the layers (see layers.js).
  *

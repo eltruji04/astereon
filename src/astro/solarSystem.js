@@ -19,12 +19,12 @@ import { Equator, Horizon, Illumination, Observer } from "astronomy-engine";
 /**
  * Bodies drawn in the sky. Uranus (magnitude ~5.7) and Neptune (~7.8) are
  * fainter than the stars in the catalog (≤ 5) and need binoculars, but they
- * are drawn too (step 40, Santiago's choice): the whole Solar System.
+ * are drawn too: the whole Solar System.
  * Ids are the names Astronomy Engine uses for its Body values.
  */
 export const BODY_IDS = ["Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune"];
 
-/** Planets that need binoculars or a telescope (step 40). */
+/** Planets that need binoculars or a telescope. */
 export const FAINT_PLANET_IDS = ["Uranus", "Neptune"];
 
 /**

@@ -1,6 +1,6 @@
 /**
- * The night's note (step 32): one verdict that mixes the forecast's clouds
- * and rain (step 30), the Moon and the hours of full darkness. Only data,
+ * The night's note: one verdict that mixes the forecast's clouds
+ * and rain, the Moon and the hours of full darkness. Only data,
  * no texts: the screen (tonightContent.js) turns it into words.
  *
  * The rules are the app's own, not an official scale. They only look at

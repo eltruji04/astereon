@@ -1,8 +1,8 @@
 /**
- * The sky of a special date (step 45): what happened in the sky that day.
+ * The sky of a special date: what happened in the sky that day.
  * Only calculations; the panel is src/ui/date/datePanel.js.
  *
- * It is "Tonight in 30 seconds" (tonightSky.js, step 32) for the night of
+ * It is "Tonight in 30 seconds" (tonightSky.js) for the night of
  * the chosen moment (the Moon, the planets that could be seen, and the
  * night's events), plus what happened in daylight that same day: an
  * eclipse of the Sun, or a full or new Moon. The ISS is left out: its

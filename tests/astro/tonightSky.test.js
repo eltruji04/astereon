@@ -1,12 +1,12 @@
 /**
- * "Tonight in 30 seconds" (step 32): what can be seen in one night, against
+ * "Tonight in 30 seconds": what can be seen in one night, against
  * outside sources.
  * - JPL Horizons (tests/fixtures/horizons-events.json): the Sun's and the
  *   Moon's rise and set, and when Saturn sets and Jupiter and Mars rise,
  *   on the night of December 10, 2026.
  * - Heavens-Above (tests/fixtures/heavens-above-passes.json): the ISS's
  *   visible passes, with the orbit of the same day.
- * - The events of step 31 (meteor showers, conjunctions), already checked
+ * - The events (meteor showers, conjunctions), already checked
  *   against the IMO and Horizons in skyEvents.test.js, show up on their night.
  */
 import { readFileSync } from "node:fs";
@@ -69,7 +69,7 @@ describe("the planets that can be seen", () => {
   const planet = (sky, id) => sky.planets.find((p) => p.id === id);
 
   it("lists Saturn in the evening and Jupiter, Mars and Venus before dawn; not Mercury", () => {
-    // Uranus and Neptune too (step 40), with binoculars
+    // Uranus and Neptune too, with binoculars
     expect(dec10.planets.map((p) => p.id).sort()).toEqual(["Jupiter", "Mars", "Neptune", "Saturn", "Uranus", "Venus"]);
     // Brightest first: Venus, Jupiter, Mars, Saturn, Uranus, Neptune
     expect(dec10.planets.map((p) => p.id)).toEqual(["Venus", "Jupiter", "Mars", "Saturn", "Uranus", "Neptune"]);
@@ -129,7 +129,7 @@ describe("tonight's events", () => {
     expect(dec11.events.some((e) => e.type === "meteors")).toBe(false);
   });
 
-  it("includes the Moon and Jupiter together on January 23, 2027 (checked against Horizons in step 31)", () => {
+  it("includes the Moon and Jupiter together on January 23, 2027 (checked against Horizons in skyEvents.test.js)", () => {
     const sky = tonightSky(new Date("2027-01-23T23:00:00Z"), FING, { showers });
     const conjunction = sky.events.find((e) => e.type === "conjunction");
     expect(conjunction.bodies).toEqual(["Moon", "Jupiter"]);

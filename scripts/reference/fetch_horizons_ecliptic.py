@@ -1,4 +1,4 @@
-"""Download where the Sun is, seen from the FING, from JPL Horizons (step 43).
+"""Download where the Sun is, seen from the FING, from JPL Horizons.
 
 On the 1st of each month of 2027 at 12:00 UT (09:00 in Montevideo, with the
 Sun up all year): its apparent right ascension and declination, its

@@ -5,7 +5,7 @@ magnitude limit and writes them in the format the app reads.
 
 Sources:
 - HYG v4.4 (positions, magnitudes, colors, constellations, IAU names and,
-  since step 41, catalog designations, distances and spectral types).
+  catalog designations, distances and spectral types).
   License: CC BY-SA 4.0. https://codeberg.org/astronexus/hyg
 - d3-celestial starnames.json (Spanish names for a few stars, e.g. "Sirio").
   License: BSD-3-Clause. https://github.com/ofrohn/d3-celestial
@@ -109,7 +109,7 @@ def parse_int(value):
 
 
 def designation_fields(row):
-    """Step 41: what a star without a proper name is called by.
+    """What a star without a proper name is called by.
 
     - bayer: Greek letter, as in HYG ("Bet", "Gam-2" for gamma-2);
     - flamsteed: Flamsteed number ("29" in 29 Orionis);

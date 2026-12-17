@@ -1,5 +1,5 @@
 /**
- * Red night mode (step 19): on or off, remembered between visits like the
+ * Red night mode: on or off, remembered between visits like the
  * layers (see layers.js), and applied to the page.
  *
  * The sky drawing switches to NIGHT_SKY_STYLE (src/render/theme.js); the

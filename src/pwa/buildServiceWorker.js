@@ -1,5 +1,5 @@
 /**
- * Vite plugin (step 29): after the app is built, writes dist/sw.js, the
+ * Vite plugin: after the app is built, writes dist/sw.js, the
  * service worker, with the list of files to keep on the phone.
  *
  * Runs in Node while building (not in the browser). The worker is put

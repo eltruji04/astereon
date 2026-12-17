@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { milkyWayVisibility } from "../../src/render/milkyWay.js";
 import { starLimitMag } from "../../src/render/skyColor.js";
 
-describe("milkyWayVisibility (step 47)", () => {
+describe("milkyWayVisibility", () => {
   it("is complete with the sky's color off, and with the Sun 18° or more below the horizon", () => {
     expect(milkyWayVisibility(Infinity, null)).toBe(1);
     expect(milkyWayVisibility(starLimitMag(-18), null)).toBe(1);

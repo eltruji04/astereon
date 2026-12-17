@@ -32,7 +32,7 @@ describe("cardInfo", () => {
       "Altura ahora": "51° · sureste",
       Visible: "toda la noche",
       "Punto más alto": "01:49 · 72°",
-      // Step 41: 94.79 pc; F0 in Mamajek's table, 7220 K
+      // 94.79 pc; F0 in Mamajek's table, 7220 K
       Distancia: "310 años luz",
       Temperatura: "7.000 °C",
     });
@@ -94,7 +94,7 @@ describe("cardInfo", () => {
     for (const symbol of found) expect(texts.constellations[symbol]).toBeDefined();
   });
 
-  it("names a star without a proper name by its catalog name (step 41)", () => {
+  it("names a star without a proper name by its catalog name", () => {
     const info = cardInfo(star("hip-2021"), TONIGHT, FING, texts);
     expect(info.title).toBe("Beta Hydri");
     expect(info.subtitle).toBe("Subgigante amarilla · en la Hidra Macho");
@@ -103,7 +103,7 @@ describe("cardInfo", () => {
     expect(info.sections.map((section) => section.title)).toEqual(["Qué es", "Su nombre"]);
   });
 
-  it("offers to draw the path tonight (step 42), except for satellites", () => {
+  it("offers to draw the path tonight, except for satellites", () => {
     expect(cardInfo(star("canopus"), TONIGHT, FING, texts).path).toBe(true);
     expect(cardInfo({ kind: "body", id: "Jupiter" }, TONIGHT, FING, texts).path).toBe(true);
   });
@@ -114,7 +114,7 @@ describe("cardInfo", () => {
   });
 });
 
-describe("cardInfo for deep-sky objects (step 26)", () => {
+describe("cardInfo for deep-sky objects", () => {
   it("describes the Orion Nebula, with its size", () => {
     const info = cardInfo(dso("orion-nebula"), TONIGHT, FING, texts);
     expect(info.title).toBe("Nebulosa de Orión");
@@ -149,7 +149,7 @@ describe("sizeText", () => {
   });
 });
 
-describe("cardInfo for satellites (step 27)", () => {
+describe("cardInfo for satellites", () => {
   const { satellites } = JSON.parse(
     readFileSync(new URL("../../fixtures/celestrak-gp-2026-12-10.json", import.meta.url), "utf-8"),
   );
@@ -165,7 +165,7 @@ describe("cardInfo for satellites (step 27)", () => {
     expect(info.title).toBe("Estación Espacial Internacional");
     expect(info.subtitle).toMatch(/^Estación espacial · en órbita a 4\d\d km$/);
     expect(info.icon).toEqual({ kind: "satellite", id: "iss", lit: true });
-    // It goes round the Earth many times a night: no path (step 42)
+    // It goes round the Earth many times a night: no path
     expect(info.path).toBeUndefined();
     const facts = factsOf(info);
     expect(facts["Altura a las 22:59"]).toBe("17° · sur");

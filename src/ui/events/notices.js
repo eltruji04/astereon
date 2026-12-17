@@ -1,5 +1,5 @@
 /**
- * The notice inside the app (step 34, option D chosen by Santiago): while
+ * The notice inside the app: while
  * the app is open, a strip at the top says what is about to happen or is
  * happening now, like "En 12 min pasa la ISS". It needs no permission and
  * works on every phone, but only with the app open (for the app closed,
@@ -7,7 +7,7 @@
  *
  * Pure rules, tested: which notice to show at a moment.
  *
- * When (agreed with Santiago):
+ * When:
  * - ISS pass: from 15 minutes before it appears ("soon") and while it is
  *   visible ("now")
  * - eclipse: from 30 minutes before it begins ("soon") until it ends ("now")

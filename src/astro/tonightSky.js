@@ -1,5 +1,5 @@
 /**
- * "Tonight in 30 seconds" (step 32): what is worth looking at during one
+ * "Tonight in 30 seconds": what is worth looking at during one
  * night, seen from the FING. Only calculations; the panel is
  * src/ui/tonight/tonightScreen.js and the night's note (which adds the weather) is
  * src/ui/tonight/nightNote.js.
@@ -11,7 +11,7 @@
  * - The planets that can be seen: at least 10° high with the Sun at least
  *   6° below the horizon (the same rule as the ISS's visible passes and the
  *   conjunctions), from when to when, and their highest point.
- * - Tonight's events (step 31): meteor shower maxima, conjunctions,
+ * - Tonight's events: meteor shower maxima, conjunctions,
  *   eclipses, full and new Moons, and the ISS's visible passes.
  *
  * Everything is sampled every 10 minutes between sunset and sunrise: the
@@ -35,7 +35,7 @@ export const STEP_MIN = 10;
 /** A planet must be visible at least this long to be listed. */
 export const MIN_VISIBLE_MIN = 30;
 
-// Uranus and Neptune too (step 40): the summary says they need binoculars
+// Uranus and Neptune too: the summary says they need binoculars
 const PLANETS = ["Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune"];
 
 /**
@@ -167,7 +167,7 @@ function darkSunLimit(night) {
 }
 
 /**
- * The events (step 31) that happen tonight, between sunset and sunrise:
+ * The events that happen tonight, between sunset and sunrise:
  * the events panel's own list, cut to this night.
  */
 function eventsTonight(night, location, { showers, issRecord }) {

@@ -1,5 +1,5 @@
 /**
- * Step 43 (option C, chosen by Santiago): the lines that teach. Each one
+ * The lines that teach. Each one
  * with its own color and its name written along it, plus marks: the
  * celestial poles, the zenith and where the Sun is on the 1st of each
  * month along the ecliptic. The numbers come from src/astro/referenceLines.js.
@@ -21,7 +21,7 @@ import {
   sunMonthMarks,
 } from "../astro/referenceLines.js";
 
-/** The four layers of step 43, in the order the layers panel lists them. */
+/** The four teaching lines' layers, in the order the layers panel lists them. */
 export const REFERENCE_LAYERS = ["equator", "ecliptic", "meridian", "altAzGrid"];
 
 /** Whether any of the four is on. */

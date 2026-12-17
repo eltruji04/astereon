@@ -1,4 +1,4 @@
-"""Download Moon phases from the US Naval Observatory, to check the app (step 31).
+"""Download Moon phases from the US Naval Observatory, to check the app.
 
 The USNO's public API gives the date and time (UT, to the minute) of every
 new, first quarter, full and last quarter Moon. The answer is saved for the

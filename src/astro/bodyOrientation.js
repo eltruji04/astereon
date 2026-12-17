@@ -1,6 +1,6 @@
 /**
  * How the Sun, the Moon and the planets are turned as seen from the Earth
- * (step 39): where their north pole points, which of their meridians faces
+ *: where their north pole points, which of their meridians faces
  * us, where the Sun lights them from and how big they look. With it, Saturn's
  * rings, Jupiter's belts, Mars's dark regions and the Moon's seas are drawn
  * tilted the way they really are in the sky.

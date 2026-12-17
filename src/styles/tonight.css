@@ -1,5 +1,5 @@
 /*
- * Tonight in 30 seconds (step 32): the pieces of the summary (verdict,
+ * Tonight in 30 seconds: the pieces of the summary (verdict,
  * note, facts, clouds hour by hour, list). The list reuses the events
  * panel's rows (events.css). In red mode everything follows the color
  * variables; the verdict's colors become reds.

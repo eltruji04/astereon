@@ -81,8 +81,8 @@ export function drawGround(ctx, size, frame, style) {
   const ground = new Path2D();
   const level = levelHorizon(size, frame);
   if (level) {
-    // Looking exactly at the horizon (a tour can do it on a small phone,
-    // step 46): the horizon is a straight line through the middle and its
+    // Looking exactly at the horizon (a tour can do it on a small phone):
+    // the horizon is a straight line through the middle and its
     // "circle" has no inside. The ground is the half below the line.
     horizonPath.moveTo(level.from.x, level.from.y);
     horizonPath.lineTo(level.to.x, level.to.y);

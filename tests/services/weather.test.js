@@ -1,5 +1,5 @@
 /**
- * The weather forecast (step 30): reading Open-Meteo's answer, finding the
+ * The weather forecast: reading Open-Meteo's answer, finding the
  * hour shown and the hours of a night, and keeping it for an hour.
  * tests/fixtures/open-meteo-2026-12-11.json is a real answer for the FING,
  * downloaded on 2026-12-11 at 12:33 UTC.
@@ -40,7 +40,7 @@ function fakeFetch(answer) {
 }
 
 describe("forecastUrl", () => {
-  it("asks for the four values chosen in step 30, for the FING, a week ahead", () => {
+  it("asks for the four values shown, for the FING, a week ahead", () => {
     const url = new URL(forecastUrl(FING));
     expect(url.origin + url.pathname).toBe("https://api.open-meteo.com/v1/forecast");
     expect(url.searchParams.get("hourly")).toBe("cloud_cover,precipitation_probability,temperature_2m,wind_speed_10m");
@@ -114,7 +114,7 @@ describe("loadWeather", () => {
     expect(await loadWeather(FING, { storage: memoryStorage(), fetchFn: offline, now: FETCHED })).toBeNull();
   });
 
-  // Step 35: the place can change (the GPS)
+  // The place can change (the GPS)
   const MADRID = { latDeg: 40.42, lonDeg: -3.7 };
 
   it("asks again for another place, even within the hour, and never shows another place's forecast", async () => {
@@ -130,7 +130,7 @@ describe("loadWeather", () => {
     expect(await loadWeather(FING, { storage, fetchFn: offline, now: FETCHED + 2000 })).toBeNull();
   });
 
-  it("a forecast kept before step 35 (without a place) is the FING's", async () => {
+  it("a forecast kept without a place (before the GPS) is the FING's", async () => {
     const storage = memoryStorage();
     storage.setItem(WEATHER_STORAGE_KEY, JSON.stringify({ fetchedAt: FETCHED, data }));
     const fetchFn = fakeFetch(data);

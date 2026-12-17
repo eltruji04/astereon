@@ -1,5 +1,5 @@
 /**
- * The city's glow (step 48, style "C", chosen by Santiago): a gray haze
+ * The city's glow: a gray haze
  * that grows towards the horizon, stronger the brighter the sky. Painted on
  * a coarse grid and stretched, like the sky's color. How it looks is the
  * app's own choice (the atlas only gives the brightness straight up).

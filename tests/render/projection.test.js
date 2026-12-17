@@ -87,7 +87,7 @@ describe("fitView", () => {
   });
 });
 
-describe("roll (step 44: the phone tilted to one side)", () => {
+describe("roll (the phone tilted to one side)", () => {
   it("without roll is the same view as before", () => {
     const plain = createView({ altDeg: 30, azDeg: 112.5 });
     const zero = createView({ altDeg: 30, azDeg: 112.5, rollDeg: 0 });

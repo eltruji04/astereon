@@ -1,5 +1,5 @@
 /**
- * The notice strip (step 34, design D1): under the round buttons, what is
+ * The notice strip: under the round buttons, what is
  * about to happen or happening now, with "Ver" (shows it in the sky) and a
  * close button. Which notice, and when, is decided in src/ui/events/notices.js.
  *

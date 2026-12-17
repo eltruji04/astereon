@@ -15,7 +15,7 @@ function memoryStorage() {
 
 const night = { canPoint: true, done: false, live: true, sunAltDeg: -20, busy: false };
 
-describe("the invitation to point the phone (16/12)", () => {
+describe("the invitation to point the phone", () => {
   it("shows on a phone, at night, the first time", () => {
     expect(shouldInvite(night)).toBe(true);
   });

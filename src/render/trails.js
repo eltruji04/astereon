@@ -1,5 +1,5 @@
 /**
- * Step 42 (option B): star trails, like a long-exposure photo. While the
+ * Star trails, like a long-exposure photo. While the
  * night plays (▶), every frame adds a short segment from where each bright
  * star and planet was drawn to where it is now, on a canvas of its own that
  * is kept between frames. Looking south, the trails draw circles around the

@@ -1,16 +1,16 @@
 /**
- * The search (step 25): finding an object by name.
+ * The search: finding an object by name.
  *
  * Pure functions, tested without a screen. The panel (searchPanel.js)
  * shows what searchObjects() returns.
  *
  * What can be found: the Sun, the Moon, the planets, every star by any of
- * its names (Spanish or English, like "Sirio" or "Sirius") and, since
- * step 41, by its catalog name ("Alfa Canis Majoris", "β Hyi", "29 Ori",
- * "HR 3803"), the 88 constellations (step 24), by their Spanish or
+ * its names (Spanish or English, like "Sirio" or "Sirius") or by its
+ * catalog name ("Alfa Canis Majoris", "β Hyi", "29 Ori",
+ * "HR 3803"), the 88 constellations, by their Spanish or
  * Latin name ("Cruz del Sur" or "Crux"), and the galaxies, clusters and
- * nebulae of step 26, by name or catalog number ("Laguna", "M8", "NGC 6523"),
- * and the satellites of step 27 ("ISS", "Estación Espacial Internacional").
+ * nebulae, by name or catalog number ("Laguna", "M8", "NGC 6523"),
+ * and the satellites ("ISS", "Estación Espacial Internacional").
  */
 
 import { FAINT_PLANET_IDS } from "../../astro/solarSystem.js";
@@ -40,7 +40,7 @@ export function normalize(text) {
  * @param {object} texts from i18n
  * @param {Array<{id: string, latin: string, rank: number}>} [constellations] from constellations.json
  * @param {Array<{id: string, name: object, designations: string[], mag: number | null}>} [deepSky] from deepsky.json
- * @param {Array<{id: string, record: object}>} [satellites] from satellites.json (step 27)
+ * @param {Array<{id: string, record: object}>} [satellites] from satellites.json
  * @returns {Array<{kind: "star" | "body" | "constellation" | "deepsky" | "satellite", id: string, name: string,
  *   keys: string[], mag: number, star?: object, constellation?: object, object?: object, satellite?: object}>}
  */
@@ -51,11 +51,11 @@ export function buildSearchIndex(stars, bodies, texts, constellations = [], deep
     name: texts.bodies[id],
     keys: [normalize(texts.bodies[id]), normalize(id)],
     // Bodies first when the search is empty or ties: the Sun, Moon and planets are what people look for most.
-    // Uranus and Neptune (binoculars only, step 40) go after the brightest stars
+    // Uranus and Neptune (binoculars only) go after the brightest stars
     mag: FAINT_PLANET_IDS.includes(id) ? 10 + order : -100 + order,
   }));
   for (const star of stars) {
-    // Step 41: every star, also by its catalog name ("Beta Hydri", "bet hyi",
+    // Every star, also by its catalog name ("Beta Hydri", "bet hyi",
     // "29 Ori", "HR 3803"); a proper name still comes first
     const designation = starDesignation(star, texts);
     const name = starTitle(star, texts);

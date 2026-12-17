@@ -1,5 +1,5 @@
 /**
- * Notices while the app is open (step 34): which one shows, and when.
+ * Notices while the app is open: which one shows, and when.
  */
 import { describe, expect, it } from "vitest";
 import { nightAround } from "../../../src/astro/events.js";

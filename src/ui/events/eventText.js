@@ -1,6 +1,6 @@
 /**
- * How an event (step 31) is told: its icon, a title and one line of detail.
- * Used by the events panel and by "Tonight in 30 seconds" (step 32).
+ * How an event is told: its icon, a title and one line of detail.
+ * Used by the events panel and by "Tonight in 30 seconds".
  */
 
 import { compassIndex } from "../../astro/angles.js";

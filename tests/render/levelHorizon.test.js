@@ -4,7 +4,7 @@ import { fitView } from "../../src/render/projection.js";
 
 const size = { width: 320, height: 640 };
 
-describe("levelHorizon: looking exactly at the horizon (found with the tours, step 46)", () => {
+describe("levelHorizon: looking exactly at the horizon (found with the guided tours)", () => {
   it("is a straight line through the middle, with the ground below it", () => {
     const frame = fitView(size, { azDeg: 287, altDeg: 0, fovDeg: 70 });
     const level = levelHorizon(size, frame);
@@ -18,7 +18,7 @@ describe("levelHorizon: looking exactly at the horizon (found with the tours, st
     expect(Math.max(...ys)).toBeGreaterThan(size.height);
   });
 
-  it("follows the phone's roll (step 44)", () => {
+  it("follows the phone's roll", () => {
     const frame = fitView(size, { azDeg: 90, altDeg: 0, fovDeg: 70, rollDeg: 20 });
     const { from, to } = levelHorizon(size, frame);
     expect(Math.abs(Math.atan2(to.y - from.y, to.x - from.x) * (180 / Math.PI))).toBeCloseTo(20, 4);

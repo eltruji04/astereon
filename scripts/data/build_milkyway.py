@@ -1,4 +1,4 @@
-"""Build public/data/milkyway.png, a map of the Milky Way, from d3-celestial (step 47).
+"""Build public/data/milkyway.png, a map of the Milky Way, from d3-celestial.
 
 d3-celestial's mw.json outlines the Milky Way in 5 brightness steps
 ("ol1", the faint outer edge, to "ol5", the brightest clouds), as

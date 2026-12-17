@@ -21,7 +21,7 @@
   --color-accent-border: rgb(139 92 246 / 45%);
   --color-accent-hover: rgb(139 92 246 / 28%);
 
-  /* Fonts chosen in step 16 (both SIL Open Font License 1.1, served with
+  /* Fonts (both SIL Open Font License 1.1, served with
      the app through @fontsource, so no requests go to Google) */
   --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -48,12 +48,12 @@ body {
   display: block;
   width: 100%;
   height: 100%;
-  /* The app handles drag and pinch itself (step 12), not the browser */
+  /* The app handles drag and pinch itself, not the browser */
   touch-action: none;
 }
 
 /*
- * Night mode (step 19): every color becomes a red on black, so the eyes
+ * Night mode: every color becomes a red on black, so the eyes
  * keep their adaptation to the dark. Set by src/ui/layers/nightMode.js with
  * <html data-night>.
  */
@@ -75,7 +75,7 @@ body {
   --color-accent-border: rgb(var(--night-red) / 40%);
   --color-accent-hover: rgb(var(--night-red) / 20%);
 }
-/* The red chosen in step 19 ("medium"); same as NIGHT_RED in src/render/theme.js */
+/* The night mode's red, a medium one; same as NIGHT_RED in src/render/theme.js */
 [data-night] {
   --night-red: 255 85 65;
 

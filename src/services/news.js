@@ -1,5 +1,5 @@
 /**
- * The latest astronomy news (step 33) for the "Novedades" tab, from
+ * The latest astronomy news for the "Novedades" tab, from
  * public/data/news.json. scripts/data/fetch_news.py writes it from the feeds of
  * NASA Ciencia, ESO and NOIRLab (in Spanish); in the published app GitHub
  * Actions refreshes it every 6 hours. Loaded after the stars.

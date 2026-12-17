@@ -1,6 +1,6 @@
-"""Download the latest astronomy news for the "Novedades" tab (step 33).
+"""Download the latest astronomy news for the "Novedades" tab.
 
-Three sources in Spanish, chosen by Santiago:
+Three sources in Spanish:
 
 - NASA Ciencia (https://ciencia.nasa.gov), NASA's science news in Spanish.
   Text in the public domain (US government work).

@@ -1,12 +1,9 @@
 /**
- * Satellites on the sky (step 27): the ISS, Tiangong and Hubble.
+ * Satellites on the sky: the ISS, Tiangong and Hubble.
  * Positions come from src/astro/satellites.js.
  *
- * Style "B" chosen in step 27: a small drawing of a satellite, turned the
- * way it is moving, with its name (the other options were a dot with a
- * trail and the whole pass with the time every minute). After step 36 the
- * one generic drawing became a silhouette of each spacecraft (option "B",
- * filled; the others were thin outlines and a bigger one with a trail).
+ * Each satellite is a small filled silhouette of the spacecraft, turned the
+ * way it is moving, with its name.
  *
  * A satellite only shines with reflected sunlight: in the Earth's shadow
  * it is drawn as an empty outline, dimmer (it is there, but it cannot be seen).
@@ -91,8 +88,7 @@ export function drawSatellites(ctx, size, frame, satellites, style, names, optio
 }
 
 /**
- * One silhouette per satellite, seen from below (chosen after step 36,
- * option "B": filled outline). Units: x across the direction of motion,
+ * One silhouette per satellite, seen from below. Units: x across the direction of motion,
  * y along it (negative y = ahead). Each shape is scaled so its longest
  * half-extent is ICON_RADIUS. Rectangles are [x0, y0, x1, y1, kind?].
  *

@@ -12,7 +12,7 @@ export const FING = {
 };
 
 /**
- * GPS location (step 35). Farther than this from the FING the landscape of
+ * GPS location. Farther than this from the FING the landscape of
  * the rambla does not belong on the horizon: a flat ground is drawn instead.
  * Montevideo spans about 20 km from the FING (Carrasco is 15 km away).
  */
@@ -27,8 +27,7 @@ export const MONTEVIDEO_RADIUS_KM = 20;
 export const MAX_ABS_LAT_DEG = 65;
 
 /**
- * GPS locations are kept with 2 decimals (0.01°, about 1 km), chosen by
- * Santiago: enough for the sky (it moves the stars by 0.01°) without
+ * GPS locations are kept with 2 decimals (0.01°, about 1 km): enough for the sky (it moves the stars by 0.01°) without
  * keeping or sending the exact place.
  */
 export function roundCoordDeg(deg) {

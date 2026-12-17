@@ -6,7 +6,8 @@
  * plane in front. It keeps angles and shapes everywhere (constellations look
  * the same in the center and at the edges) and turns circles into circles.
  * Sizes grow towards the edges. Stellarium uses it by default.
- * Chosen in step 10 over the gnomonic and cylindrical projections.
+ * Chosen over the gnomonic and cylindrical projections: it keeps small
+ * shapes true (constellations look right) and handles wide fields better.
  *
  * Reference: Snyder, "Map Projections: A Working Manual", USGS Professional
  * Paper 1395 (1987), stereographic projection (oblique aspect).
@@ -30,7 +31,7 @@ const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
  * A view looking at (altDeg, azDeg). Precomputes the three axes of the
  * "camera": forward, right and up, so each star only needs three dot products.
  *
- * Step 44: pointing the phone at the sky, the phone can also be tilted to
+ * Pointing the phone at the sky, the phone can also be tilted to
  * one side. `rollDeg` turns the screen around the direction we look: with
  * a positive roll the screen's right edge goes up (counterclockwise), so
  * the horizon looks tilted the other way, like through a tilted window.
@@ -111,7 +112,7 @@ export function altitudeForHorizonAt({ width, height }, fovDeg, horizonAt) {
 
 /**
  * Fits a view to the screen: looking at (altDeg, azDeg) with a given
- * horizontal field of view, and the screen turned by `rollDeg` (step 44,
+ * horizontal field of view, and the screen turned by `rollDeg` (when
  * pointing the phone; 0 otherwise).
  *
  * @param {{width: number, height: number}} size screen size in CSS pixels

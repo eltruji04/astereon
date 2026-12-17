@@ -1,5 +1,5 @@
 /**
- * The night's note (step 32): the app's own rules for a verdict that mixes
+ * The night's note: the app's own rules for a verdict that mixes
  * clouds, the Moon and the dark hours. Checked with made-up nights and with
  * a real Open-Meteo answer (tests/fixtures/open-meteo-2026-12-11.json).
  */

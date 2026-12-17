@@ -2,7 +2,7 @@
  * Draws the Sun, the Moon and the planets on the sky.
  * Positions come from src/astro/solarSystem.js.
  *
- * Step 39: planets are dots like the stars far away and, when zooming in,
+ * Planets are dots like the stars far away and, when zooming in,
  * turn into an (enlarged) disk with their belts, rings or dark regions; the
  * Moon shows its seas, and the Sun is lighter in the center. Everything is
  * turned as in the sky (src/astro/bodyOrientation.js) and drawn by
@@ -30,7 +30,7 @@ const DOT_TO_DISK_PX = 4;
 
 /**
  * Smallest dot for a planet: Uranus (5.7) and Neptune (7.8) are fainter
- * than every star in the catalog, but they are always drawn (step 40).
+ * than every star in the catalog, but they are always drawn.
  */
 const MIN_PLANET_DOT_PX = 1.2;
 
@@ -52,7 +52,7 @@ const MIN_PLANET_DOT_PX = 1.2;
  * @param {boolean} [options.belowHorizon] also draw bodies below the horizon
  *   (when the landscape is hidden)
  * @param {(altDeg: number, azDeg: number) => boolean} [options.isHidden] true for
- *   a position behind the landscape (step 20)
+ *   a position behind the landscape
  * @returns {import("../ui/sky/picking.js").Hit[]} where each body was drawn
  */
 export function drawBodies(ctx, size, frame, bodies, style, names, options = {}) {
@@ -134,7 +134,7 @@ export function drawBodies(ctx, size, frame, bodies, style, names, options = {})
   return hits;
 }
 
-/** How far a name may move down or up to stay clear of another one (step 40). */
+/** How far a name may move down or up to stay clear of another one. */
 const LABEL_SHIFTS_PX = [0, 14, -14];
 const LABEL_HEIGHT_PX = 14;
 

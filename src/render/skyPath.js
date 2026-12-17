@@ -1,5 +1,5 @@
 /**
- * Step 42 (option B): an object's path during the night, a continuous line
+ * An object's path during the night, a continuous line
  * with a dot every hour and the time every 2 hours. The part already
  * travelled (before the moment shown) is fainter. Drawn before the ground
  * and the landscape, which hide what is below the horizon.

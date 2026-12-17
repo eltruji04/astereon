@@ -1,5 +1,5 @@
 /**
- * Drawing the satellites (step 27, style "B"): which ones are drawn, where,
+ * Drawing the satellites: which ones are drawn, where,
  * and what a tap can find.
  */
 import { readFileSync } from "node:fs";

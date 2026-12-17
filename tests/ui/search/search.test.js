@@ -33,7 +33,7 @@ describe("searchObjects", () => {
     expect(index).toHaveLength(BODY_IDS.length + stars.length + 88 + deepSky.length);
   });
 
-  it("finds a star by its catalog name, written in several ways (step 41)", () => {
+  it("finds a star by its catalog name, written in several ways", () => {
     for (const query of ["beta hydri", "Bet Hyi", "β Hyi", "hr 98", "hip 2021"]) {
       expect(searchObjects(index, query)[0], query).toMatchObject({ kind: "star", id: "hip-2021", name: "Beta Hydri" });
     }
@@ -101,7 +101,7 @@ describe("searchObjects", () => {
   });
 });
 
-describe("searching the deep sky (step 26)", () => {
+describe("searching the deep sky", () => {
   const first = (query) => searchObjects(index, query)[0];
 
   it("finds an object by its Spanish or English name", () => {
@@ -128,7 +128,7 @@ describe("searching the deep sky (step 26)", () => {
   });
 });
 
-describe("satellites in the search (step 27)", () => {
+describe("satellites in the search", () => {
   const { satellites } = read("../../../public/data/satellites.json");
   const withSatellites = buildSearchIndex(
     stars,

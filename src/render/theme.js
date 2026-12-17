@@ -1,11 +1,9 @@
 /**
- * Visual style of the sky, chosen in step 11 ("Mezcla"): soft real star
- * colors with a glow on the brightest ones, and the visual guide's violet
- * accent on the horizon and the cardinal points. The other options compared
- * were "Boceto" (white stars in fixed sizes) and "Natural" (full colors,
- * no violet).
+ * Visual style of the sky: soft real star colors with a glow on the
+ * brightest ones, and the app's violet accent on the horizon and the
+ * cardinal points. NIGHT_SKY_STYLE, below, is the same in red for the
+ * night mode.
  *
- * The red night mode (step 19) will add a second style next to this one.
  * Background and violet match the CSS variables in src/styles/main.css.
  */
 
@@ -40,7 +38,7 @@ export const SKY_STYLE = {
       Uranus: "#c4ecee",
       Neptune: "#8fb2ee",
     },
-    // Step 39: far away, planets are dots like the stars, with these tints
+    // Far away, planets are dots like the stars, with these tints
     dots: {
       Mercury: "rgb(232, 226, 214)",
       Venus: "rgb(255, 248, 228)",
@@ -50,7 +48,7 @@ export const SKY_STYLE = {
       Uranus: "rgb(200, 238, 240)",
       Neptune: "rgb(165, 195, 245)",
     },
-    // Step 39: up close, style B ("soft"), see src/render/planetDisks.js
+    // Up close, discs with soft shading: see src/render/planetDisks.js
     disk: {
       Sun: {
         // Lighter in the center, orange at the edge (limb darkening)
@@ -70,7 +68,7 @@ export const SKY_STYLE = {
         craterHalo: "rgba(247, 246, 241, 0.4)",
       },
       Mercury: { base: "#bdb4a8" },
-      // Step 40: the blue-green of methane (Uranus) and a deeper blue (Neptune)
+      // The blue-green of methane (Uranus) and a deeper blue (Neptune)
       Uranus: { base: "#bfe6e8" },
       Neptune: { base: "#6f97dd" },
       Venus: { base: "#f6ecd2" },
@@ -105,7 +103,7 @@ export const SKY_STYLE = {
     minDiskRadius: 9,
     label: { color: "#9aa0b8", font: `500 12px ${FONT}`, gap: 6 },
   },
-  // 3D landscape (step 20): a night scene, lit softly from the northwest.
+  // 3D landscape: a night scene, lit softly from the northwest.
   // Colors given as [r, g, b] are mixed in src/render/landscape3d.js.
   landscape: {
     lightFromAzDeg: 300,
@@ -128,9 +126,9 @@ export const SKY_STYLE = {
     fingWindow: "rgba(255, 214, 150, 0.85)",
     fingPilotis: "rgba(6, 8, 16, 0.9)",
   },
-  // Names of the brightest stars, when the "names" layer is on (step 18)
+  // Names of the brightest stars, when the "names" layer is on
   starNames: { maxMag: 1.5, color: "rgba(154, 160, 184, 0.75)" },
-  // Constellation lines and names (step 24). `gap` leaves a few pixels
+  // Constellation lines and names. `gap` leaves a few pixels
   // between a line and its stars; names of the less prominent
   // constellations only appear when zoomed in (see showsName())
   constellations: {
@@ -148,8 +146,7 @@ export const SKY_STYLE = {
       label: { color: "#e8eaf2", font: `600 11.5px ${FONT}` },
     },
   },
-  // Galaxies, clusters and nebulae (step 26, style "A", made softer after
-  // trying it): a thin, half-transparent light blue outline at each one's
+  // Galaxies, clusters and nebulae: a thin, half-transparent light blue outline at each one's
   // real size, shaped by type (see src/render/deepsky.js)
   deepSky: {
     color: "rgba(125, 211, 252, 0.45)",
@@ -158,7 +155,7 @@ export const SKY_STYLE = {
     tapRadius: 14, // taps count this close to the middle, even on a big object
     label: { font: `500 11px ${FONT}`, color: "rgba(125, 211, 252, 0.6)" },
   },
-  // The Milky Way (step 47, style "C", star dust; see src/render/milkyWay.js):
+  // The Milky Way as a glow with star dust (see src/render/milkyWay.js):
   // a bluish white glow, its strength `glowAlpha` · (value / 5)^`glowExponent`
   // on a grid of one point every `gridPx`, and tiny points in three
   // brightnesses (`dust`: their opacity and their size in CSS px)
@@ -173,12 +170,12 @@ export const SKY_STYLE = {
       { alpha: 0.45, size: 1.2 },
     ],
   },
-  // The city's haze (step 48, style "C"; see src/render/cityGlow.js): a
+  // The city's haze (see src/render/cityGlow.js): a
   // gray, a little warm, from `zenithAlpha` straight up to `horizonAlpha`
   // at the horizon (times how bright the place's sky is), rising like
   // (1 − sin altitude)^`power`; on a grid of one point every `gridPx`
   cityGlow: { color: [150, 140, 150], zenithAlpha: 0.06, horizonAlpha: 0.3, power: 3, gridPx: 8 },
-  // Satellites (step 27, style "B"): a silhouette of each one in mint
+  // Satellites: a silhouette of each one in mint
   // green, a color nothing else in the sky uses; dimmer and empty in the
   // Earth's shadow (see src/render/satellites.js). `cellColor`: the lines
   // between the solar panels' cells
@@ -188,8 +185,8 @@ export const SKY_STYLE = {
     cellColor: "rgba(11, 14, 26, 0.85)",
     label: { font: `600 12px ${FONT}`, color: "rgba(134, 239, 172, 0.95)", gap: 4 },
   },
-  // The sky's color by the Sun's altitude (step 36, style "A", realistic;
-  // see src/render/skyColor.js). `keys`: [Sun's altitude, color straight
+  // The sky's color by the Sun's altitude, realistic (see
+  // src/render/skyColor.js). `keys`: [Sun's altitude, color straight
   // up, at the horizon away from the Sun, glow toward the Sun], from day to
   // night; below the last one the sky is just `background`.
   daylight: {
@@ -225,7 +222,7 @@ export const SKY_STYLE = {
       fingPilotis: "rgba(40, 40, 50, 0.9)",
     },
   },
-  // Step 43 (option C): the lines that teach, each with its own color:
+  // The lines that teach, each with its own color:
   // the ecliptic golden like the Sun, the equator light blue, the meridian
   // pink and the grid a faint gray (see src/render/referenceLines.js)
   referenceLines: {
@@ -239,7 +236,7 @@ export const SKY_STYLE = {
     markFont: `600 11px ${FONT}`,
     monthDotRadius: 2.6,
   },
-  // Step 42 (option B): an object's path during the night (src/render/skyPath.js)
+  // An object's path during the night (src/render/skyPath.js)
   path: {
     line: "rgba(167, 139, 250, 0.7)",
     pastLine: "rgba(167, 139, 250, 0.3)",
@@ -271,11 +268,11 @@ export const SKY_STYLE = {
   },
 };
 
-/** The red chosen in step 19 ("medium"); same as --night-red in src/styles/main.css. */
+/** The night mode's red, a medium one; same as --night-red in src/styles/main.css. */
 export const NIGHT_RED = [255, 85, 65];
 
 /**
- * Night mode (step 19): the same sky in reds only, on black. Red light
+ * Night mode: the same sky in reds only, on black. Red light
  * disturbs the eyes' adaptation to the dark much less than white or blue
  * light, which is why observers use red flashlights.
  *
@@ -365,7 +362,7 @@ export function nightSkyStyle(red) {
       pastLabel: shade(0.45),
     },
     trails: SKY_STYLE.trails,
-    // Step 43: without colors, the lines are told apart by their dashes
+    // Without colors, the teaching lines are told apart by their dashes
     referenceLines: {
       ...SKY_STYLE.referenceLines,
       equator: { color: shade(0.5), label: shade(0.8), width: 1.2, dash: [8, 6] },

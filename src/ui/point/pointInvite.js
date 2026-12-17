@@ -1,6 +1,5 @@
 /**
- * The invitation to point the phone at the sky (16/12, chosen by Santiago:
- * option A for the button, with an invitation). The first night the app is
+ * The invitation to point the phone at the sky. The first night the app is
  * opened on a phone, a card over the time control says what pointing does:
  * "¿Qué estrella es esa?", with "Probar" and "Ahora no". It shows once: either
  * answer, or using the "Apuntar" button, puts it away for good.

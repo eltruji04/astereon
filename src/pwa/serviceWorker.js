@@ -1,5 +1,5 @@
 /**
- * The service worker (step 29): a small program the browser keeps running
+ * The service worker: a small program the browser keeps running
  * apart from the page. It answers the app's requests from copies kept on
  * the phone, so the sky works without internet, and it is what lets the
  * app be installed.
@@ -7,7 +7,7 @@
  * Not loaded as it is: src/pwa/buildServiceWorker.js writes sw.js when the
  * app is built, with BASE, VERSION and PRECACHE first, then the rules of
  * strategy.js, then this code. So here those names already exist.
- * Written by hand, without libraries (decided in step 29).
+ * Written by hand, without libraries.
  */
 /* global BASE, VERSION, PRECACHE, SHELL_CACHE_PREFIX, IMAGE_CACHE, strategyFor, isUsable */
 

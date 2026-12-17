@@ -80,7 +80,7 @@ describe("Montevideo facts in the card texts", () => {
   });
 });
 
-describe("Montevideo facts in the deep-sky card texts (step 26)", () => {
+describe("Montevideo facts in the deep-sky card texts", () => {
   it("has the 12 deep-sky cards", () => {
     expect(deepSkyCards).toHaveLength(12);
   });
@@ -104,7 +104,7 @@ describe("Montevideo facts in the deep-sky card texts (step 26)", () => {
   });
 });
 
-describe("Montevideo facts in the satellite card texts (step 27)", () => {
+describe("Montevideo facts in the satellite card texts", () => {
   // The elements the texts were written with (the app's file changes every 6 hours)
   const { satellites } = JSON.parse(
     readFileSync(new URL("../fixtures/celestrak-gp-2026-12-10.json", import.meta.url), "utf-8"),

@@ -1,5 +1,5 @@
 /**
- * Step 41 (option B): names and facts for every star, also the ~1240
+ * Names and facts for every star, also the ~1240
  * without a proper name.
  *
  * - A catalog name, as astronomers call it: the Greek letter and the
@@ -111,7 +111,7 @@ function roundCelsius(kelvin) {
 }
 
 /**
- * Everything step 41 adds to a star's card.
+ * Everything a star's card says about the star itself.
  *
  * @param {object} star from stars.json
  * @param {Date} date the sky's time (for "the light left it around 1870")
@@ -121,7 +121,7 @@ function roundCelsius(kelvin) {
  *   facts: Array<{label: string, value: string}>,
  *   sections: Array<{title: string, text: string}>,
  *   parts: {whatIs?: string, surface?: string, light?: string, lightYears?: string},
- * }} parts: some of the sentences of "Qué es" on their own (step 46). subtitleKind: like "Gigante anaranjada", instead of "Estrella"
+ * }} parts: some of the sentences of "Qué es" on their own. subtitleKind: like "Gigante anaranjada", instead of "Estrella"
  */
 export function starDetails(star, date, texts) {
   const s = texts.card.star;
@@ -139,7 +139,7 @@ export function starDetails(star, date, texts) {
 
   const facts = [];
   const what = [];
-  const parts = {}; // the same sentences by name, for the guided tours (step 46)
+  const parts = {}; // the same sentences by name, for the guided tours
   if (kindColor) what.push((parts.whatIs = s.whatIs(kindColor, type.code)));
   if (type?.lumClass) what.push(s.lives[type.lumClass]);
 

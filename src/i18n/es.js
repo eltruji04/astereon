@@ -1,7 +1,7 @@
 // User-facing texts in Spanish. Code never contains these strings directly:
 // it reads them from here, so an English file can be added later.
 //
-// To add English (step 21 left everything ready): copy this file to en.js,
+// To add English: copy this file to en.js,
 // translate it with lang "en", and have main.js import the right one. The
 // data files already keep their texts by language, like
 // { "es": "Sirio", "en": "Sirius" }: pick() chooses this file's language.
@@ -17,7 +17,7 @@ const LANG = "es";
 const formatNumber = (value, digits) =>
   value.toLocaleString(LOCALE, { minimumFractionDigits: digits, maximumFractionDigits: digits });
 
-// Step 48: the Bortle classes as "cielo …" (titles of the table in
+// The Bortle classes as "cielo …" (titles of the table in
 // Wikipedia's "Bortle scale", oldid 1391377361; class 4.5 counts as 4)
 const BORTLE_NAMES = {
   1: "excelente, muy oscuro",
@@ -46,7 +46,7 @@ export default {
     label: (place) => `Cielo de esta noche visto desde ${place}`,
   },
 
-  // Where the sky is computed from (step 35): Montevideo or the phone's GPS
+  // Where the sky is computed from: Montevideo or the phone's GPS
   place: {
     /** By location id (src/ui/placeChoice.js) */
     names: { montevideo: "Montevideo", gps: "tu ubicación" },
@@ -88,12 +88,12 @@ export default {
       .replace(/[.,]/g, "")
       .replace(/ de /g, " "),
 
-  // Time control (step 23)
+  // Time control
   time: {
     panel: "Control del tiempo",
     now: "Ahora",
     nowLabel: "Volver a la hora actual",
-    // Step 42: the night in 20 seconds
+    // The night in 20 seconds
     play: "Reproducir la noche",
     pause: "Pausar",
     live: "ahora",
@@ -112,7 +112,7 @@ export default {
     /** Label for a star without a proper name, e.g. "Estrella · 4,2 mag". */
     unnamedStar: (mag) => `Estrella · ${mag} mag`,
   },
-  // Satellites (step 27), by the ids in satellites.json
+  // Satellites, by the ids in satellites.json
   satellites: {
     /** Written next to each one on the sky */
     short: { iss: "ISS", tiangong: "Tiangong", hubble: "Hubble" },
@@ -133,17 +133,16 @@ export default {
   constellations,
   /** The name on its own, without the article, to write it on the sky or list it: Car -> "Quilla". */
   constellationName: (abbreviation) => constellations[abbreviation].replace(/^(el|la|los|las) /, ""),
-  // Latin genitives, for catalog names like "Beta Hydri" (step 41)
+  // Latin genitives, for catalog names like "Beta Hydri"
   constellationGenitives,
   // Compass directions every 45°, starting at north and going east
   directions: ["norte", "noreste", "este", "sureste", "sur", "suroeste", "oeste", "noroeste"],
 
-  // Layers button and panel (step 18; since step 38, buttons in a grid, design "B")
+  // Layers button and panel: buttons in a grid, in groups
   layers: {
     button: "Capas",
     title: "Capas",
-    // The three groups of the panel (step 38)
-    // Step 43 added "Para aprender", with the lines that teach
+    // The groups of the panel ("Para aprender" has the lines that teach)
     groups: { sky: "En el cielo", learn: "Para aprender", view: "Vista", where: "Desde dónde mirás" },
     // Under the buttons: what the last one tapped shows (its description), or how they work
     tipHint: "Tocá un botón para prenderlo o apagarlo.",
@@ -152,7 +151,6 @@ export default {
       names: { name: "Nombres", description: "los planetas y las estrellas más brillantes" },
       planets: { name: "Planetas", description: "el Sol, la Luna y los planetas" },
       stars: { name: "Estrellas", description: "las 1.637 estrellas del catálogo" },
-      // Step 47
       milkyWay: {
         name: "Vía Láctea",
         description:
@@ -161,7 +159,7 @@ export default {
       constellations: { name: "Constelaciones", description: "líneas y nombres de las 88" },
       deepsky: { name: "Cielo profundo", description: "galaxias, cúmulos de estrellas y nebulosas" },
       satellites: { name: "Satélites", description: "la ISS, la estación china Tiangong y el telescopio Hubble" },
-      // Step 43: the lines that teach
+      // The lines that teach
       equator: {
         name: "Ecuador",
         description:
@@ -186,26 +184,25 @@ export default {
         name: "Paisaje",
         description: "la rambla en 3D, con sus edificios; sin él se ve lo que está bajo el horizonte",
       },
-      // Step 36: not objects, the sky's color by the Sun's altitude
+      // Not objects, the sky's color by the Sun's altitude
       skyColor: {
         name: "Color del cielo",
         description: "celeste de día y naranja al atardecer; apagado, el cielo queda siempre de noche",
       },
-      // Step 48: the sky as the city's lights leave it
+      // The sky as the city's lights leave it
       city: {
         name: "Cielo de ciudad",
         description: "lo que dejan ver las luces, según el atlas mundial de contaminación lumínica; apagado, un cielo bien oscuro.",
       },
     },
-    /** Step 48, after the city's sky description: "Acá: estrellas hasta magnitud 5,1, cielo de suburbio luminoso (Bortle 6)." */
+    /** After the city's sky description: "Acá: estrellas hasta magnitud 5,1, cielo de suburbio luminoso (Bortle 6)." */
     cityHere: ({ limitMag, bortle }) =>
       `Acá: estrellas hasta magnitud ${formatNumber(limitMag, 1)}, cielo ${BORTLE_NAMES[bortle]} (Bortle ${bortle}).`,
-    // Red night mode (step 19), with the view buttons since step 38
+    // Red night mode, with the view buttons
     night: { name: "Modo rojo", description: "todo en rojo, para cuidar la vista en la oscuridad" },
-    /** "Paisaje" description far from Montevideo (step 35), where there is no rambla */
+    /** "Paisaje" description far from Montevideo, where there is no rambla */
     flatGround: "lejos de Montevideo, un suelo liso; sin él se ve lo que está bajo el horizonte",
-    // Where the sky is seen from (step 38: the place of step 35 and the landscapes of
-    // step 28 in one choice of three buttons)
+    // Where the sky is seen from: the two landscapes and the GPS in one choice of three buttons
     place: {
       options: { fing: "Parque Rodó", pocitos: "Pocitos", gps: "Mi ubicación" },
       where: {
@@ -230,14 +227,14 @@ export default {
     // Credit required by OpenStreetMap's license for the landscapes
     landscapeCredit: "Paisajes: © colaboradores de OpenStreetMap",
     landscapeCreditUrl: "https://www.openstreetmap.org/copyright",
-    // Installing the app (step 29): only when the browser allows it; since step 38 a small button at the bottom
+    // Installing the app: only when the browser allows it, a small button at the bottom
     install: {
       button: "Instalar app",
       label: "Instalar Astereon: se abre como una app y el cielo funciona sin internet",
     },
   },
 
-  // Step 43: names and marks of the lines that teach, written on the sky
+  // Names and marks of the lines that teach, written on the sky
   referenceLines: {
     equator: "ECUADOR CELESTE",
     ecliptic: "ECLÍPTICA · camino del Sol",
@@ -254,7 +251,7 @@ export default {
     degrees: (deg) => `${deg}°`,
   },
 
-  // Search button and panel (step 25)
+  // Search button and panel
   search: {
     button: "Buscar",
     title: "Buscar en el cielo",
@@ -276,7 +273,7 @@ export default {
     closeMessage: "Cerrar el mensaje",
   },
 
-  // Guided tours (step 46, design "A"): the app goes from one object to the
+  // Guided tours: the app goes from one object to the
   // next and says why each one is worth a look
   tours: {
     button: "Recorridos",
@@ -359,7 +356,7 @@ export default {
     },
   },
 
-  // Pointing the phone at the sky (step 44, option C): the sky follows the
+  // Pointing the phone at the sky: the sky follows the
   // phone, over the app's drawing or over the camera
   pointing: {
     /** The button: its words, and its full name for screen readers */
@@ -401,8 +398,8 @@ export default {
     noCamera: "No se pudo abrir la cámara: queda el dibujo.",
   },
 
-  // Events (step 31): the next 3 months seen from the chosen place. Since step 33
-  // the panel also has the news, in a second tab.
+  // Events: the next 3 months seen from the chosen place. The panel also
+  // has the news, in a second tab.
   events: {
     button: "Eventos",
     /** For screen readers: the button opens both tabs */
@@ -444,7 +441,7 @@ export default {
     issPassDetail: (start, end, deg, direction) => `de ${start} a ${end} · hasta ${deg}° · por el ${direction}`,
   },
 
-  // Add to calendar (step 34): the button at the right of each event
+  // Add to calendar: the button at the right of each event
   calendar: {
     /** For screen readers */
     add: (title) => `Agregar al calendario: ${title}`,
@@ -467,7 +464,7 @@ export default {
     issNote: "Revisá la hora en Astereon el mismo día: la órbita de la ISS puede cambiar un poco.",
   },
 
-  // Notices while the app is open (step 34)
+  // Notices while the app is open
   notices: {
     see: "Ver",
     close: "Cerrar el aviso",
@@ -481,7 +478,7 @@ export default {
     meteorsDetail: (time) => `noche del máximo · mejor hacia las ${time}`,
   },
 
-  // News (step 33): the second tab of the events panel
+  // News: the second tab of the events panel
   news: {
     subtitle: "Lo último de la NASA, ESO y NOIRLab, en español",
     loading: "Cargando novedades…",
@@ -491,8 +488,8 @@ export default {
       "Fuentes: NASA Ciencia (dominio público), ESO y NOIRLab (CC BY 4.0). Cada foto es la que su sitio publica con la noticia.",
   },
 
-  // Tonight in 30 seconds (step 32): the night's note and what is worth seeing
-  // The sky of a special date (step 45): the date panel and the pictures
+  // Tonight in 30 seconds: the night's note and what is worth seeing
+  // The sky of a special date: the date panel and the pictures
   specialDate: {
     /** The date of the time control is a button that opens the panel */
     editDate: "Elegir una fecha",
@@ -607,7 +604,7 @@ export default {
     highlightsTitle: "Para ver",
     nothing: "Esta noche no se ven la Luna ni los planetas.",
     planetDetail: (from, to, direction, alt) => `de ${from} a ${to} · al ${direction}, hasta ${alt}°`,
-    // Step 40: Uranus and Neptune
+    // Uranus and Neptune
     withBinoculars: "con binoculares",
     moonTitle: (waxing, pct) => `Luna ${waxing ? "creciente" : "menguante"} (${pct} %)`,
     moonDetail: (from, to, direction) => `de ${from} a ${to} · al ${direction}`,
@@ -616,7 +613,7 @@ export default {
     seeSky: "Ver el cielo",
   },
 
-  // Weather (step 30): summary at the top left and the night hour by hour
+  // Weather: summary at the top left and the night hour by hour
   weather: {
     percent: (value) => `${value} %`,
     degrees: (value) => `${value}°`,
@@ -639,7 +636,7 @@ export default {
     licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
   },
 
-  // Object card (step 16)
+  // Object card
   card: {
     label: "Ficha del objeto",
     close: "Cerrar",
@@ -658,14 +655,14 @@ export default {
       Uranus: "Planeta",
       Neptune: "Planeta",
     },
-    // Deep-sky objects (step 26), by the type in deepsky.json
+    // Deep-sky objects, by the type in deepsky.json
     deepSkyTypes: {
       galaxy: "Galaxia",
       globular: "Cúmulo globular",
       open: "Cúmulo abierto",
       nebula: "Nebulosa",
     },
-    // Satellites (step 27)
+    // Satellites
     satelliteTypes: { iss: "Estación espacial", tiangong: "Estación espacial", hubble: "Telescopio espacial" },
     /** "Estación espacial · en órbita a 415 km" */
     satelliteSubtitle: (type, km) => `${type} · en órbita a ${km} km`,
@@ -744,10 +741,10 @@ export default {
     licenses: { "public-domain": "Dominio público", CC0: "CC0 (dominio público)" },
     learnMore: "Aprender más",
     newTab: "(se abre en otra pestaña)",
-    // Step 42: the object's path during the night, drawn on the sky
+    // The object's path during the night, drawn on the sky
     path: { show: "Ver su camino esta noche", hide: "Ocultar su camino" },
 
-    // What a star is and where its name comes from (step 41, option B)
+    // What a star is and where its name comes from
     star: {
       /**
        * The Greek letters of HYG's catalog names ("Bet" in "Bet Hyi"), in

@@ -1,5 +1,5 @@
 /**
- * The 3D landscape (step 20): the Rambla del Parque Rodó with the Facultad
+ * The 3D landscape: the Rambla del Parque Rodó with the Facultad
  * de Ingeniería behind, seen from the Rambla Wilson. The model comes from
  * OpenStreetMap through scripts/data/build_landscape.py (buildings, trees and
  * the kind of ground around), in meters east (x) and north (y) of the
@@ -40,7 +40,7 @@ const BAND_DEG = 27;
 
 /**
  * The panorama strip for a scene: the Parque Rodó fits in PANORAMA, but on
- * the Rambla de Pocitos (step 28) the towers right behind the viewpoint
+ * the Rambla de Pocitos the towers right behind the viewpoint
  * rise up to about 60°. Then the strip goes 2° above the highest point of
  * the skyline, with fewer pixels per degree so it does not use too much
  * memory on a phone (16 px per degree up to 60° would be 27 MB per color style).

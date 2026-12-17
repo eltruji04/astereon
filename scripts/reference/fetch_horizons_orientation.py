@@ -1,4 +1,4 @@
-"""Download how the Moon and the planets are turned, from JPL Horizons (step 39).
+"""Download how the Moon and the planets are turned, from JPL Horizons.
 
 For a few moments, seen from the Earth's center: lit fraction, angular
 diameter, the point of the body at the disk's center (sub-observer longitude

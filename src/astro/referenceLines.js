@@ -1,5 +1,5 @@
 /**
- * Step 43: the reference lines astronomers draw on the sky, as lists of
+ * The reference lines astronomers draw on the sky, as lists of
  * points in altitude and azimuth. Only numbers: drawing them is in
  * src/render/referenceLines.js.
  *

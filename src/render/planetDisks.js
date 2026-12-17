@@ -1,5 +1,5 @@
 /**
- * The Sun, the Moon and the planets up close (step 39, style B "soft"):
+ * The Sun, the Moon and the planets up close, with soft shading:
  * Jupiter's belts and Great Red Spot, Saturn's rings, Mars's dark regions
  * and polar caps, the Moon's seas, and every phase, all turned the way they
  * are in the sky (see src/astro/bodyOrientation.js). Edges are shaded
@@ -114,7 +114,7 @@ export function planetDiskRadius(angRadiusArcsec, pxPerDeg) {
   // 75 px per degree: the phone (375 px wide) at the deepest zoom (5°)
   const zoom = Math.min(1.4, Math.max(0, (pxPerDeg - 8) / (75 - 8)));
   // At least 8 px at the deepest zoom, so the smallest (Mercury, Uranus,
-  // Neptune: 1″ to 3″) still look like disks (step 40)
+  // Neptune: 1″ to 3″) still look like disks
   return zoom * Math.max(8, 22 * (angRadiusArcsec / 22) ** 0.6);
 }
 

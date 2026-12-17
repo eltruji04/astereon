@@ -1,5 +1,5 @@
 /*
- * Weather (step 30): a summary at the top left, across from the round
+ * Weather: a summary at the top left, across from the round
  * buttons, and a panel with the night hour by hour that opens at the top,
  * like the search. In red mode everything follows the color variables.
  */
@@ -202,8 +202,7 @@
   }
 }
 
-/* Phones: the summary and the three round buttons share the top (step 31
-   added "Eventos"). With clouds and rain at 100 % the summary could touch
+/* Phones: the summary and the three round buttons share the top. With clouds and rain at 100 % the summary could touch
    the buttons, so the edges and gaps are a little tighter */
 @media (max-width: 420px) {
   .fab-bar {

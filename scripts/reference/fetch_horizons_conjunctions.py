@@ -1,4 +1,4 @@
-"""Download Moon and planet positions seen from the FING from JPL Horizons (step 31).
+"""Download Moon and planet positions seen from the FING from JPL Horizons.
 
 For a few conjunctions the app finds (the Moon close to Jupiter or Mercury,
 December 2026 to March 2027), the apparent right ascension and declination

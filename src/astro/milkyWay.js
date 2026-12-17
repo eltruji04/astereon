@@ -1,5 +1,5 @@
 /**
- * The Milky Way (step 47): where it is on the sky and how bright, read from
+ * The Milky Way: where it is on the sky and how bright, read from
  * the map that scripts/data/build_milkyway.py makes (public/data/milkyway.png).
  *
  * The map is equirectangular in J2000 coordinates: across, right ascension
@@ -132,7 +132,7 @@ function seededRandom(seed) {
 }
 
 /**
- * The "star dust" of style C: thousands of tiny, faint points scattered on
+ * The "star dust": thousands of tiny, faint points scattered on
  * the Milky Way, more where it is brighter. They are not real stars (no
  * catalog lists them): they suggest the countless stars too faint to see
  * one by one, whose light makes the glow. Fixed on the sky, so they turn

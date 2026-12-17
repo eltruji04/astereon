@@ -1,7 +1,7 @@
 /**
- * The weather (step 30), as Santiago chose it: a small summary at the top
+ * The weather: a small summary at the top
  * left (clouds, chance of rain and temperature for the hour the sky shows)
- * and a panel with the night hour by hour. Since step 32, tapping the
+ * and a panel with the night hour by hour. Tapping the
  * summary opens "Tonight in 30 seconds" (tonightScreen.js), and the panel
  * opens from a link there. The panel opens at the top, like the search,
  * and closes like every panel (sheet.js). Tapping an hour of the table

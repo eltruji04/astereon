@@ -45,7 +45,7 @@ STAR_IDS = [
 
 # Moments in UTC. Montevideo is UTC−3.
 DATES_UTC = [
-    "2026-12-10T03:00:00",  # midnight in Montevideo, the step 7 example
+    "2026-12-10T03:00:00",  # midnight in Montevideo
     "2026-12-11T01:30:00",  # 22:30 in Montevideo
     "2027-06-21T02:00:00",  # winter night, 23:00 in Montevideo
     "2027-03-20T09:00:00",  # just before dawn, 06:00 in Montevideo

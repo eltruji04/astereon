@@ -1,5 +1,5 @@
 /**
- * Guided tours (step 46): what the tour card says at each stop. Pure, so it
+ * Guided tours: what the tour card says at each stop. Pure, so it
  * can be tested; src/ui/tours/tourCard.js shows it.
  *
  * Why each stop is worth a look comes from data that already has its

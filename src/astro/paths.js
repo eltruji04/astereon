@@ -1,5 +1,5 @@
 /**
- * Step 42: an object's path across the sky during one night, and the
+ * An object's path across the sky during one night, and the
  * timelapse that plays the night in a few seconds. Only numbers and dates:
  * the drawing is in src/render/skyPath.js and src/render/trails.js.
  */

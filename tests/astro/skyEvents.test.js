@@ -1,5 +1,5 @@
 /**
- * Sky events (step 31), against outside sources:
+ * Sky events, against outside sources:
  * - shower maxima: the times printed in the IMO calendars for 2026 and 2027;
  * - full and new Moons: the US Naval Observatory (tests/fixtures/usno-moon-phases.json);
  * - eclipses: NASA, Fred Espenak (tests/fixtures/nasa-eclipses.json, copied by hand);

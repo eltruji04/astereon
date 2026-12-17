@@ -1,5 +1,5 @@
 /**
- * Loads what happened in astronomy and spaceflight on each day (step 45)
+ * Loads what happened in astronomy and spaceflight on each day
  * from public/data/history.json, made by scripts/data/build_history.py.
  */
 

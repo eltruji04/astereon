@@ -1,5 +1,5 @@
 /**
- * Step 43: the reference lines (celestial equator, ecliptic, meridian and
+ * The reference lines (celestial equator, ecliptic, meridian and
  * the altitude and azimuth grid).
  *
  * Checked against:

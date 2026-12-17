@@ -156,7 +156,7 @@ const DAY_MS = 86_400_000;
 /**
  * The night around a moment (the coming one, if the Sun is up): when the
  * Sun sets, when the sky gets fully dark and light again, and when the
- * Sun rises. Used by the time control (step 23).
+ * Sun rises. Used by the time control.
  *
  * @param {Date} date
  * @param {{latDeg: number, lonDeg: number}} location

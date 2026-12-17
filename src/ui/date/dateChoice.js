@@ -1,5 +1,5 @@
 /**
- * The sky of a special date (step 45): picking any date and time, in the
+ * The sky of a special date: picking any date and time, in the
  * place's own time zone. Pure functions, tested in tests/ui/date/dateChoice.test.js.
  *
  * Dates go from 1600 to 2400. The Sun, Moon and planets are right far
@@ -7,7 +7,7 @@
  * (src/astro/coordinates.js uses the J2000 catalog positions with
  * precession only): the fastest bright star, Rigil Kentaurus, moves 3.7″ a
  * year, about 0.4° in 400 years. The calendar is the Gregorian one, as
- * Wikidata's dates (step 45's history) and JavaScript's Date use.
+ * Wikidata's dates (the day's history) and JavaScript's Date use.
  */
 
 export const DATE_LIMITS = { minYear: 1600, maxYear: 2400 };

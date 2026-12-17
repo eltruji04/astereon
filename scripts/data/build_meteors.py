@@ -1,4 +1,4 @@
-"""Write public/data/meteors.json: the main meteor showers (step 31).
+"""Write public/data/meteors.json: the main meteor showers.
 
 The values are copied by hand from the International Meteor Organization
 (IMO) "2027 Meteor Shower Calendar", edited by Jürgen Rendtel, IMO INFO(3-26),

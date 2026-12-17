@@ -1,15 +1,14 @@
 /**
- * The sky of a special date (step 45): the three pictures that can be
+ * The sky of a special date: the three pictures that can be
  * downloaded or shared, each with a frame, the facts of the day and the
- * Astereon logo and name. Santiago liked the three designs of the test page
- * and asked for all of them to be made at once, to choose one:
+ * Astereon logo and name. The three are made at once, to choose one:
  *
  * - "postal" (4:5, 1080 × 1350): the important part of the sky in a rounded
  *   frame; below, the date, the time and place, what is in the middle, what
  *   happened that day, the coordinates and the logo.
  * - "chart" (4:5): the whole sky in a circle with a double violet ring, like
  *   the "sky of the day you were born" posters; below, the place, the date
- *   and one line. Cleaner than the rest (asked by Santiago): stars to
+ *   and one line. Cleaner than the rest: stars to
  *   magnitude 4.2, no deep sky, no Uranus or Neptune (main.js draws it so).
  * - "story" (9:16, 1080 × 1920): the sky edge to edge for phone stories,
  *   the logo at the top and a card at the bottom.

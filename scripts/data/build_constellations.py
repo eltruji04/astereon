@@ -1,4 +1,4 @@
-"""Build public/data/constellations.json from d3-celestial (step 24).
+"""Build public/data/constellations.json from d3-celestial.
 
 Downloads two pinned source files and writes, for each of the 88
 constellations, its stick-figure lines, where to write its name and the

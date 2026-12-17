@@ -1,5 +1,5 @@
 /*
- * The sky of a special date (step 45): the date panel (a .card, like the
+ * The sky of a special date: the date panel (a .card, like the
  * object card: from the bottom on phones, at the top right on computers)
  * and the screen to choose a picture (full screen, like "Esta noche").
  * The lists reuse the events panel's rows (events.css).
@@ -162,7 +162,7 @@
   text-underline-offset: 3px;
 }
 
-/* The big, clear button to make the pictures (Santiago asked for it to be obvious) */
+/* The big, clear button to make the pictures: it must be obvious */
 .date-make {
   position: sticky;
   bottom: 0;

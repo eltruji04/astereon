@@ -1,10 +1,10 @@
 /**
- * Guided tours (step 46, design "A", chosen by Santiago): the card at the
+ * Guided tours: the card at the
  * bottom, in the place of the time control, while a tour runs. The tour's
  * name and "3 / 8", a progress bar, the object's name, what it is and where
  * to look, why it is worth a look, and "‹", "Ver ficha" and "Siguiente".
  *
- * Like pointing the phone (step 44), a tour is one step in the browser
+ * Like pointing the phone, a tour is one step in the browser
  * history: "back" (or X) leaves it. A card opened over it is one step
  * more, so "back" closes the card first and the tour goes on.
  */

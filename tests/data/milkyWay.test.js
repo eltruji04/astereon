@@ -1,4 +1,4 @@
-// The Milky Way map (step 47), public/data/milkyway.png, made by
+// The Milky Way map, public/data/milkyway.png, made by
 // scripts/data/build_milkyway.py from d3-celestial's outlines. Checked against
 // an independent definition: the galactic plane of the IAU, which runs
 // along the middle of the Milky Way.
@@ -81,7 +81,7 @@ const levelAt = (lDeg, bDeg) => {
   return sampleMilkyWay(map, "levels", raDeg, decDeg);
 };
 
-describe("milkyway.png (step 47)", () => {
+describe("milkyway.png", () => {
   it("is an equirectangular map of 1024 × 512 with values from 0 to 5", () => {
     expect([map.width, map.height]).toEqual([1024, 512]);
     expect(Math.max(...map.levels.filter((v, i) => i % 7 === 0))).toBeLessThanOrEqual(MILKY_WAY_LEVELS);

@@ -1,5 +1,5 @@
 /**
- * The sky's color by the Sun's altitude (step 36, style "A", realistic):
+ * The sky's color by the Sun's altitude:
  * light blue by day, orange toward the Sun at sunset and sunrise, then
  * darker and darker until the night's background. Stars fade in as the sky
  * darkens, and the landscape is lit by day.

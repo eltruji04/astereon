@@ -4,7 +4,7 @@
 // Source: José Luis Comellas, "Astronomía", pp. 211-212, as listed in
 // Spanish Wikipedia, "Anexo:Constelaciones" (revision 175202297,
 // 2026-09-05): https://es.wikipedia.org/w/index.php?title=Anexo:Constelaciones&oldid=175202297
-// Chosen in step 17 over d3-celestial's literal translations ("Carnero",
+// Preferred over d3-celestial's literal translations ("Carnero",
 // "Virgen", "Bastón"...), because these are the usual names in Spanish.
 //
 // Adapted for use inside a sentence ("Estrella · en la Quilla"):

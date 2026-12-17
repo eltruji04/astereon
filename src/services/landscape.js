@@ -1,7 +1,7 @@
 /**
  * Loads a 3D landscape made by scripts/data/build_landscape.py: the Rambla del
- * Parque Rodó with the Facultad de Ingeniería behind (step 20) or the
- * Rambla de Pocitos (step 28). Only the chosen one is downloaded.
+ * Parque Rodó with the Facultad de Ingeniería behind or the
+ * Rambla de Pocitos. Only the chosen one is downloaded.
  * Data © OpenStreetMap contributors (ODbL).
  */
 

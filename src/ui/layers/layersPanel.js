@@ -1,15 +1,13 @@
 /**
  * The layers button and panel.
  *
- * Step 18 made it a list of switches, and each later step added a row
- * (night mode, landscapes, install, place, sky color) until it needed two
- * screens. Step 38 (design "B", chosen by Santiago) puts it in one screen:
+ * Everything fits in one phone screen:
  *
  * - "En el cielo": a grid of buttons with an icon, one per kind of object.
- * - "Para aprender" (step 43, option C): the celestial equator, the
+ * - "Para aprender": the celestial equator, the
  *   ecliptic, the meridian and the altitude and azimuth grid, four
  *   buttons in one row.
- * - "Vista": the landscape, the sky's color, the city's sky (step 48) and
+ * - "Vista": the landscape, the sky's color, the city's sky and
  *   the red night mode, four buttons in one row like "Para aprender".
  *   A button is lit (violet) when it is on. The line under the grid shows
  *   the description of the last one tapped, so nothing is lost from the
@@ -38,7 +36,7 @@ const INSTALL_ICON = svg('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', 18);
 const CLOSE_ICON =
   '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 
-/** One line icon per button (drawn for step 38, in the style of the other buttons). */
+/** One line icon per button, in the style of the other buttons. */
 const ICONS = {
   names: svg(
     '<path d="M4 18l5-12 5 12M5.8 14h6.4M16 10.5c.6-.7 1.5-1 2.5-1 1.6 0 2.5 1 2.5 2.4V18m0-4.2c-.8-.4-1.7-.6-2.6-.6-1.6 0-2.9.8-2.9 2.3 0 1.4 1.1 2.3 2.5 2.3 1.4 0 2.6-.8 3-2"/>',
@@ -49,7 +47,7 @@ const ICONS = {
   stars: svg(
     '<path d="M12 3l1.8 5.6L19.5 10l-5.7 1.4L12 17l-1.8-5.6L4.5 10l5.7-1.4z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/>',
   ),
-  // Step 47: a curved band with a few dots of dust
+  // A curved band with a few dots of dust
   milkyWay: svg(
     '<path d="M2 17c5 0 8-3 10-6s5-6 10-6"/><path d="M2 21c6 0 9.5-3.5 11.5-7S17 9 22 9"/><circle cx="7" cy="17.4" r=".9"/><circle cx="12.6" cy="13.2" r=".9"/><circle cx="17.6" cy="8.6" r=".9"/>',
   ),
@@ -62,7 +60,7 @@ const ICONS = {
   satellites: svg(
     '<rect x="9" y="9" width="6" height="6" rx="1" transform="rotate(45 12 12)"/><path d="M3 9l4-4 3 3-4 4zM21 15l-4 4-3-3 4-4z"/>',
   ),
-  // Step 43: a globe with its equator; the Sun on a tilted path; an arc over
+  // A globe with its equator; the Sun on a tilted path; an arc over
   // the horizon through the zenith; circles and lines of the grid
   equator: svg('<circle cx="12" cy="12" r="8.5"/><path d="M2 12h20"/><path d="M12 3.5v2M12 18.5v2"/>'),
   ecliptic: svg('<path d="M2.5 18.5L21.5 5.5"/><circle cx="12" cy="12" r="3.2"/><circle cx="5.5" cy="16.4" r="1"/><circle cx="18.5" cy="7.6" r="1"/>'),
@@ -70,7 +68,7 @@ const ICONS = {
   altAzGrid: svg('<path d="M2 19h20M5 19a7 7 0 0114 0M8.5 19a3.5 3.5 0 017 0M12 8v11M6.5 12.5L9.6 16M17.5 12.5L14.4 16"/>'),
   landscape: svg('<path d="M2 20h20M4 20v-6h4v6M10 20V7h5v13M17 20v-9h3v9"/>'),
   skyColor: svg('<path d="M3 18h18M7 18a5 5 0 0110 0M12 5v3M5.6 8.6l2 2M18.4 8.6l-2 2M3 13.5h2M19 13.5h2"/>'),
-  // Step 48: buildings under the glow of their lights
+  // Buildings under the glow of their lights
   city: svg('<path d="M2 21h20M5 21v-6h4v6M10 21v-9h4v9M15 21v-5h4v5"/><path d="M4 9.5a10 10 0 0116 0M7 6.5a7.5 7.5 0 0110 0" stroke-dasharray="1.6 2.2"/>'),
   night: svg(
     '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
@@ -96,7 +94,7 @@ const ICONS = {
  * @param {(id: "montevideo" | "gps") => void} options.onPlaceChoose Montevideo or the GPS was chosen
  * @param {() => void} options.onPlaceRefresh "Actualizar" was tapped (ask the GPS again)
  * @param {() => {limitMag: number, bortle: number} | null} [options.getCitySky] the city's sky at
- *   the place (step 48), for its button's description; null until the map loads
+ *   the place, for its button's description; null until the map loads
  * @returns {{close: () => void, refresh: () => void, readonly isOpen: boolean}}
  */
 export function createLayersPanel(
@@ -130,11 +128,11 @@ export function createLayersPanel(
   /** The button tapped last ("night" or a layer id), for the line under the grid. */
   let tipFor = null;
 
-  /** Name and description of a button. Far from Montevideo the landscape is a flat ground (step 35). */
+  /** Name and description of a button. Far from Montevideo the landscape is a flat ground. */
   const item = (id) => {
     if (id === "night") return t.night;
     if (id === "landscape" && !hasLandscape(getPlace().location)) return { ...t.items.landscape, description: t.flatGround };
-    // Step 48: what the city's lights leave at this place
+    // What the city's lights leave at this place
     const city = id === "city" ? getCitySky() : null;
     if (city) return { ...t.items.city, description: `${t.items.city.description} ${t.cityHere(city)}` };
     return t.items[id];
@@ -264,7 +262,7 @@ export function createLayersPanel(
 
   return {
     close: sheet.close,
-    /** Draws the panel again if it is open (the GPS answered, step 35). */
+    /** Draws the panel again if it is open (for example, the GPS answered). */
     refresh() {
       if (!sheet.isOpen) return;
       const focused = document.activeElement?.closest?.("[data-where]")?.dataset.where;

@@ -1,5 +1,5 @@
 // Latin genitives of the 88 constellations, by IAU abbreviation: the second
-// word of a star's catalog name ("Beta Hydri", "29 Orionis"), step 41.
+// word of a star's catalog name ("Beta Hydri", "29 Orionis").
 //
 // Source: d3-celestial data/constellations.json ("gen"), the same pinned
 // commit as the constellation lines (e4e8441, BSD-3-Clause, see

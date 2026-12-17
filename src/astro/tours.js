@@ -1,5 +1,5 @@
 /**
- * Guided tours (step 46, design "A", chosen by Santiago): which objects each
+ * Guided tours: which objects each
  * tour visits, seen from a place at a moment. Only calculations: the texts
  * are in src/ui/tours/tourText.js and the card in src/ui/tours/tourCard.js.
  *

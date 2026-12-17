@@ -1,7 +1,7 @@
 /**
- * "Tonight in 30 seconds" (step 32): the pieces of the summary as HTML.
+ * "Tonight in 30 seconds": the pieces of the summary as HTML.
  * The night's note, three short facts, the clouds hour by hour and what
- * is worth seeing (each one can be tapped), as Santiago chose them. The
+ * is worth seeing (each one can be tapped). The
  * welcome screen (tonightScreen.js) puts them together.
  */
 
@@ -87,7 +87,7 @@ export function tonightContent({ sky, note, forecast, isTonight }, texts, locati
 /**
  * What is worth seeing during a night, in the order it appears: the Moon,
  * the planets and the night's events, as a list of buttons (data-item="i")
- * and what each one shows when tapped. Also used by the date panel (step 45).
+ * and what each one shows when tapped. Also used by the date panel.
  *
  * @param {ReturnType<import("../../astro/tonightSky.js").tonightSky>} sky
  * @returns {{highlights: string, items: Array<{date: Date, target: object | null, event: object | null}>}}

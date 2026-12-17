@@ -1,5 +1,5 @@
 /**
- * The sky of a special date (step 45): what happened in astronomy and
+ * The sky of a special date: what happened in astronomy and
  * spaceflight on the chosen day, from public/data/history.json
  * (scripts/data/build_history.py). Pure, tested in tests/ui/date/dayHistory.test.js.
  *

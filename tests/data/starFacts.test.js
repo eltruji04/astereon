@@ -1,4 +1,4 @@
-// Step 41: the distances, temperatures and catalog names of the stars,
+// The distances, temperatures and catalog names of the stars,
 // checked against Gaia (scripts/reference/fetch_gaia_stars.py) and against what the
 // catalog should contain.
 import { readFileSync } from "node:fs";

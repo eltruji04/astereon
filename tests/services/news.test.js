@@ -1,5 +1,5 @@
 /**
- * News (step 33): what the app keeps from public/data/news.json, and that
+ * News: what the app keeps from public/data/news.json, and that
  * the copy in the repository (written by scripts/data/fetch_news.py) is sound.
  */
 import { readFileSync } from "node:fs";
@@ -81,7 +81,7 @@ describe("formatDate", () => {
 describe("public/data/news.json", () => {
   const data = JSON.parse(readFileSync(new URL("../../public/data/news.json", import.meta.url), "utf-8"));
 
-  it("comes from the three sources Santiago chose, with their licenses", () => {
+  it("comes from the three Spanish sources, with their licenses", () => {
     expect(data.meta.sources.map((s) => s.id)).toEqual(["nasa", "eso", "noirlab"]);
     for (const source of data.meta.sources) {
       expect(source.feed).toMatch(/^https:\/\//);

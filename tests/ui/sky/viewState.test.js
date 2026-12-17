@@ -90,7 +90,7 @@ describe("zoomView", () => {
   });
 });
 
-describe("flying to an object (step 25)", () => {
+describe("flying to an object", () => {
   const from = { azDeg: 350, altDeg: 20, fovDeg: 100 };
 
   it("ends centered on the object, keeping the zoom", () => {
@@ -124,7 +124,7 @@ describe("flying to an object (step 25)", () => {
   });
 });
 
-describe("flying to a tour's stop (step 46)", () => {
+describe("flying to a tour's stop", () => {
   const from = { azDeg: 100, altDeg: 30, fovDeg: 70 };
 
   it("leaves the object in the middle of what the card does not cover", () => {

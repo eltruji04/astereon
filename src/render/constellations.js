@@ -1,5 +1,5 @@
 /**
- * Constellation lines and names (step 24).
+ * Constellation lines and names.
  *
  * The lines join the stars of each constellation's usual figure, like the
  * Southern Cross. They come from public/data/constellations.json (generated

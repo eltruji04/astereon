@@ -1,5 +1,5 @@
 /**
- * Checks public/data/deepsky.json (step 26), made by scripts/data/build_deepsky.py
+ * Checks public/data/deepsky.json, made by scripts/data/build_deepsky.py
  * from OpenNGC. The positions are checked against two independent sources:
  * SIMBAD, and Astronomy Engine (each object must fall inside the
  * constellation OpenNGC says).
@@ -40,7 +40,7 @@ function separationDeg(ra1Hours, dec1Deg, ra2Hours, dec2Deg) {
 const { meta, objects } = JSON.parse(readFileSync(new URL("../../public/data/deepsky.json", import.meta.url), "utf-8"));
 
 describe("deepsky.json", () => {
-  it("has the 12 objects chosen in step 26, each once", () => {
+  it("has the 12 chosen objects, each once", () => {
     expect(objects).toHaveLength(12);
     expect(new Set(objects.map((o) => o.id)).size).toBe(12);
   });

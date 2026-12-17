@@ -1,12 +1,11 @@
 /**
- * Where the sky is computed from (step 35): Montevideo (the FING, as
+ * Where the sky is computed from: Montevideo (the FING, as
  * always) or "Mi ubicación", from the phone's GPS. Chosen with two buttons
- * in a "Lugar" row of the layers panel (design chosen by Santiago), and
+ * in the layers panel, and
  * remembered between visits like the layers (see layers.js).
  *
- * Decided by Santiago:
- * - Since 13/12/2026 the GPS is asked every time the app opens (before,
- *   only when "Mi ubicación" was tapped): the sky starts at the place kept
+ * How it behaves:
+ * - The GPS is asked every time the app opens: the sky starts at the place kept
  *   last time and moves when the GPS answers. Refused or without signal,
  *   it stays (the FING for a first visit). Also asked on "Actualizar".
  * - The place is kept rounded to 0.01° (about 1 km): see roundCoordDeg().
@@ -50,7 +49,7 @@ export function hasLandscape(location) {
 }
 
 /**
- * "Desde dónde mirás" (step 38): one choice with three buttons instead of
+ * "Desde dónde mirás": one choice with three buttons instead of
  * two pairs (the landscape and the place, which looked alike). Parque Rodó
  * and Pocitos are Montevideo with that landscape; "Mi ubicación" is the GPS,
  * and inside Montevideo it keeps the landscape chosen last.

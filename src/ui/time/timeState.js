@@ -1,5 +1,5 @@
 /**
- * The moment the sky shows (step 23): either "now", following the clock,
+ * The moment the sky shows: either "now", following the clock,
  * or a moment the user picked to see the sky at another time.
  *
  * Pure functions: they take a state and return a new one, so they can be
@@ -42,7 +42,7 @@ export function shiftMinutes(state, minutes, now = new Date()) {
 }
 
 /**
- * The time control's bar (step 23) shows 12 hours, 6 on each side of the
+ * The time control's bar shows 12 hours, 6 on each side of the
  * moment shown, which always stays at its center: dragging the bar moves
  * the hours under it.
  */

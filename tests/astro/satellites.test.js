@@ -1,5 +1,5 @@
 /**
- * Satellites (step 27): positions and visible passes of the ISS, Tiangong
+ * Satellites: positions and visible passes of the ISS, Tiangong
  * and Hubble over the FING, from the orbital elements CelesTrak published on
  * 2026-12-10 (tests/fixtures/celestrak-gp-2026-12-10.json).
  * - Positions: against NASA/JPL Horizons (tests/fixtures/horizons-satellites.json,

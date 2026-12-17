@@ -1,5 +1,5 @@
 /**
- * What a star is (step 41): its spectral type, surface temperature and
+ * What a star is: its spectral type, surface temperature and
  * distance, from the catalog (stars.json, made from HYG). Only numbers
  * here; the words are in src/ui/card/starText.js and src/i18n.
  */

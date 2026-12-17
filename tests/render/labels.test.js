@@ -23,7 +23,7 @@ describe("placeLabels", () => {
     expect(placed.map((p) => p.text)).toEqual(["Rigil Kentaurus"]);
   });
 
-  it("keeps away from places taken beforehand, like a planet's name (step 45)", () => {
+  it("keeps away from places taken beforehand, like a planet's name", () => {
     // Mars's name covers the right of Antares: its name goes to the left
     const marsName = { x: 96, y: 91, w: 60, h: 18 };
     const placed = placeLabels([star("Antares", 100, 100)], measure, 6, [marsName]);

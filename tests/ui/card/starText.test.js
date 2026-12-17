@@ -115,7 +115,7 @@ describe("starDetails", () => {
   });
 });
 
-describe("stars whose size the catalog does not say (fixed on 16/12)", () => {
+describe("stars whose size the catalog does not say", () => {
   it("are a star of their color, not a dwarf: Sirius is not a white dwarf", () => {
     expect(star("sirius").spect).toBe("A0m...");
     expect(details("sirius").subtitleKind).toBe("Estrella blanca");

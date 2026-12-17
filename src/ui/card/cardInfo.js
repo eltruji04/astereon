@@ -18,13 +18,13 @@ const KM_PER_AU = 149_597_870.7;
  * @param {{kind: "star", star: object} | {kind: "body", id: string} | {kind: "deepsky", object: object}
  *   | {kind: "satellite", id: string, record: object}} object
  *   a star from stars.json, a Solar System body by Astronomy Engine id, a
- *   galaxy, cluster or nebula from deepsky.json (step 26), or a satellite
- *   ready for SGP4 (step 27, see src/astro/satellites.js)
+ *   galaxy, cluster or nebula from deepsky.json, or a satellite
+ *   ready for SGP4 (see src/astro/satellites.js)
  * @param {Date} date
  * @param {{latDeg: number, lonDeg: number, timeZone: string}} location
  * @param {object} texts from i18n
  * @param {{simulated?: boolean}} [options] simulated: the date is not now but
- *   one picked with the time control (step 23), so "altitude now" names its time
+ *   one picked with the time control, so "altitude now" names its time
  * @returns {{
  *   title: string,
  *   subtitle: string,
@@ -35,7 +35,7 @@ const KM_PER_AU = 149_597_870.7;
  *   passes?: {title: string, items: Array<{day: string, text: string}>, empty: string | null, note: string},
  *   sections?: Array<{title: string, text: string}>,
  *   path?: boolean,
- * }} path: whether the card offers to draw its path tonight (step 42) sections: for stars (step 41), "Qué es" and "Su nombre", after "Cómo observarlo"
+ * }} path: whether the card offers to draw its path tonight sections: for stars, "Qué es" and "Su nombre", after "Cómo observarlo"
  */
 export function cardInfo(object, date, location, texts, { simulated = false } = {}) {
   const t = texts.card;
@@ -52,7 +52,7 @@ export function cardInfo(object, date, location, texts, { simulated = false } = 
   let info;
   if (object.kind === "star") {
     const { star } = object;
-    // Step 41: every star gets a name (its catalog one if it has no proper
+    // Every star gets a name (its catalog one if it has no proper
     // name), its kind, distance and temperature
     const details = starDetails(star, date, texts);
     info = {
@@ -131,7 +131,7 @@ export function cardInfo(object, date, location, texts, { simulated = false } = 
     icon: info.icon,
     facts,
     howTo,
-    // Step 42: its path during the night can be drawn (not for satellites, which go round many times)
+    // Its path during the night can be drawn (not for satellites, which go round many times)
     path: true,
     ...(info.details ? { sections: info.details.sections } : {}),
   };
@@ -189,7 +189,7 @@ function nextPasses(object, date, location) {
 }
 
 /**
- * The card of a satellite (step 27): where it is, whether the Sun lights
+ * The card of a satellite: where it is, whether the Sun lights
  * it, how high and fast it goes, how recent its orbit data is, and its next
  * visible passes over Montevideo.
  */

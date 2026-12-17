@@ -1,6 +1,6 @@
 """Download parallaxes and temperatures from the ESA Gaia archive for the app's stars.
 
-Step 41 shows, on every star's card, how far away it is (from the HYG
+Every star's card shows how far away it is (from the HYG
 catalog) and how hot its surface is. This saves, for each star of
 public/data/stars.json, what the Gaia archive has, so
 tests/data/starFacts.test.js can compare:

@@ -1,6 +1,6 @@
 /**
- * "Tonight in 30 seconds" (step 32) opens by itself the first time the
- * app is opened each night, as Santiago chose: the phone remembers which
+ * "Tonight in 30 seconds" opens by itself the first time the
+ * app is opened each night: the phone remembers which
  * night it was last shown for (by that night's sunset).
  */
 

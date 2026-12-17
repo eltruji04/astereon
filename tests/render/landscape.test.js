@@ -198,12 +198,12 @@ describe("landscape-fing.json", () => {
   it("fits in the panorama strip (nothing is cut off at its top)", () => {
     // The nearest park trees are the highest: a 14 m tree 44 m away reaches about 15.6°
     expect(Math.max(...skyline.altDeg)).toBeLessThan(PANORAMA.topAltDeg);
-    // ...so it keeps the strip of step 20
+    // ...so it keeps the original strip
     expect(panoramaLayout(skyline)).toBe(PANORAMA);
   });
 });
 
-describe("landscape-pocitos.json (step 28)", () => {
+describe("landscape-pocitos.json", () => {
   const items = sceneItems(pocitos, 300);
   const skyline = skylineOf(items);
 
@@ -212,7 +212,7 @@ describe("landscape-pocitos.json (step 28)", () => {
     expect(pocitos.meta.attribution).toMatch(/OpenStreetMap contributors/);
   });
 
-  it("is seen from the rambla near the Buceo end of the beach, the spot chosen in step 28", () => {
+  it("is seen from the rambla near the Buceo end of the beach, the chosen spot", () => {
     const { latDeg, lonDeg } = pocitos.meta.viewpoint;
     expect(metersBetween(latDeg, lonDeg, -34.9095, -56.1425)).toBeLessThan(50);
     // About 2.5 km from the FING, where the sky is computed
@@ -248,7 +248,7 @@ describe("landscape-pocitos.json (step 28)", () => {
     const layout = panoramaLayout(skyline);
     expect(layout.topAltDeg).toBeGreaterThan(highest);
     expect(layout.bottomAltDeg).toBe(PANORAMA.bottomAltDeg);
-    // Not much more memory than step 20's strip at 16 px per degree up to 18°
+    // Not much more memory than the Parque Rodó strip at 16 px per degree up to 18°
     const pixels = (l) => 360 * l.pxPerDeg * (l.topAltDeg - l.bottomAltDeg) * l.pxPerDeg;
     expect(pixels(layout)).toBeLessThan(2.5 * pixels(PANORAMA));
   });

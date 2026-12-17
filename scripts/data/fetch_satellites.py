@@ -34,7 +34,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "public" / "data" / "satellites.json"
 GP_URL = "https://celestrak.org/NORAD/elements/gp.php?CATNR={catnr}&FORMAT=JSON"
 
-# App id -> NORAD catalog number (chosen by Santiago in step 27)
+# App id -> NORAD catalog number
 SATELLITES = {
     "iss": 25544,  # International Space Station
     "tiangong": 48274,  # Chinese space station (its core module, Tianhe)

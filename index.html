@@ -8,7 +8,7 @@
     <!-- Logo: a ringed planet (search results, browser tabs); the PNG is for phones' home screens -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <!-- Installable app (step 29): name, icons and colors for the phone's home screen -->
+    <!-- Installable app: name, icons and colors for the phone's home screen -->
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="apple-mobile-web-app-title" content="Astereon" />
     <title>Astereon</title>
@@ -23,7 +23,7 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="es_UY" />
     <meta name="twitter:card" content="summary_large_image" />
-    <!-- Red night mode (step 19): applied before anything is drawn, so the
+    <!-- Red night mode: applied before anything is drawn, so the
          page never flashes blue for someone whose eyes are dark-adapted.
          The rest is in src/ui/layers/nightMode.js (same storage key). -->
     <script>
@@ -38,7 +38,7 @@
     </script>
   </head>
   <body>
-    <!-- Step 44: the camera's picture, behind the sky, while pointing the phone with "Cámara" -->
+    <!-- The camera's picture, behind the sky, while pointing the phone with "Cámara" -->
     <video id="camera" class="camera-feed" playsinline muted autoplay hidden></video>
     <canvas id="sky"></canvas>
     <!-- Night mode filter for photos and icons: brightness shown as red only -->
@@ -53,26 +53,26 @@
       <button id="search-button" class="fab" type="button"></button>
       <button id="layers-button" class="fab" type="button"></button>
     </div>
-    <!-- Pointing the phone at the sky (step 44): its button, and what shows while pointing -->
+    <!-- Pointing the phone at the sky: its button, and what shows while pointing -->
     <button id="point-button" class="fab point-button" type="button" hidden></button>
     <button id="tours-button" class="fab tours-button" type="button"></button>
     <div id="tour-card" class="tour-card" hidden></div>
     <div id="point-hud" class="point-hud" hidden></div>
-    <!-- The first night on a phone: "¿Qué estrella es esa?", an invitation to point it (16/12) -->
+    <!-- The first night on a phone: "¿Qué estrella es esa?", an invitation to point it -->
     <div id="point-invite" class="point-invite" hidden></div>
-    <!-- Notices while the app is open (step 34): "En 12 min pasa la ISS" -->
+    <!-- Notices while the app is open: "En 12 min pasa la ISS" -->
     <div id="notice" class="notice" hidden></div>
     <!-- Short message after the search, like "Saturno está bajo el horizonte" -->
     <div id="toast" class="toast" hidden></div>
     <section id="search-panel" class="search-panel"></section>
-    <!-- Weather (step 30): summary at the top left, and the night hour by hour -->
+    <!-- Weather: summary at the top left, and the night hour by hour -->
     <button id="weather-chip" class="weather-chip" type="button" hidden></button>
     <section id="weather-panel" class="weather-panel"></section>
-    <!-- Events (step 31): the next 3 months -->
+    <!-- Events: the next 3 months -->
     <section id="events-panel" class="weather-panel events-panel"></section>
-    <!-- Tonight in 30 seconds (step 32): opens by itself the first time each night -->
+    <!-- Tonight in 30 seconds: opens by itself the first time each night -->
     <section id="tonight-screen" class="tonight-screen"></section>
-    <!-- The sky of a special date (step 45): the date panel, and the screen to choose a picture -->
+    <!-- The sky of a special date: the date panel, and the screen to choose a picture -->
     <section id="date-panel" class="card date-panel"></section>
     <section id="export-screen" class="tonight-screen export-screen"></section>
     <section id="layers-panel" class="card layers-panel"></section>

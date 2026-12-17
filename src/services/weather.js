@@ -1,11 +1,11 @@
 /**
- * The weather forecast (step 30), from Open-Meteo (https://open-meteo.com):
+ * The weather forecast, from Open-Meteo (https://open-meteo.com):
  * free for non-commercial use, no key needed, data under CC BY 4.0. Each
  * phone asks for it itself (Open-Meteo allows browsers, and 10,000 requests
  * a day per address), at most once an hour: the last forecast is kept in
  * localStorage, which also lets the app show it without internet.
  *
- * Hour by hour (chosen by Santiago in step 30): cloud cover, chance of
+ * Hour by hour: cloud cover, chance of
  * rain, temperature and wind. Times come as seconds since 1970 (UTC), so no
  * time zone math is needed here.
  */
@@ -89,14 +89,14 @@ function readKept(storage) {
   }
 }
 
-/** Which place a kept forecast is for (step 35). Forecasts kept before step 35 are the FING's. */
+/** Which place a kept forecast is for. Forecasts kept before the GPS existed (no place) are the FING's. */
 const placeOf = ({ latDeg, lonDeg }) => `${latDeg},${lonDeg}`;
 
 /**
  * The forecast: the kept one if it is less than an hour old, a new one
  * from Open-Meteo otherwise, or the kept one again if there is no
  * internet. Null if there is none at all. A forecast kept for another
- * place (since step 35 the place can change) does not count.
+ * place (the GPS can change it) does not count.
  *
  * @param {{latDeg: number, lonDeg: number}} location
  * @param {object} [options] for the tests: storage, fetch and the clock

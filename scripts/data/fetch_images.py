@@ -196,7 +196,7 @@ PHOTOS = {
         "fit": "contain",
         "alt": "Ilustración que compara el tamaño del Sol, chico, con el de Arturo, mucho más grande",
     },
-    # Deep-sky objects (step 26). None of these uses Digitized Sky Survey data.
+    # Deep-sky objects. None of these uses Digitized Sky Survey data.
     "lmc": {
         "file": "File:Large Magellanic Cloud (noao-2123).jpg",
         "commonsLicense": "CC BY 4.0", "license": "CC BY 4.0",

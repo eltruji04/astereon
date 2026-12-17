@@ -1,5 +1,5 @@
 /**
- * Step 44 (option C): pointing the phone at the sky. Pure functions that
+ * Pointing the phone at the sky. Pure functions that
  * turn what the phone's sensors say into a view of the sky, so they can be
  * tested without a phone.
  *

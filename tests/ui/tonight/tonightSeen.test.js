@@ -9,7 +9,7 @@ function memoryStorage() {
   return { getItem: (k) => data.get(k) ?? null, setItem: (k, v) => data.set(k, String(v)) };
 }
 
-describe("tonight's screen opens once a night (step 32)", () => {
+describe("tonight's screen opens once a night", () => {
   it("opens the first time, not again the same night", () => {
     const storage = memoryStorage();
     const { sunset } = nightAround(new Date("2026-12-11T13:00:00Z"), FING);

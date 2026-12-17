@@ -1,9 +1,8 @@
 /**
- * Step 44 (option C, chosen by Santiago): point the phone at the sky.
+ * Pointing the phone at the sky.
  *
  * A button at the bottom right, "Apuntar" with a viewfinder and a star
- * (changed on 16/12 at Santiago's request: the round icon alone did not say
- * what it did), starts it; the first night, an invitation offers it
+ * (an icon alone did not say what it did), starts it; the first night, an invitation offers it
  * (src/ui/point/pointInvite.js). The
  * sky then follows the phone with its compass and tilt sensors. It starts
  * over the app's drawing (with the landscape), and "Dibujo | Cámara" at the

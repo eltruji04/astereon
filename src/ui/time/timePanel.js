@@ -1,5 +1,5 @@
 /**
- * The time control (step 23): a panel at the bottom with the date and time
+ * The time control: a panel at the bottom with the date and time
  * shown, arrows to change the day, an "Ahora" button, and a bar of 12 hours
  * whose center is always the moment shown. Dragging the bar moves the
  * hours under the center, like turning a dial; tapping it brings the tapped
@@ -8,7 +8,7 @@
  *
  * Keyboard: on the bar, ← → move 10 minutes, Page Up / Page Down one hour.
  *
- * Step 42: a ▶ button plays the night in 20 seconds (main.js moves the
+ * A ▶ button plays the night in 20 seconds (main.js moves the
  * time); while it plays it shows ❚❚ to pause.
  */
 
@@ -28,12 +28,12 @@ const LABEL_EVERY_HOURS = 3;
  * @param {() => {live: boolean, time: Date}} options.getState
  * @param {(state: object, settled: boolean) => void} options.onChange settled is
  *   false while the bar is being dragged (redraw the sky only), true once it is done
- * @param {() => boolean} [options.isPlaying] step 42: whether the night is playing
- * @param {() => void} [options.onPlay] step 42: ▶ or ❚❚ was pressed
- * @param {() => void} [options.onPickDate] step 45: the date was tapped
+ * @param {() => boolean} [options.isPlaying] whether the night is playing
+ * @param {() => void} [options.onPlay] ▶ or ❚❚ was pressed
+ * @param {() => void} [options.onPickDate] the date was tapped
  * @returns {{update: () => void}} update: show the current state again (e.g. every minute)
  */
-// Step 45: the date is a button that opens the date panel
+// The date is a button that opens the date panel
 const EDIT_ICON =
   '<svg class="time-edit" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
 const PLAY_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
@@ -43,7 +43,7 @@ const PAUSE_ICON =
 export function createTimePanel(element, { texts, location, getState, onChange, isPlaying = () => false, onPlay, onPickDate }) {
   const t = texts.time;
   const clock = (date) => texts.formatTime(date, location.timeZone);
-  // Step 45: a date of another year says its year ("sáb 20 jul 1969")
+  // A date of another year says its year ("sáb 20 jul 1969")
   const yearOf = (date) => {
     const year = date.toLocaleDateString(texts.locale, { timeZone: location.timeZone, year: "numeric" });
     return year === new Date().toLocaleDateString(texts.locale, { timeZone: location.timeZone, year: "numeric" }) ? "" : ` ${year}`;
@@ -53,7 +53,7 @@ export function createTimePanel(element, { texts, location, getState, onChange, 
 
   // Finding sunsets takes a moment: keep the nights around the bar, and look
   // for more only when the bar moves past them
-  // (or when the place changes, step 35)
+  // (or when the place changes)
   let cache = { from: 0, to: 0, place: "", nights: [] };
   function nightsNear(center) {
     const from = +center - BAR_SPAN_MS;

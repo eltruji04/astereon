@@ -1,5 +1,5 @@
 /**
- * Where the sky is computed from (step 35): Montevideo or the phone's GPS,
+ * Where the sky is computed from: Montevideo or the phone's GPS,
  * remembered between visits, rounded to 0.01°, with the landscape only in
  * Montevideo.
  */
@@ -37,7 +37,7 @@ const fakeGps = (answer) => ({
   },
 });
 
-describe("place choice (step 35)", () => {
+describe("place choice", () => {
   it("starts in Montevideo, at the FING, in Montevideo's time zone", () => {
     expect(loadPlaceChoice(memoryStorage())).toEqual({ mode: "montevideo" });
     const location = placeLocation({ mode: "montevideo" }, "Europe/Madrid");
@@ -129,7 +129,7 @@ describe("askPosition", () => {
   });
 });
 
-describe("Desde dónde mirás (step 38)", () => {
+describe("Desde dónde mirás", () => {
   const gps = { id: "gps", latDeg: 40.42, lonDeg: -3.7, heightM: 0, timeZone: "Europe/Madrid" };
   const carrasco = { ...gps, latDeg: -34.88, lonDeg: -56.05, timeZone: "America/Montevideo" };
 

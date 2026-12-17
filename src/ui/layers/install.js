@@ -1,5 +1,5 @@
 /**
- * Installing the app (step 29). Chrome (on Android and on computers) tells
+ * Installing the app. Chrome (on Android and on computers) tells
  * the page when the app can be installed, with the "beforeinstallprompt"
  * event; the page keeps it and shows its own button ("Instalar app",
  * in the layers panel) instead of the browser's banner. Safari on the

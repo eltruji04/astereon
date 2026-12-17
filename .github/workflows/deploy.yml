@@ -1,6 +1,6 @@
 # Builds the app with Vite and publishes it to GitHub Pages
 # every time something is pushed to main, and every 6 hours on its own so
-# the satellites' orbits (step 27) and the news (step 33) stay fresh.
+# the satellites' orbits and the news stay fresh.
 # Based on the sample workflow in Vite's "Deploying a Static Site" guide.
 name: Deploy to GitHub Pages
 

@@ -24,8 +24,7 @@ export const MAX_FOV_DEG = 150;
 
 /**
  * Altitude limits: from straight down (the nadir, to look at what is below
- * the horizon) up to straight up (the zenith). Until Santiago asked for it,
- * the view stopped 30° below the horizon.
+ * the horizon) up to straight up (the zenith).
  */
 export const MIN_ALT_DEG = -90;
 export const MAX_ALT_DEG = 90;
@@ -37,7 +36,7 @@ const HORIZON_MARGIN_PX = 48;
 
 /**
  * The starting view for a screen size. If a panel covers the bottom of the
- * screen (the time control, step 23), the horizon goes up so it stays in
+ * screen (the time control), the horizon goes up so it stays in
  * sight above it.
  *
  * @param {{width: number, height: number}} size
@@ -91,7 +90,7 @@ export function zoomView(view, factor) {
   return { ...view, fovDeg: clamp(view.fovDeg / factor, MIN_FOV_DEG, MAX_FOV_DEG) };
 }
 
-/** How long the view takes to fly to a searched object (step 25), in milliseconds. */
+/** How long the view takes to fly to a searched object, in milliseconds. */
 export const FLY_DURATION_MS = 900;
 
 /**
@@ -116,7 +115,7 @@ export function viewTowards(view, target, lowestAltDeg = MIN_ALT_DEG) {
 
 /**
  * Like viewTowards, but the object ends up in the middle of the part of the
- * screen that is not covered at the bottom (step 46: above the tour card),
+ * screen that is not covered at the bottom (above a tour's card),
  * instead of the middle of the screen. Along the screen's vertical line
  * through the center, a point `angle` away from the center is
  * 2·tan(angle/2)·scale pixels away (the stereographic projection), so the

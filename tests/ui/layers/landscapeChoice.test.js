@@ -13,7 +13,7 @@ function memoryStorage() {
   return { getItem: (k) => data.get(k) ?? null, setItem: (k, v) => data.set(k, String(v)) };
 }
 
-describe("landscape choice (step 28)", () => {
+describe("landscape choice", () => {
   it("starts with the Parque Rodó, the landscape of v1", () => {
     expect(LANDSCAPE_IDS).toEqual(["fing", "pocitos"]);
     expect(loadLandscapeChoice(memoryStorage())).toBe("fing");

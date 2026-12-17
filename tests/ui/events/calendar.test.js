@@ -1,5 +1,5 @@
 /**
- * "Add to calendar" (step 34): the calendar entry, the Google Calendar link
+ * "Add to calendar": the calendar entry, the Google Calendar link
  * and the .ics file (RFC 5545) for an event.
  */
 import { describe, expect, it } from "vitest";
@@ -50,7 +50,7 @@ describe("calendarEntry", () => {
     expect(entry.place).toBe("Montevideo");
   });
 
-  it("from the GPS (step 35): the coordinates as the place, in the phone's time zone", () => {
+  it("from the GPS: the coordinates as the place, in the phone's time zone", () => {
     const madrid = { id: "gps", latDeg: 40.42, lonDeg: -3.7, heightM: 0, timeZone: "Europe/Madrid" };
     const entry = calendarEntry(ISS, texts, madrid, APP);
     expect(entry.place).toBe("40,42° N · 3,70° O");

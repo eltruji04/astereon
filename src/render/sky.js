@@ -34,26 +34,25 @@ import { limitAt } from "../astro/lightPollution.js";
 
 /**
  * Layers when nothing else is said, in the order the layers panel lists
- * them: every kind of object shown; the lines that teach (step 43) hidden.
+ * them: every kind of object shown; the lines that teach hidden.
  */
 export const ALL_LAYERS = {
   names: true,
   planets: true,
   stars: true,
-  // Step 47
   milkyWay: true,
   constellations: true,
   deepsky: true,
   satellites: true,
-  // Step 43: the celestial equator, the ecliptic, the meridian and the altitude and azimuth grid
+  // The celestial equator, the ecliptic, the meridian and the altitude and azimuth grid
   equator: false,
   ecliptic: false,
   meridian: false,
   altAzGrid: false,
   landscape: true,
-  // Not a layer of objects: the sky's color by the Sun's altitude (step 36)
+  // Not a layer of objects: the sky's color by the Sun's altitude
   skyColor: true,
-  // Step 48: the sky as the city's lights leave it (off: the sky of a dark place)
+  // The sky as the city's lights leave it (off: the sky of a dark place)
   city: false,
 };
 
@@ -74,30 +73,30 @@ export const ALL_LAYERS = {
  *   dashed ring is drawn there on top of the landscape (for a constellation,
  *   its lines)
  *   (a constellation chosen in the search is highlighted by drawing it stronger)
- * @param {Array} [scene.constellations] from constellations.json (step 24); none until it loads
- * @param {Array} [scene.deepSky] from deepsky.json (step 26): galaxies, clusters and nebulae
- * @param {{map: object, dust: object} | null} [scene.milkyWay] step 47: the Milky Way's map and star
+ * @param {Array} [scene.constellations] from constellations.json; none until it loads
+ * @param {Array} [scene.deepSky] from deepsky.json: galaxies, clusters and nebulae
+ * @param {{map: object, dust: object} | null} [scene.milkyWay] the Milky Way's map and star
  *   dust (see src/services/milkyWay.js); none until it loads
- * @param {{skyMag: number, limitMag: number} | null} [scene.city] step 48: the city's sky at the
+ * @param {{skyMag: number, limitMag: number} | null} [scene.city] the city's sky at the
  *   place (citySky in src/astro/lightPollution.js), used with the `city` layer; none until it loads
- * @param {Array<{id: string, record: object}>} [scene.satellites] the ISS, Tiangong and Hubble (step 27),
+ * @param {Array<{id: string, record: object}>} [scene.satellites] the ISS, Tiangong and Hubble,
  *   ready for SGP4 (see src/astro/satellites.js)
  * @param {{skyline: {stepDeg: number, altDeg: number[]}, panorama: HTMLCanvasElement | null} | null}
- *   [scene.landscape] the 3D landscape (step 20): its panorama is drawn on the horizon, and
+ *   [scene.landscape] the 3D landscape: its panorama is drawn on the horizon, and
  *   whatever is behind its skyline is hidden, like in the real sky
- * @param {{points: Array, hours: Array} | null} [scene.path] step 42: an object's path during
+ * @param {{points: Array, hours: Array} | null} [scene.path] an object's path during
  *   the night (see src/render/skyPath.js), drawn under the ground and the landscape
- * @param {object | null} [scene.trails] step 42: star trails while the night plays (see
+ * @param {object | null} [scene.trails] star trails while the night plays (see
  *   src/render/trails.js); with `recording`, this frame adds a step to them
- * @param {boolean} [scene.overCamera] step 44: drawn over the phone's camera, so the
+ * @param {boolean} [scene.overCamera] drawn over the phone's camera, so the
  *   background and the ground stay transparent (the camera shows the real ones); the
  *   horizon is a dashed line, and what is below it stays hidden with the landscape layer on
  * @param {{names: boolean, planets: boolean, stars: boolean, milkyWay: boolean, constellations: boolean, deepsky: boolean,
  *   satellites: boolean, equator: boolean, ecliptic: boolean, meridian: boolean, altAzGrid: boolean,
  *   landscape: boolean, skyColor: boolean}} [scene.layers]
- *   what to show (step 18); by default every kind of object, without the
- *   lines of step 43 (see ALL_LAYERS). Without the landscape,
- *   objects below the horizon are drawn too. With `skyColor` (step 36) the
+ *   what to show; by default every kind of object, without the
+ *   teaching lines (see ALL_LAYERS). Without the landscape,
+ *   objects below the horizon are drawn too. With `skyColor` the
  *   sky takes its color from the Sun's altitude and only the objects bright
  *   enough for that sky are drawn (night mode's style has no day colors:
  *   its sky stays black)
@@ -113,7 +112,7 @@ export function drawSky(ctx, size, scene) {
   const frame = fitView(size, view);
   const hits = [];
 
-  // The sky's color by the Sun's altitude (step 36): with the Sun up or in
+  // The sky's color by the Sun's altitude: with the Sun up or in
   // twilight, a lighter sky where fainter objects fade away
   const sun = layers.skyColor && style.daylight ? bodies.find((body) => body.id === "Sun") : null;
   const daySky = sun && sun.altDeg > nightFrom(style.daylight.keys) ? sun : null;
@@ -130,20 +129,20 @@ export function drawSky(ctx, size, scene) {
     ctx.fillRect(0, 0, size.width, size.height);
   }
   const limitMag = daySky ? starLimitMag(daySky.altDeg) : Infinity;
-  // Step 48: the city's sky. Its lights hide what is fainter than the
+  // The city's sky. Its lights hide what is fainter than the
   // limit of the place (lower near the horizon, where the light crosses
   // more air); the twilight's limit still applies if it is lower
   // (over the camera the real sky shows all that by itself)
   const city = layers.city && scene.city && !scene.overCamera ? scene.city : null;
   const cityLimitMag = city ? Math.min(limitMag, city.limitMag) : limitMag;
   const starLimitAt = (altDeg) => (city ? Math.min(limitMag, limitAt(city.limitMag, altDeg)) : limitMag);
-  // Its haze (style "C"), stronger the brighter the sky; it comes out as
+  // Its haze, stronger the brighter the sky; it comes out as
   // the twilight ends (fully once stars of magnitude 5 show)
   if (city) {
     const twilight = Math.min(1, Math.max(0, (limitMag - 3) / 2));
     drawCityGlow(ctx, size, frame, cityGlowStrength(city.skyMag) * twilight, style.cityGlow);
   }
-  // Step 47: the Milky Way, behind everything else; not over the camera,
+  // The Milky Way, behind everything else; not over the camera,
   // which shows the real one
   if (layers.milkyWay && scene.milkyWay && !scene.overCamera) {
     const moon = bodies.find((body) => body.id === "Moon") ?? null;
@@ -189,7 +188,7 @@ export function drawSky(ctx, size, scene) {
     );
   }
 
-  // Step 43: the equator, the ecliptic, the meridian and the grid, under
+  // The equator, the ecliptic, the meridian and the grid, under
   // the stars too (by day as well: they are guides, not things to see)
   const referenceLines = anyReferenceLine(layers)
     ? drawReferenceLines(
@@ -216,15 +215,15 @@ export function drawSky(ctx, size, scene) {
   hits.push(...deepSkyHits);
 
   const starLabels = [];
-  // Step 42: where the bright stars and the planets are, for the trails
+  // Where the bright stars and the planets are, for the trails
   const trails = scene.trails ?? null;
   const trailPoints = [];
   const trailWidth = (radius) => Math.min(style.trails.maxWidth, Math.max(style.trails.minWidth, radius * 0.9));
   for (const star of layers.stars ? stars : []) {
     const { altDeg, azDeg } = starToHorizontal(star, sky);
     if (hidden(altDeg, azDeg)) continue; // behind the ground or the landscape
-    // Too faint for this sky (step 36), unless it is the selected one
-    // (step 48: and for the city's sky at its altitude)
+    // Too faint for this sky, unless it is the selected one
+    // (and for the city's sky at its altitude)
     const fade = isSelected("star", star.id) ? 1 : starFade(star.mag, starLimitAt(altDeg));
     if (fade <= 0) continue;
 
@@ -275,7 +274,7 @@ export function drawSky(ctx, size, scene) {
       y: point.y,
       radius,
       mag: star.mag,
-      // Step 41: a star without a proper name goes by its catalog name ("β Hyi")
+      // A star without a proper name goes by its catalog name ("β Hyi")
       name: starLabel(star, texts),
     });
   }
@@ -284,7 +283,7 @@ export function drawSky(ctx, size, scene) {
   if (layers.planets) {
     hits.push(
       ...drawBodies(ctx, size, frame, bodies.filter(
-        // The Sun and the Moon always; planets once the sky is dark enough for them (step 36)
+        // The Sun and the Moon always; planets once the sky is dark enough for them
         (body) => body.id === "Sun" || body.id === "Moon" || body.mag < cityLimitMag || isSelected("body", body.id),
       ), style.bodies, texts.bodies, {
         date,
@@ -299,7 +298,7 @@ export function drawSky(ctx, size, scene) {
     );
   }
 
-  // Step 42: the trails (under the names, the ground and the landscape) and the chosen object's path
+  // The trails (under the names, the ground and the landscape) and the chosen object's path
   if (trails) {
     const ratio = ctx.getTransform().a;
     const key = [view.azDeg, view.altDeg, view.fovDeg, size.width, size.height, style.background,
@@ -336,7 +335,7 @@ export function drawSky(ctx, size, scene) {
   ctx.textBaseline = "middle";
   const unselected = starLabels.filter((l) => !(selected?.kind === "star" && selected.id === l.id));
   const starNameBoxes = [];
-  // Step 45: they also keep away from the planets' names (Antares next to Mars)
+  // They also keep away from the planets' names (Antares next to Mars)
   const bodyNameBoxes = layers.names
     ? hits
         .filter((hit) => hit.kind === "body" && hit.name)
@@ -367,7 +366,7 @@ export function drawSky(ctx, size, scene) {
   ctx.restore();
 
   // Constellation names go where there is no bright star, planet or star name
-  // (step 45: the round chart of a special date leaves them out, scene.constellationNames false)
+  // (the round chart of a special date leaves them out: scene.constellationNames false)
   if (showConstellations && scene.constellationNames !== false) {
     // Planets' names are written to their right (see bodies.js)
     ctx.font = style.bodies.label.font;
@@ -389,7 +388,7 @@ export function drawSky(ctx, size, scene) {
     );
   }
 
-  // Step 43: the lines' names, the grid's degrees and the marks, where nothing else is written
+  // The lines' names, the grid's degrees and the marks, where nothing else is written
   if (referenceLines) {
     ctx.font = style.bodies.label.font;
     const bodyBoxes = hits
@@ -418,7 +417,7 @@ export function drawSky(ctx, size, scene) {
   } else if (
     selected &&
     scene.selectedPosition &&
-    // A tour's point in the sky (step 46, the celestial pole) has nothing drawn there: a dashed ring marks it
+    // A tour's point in the sky (the celestial pole) has nothing drawn there: a dashed ring marks it
     (selected.kind === "point" || hidden(scene.selectedPosition.altDeg, scene.selectedPosition.azDeg))
   ) {
     drawHiddenSelection(ctx, size, frame, sky, scene, style);
@@ -438,7 +437,7 @@ export function drawSky(ctx, size, scene) {
  * @param {(text: string) => number} measure text width in CSS pixels
  * @param {number} gap space between a star and its name
  * @param {Array<{x: number, y: number, w: number, h: number}>} [blocked] places taken
- *   beforehand, like the planets' names (step 45)
+ *   beforehand, like the planets' names
  * @returns {Array<{x: number, y: number, text: string}>} left end of each name to draw
  */
 export function placeLabels(labels, measure, gap, blocked = []) {

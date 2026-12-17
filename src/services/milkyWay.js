@@ -1,5 +1,5 @@
 /**
- * Loads the Milky Way map (step 47), public/data/milkyway.png, made by
+ * Loads the Milky Way map, public/data/milkyway.png, made by
  * scripts/data/build_milkyway.py. The picture is read through a canvas to get
  * its pixel values (see milkyWayFromPixels in src/astro/milkyWay.js), and
  * the star dust is scattered once.

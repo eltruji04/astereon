@@ -1,5 +1,5 @@
 /*
- * Time control (step 23, design "B"): a panel at the bottom with the date,
+ * Time control: a panel at the bottom with the date,
  * the time, the day arrows, "Ahora", and a slider across the night.
  */
 
@@ -59,7 +59,7 @@
   outline-offset: 2px;
 }
 
-/* Step 45: the date is a button that opens the date panel */
+/* The date is a button that opens the date panel */
 .time-when {
   flex: 1;
   min-width: 0;
@@ -243,7 +243,7 @@
   }
 }
 
-/* Step 42: ▶ plays the night in 20 seconds; ❚❚ while it plays */
+/* ▶ plays the night in 20 seconds; ❚❚ while it plays */
 .time-play {
   flex: none;
   width: 44px;
@@ -269,7 +269,7 @@
   outline-offset: 2px;
 }
 
-/* Step 42: with ▶ the row has one more button; on narrow phones (320–380 px)
+/* With ▶ the row has one more button; on narrow phones (320–380 px)
    the buttons get a little smaller so the date still fits in one line */
 @media (max-width: 380px) {
   .time-row {

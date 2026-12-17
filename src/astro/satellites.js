@@ -1,5 +1,5 @@
 /**
- * Artificial satellites (step 27): the International Space Station (ISS),
+ * Artificial satellites: the International Space Station (ISS),
  * the Chinese space station Tiangong and the Hubble Space Telescope.
  *
  * Where a satellite is comes from its orbit, given as "mean elements" that

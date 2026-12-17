@@ -1,5 +1,5 @@
 /**
- * Loads the map of artificial sky brightness (step 48),
+ * Loads the map of artificial sky brightness,
  * public/data/lightpollution.png, made by scripts/data/build_lightpollution.py
  * from the New World Atlas of Artificial Night Sky Brightness (Falchi et
  * al. 2016, CC BY-NC 4.0). Read through a canvas, like the Milky Way's map.

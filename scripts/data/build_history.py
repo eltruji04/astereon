@@ -1,9 +1,9 @@
 """Write public/data/history.json: what happened in astronomy and spaceflight
-on each day of the year (step 45, "the sky of a special date").
+on each day of the year, for "the sky of a special date".
 
-Santiago chose a mix (option c): the facts come from Wikidata (CC0), chosen
-and written in Spanish by Claude, who checked every date against what he
-knows (some Wikidata dates are wrong: Pioneer 10's launch says 1973 instead
+The facts were chosen and written in Spanish by Claude, and their dates come
+from Wikidata (CC0), checked against the list's own dates (some Wikidata
+dates are wrong: Pioneer 10's launch says 1973 instead
 of 1972, so it was left out). The list is scripts/data/history_es.json:
 
 - Entries with "qid" and "prop": the date is read from Wikidata, from the
@@ -122,7 +122,7 @@ def main():
     output.sort(key=lambda e: (e["date"][5:], e["date"]))
     data = {
         "meta": {
-            "about": "What happened in astronomy and spaceflight on each day (step 45). Dates checked against Wikidata or the linked page; texts written for Astereon.",
+            "about": "What happened in astronomy and spaceflight on each day. Dates checked against Wikidata or the linked page; texts written for Astereon.",
             "sources": {
                 "Wikidata": "https://www.wikidata.org (CC0 1.0): dates of launch (P619), landing (P620) and discovery (P575)",
                 "links": "Spanish Wikipedia articles (CC BY-SA 4.0) and the pages of NASA, ESO and LIGO",

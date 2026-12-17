@@ -1,21 +1,20 @@
 /**
  * The events and news panel. Two tabs:
  *
- * - "Eventos" (step 31): what is coming in the next 3 months, seen from
+ * - "Eventos": what is coming in the next 3 months, seen from
  *   Montevideo. Meteor showers, full and new Moons, eclipses, conjunctions
- *   and the ISS's next passes, chosen by Santiago, in date order and grouped
+ *   and the ISS's next passes, in date order and grouped
  *   by month. Tapping one shows the sky at that moment, looking toward it
  *   (main.js does it). The calculations are in src/astro/skyEvents.js.
- * - "Novedades" (step 33): the latest news from NASA Ciencia, ESO and
+ * - "Novedades": the latest news from NASA Ciencia, ESO and
  *   NOIRLab, in Spanish (src/services/news.js). Tapping one opens the full
  *   article on its site, in another tab.
  *
- * Each event also has an "add to calendar" button at its right (step 34,
- * design A1): it offers Google Calendar or an .ics file (src/ui/events/calendar.js),
+ * Each event also has an "add to calendar" button at its right: it offers Google Calendar or an .ics file (src/ui/events/calendar.js),
  * so the phone's calendar reminds even with the app closed.
  *
- * Santiago chose to put the news here (design B) instead of a fourth round
- * button, which would not fit next to the weather summary on a phone.
+ * The news is a tab here rather than a fourth round button, which would
+ * not fit next to the weather summary on a phone.
  * The button ("Eventos") sits with the search and layers buttons; the panel
  * opens at the top, like the weather's, and closes like every panel. It
  * always opens on the events; the tab chosen is kept while it is open.
@@ -83,7 +82,7 @@ export function createEventsPanel({ button, panel }, { texts, location, getSourc
   function currentEvents() {
     const now = new Date();
     const sources = getSources();
-    // The place can change (step 35): it is part of the key, and the object is read each time
+    // The place can change: it is part of the key, and the object is read each time
     const key = `${Math.floor(now / 3_600_000)}|${sources.showers.length}|${sources.issRecord ? 1 : 0}|${placeKey(location)}`;
     if (cache.key !== key) cache = { key, events: skyEvents(now, location, sources) };
     return cache.events;
@@ -188,7 +187,7 @@ export function createEventsPanel({ button, panel }, { texts, location, getSourc
   });
 
   panel.addEventListener("click", (event) => {
-    // Calendar (step 34): the button opens its two choices under the event
+    // Calendar: the button opens its two choices under the event
     const calendarButton = event.target.closest("[data-calendar]");
     if (calendarButton) {
       toggleCalendarMenu(calendarButton);

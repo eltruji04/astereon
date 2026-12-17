@@ -1,10 +1,10 @@
 """Build the 3D landscapes from OpenStreetMap data: the Rambla del Parque
-Rodó with the Facultad de Ingeniería behind (step 20) and the Rambla de
-Pocitos (step 28).
+Rodó with the Facultad de Ingeniería behind and the Rambla de
+Pocitos.
 
 Parque Rodó: the viewpoint is on the Rambla Wilson, at the point closest to
-the Facultad. Pocitos: on the rambla, at the point closest to the spot
-chosen in step 28 (see LANDSCAPES). Around it, OpenStreetMap gives:
+the Facultad. Pocitos: on the rambla, at the point closest to the chosen
+spot (see LANDSCAPES). Around it, OpenStreetMap gives:
 - each building's outline and number of floors (the app raises them as
   blocks: floors × FLOOR_HEIGHT_M);
 - the Parque Rodó and other green areas, the main streets, and the coast.
@@ -74,7 +74,7 @@ TREE_CLEAR_MARGIN_DEG = 1.5
 # The machine room on the roof of the Facultad's tall block (seen in photos;
 # not in OpenStreetMap): its size and height, centered on the block
 FING_ROOF_ROOM_M = (14, 9, 6.4)
-# Pocitos (step 28): OpenStreetMap lacks many of the towers along the
+# Pocitos: OpenStreetMap lacks many of the towers along the
 # rambla. Where it has none, a simple block is added on the first row
 # facing the rambla, like the stylized trees: FILL_SIZE_M wide, FILL_LEVELS
 # floors, every FILL_STEP_M along the rambla, FILL_OFFSET_M inland from it
@@ -114,15 +114,14 @@ LANDSCAPES = {
         "description": "3D landscape seen from the Rambla Wilson, in front of the Facultad de Ingeniería "
         "(Parque Rodó, Montevideo).",
     },
-    # Step 28: the Rambla de Pocitos (Rambla República del Perú), near its
-    # east end, looking west across the bay to Trouville (Santiago chose it
-    # among three spots: Punta Trouville, the middle of the beach and this
-    # one). The query covers the whole bay, so other spots can be tried
+    # The Rambla de Pocitos (Rambla República del Perú), near its
+    # east end, looking west across the bay to Trouville (chosen among
+    # three spots: Punta Trouville, the middle of the beach and this one). The query covers the whole bay, so other spots can be tried
     # with --viewpoint. Gaps in the row of towers are filled (fill_rambla).
     "pocitos": {
         "center": (-34.9115, -56.1500),
         "rambla": ["Rambla República del Perú", "Rambla Mahatma Gandhi", "Rambla Trouvile"],
-        "spot": (-34.9095, -56.1425),  # near the Buceo end, chosen in step 28
+        "spot": (-34.9095, -56.1425),  # near the Buceo end
         "radius": 2600,
         "fill": ["Rambla República del Perú"],
         "description": "3D landscape seen from the Rambla de Pocitos (Montevideo).",
@@ -261,7 +260,7 @@ def coast_crossings(coast, az_deg):
 def fill_rambla(elements, names, local, buildings, coast):
     """
     Adds a simple tower block on the rambla's first row wherever
-    OpenStreetMap has no building there (Pocitos, step 28). Walks along the
+    OpenStreetMap has no building there (Pocitos). Walks along the
     rambla every FILL_STEP_M; the inland side is the one farther from the
     coast. The blocks get "fill": true, so the data says which are made up.
     """

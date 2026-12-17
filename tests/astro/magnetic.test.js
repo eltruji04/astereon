@@ -1,5 +1,5 @@
 /**
- * Step 44: the compass points to magnetic north. In Montevideo, 11.8° west
+ * The compass points to magnetic north. In Montevideo, 11.8° west
  * of true north (IGRF-14 at the FING on 14/12/2026, British Geological
  * Survey; see src/astro/magnetic.js).
  */

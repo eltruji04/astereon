@@ -1,4 +1,4 @@
-"""Build public/data/lightpollution.png, how much city lights brighten the night sky (step 48).
+"""Build public/data/lightpollution.png, how much city lights brighten the night sky.
 
 Source: the New World Atlas of Artificial Night Sky Brightness (Falchi et
 al. 2016). Its GeoTIFF gives, on a 30″ grid (about 900 m) from 85° N to

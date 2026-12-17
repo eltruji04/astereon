@@ -1,6 +1,6 @@
 /**
- * The sky of a special date (step 45): the screen to choose a picture.
- * The three are made at once (Santiago's request); the chosen one is shown
+ * The sky of a special date: the screen to choose a picture.
+ * The three are made at once; the chosen one is shown
  * big, with the three as small buttons below, and "Descargar" and
  * "Compartir" (the phone's share sheet: WhatsApp, Instagram...; only where
  * the browser can share files). A full screen like "Esta noche", that

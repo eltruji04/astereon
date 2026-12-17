@@ -1,5 +1,5 @@
 /**
- * Step 44: from the phone's sensors to a view of the sky (see
+ * From the phone's sensors to a view of the sky (see
  * src/ui/point/orientation.js for the axes and the rotation).
  */
 import { describe, expect, it } from "vitest";

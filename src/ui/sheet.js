@@ -91,7 +91,7 @@ export function createSheet(element, { id, onClose = () => {} }) {
 
 /**
  * Closes whatever panel is open, and resolves once its step in the history
- * is gone (step 44: pointing the phone adds its own step after it).
+ * is gone (pointing the phone adds its own step after it).
  *
  * @returns {Promise<void>}
  */

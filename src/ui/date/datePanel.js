@@ -1,8 +1,7 @@
 /**
- * The sky of a special date (step 45). Santiago chose option A of the test
- * page (the date of the time control is a button) with the contents of
- * option B ("Ese día en el cielo" and "Ese día en la historia") and a big,
- * clear button to make the pictures.
+ * The sky of a special date. The date of the time control is a button
+ * that opens this panel: "Ese día en el cielo", "Ese día en la historia"
+ * and a big, clear button to make the pictures.
  *
  * One panel (a sheet from the bottom on phones, a card at the top right on
  * computers), with two views:

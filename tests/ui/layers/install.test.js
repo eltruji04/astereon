@@ -26,7 +26,7 @@ function installOffer(outcome) {
   return offer;
 }
 
-describe("createInstaller (step 29)", () => {
+describe("createInstaller", () => {
   it("has nothing to offer until the browser says the app can be installed", () => {
     const win = fakeWindow();
     const installer = createInstaller(win);

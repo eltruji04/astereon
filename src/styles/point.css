@@ -1,11 +1,11 @@
 /*
- * Pointing the phone at the sky (step 44, option C): the button that
+ * Pointing the phone at the sky: the button that
  * starts it, and what shows over the sky while pointing (src/ui/point/pointMode.js).
  */
 
 /* "Apuntar": bottom right, just above the time control (src/main.js sets `bottom`).
-   A pill with a viewfinder and its name (16/12: the round icon alone did not say
-   what it did). Under the panels and messages, which cover it when open */
+   A pill with a viewfinder and its name (an icon alone did not say what it
+   did). Under the panels and messages, which cover it when open */
 .point-button {
   position: fixed;
   z-index: 7;

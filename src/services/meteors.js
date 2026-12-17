@@ -1,5 +1,5 @@
 /**
- * Loads the meteor showers (step 31) from public/data/meteors.json, made by
+ * Loads the meteor showers from public/data/meteors.json, made by
  * scripts/data/build_meteors.py from the IMO's Meteor Shower Calendar.
  */
 

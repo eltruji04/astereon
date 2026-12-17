@@ -1,5 +1,5 @@
 /**
- * The sky of a special date (step 45): which part of the sky goes in the
+ * The sky of a special date: which part of the sky goes in the
  * picture, "the most important one of that moment". Pure, tested in
  * tests/ui/date/exportTarget.test.js.
  *

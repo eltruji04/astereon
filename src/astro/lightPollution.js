@@ -1,5 +1,5 @@
 /**
- * The city's sky (step 48): how much artificial light brightens the night
+ * The city's sky: how much artificial light brightens the night
  * sky at a place, and what that leaves to the naked eye.
  *
  * 1. The light: public/data/lightpollution.png, made by

@@ -1,5 +1,5 @@
 /**
- * The search button and panel (step 25). The panel opens at the top of the
+ * The search button and panel. The panel opens at the top of the
  * screen, so the phone's keyboard never covers the text field or the
  * results. Choosing a result closes it and the view flies to the object
  * (main.js does the flying).

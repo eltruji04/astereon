@@ -1,12 +1,12 @@
 /**
- * "Tonight in 30 seconds" (step 32), design C chosen by Santiago: a
+ * "Tonight in 30 seconds": a
  * welcome screen over the whole sky, with big letters, that opens by
  * itself the first time the app is opened each night. It shows the
  * night's note (clouds, Moon and dark hours), three short facts, the
  * clouds hour by hour and what is worth seeing; "Ver el cielo" closes it.
  *
  * It opens again by tapping the weather summary (top left); from here, a
- * link opens the night hour by hour (the weather panel of step 30). It
+ * link opens the night hour by hour (weatherPanel.js). It
  * closes like every panel (sheet.js): the button, Escape or "back".
  * Tapping something in the list shows the sky at that moment, looking
  * toward it (main.js does it).

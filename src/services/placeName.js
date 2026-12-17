@@ -1,6 +1,6 @@
 /**
- * The place's name for the pictures of a special date (step 45): "El cielo
- * de Madrid". Santiago chose to find it automatically (option b).
+ * The place's name for the pictures of a special date: "El cielo
+ * de Madrid", found automatically.
  *
  * - In Montevideo (the FING, or the GPS less than 20 km from it): "Montevideo",
  *   without asking anyone.

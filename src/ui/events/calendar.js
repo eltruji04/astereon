@@ -1,5 +1,5 @@
 /**
- * "Add to calendar" (step 34, option A chosen by Santiago): an event of the
+ * "Add to calendar": an event of the
  * events panel becomes an entry in the phone's calendar, and the calendar
  * is the one that reminds. It needs no server and works on Android and on
  * the iPhone, even with the app closed.
@@ -11,7 +11,7 @@
  * - an .ics file (iCalendar, RFC 5545), which the iPhone's calendar and
  *   most others open, with its own alarm
  *
- * What reminds when (agreed with Santiago):
+ * What reminds when:
  * - ISS pass: 15 minutes before it appears
  * - eclipse: 1 hour before it begins
  * - conjunction and meteor shower: at sunset that night

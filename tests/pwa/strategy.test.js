@@ -1,5 +1,5 @@
 /**
- * Offline rules (step 29): what is kept on the phone and how each request
+ * Offline rules: what is kept on the phone and how each request
  * is answered (src/pwa/strategy.js).
  */
 import { describe, expect, it } from "vitest";
@@ -41,7 +41,7 @@ describe("strategyFor", () => {
   });
 });
 
-describe("isUsable (13/12/2026: GitHub Pages published empty files)", () => {
+describe("isUsable (GitHub Pages once served empty files)", () => {
   it("keeps only answers that are not errors and not empty", async () => {
     const { isUsable } = await import("../../src/pwa/strategy.js");
     expect(isUsable({ ok: true }, 372446)).toBe(true);

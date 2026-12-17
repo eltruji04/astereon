@@ -1,5 +1,5 @@
 /*
- * Events panel (step 31). It uses the weather panel's frame (weather.css:
+ * Events panel. It uses the weather panel's frame (weather.css:
  * opens at the top, header, scrolling body); here, only the list.
  */
 
@@ -77,7 +77,7 @@
   }
 }
 
-/* ---- Tabs (step 33): "Eventos" and "Novedades" ---- */
+/* ---- Tabs: "Eventos" and "Novedades" ---- */
 
 .events-tabs {
   flex: none;
@@ -115,7 +115,7 @@
   color: #000;
 }
 
-/* ---- News (step 33) ---- */
+/* ---- News ---- */
 
 .news-item {
   display: flex;
@@ -173,7 +173,7 @@
   }
 }
 
-/* ---- Add to calendar (step 34, design A1): a button at each event's right ---- */
+/* ---- Add to calendar: a button at each event's right ---- */
 
 .event-row {
   display: grid;

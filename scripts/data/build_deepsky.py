@@ -1,8 +1,7 @@
-"""Build public/data/deepsky.json from OpenNGC (step 26).
+"""Build public/data/deepsky.json from OpenNGC.
 
-Downloads two pinned OpenNGC files and keeps the deep-sky objects chosen by
-Santiago in step 26: the 12 easiest to see from Montevideo without a
-telescope (from a dark place; some look better with binoculars).
+Downloads two pinned OpenNGC files and keeps the 12 deep-sky objects
+easiest to see from Montevideo without a telescope (from a dark place; some look better with binoculars).
 
 Source:
 - OpenNGC v20260501 by Mattia Verga (NGC.csv and addendum.csv): position
@@ -56,7 +55,7 @@ SOURCE_URL = "https://github.com/mattiaverga/OpenNGC"
 # OpenNGC types grouped the way the app draws them
 TYPES = {"G": "galaxy", "GCl": "globular", "OCl": "open", "Cl+N": "nebula", "HII": "nebula", "Neb": "nebula"}
 
-# The objects chosen in step 26, in the order they are listed.
+# The objects, in the order they are listed.
 # Key: app id. "openngc": row name in OpenNGC; "designations": catalog
 # numbers people search for (Messier, NGC, IC).
 OBJECTS = {
@@ -187,7 +186,7 @@ def build(rows):
 
 def write_json(objects):
     meta = {
-        "description": "Deep-sky objects chosen in step 26: the 12 easiest to see from Montevideo without a telescope",
+        "description": "Deep-sky objects: the 12 easiest to see from Montevideo without a telescope",
         "epoch": "J2000.0",
         "generatedBy": "scripts/data/build_deepsky.py",
         "count": len(objects),

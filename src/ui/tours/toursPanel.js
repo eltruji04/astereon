@@ -1,5 +1,5 @@
 /**
- * Guided tours (step 46): the "Recorridos" button, at the bottom left
+ * Guided tours: the "Recorridos" button, at the bottom left
  * (across from "Apuntar"), and the list of tours. On phones the list slides
  * up from the bottom, like the layers panel; on computers it is a card at
  * the top right.

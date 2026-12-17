@@ -1,6 +1,6 @@
 """Download positions and rise/set times from JPL Horizons for places far from Montevideo.
 
-Step 35 lets the app compute the sky from the phone's GPS, anywhere up to
+The app can compute the sky from the phone's GPS, anywhere up to
 65° of latitude. The calculations are the same ones checked for the FING,
 but this checks them somewhere else too: in the northern hemisphere
 (Madrid), on the other side of the world (Sydney) and close to the 65°

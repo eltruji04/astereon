@@ -1,9 +1,9 @@
 /**
- * Draws the Milky Way (step 47, style "C", star dust): a faint glow,
+ * Draws the Milky Way: a faint glow,
  * brighter where the Milky Way is denser, and on top thousands of tiny
  * points, more where it is brighter (see starDust in src/astro/milkyWay.js).
- * Chosen by Santiago over A (5 flat steps, like an atlas) and B (only the
- * soft glow, stronger).
+ * The dots suggest the countless stars too faint to see one by one, closer
+ * to what the eye sees than the flat bands of an atlas.
  *
  * The glow is computed like the sky's color (src/render/skyColor.js): on a
  * grid of one point every few pixels, each turned back from the screen to a

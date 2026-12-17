@@ -1,5 +1,5 @@
 /**
- * The service worker written when the app is built (step 29): it lists the
+ * The service worker written when the app is built: it lists the
  * files to keep, and its version changes when any of them changes.
  */
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";

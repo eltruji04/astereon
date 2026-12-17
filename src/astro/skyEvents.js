@@ -1,5 +1,5 @@
 /**
- * Sky events (step 31): what is coming in the next months, seen from the
+ * Sky events: what is coming in the next months, seen from the
  * FING. Only calculations; the panel is src/ui/events/eventsPanel.js.
  *
  * - Meteor showers: from the IMO table (public/data/meteors.json). The
@@ -36,7 +36,7 @@ const MINUTE_MS = 60_000;
 const HOUR_MS = 60 * MINUTE_MS;
 const DAY_MS = 24 * HOUR_MS;
 
-/** How far ahead the events list looks (chosen in step 31): about 3 months. */
+/** How far ahead the events list looks: about 3 months. */
 export const EVENT_WINDOW_DAYS = 90;
 
 /** Conjunctions closer than this, in degrees, are listed. */
@@ -282,7 +282,7 @@ function bestVisibleMoment(a, b, near, location, observer) {
 // ---------------------------------------------------------------------------
 // ISS passes
 
-/** The ISS's next visible passes (step 27), as events: only the next 3, so they do not fill the list. */
+/** The ISS's next visible passes, as events: only the next 3, so they do not fill the list. */
 export const ISS_PASSES_LISTED = 3;
 
 export function issPassEvents(record, from, location) {

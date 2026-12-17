@@ -1,6 +1,6 @@
 /**
  * Magnetic declination: how far a compass points away from true north.
- * Step 44 points the phone at the sky with its compass, which finds
+ * Pointing the phone at the sky uses its compass, which finds
  * magnetic north; the sky is computed from true north (geographic).
  *
  * In Montevideo the compass points 11.8° west of true north. Value of the

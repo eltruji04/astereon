@@ -1,12 +1,12 @@
 /**
- * Offline rules (step 29): which files the app keeps on the phone, and how
+ * Offline rules: which files the app keeps on the phone, and how
  * each request is answered. Used in two places: by the service worker
  * (src/pwa/serviceWorker.js, which gets this file pasted in when the app is
  * built) and by the build plugin (src/pwa/buildServiceWorker.js), which
  * lists the files to keep. Plain functions, so they can be tested.
  *
- * What is kept (chosen in step 29): everything except the card photos,
- * about 1.5 MB. A photo is kept once its card has been opened.
+ * What is kept: everything except the card photos,
+ * about 2 MB. A photo is kept once its card has been opened.
  */
 
 /** Name of the cache with the app itself; the version changes with every publication. */
@@ -17,7 +17,7 @@ const IMAGE_CACHE = "astereon-images-v1";
 
 /**
  * Data refreshed every 6 hours by GitHub Actions, without a new version of
- * the app: the satellites' orbits (step 27) and the news (step 33).
+ * the app: the satellites' orbits and the news.
  */
 const CHANGING_FILES = ["data/satellites.json", "data/news.json"];
 
@@ -60,8 +60,8 @@ function strategyFor(pathname, base) {
 }
 
 /**
- * Whether an answer from the internet can be kept and used. On 13/12/2026
- * GitHub Pages published some files empty (0 bytes, with status 200: the
+ * Whether an answer from the internet can be kept and used. GitHub Pages
+ * once published some files empty (0 bytes, with status 200: the
  * page and stars.json among them), and the phone kept those empty copies:
  * the app showed nothing, then no stars. An empty file of the app is never
  * right, so it is treated like no answer.

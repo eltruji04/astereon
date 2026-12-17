@@ -5,7 +5,7 @@ import { meridian } from "../../src/astro/referenceLines.js";
 
 const size = { width: 375, height: 700 };
 
-describe("screenRuns (step 43)", () => {
+describe("screenRuns", () => {
   it("draws the meridian looking north as one line down the middle of the screen", () => {
     const frame = fitView(size, { azDeg: 0, altDeg: 30, fovDeg: 100 });
     const runs = screenRuns(frame, meridian(), size);
@@ -36,7 +36,7 @@ describe("screenRuns (step 43)", () => {
   });
 });
 
-describe("placeAlongLine (step 43)", () => {
+describe("placeAlongLine", () => {
   const horizontal = [Array.from({ length: 37 }, (_, i) => ({ x: i * 10, y: 300, hidden: false }))];
 
   it("writes the name in the middle of the visible part, turned with the line", () => {
