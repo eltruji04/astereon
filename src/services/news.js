@@ -1,9 +1,14 @@
 /**
- * The latest astronomy news for the "Novedades" tab, from
- * public/data/news.json. scripts/data/fetch_news.py writes it from the feeds of
- * NASA Ciencia, ESO and NOIRLab (in Spanish); in the published app GitHub
- * Actions refreshes it every 6 hours. Loaded after the stars.
+ * The latest astronomy news for the "Novedades" (News) tab, from
+ * public/data/news.json (in Spanish: NASA Ciencia, ESO and NOIRLab) or
+ * public/data/news-en.json (in English: NASA Science, ESO and NOIRLab).
+ * scripts/data/fetch_news.py writes both from the sources' feeds; in the
+ * published app GitHub Actions refreshes them every 6 hours. Loaded after
+ * the stars.
  */
+
+/** The news file of each language. */
+const NEWS_FILES = { es: "news.json", en: "news-en.json" };
 
 /** At most this many news are shown, newest first. */
 export const MAX_NEWS = 20;
@@ -34,9 +39,13 @@ export function newsItems(data) {
     .slice(0, MAX_NEWS);
 }
 
-/** @returns {Promise<ReturnType<typeof newsItems>>} */
-export async function loadNews() {
-  const response = await fetch(`${import.meta.env.BASE_URL}data/news.json`);
-  if (!response.ok) throw new Error(`Could not load news.json (HTTP ${response.status})`);
+/**
+ * @param {string} lang the app's language ("es" or "en")
+ * @returns {Promise<ReturnType<typeof newsItems>>}
+ */
+export async function loadNews(lang) {
+  const file = NEWS_FILES[lang] ?? "news.json";
+  const response = await fetch(`${import.meta.env.BASE_URL}data/${file}`);
+  if (!response.ok) throw new Error(`Could not load ${file} (HTTP ${response.status})`);
   return newsItems(await response.json());
 }

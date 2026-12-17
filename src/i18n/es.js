@@ -1,10 +1,8 @@
-// User-facing texts in Spanish. Code never contains these strings directly:
-// it reads them from here, so an English file can be added later.
-//
-// To add English: copy this file to en.js,
-// translate it with lang "en", and have main.js import the right one. The
-// data files already keep their texts by language, like
-// { "es": "Sirio", "en": "Sirius" }: pick() chooses this file's language.
+// User-facing texts in Spanish, with the same keys as en.js (a test checks
+// that both files have the same shape). Code never contains these strings
+// directly: src/i18n/index.js gives it one of the two files. The data files
+// keep their texts by language, like { "es": "Sirio", "en": "Sirius" }:
+// pick() chooses this file's language.
 
 import constellations from "./constellations.es.js";
 import constellationGenitives from "./constellationGenitives.js";
@@ -39,6 +37,8 @@ export default {
    * @returns {string | null} null when the field is missing
    */
   pick: (field) => field?.[LANG] ?? null,
+  /** A data text that is the same in every language (a string, like "NASA") or kept by language ({es, en}). */
+  textOf: (value) => (typeof value === "string" ? value : (value?.[LANG] ?? null)),
   formatNumber,
 
   sky: {
@@ -194,6 +194,8 @@ export default {
   },
   // Constellation names by IAU abbreviation, e.g. Car -> "la Quilla"
   constellations,
+  /** Other names the search also finds (en.js has "Southern Cross"...; in Spanish the names above are the usual ones) */
+  constellationAliases: {},
   /** The name on its own, without the article, to write it on the sky or list it: Car -> "Quilla". */
   constellationName: (abbreviation) => constellations[abbreviation].replace(/^(el|la|los|las) /, ""),
   // Latin genitives, for catalog names like "Beta Hydri"
@@ -206,7 +208,14 @@ export default {
     button: "Capas",
     title: "Capas",
     // The groups of the panel ("Para aprender" has the lines that teach)
-    groups: { mode: "Modo", sky: "En el cielo", learn: "Para aprender", view: "Vista", where: "Desde dónde mirás" },
+    groups: {
+      mode: "Modo",
+      sky: "En el cielo",
+      learn: "Para aprender",
+      view: "Vista",
+      where: "Desde dónde mirás",
+      language: "Idioma",
+    },
     // Modes: one tap shows a set of layers (src/ui/layers/layers.js)
     modes: {
       simple: {
@@ -302,6 +311,8 @@ export default {
         polar: "Astereon todavía no funciona tan cerca de los polos (más de 65° de latitud).",
       },
     },
+    // The language of the app: each name written in its own language
+    languages: { es: "Español", en: "English" },
     // Every source and license (star catalog, names, fonts, photos, map data)
     allCredits: "Créditos y fuentes",
     allCreditsUrl: "https://github.com/eltruji04/astereon#data",

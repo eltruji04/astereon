@@ -17,9 +17,9 @@ const IMAGE_CACHE = "astereon-images-v1";
 
 /**
  * Data refreshed every 6 hours by GitHub Actions, without a new version of
- * the app: the satellites' orbits and the news.
+ * the app: the satellites' orbits and the news (in Spanish and in English).
  */
-const CHANGING_FILES = ["data/satellites.json", "data/news.json"];
+const CHANGING_FILES = ["data/satellites.json", "data/news.json", "data/news-en.json"];
 
 /**
  * Whether a built file is kept on the phone when the app is installed.

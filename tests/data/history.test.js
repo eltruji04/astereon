@@ -19,14 +19,18 @@ describe("history.json", () => {
     expect(keys).toEqual([...keys].sort());
   });
 
-  it("has a title, a text, a kind and an https link in every fact", () => {
+  it.each(["es", "en"])("has a title, a text, a kind and an https link in every fact (%s)", (lang) => {
     for (const item of items) {
       expect(item.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(["launch", "landing", "discovery", "event"]).toContain(item.kind);
-      expect(item.title.length).toBeGreaterThan(2);
-      expect(item.text.length).toBeGreaterThan(20);
-      expect(item.url).toMatch(/^https:\/\//);
+      expect(item.title[lang].length).toBeGreaterThan(2);
+      expect(item.text[lang].length).toBeGreaterThan(20);
+      expect(item.url[lang]).toMatch(/^https:\/\//);
     }
+  });
+
+  it("links English readers to English pages", () => {
+    for (const item of items) expect(item.url.en, item.title.en).not.toMatch(/es\.wikipedia\.org/);
   });
 
   it("dates every fact from Wikidata as Wikidata has it, to the day", () => {
@@ -34,7 +38,7 @@ describe("history.json", () => {
     for (const item of items.filter((i) => i.qid)) {
       const values = wikidata[item.qid][prop[item.kind]];
       const match = values.find((value) => value.date === item.date);
-      expect(match, `${item.title}`).toBeDefined();
+      expect(match, `${item.title.es}`).toBeDefined();
       expect(match.precision).toBe(11);
       expect(match.gregorian).toBe(true);
     }

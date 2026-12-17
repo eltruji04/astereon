@@ -61,7 +61,8 @@ export function buildSearchIndex(stars, bodies, texts, constellations = [], deep
   }
   for (const constellation of constellations) {
     const name = texts.constellationName(constellation.id);
-    const keys = [...new Set([normalize(name), normalize(constellation.latin)])];
+    const aliases = texts.constellationAliases[constellation.id] ?? [];
+    const keys = [...new Set([name, constellation.latin, ...aliases].map(normalize))];
     // On a tie, a constellation goes after the stars brighter than magnitude
     // 1 and before the rest; the best known ones (rank 1) first
     entries.push({ kind: "constellation", id: constellation.id, name, keys, mag: constellation.rank, constellation });

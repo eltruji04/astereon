@@ -1,0 +1,208 @@
+{
+  "meta": {
+    "description": "Latest astronomy news in English for the app's news tab",
+    "fetchedUtc": "2026-12-17T13:40:59Z",
+    "generatedBy": "scripts/data/fetch_news.py",
+    "sources": [
+      {
+        "id": "nasa",
+        "name": "NASA Science",
+        "feed": "https://science.nasa.gov/feed/",
+        "site": "https://science.nasa.gov",
+        "license": "Public domain"
+      },
+      {
+        "id": "eso",
+        "name": "ESO",
+        "feed": "https://www.eso.org/public/news/feed/",
+        "site": "https://www.eso.org/public/",
+        "license": "CC BY 4.0"
+      },
+      {
+        "id": "noirlab",
+        "name": "NOIRLab",
+        "feed": "https://noirlab.edu/public/news/feed/",
+        "site": "https://noirlab.edu/public/",
+        "license": "CC BY 4.0"
+      }
+    ]
+  },
+  "items": [
+    {
+      "source": "nasa",
+      "title": "Cosmic Origins at AAS 249, Jan 2026",
+      "summary": "The 249th AAS meeting (joint with the Historical Astronomy Division) will be held 10–14 January 2027 in Salt Lake City at the Salt Palace Convention Center.",
+      "url": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/cosmic-origins-at-aas-249-jan-2026/",
+      "date": "2026-12-17T12:07:23Z",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/mission/35th-anniversary/logo-aas.jpg?w=320&h=320&fit=clip"
+    },
+    {
+      "source": "nasa",
+      "title": "Fornax Initiative at AAS 249, January 2027",
+      "summary": "Cloud-Based Workflows for NASA Astrophysics Data. This Splinter will introduce astronomers to cloud-based workflows for discovering, accessing, visualizing, and analyzing NASA Astrophysics Data.",
+      "url": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/fornax-initiative-at-aas-249-january-2027/",
+      "date": "2026-12-17T12:07:16Z",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/mission/35th-anniversary/logo-aas.jpg?w=320&h=320&fit=clip"
+    },
+    {
+      "source": "nasa",
+      "title": "Terra’s Parting Shot",
+      "summary": "The NASA satellite imaged the Mississippi River Delta one last time, concluding nearly 27 years of observing Earth’s land, oceans, and atmosphere.",
+      "url": "https://science.nasa.gov/earth/earth-observatory/terras-parting-shot/",
+      "date": "2026-12-17T05:00:00Z",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/terra’s-parting-shot/terrafirstlast_tmo_20261130_th.jpg?w=320&h=320&fit=clip"
+    },
+    {
+      "source": "nasa",
+      "title": "Perseverance Update: Thirty Scientists, Two Maps, One Crater Rim",
+      "summary": "Written by Margaret Deahn, Ph.D. candidate at Purdue University Dec. 7, 2026 In August of 2024, NASA’s Mars 2020 Perseverance rover began traversing the Jezero crater rim. But before the rover could begin its climb, the team needed a context map to help them identify targets of…",
+      "url": "https://science.nasa.gov/blog/perseverance-update-thirty-scientists-two-maps-one-crater-rim/",
+      "date": "2026-12-16T23:03:19Z",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/mars2020/2026/perseverance-rover-updates/Perseverance_Mars2020_blog_infographic_12-07-2026-jgre70427-fig-0003-m.jpg?w=320&h=320&fit=clip"
+    },
+    {
+      "source": "nasa",
+      "title": "Send Your Name With Artemis",
+      "summary": "ArtemisArtemisArtemis OverviewArtemis AccordsJoin ArtemisArtemis IArtemis IIArtemis IIIArtemis III OverviewArtemis III CrewOrion SpacecraftSpace Launch System RocketExploration Ground SystemsHuman Landing SystemArtemis ScienceArtemis IVArtemis IV OverviewOrion SpacecraftSpace…",
+      "url": "https://www.nasa.gov/send-your-name-with-artemis/",
+      "date": "2026-12-16T21:34:44Z",
+      "image": "https://www.nasa.gov/wp-content/uploads/2024/01/artemis-logo-reveal-1080p.gif"
+    },
+    {
+      "source": "nasa",
+      "title": "NASA’s X-59 Completes 50th Flight",
+      "summary": "NASA’s X-59 quiet supersonic research aircraft completed its historic 50th flight Dec. 15, bringing the team even closer to measuring the aircraft’s unique sounds in the coming year. The flight, based out of NASA’s Armstrong Flight Research Center in Edwards, California, helped…",
+      "url": "https://www.nasa.gov/blogs/quesst/2026/12/16/nasas-x-59-completes-50th-flight/",
+      "date": "2026-12-16T21:13:32Z",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/afrc2026-0268-05.jpg"
+    },
+    {
+      "source": "noirlab",
+      "title": "Astronomers Discover Most Chemically Pristine Galaxy Ever Observed",
+      "summary": "Using the Gemini South telescope in Chile, an international team of astronomers has discovered the most chemically pristine galaxy ever. Named UMP-DLA-1, this galaxy has a chemical composition consisting almost entirely of hydrogen and helium created in the Big Bang. This makes…",
+      "url": "https://noirlab.edu/public/news/noirlab2632/",
+      "date": "2026-12-16T16:00:00Z",
+      "image": "https://storage.noirlab.edu/media/archives/images/thumb300y/noirlab2632a.jpg"
+    },
+    {
+      "source": "noirlab",
+      "title": "DOE and NSF Mark Inauguration of Vera C. Rubin Observatory in Chile",
+      "summary": "NSF–DOE Vera C. Rubin Observatory was officially inaugurated today at its mountaintop site in Chile, celebrating a major milestone for the international effort behind the observatory and its decade-long survey of the southern sky. The celebration of recent successes includes the…",
+      "url": "https://noirlab.edu/public/news/noirlab2631/",
+      "date": "2026-12-11T21:56:33Z",
+      "image": "https://storage.noirlab.edu/media/archives/images/thumb300y/noirlab2631a.jpg"
+    },
+    {
+      "source": "eso",
+      "title": "Gas found in youngest \"dead\" galaxy deepens cosmic mystery",
+      "summary": "Astronomers have discovered that a galaxy that shut down when the Universe was still young had plenty to keep it going. Using the Atacama Large Millimeter/submillimeter Array (ALMA), the team found a large reservoir of gas in this galaxy. The gas provides the raw material needed…",
+      "url": "https://www.eso.org/public/news/eso2615/",
+      "date": "2026-12-10T08:00:00Z",
+      "image": "https://cdn.eso.org/images/thumb300y/eso2615a.jpg"
+    },
+    {
+      "source": "noirlab",
+      "title": "Exploring the Hidden Universe",
+      "summary": "The night sky holds far more than our eyes can see. Stars emerge inside clouds of dust, stellar explosions leave behind extraordinary remnants, and colliding galaxies trigger new generations of stars. Using previously unreleased images from NSF NOIRLab, funded by the U.S…",
+      "url": "https://noirlab.edu/public/news/noirlab2630/",
+      "date": "2026-12-01T21:30:00Z",
+      "image": "https://storage.noirlab.edu/media/archives/images/thumb300y/exploring-the-hidden-universe.jpg"
+    },
+    {
+      "source": "eso",
+      "title": "ESO statement on approval of launch of one million space data centres",
+      "summary": "On 25 November, the Federal Communications Commission (FCC), a US federal agency, announced that it has authorised SpaceX to deploy a constellation of one million satellites for data centres in space.",
+      "url": "https://www.eso.org/public/news/eso2614/",
+      "date": "2026-11-26T17:00:00Z",
+      "image": "https://cdn.eso.org/images/thumb300y/eso2607a.jpg"
+    },
+    {
+      "source": "noirlab",
+      "title": "Dark Energy Camera Captures the Betta Fish Nebula Swimming Through Space",
+      "summary": "Wispy blue ribbons of stellar matter float deep in the cosmos, appearing like the waving tails of betta fish. This stunning snapshot features the best, most detailed view of supernova remnant SNR G295.5+09.7 to date. It was captured by the U.S. Department of Energy-fabricated…",
+      "url": "https://noirlab.edu/public/news/noirlab2629/",
+      "date": "2026-11-23T16:00:00Z",
+      "image": "https://storage.noirlab.edu/media/archives/images/thumb300y/noirlab2629a.jpg"
+    },
+    {
+      "source": "noirlab",
+      "title": "NSF NOIRLab-operated Facilities Capture Brightening Nearby Supernova",
+      "summary": "Newly discovered supernova SN 2026ahvu in the nearby spiral galaxy NGC 1433 bedazzles new images from the Dark Energy Camera and the International Gemini Observatory. Caught early and still approaching its expected maximum brightness, SN 2026ahvu gives astronomers a valuable…",
+      "url": "https://noirlab.edu/public/news/noirlab2628/",
+      "date": "2026-11-12T21:23:32Z",
+      "image": "https://storage.noirlab.edu/media/archives/images/thumb300y/noirlab2628a.jpg"
+    },
+    {
+      "source": "noirlab",
+      "title": "Astronomers Discover Nāpōwawāʻenakaulua, the Oldest Compact Quasar Pair in the Universe",
+      "summary": "The oldest pair of compact quasars ever observed has been found only 900 million years after the Big Bang. Scientists say there is no theoretical explanation for how the pair of actively feeding black holes grew so massive at such an early time in the history of the Universe…",
+      "url": "https://noirlab.edu/public/news/noirlab2627/",
+      "date": "2026-11-10T18:00:00Z",
+      "image": "https://storage.noirlab.edu/media/archives/images/thumb300y/noirlab2627a.jpg"
+    },
+    {
+      "source": "noirlab",
+      "title": "NSF–DOE Vera C. Rubin Observatory Reveals Its First Dwarf Planet Candidate in Our Solar System",
+      "summary": "In the outer reaches of our Solar System, beyond the orbit of Pluto, NSF–DOE Vera C. Rubin Observatory has spotted 2026 ED138 — a large, bright trans-Neptunian object that scientists have identified as a dwarf planet candidate. The observations were announced today by the…",
+      "url": "https://noirlab.edu/public/news/noirlab2626/",
+      "date": "2026-10-27T18:45:00Z",
+      "image": "https://storage.noirlab.edu/media/archives/images/thumb300y/noirlab2626a.jpg"
+    },
+    {
+      "source": "eso",
+      "title": "Dead star and planetary bodies: astronomers spot unique disc of debris that foretells Solar System’s future",
+      "summary": "Astronomers using the European Southern Observatory’s Very Large Telescope (ESO’s VLT) have found a rare disc of debris around a dead star that provides a glimpse of what may happen to our Solar System. Unlike in similar systems previously found, the debris — the leftovers of…",
+      "url": "https://www.eso.org/public/news/eso2613/",
+      "date": "2026-10-27T13:00:00Z",
+      "image": "https://cdn.eso.org/images/thumb300y/eso2613a.jpg"
+    },
+    {
+      "source": "noirlab",
+      "title": "Seagull Nebula Through the Eyes of NSF–DOE Vera C. Rubin Observatory Commissioning Camera",
+      "summary": "Two years ago this month, NSF–DOE Vera C. Rubin Observatory’s engineering test camera, named the LSST Commissioning Camera (ComCam), began capturing images of the sky to prepare for the revolutionary Legacy Survey of Space and Time, which began earlier this year. This image…",
+      "url": "https://noirlab.edu/public/news/noirlab2625/",
+      "date": "2026-10-22T16:00:00Z",
+      "image": "https://storage.noirlab.edu/media/archives/images/thumb300y/noirlab2625a.jpg"
+    },
+    {
+      "source": "eso",
+      "title": "Milky Way's fastest star orbits our supermassive black hole so closely it feels its spin",
+      "summary": "Astronomers have discovered the fastest known star in our galaxy, the Milky Way, orbiting the black hole at its centre. The star, named S301, was detected with the European Southern Observatory’s Very Large Telescope Interferometer (ESO’s VLTI) and reaches speeds of 25 000 km/s…",
+      "url": "https://www.eso.org/public/news/eso2612/",
+      "date": "2026-08-19T15:00:00Z",
+      "image": "https://cdn.eso.org/images/thumb300y/eso2612a.jpg"
+    },
+    {
+      "source": "eso",
+      "title": "Astronomers find strongest evidence yet that Betelgeuse has a companion",
+      "summary": "At long last, astronomers have firm evidence that Betelgeuse, one of the most famous stars in the night sky, is not alone. Using the European Southern Observatory’s Very Large Telescope (ESO's VLT), a team led by French researcher Miguel Montargès obtained the clearest image…",
+      "url": "https://www.eso.org/public/news/eso2611/",
+      "date": "2026-07-28T12:00:00Z",
+      "image": "https://cdn.eso.org/images/thumb300y/eso2611a.jpg"
+    },
+    {
+      "source": "eso",
+      "title": "New ‘exomoon’ detection challenges cosmic labels",
+      "summary": "Observations made with the European Southern Observatory’s Very Large Telescope (ESO’s VLT) have revealed evidence for a moon-like object in the CD-35 2722 system. Unlike moons in our Solar System, the newly found object does not orbit a planet, raising questions about what to…",
+      "url": "https://www.eso.org/public/news/eso2610/",
+      "date": "2026-07-22T15:00:00Z",
+      "image": "https://cdn.eso.org/images/thumb300y/eso2610a.jpg"
+    },
+    {
+      "source": "eso",
+      "title": "Faintest planet ever imaged from Earth found after more than 10 years of hide-and-seek",
+      "summary": "A team of astronomers have discovered a third planet orbiting the star Beta Pictoris. The new planet, Beta Pictoris d, is 100 times fainter than Beta Pictoris b — the first planet discovered in the same system — and is among the lightest exoplanets ever to be imaged from the…",
+      "url": "https://www.eso.org/public/news/eso2609/",
+      "date": "2026-07-15T12:00:00Z",
+      "image": "https://cdn.eso.org/images/thumb300y/eso2609a.jpg"
+    },
+    {
+      "source": "eso",
+      "title": "Older than the Sun: Astronomers find new clues to the origin of interstellar comet 3I/ATLAS",
+      "summary": "Astronomers have used the European Southern Observatory's Very Large Telescope (ESO's VLT) to study the composition of 3I/ATLAS, the brightest interstellar object ever seen, in detail. By measuring specific chemical fingerprints — the first observations of this kind for a comet…",
+      "url": "https://www.eso.org/public/news/eso2608/",
+      "date": "2026-07-06T09:00:00Z",
+      "image": "https://cdn.eso.org/images/thumb300y/eso2608a.jpg"
+    }
+  ]
+}

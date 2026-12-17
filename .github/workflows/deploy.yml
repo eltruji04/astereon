@@ -62,8 +62,9 @@ jobs:
       - name: Update satellite orbits
         run: python3 scripts/data/fetch_satellites.py
 
-      # Latest news from NASA Ciencia, ESO and NOIRLab (in Spanish), into
-      # public/data/news.json (only for this build: nothing is committed).
+      # Latest news from NASA, ESO and NOIRLab, in Spanish into
+      # public/data/news.json and in English into news-en.json (only for this
+      # build: nothing is committed).
       # A source that does not answer keeps its news from the repository's copy.
       - name: Update news
         run: python3 scripts/data/fetch_news.py

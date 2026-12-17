@@ -47,8 +47,8 @@ export function tonightContent({ sky, note, forecast, isTonight }, texts, locati
   const facts = `
     <dl class="tonight-facts">
       <div><dt>${t.factDark}</dt><dd>${t.hours(number(Math.round(note.dark.hours)))}</dd></div>
-      <div><dt>${t.factMoon}</dt><dd>${number(moon.litPct)} %</dd></div>
-      <div><dt>${t.factClouds}</dt><dd>${note.cloudPct === null ? "–" : `${number(note.cloudPct)} %`}</dd></div>
+      <div><dt>${t.factMoon}</dt><dd>${texts.weather.percent(number(moon.litPct))}</dd></div>
+      <div><dt>${t.factClouds}</dt><dd>${note.cloudPct === null ? "–" : texts.weather.percent(number(note.cloudPct))}</dd></div>
     </dl>`;
 
   // Clouds hour by hour, from sunset to sunrise; the dark hours stand out
@@ -60,7 +60,7 @@ export function tonightContent({ sky, note, forecast, isTonight }, texts, locati
       const cloud = hour.cloudPct ?? 0;
       const dark = hour.time >= darkFrom && hour.time <= darkTo;
       const label = new Date(hour.time).getUTCHours() % 3 === 0 ? clock(hour.time).slice(0, 2) : "";
-      return `<span class="tonight-bar${dark ? " is-dark" : ""}" title="${clock(hour.time)} · ${number(cloud)} %">
+      return `<span class="tonight-bar${dark ? " is-dark" : ""}" title="${clock(hour.time)} · ${texts.weather.percent(number(cloud))}">
         <span class="tonight-bar-fill" style="height:${Math.max(cloud, 3)}%"></span><span class="tonight-bar-label">${label}</span></span>`;
     })
     .join("");

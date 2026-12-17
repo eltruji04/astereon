@@ -27,6 +27,45 @@ const starCards = Object.entries(cards).filter(([key]) => starsById.has(key));
 const deepSkyById = new Map(read("data/deepsky.json").objects.map((o) => [o.id, o]));
 const deepSkyCards = Object.entries(cards).filter(([key]) => deepSkyById.has(key));
 
+/** How each fact is worded in each language. */
+const WORDS = {
+  es: {
+    highest: /(?:llega a|suben? hasta|sube como mucho) (\d+)°/,
+    neverSets: "nunca se pone",
+    lowest: /a solo (\d+)° del horizonte/,
+    month: /a medianoche en (\p{L}+)/u,
+    inclination: /hasta los (\d+,\d)° de latitud/,
+    overhead: /justo por encima/,
+    hubble: /hacia el norte, a 30° de altura como mucho/,
+    canopus: "más de 21 horas",
+  },
+  en: {
+    highest: /(?:reaches|rises? to|rises at most) (\d+)°/,
+    neverSets: "never sets",
+    lowest: /only (\d+)° above the \w+ horizon/,
+    month: /at midnight in (\p{L}+)/u,
+    inclination: /up to (\d+\.\d)° of latitude/,
+    overhead: /right overhead/,
+    hubble: /toward the north, at most 30° high/,
+    canopus: "more than 21 hours",
+  },
+};
+const LANGS = Object.keys(WORDS);
+const MONTHS_EN = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
 const MONTHS = [
   "enero",
   "febrero",
@@ -56,26 +95,34 @@ function midnightMonth(object) {
     const offMs = Math.abs(nearestCulmination(target, midnight, FING).date - midnight);
     if (!best || offMs < best.offMs) best = { offMs, month: midnight.getUTCMonth() };
   }
-  return MONTHS[best.month];
+  return { es: MONTHS[best.month], en: MONTHS_EN[best.month] };
 }
 
 describe("Montevideo facts in the card texts", () => {
-  it.each(starCards)("%s", (key, card) => {
+  it.each(starCards.flatMap(([key, card]) => LANGS.map((lang) => [key, lang, card])))("%s (%s)", (key, lang, card) => {
     const star = starsById.get(key);
-    const text = card.summary.es;
+    const text = card.summary[lang];
+    const w = WORDS[lang];
 
-    // "llega a 72° de altura", "sube hasta 27°", "sube como mucho 9°"
-    const highest = text.match(/(?:llega a|sube hasta|sube como mucho) (\d+)°/);
+    // "llega a 72° de altura", "sube hasta 27°", "sube como mucho 9°" ("reaches 72° high"...)
+    const highest = text.match(w.highest);
     if (highest) expect(Math.abs(Number(highest[1]) - highestDeg(star))).toBeLessThan(0.6);
 
-    expect(text.includes("nunca se pone")).toBe(neverSets(star));
+    expect(text.includes(w.neverSets)).toBe(neverSets(star));
 
     // "a solo 2° del horizonte sur": its lowest point
-    const lowest = text.match(/a solo (\d+)° del horizonte/);
+    const lowest = text.match(w.lowest);
     if (lowest) expect(Math.abs(Number(lowest[1]) - (Math.abs(star.decDeg) - (90 - POLE_ALT_DEG)))).toBeLessThan(0.6);
 
     // Every star card says something about Montevideo
     expect(text).toMatch(/Montevideo/);
+  });
+
+  it("both languages give the same numbers", () => {
+    // The English text says the same as the Spanish one: same heights and degrees
+    const numbers = (text) => (text.match(/\d+(?=°)/g) ?? []).join(" ");
+    for (const [key, card] of Object.entries(cards))
+      expect(numbers(card.summary.en), key).toBe(numbers(card.summary.es));
   });
 
   it("Canopus spends more than 21 hours a day above the horizon", () => {
@@ -84,7 +131,7 @@ describe("Montevideo facts in the card texts", () => {
     const rise = nextRiseSet(target, new Date("2026-12-11T00:00:00Z"), FING, "rise");
     const set = nextRiseSet(target, rise, FING, "set");
     expect((set - rise) / 3_600_000).toBeGreaterThan(21);
-    expect(cards.canopus.summary.es).toContain("más de 21 horas");
+    for (const lang of LANGS) expect(cards.canopus.summary[lang]).toContain(WORDS[lang].canopus);
   });
 
   it("Canopus never rises from Madrid (40.4° N)", () => {
@@ -98,23 +145,27 @@ describe("Montevideo facts in the deep-sky card texts", () => {
     expect(deepSkyCards).toHaveLength(12);
   });
 
-  it.each(deepSkyCards)("%s", (key, card) => {
-    const object = deepSkyById.get(key);
-    const text = card.summary.es;
+  it.each(deepSkyCards.flatMap(([key, card]) => LANGS.map((lang) => [key, lang, card])))(
+    "%s (%s)",
+    (key, lang, card) => {
+      const object = deepSkyById.get(key);
+      const text = card.summary[lang];
+      const w = WORDS[lang];
 
-    // "llega a 77° de altura", "suben hasta 31°", "sube como mucho 14°"
-    const highest = text.match(/(?:llega a|suben? hasta|sube como mucho) (\d+)°/);
-    if (highest) expect(Math.abs(Number(highest[1]) - highestDeg(object))).toBeLessThan(0.6);
+      // "llega a 77° de altura", "suben hasta 31°", "sube como mucho 14°"
+      const highest = text.match(w.highest);
+      if (highest) expect(Math.abs(Number(highest[1]) - highestDeg(object))).toBeLessThan(0.6);
 
-    expect(text.includes("nunca se pone")).toBe(neverSets(object));
+      expect(text.includes(w.neverSets)).toBe(neverSets(object));
 
-    // "pasa por lo más alto a medianoche en octubre"
-    const month = text.match(/a medianoche en (\p{L}+)/u);
-    expect(month, "says when it is highest at midnight").not.toBeNull();
-    expect(month[1]).toBe(midnightMonth(object));
+      // "pasa por lo más alto a medianoche en octubre" ("is highest at midnight in October")
+      const month = text.match(w.month);
+      expect(month, "says when it is highest at midnight").not.toBeNull();
+      expect(month[1]).toBe(midnightMonth(object)[lang]);
 
-    expect(text).toMatch(/Montevideo/);
-  });
+      expect(text).toMatch(/Montevideo/);
+    },
+  );
 });
 
 describe("Montevideo facts in the satellite card texts", () => {
@@ -131,20 +182,25 @@ describe("Montevideo facts in the satellite card texts", () => {
     });
   const highestOf = (passes) => Math.max(...passes.map((p) => p.highest.altDeg));
 
-  it.each(["iss", "tiangong", "hubble"])("%s: the inclination in the text is the orbit's", (id) => {
-    // "llega hasta los 51,6° de latitud": a satellite never goes farther from
-    // the equator than its orbit's inclination
-    const inclination = satellites.find((s) => s.id === id).omm.INCLINATION;
-    const said = cards[id].summary.es.match(/hasta los (\d+,\d)° de latitud/);
-    expect(Number(said[1].replace(",", "."))).toBeCloseTo(inclination, 1);
-  });
+  it.each(["iss", "tiangong", "hubble"].flatMap((id) => LANGS.map((lang) => [id, lang])))(
+    "%s (%s): the inclination in the text is the orbit's",
+    (id, lang) => {
+      // "llega hasta los 51,6° de latitud": a satellite never goes farther from
+      // the equator than its orbit's inclination
+      const inclination = satellites.find((s) => s.id === id).omm.INCLINATION;
+      const said = cards[id].summary[lang].match(WORDS[lang].inclination);
+      expect(Number(said[1].replace(",", "."))).toBeCloseTo(inclination, 1);
+    },
+  );
 
   it("the ISS and Tiangong can pass almost overhead", () => {
     // Their orbits reach farther south than Montevideo (34.9°)
     expect(highestOf(passesOf("iss"))).toBeGreaterThan(80);
     expect(highestOf(passesOf("tiangong"))).toBeGreaterThan(80);
-    expect(cards.iss.summary.es).toMatch(/justo por encima/);
-    expect(cards.tiangong.summary.es).toMatch(/justo por encima/);
+    for (const lang of LANGS) {
+      expect(cards.iss.summary[lang]).toMatch(WORDS[lang].overhead);
+      expect(cards.tiangong.summary[lang]).toMatch(WORDS[lang].overhead);
+    }
   });
 
   it("Hubble is always seen to the north, at most 30° high", () => {
@@ -155,6 +211,6 @@ describe("Montevideo facts in the satellite card texts", () => {
       const fromNorth = Math.min(pass.highest.azDeg, 360 - pass.highest.azDeg);
       expect(fromNorth).toBeLessThan(45);
     }
-    expect(cards.hubble.summary.es).toMatch(/hacia el norte, a 30° de altura como mucho/);
+    for (const lang of LANGS) expect(cards.hubble.summary[lang]).toMatch(WORDS[lang].hubble);
   });
 });

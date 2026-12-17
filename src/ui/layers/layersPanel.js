@@ -20,6 +20,8 @@
  *   "Mi ubicación" (the GPS), instead of the two pairs of buttons of steps
  *   28 and 35 (landscape and place), which looked alike. Under it, where
  *   that is, or the coordinates with an "Actualizar" button.
+ * - "Idioma": Español | English, each name in its own language, so it can
+ *   be found whatever language the app is in. Choosing one reloads the page.
  * - At the bottom, small: the credits and, when the browser can install
  *   the app, an "Instalar app" button.
  *
@@ -105,6 +107,8 @@ const ICONS = {
  * @param {() => void} options.onPlaceRefresh "Actualizar" was tapped (ask the GPS again)
  * @param {() => {limitMag: number, bortle: number} | null} [options.getCitySky] the city's sky at
  *   the place, for its button's description; null until the map loads
+ * @param {readonly string[]} [options.languages] the app's languages ("es", "en"), for the language row
+ * @param {(lang: string) => void} [options.onLanguageChange] another language was chosen
  * @returns {{close: () => void, refresh: () => void, readonly isOpen: boolean}}
  */
 export function createLayersPanel(
@@ -122,6 +126,8 @@ export function createLayersPanel(
     onPlaceChoose,
     onPlaceRefresh,
     getCitySky = () => null,
+    languages = [],
+    onLanguageChange,
   },
 ) {
   const t = texts.layers;
@@ -197,6 +203,20 @@ export function createLayersPanel(
       <p class="place-status${line.error ? " place-error" : ""}" aria-live="polite">${line.text}${refresh}</p>`;
   };
 
+  /** "Idioma": one button per language, each name in its own language. */
+  const language = () => {
+    if (languages.length < 2) return "";
+    const buttons = languages
+      .map(
+        (id) =>
+          `<button class="place-option" type="button" role="radio" aria-checked="${id === texts.lang}" lang="${id}" data-lang="${id}">${t.languages[id]}</button>`,
+      )
+      .join("");
+    return `
+      <h3 class="layers-group" id="layers-group-language">${t.groups.language}</h3>
+      <div class="place-choice" role="radiogroup" aria-labelledby="layers-group-language">${buttons}</div>`;
+  };
+
   const footer = () => {
     const install = installer?.available
       ? `<button class="install-button" type="button" data-action="install" aria-label="${t.install.label}" title="${t.install.label}">${INSTALL_ICON}${t.install.button}</button>`
@@ -225,6 +245,7 @@ export function createLayersPanel(
         ${group("view", [...LAYER_GROUPS.view, "night"])}
         <p class="layers-tip" aria-live="polite">${tip()}</p>
         ${where()}
+        ${language()}
         ${footer()}
       </div>`;
   }
@@ -258,6 +279,11 @@ export function createLayersPanel(
     }
     if (event.target.closest('[data-action="refresh-place"]')) {
       onPlaceRefresh();
+      return;
+    }
+    const lang = event.target.closest("[data-lang]")?.dataset.lang;
+    if (lang) {
+      if (lang !== texts.lang) onLanguageChange?.(lang);
       return;
     }
     const mode = event.target.closest("[data-mode]")?.dataset.mode;

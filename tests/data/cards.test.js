@@ -46,6 +46,7 @@ describe("cards.json", () => {
 
   it.each(entries)("%s has a text and the sources of its facts", (_key, card) => {
     expect(card.summary.es.length).toBeGreaterThan(40);
+    expect(card.summary.en.length).toBeGreaterThan(40);
     expect(card.sources.length).toBeGreaterThan(0);
     for (const source of card.sources) {
       expect(source.label).toBeTruthy();
@@ -57,18 +58,24 @@ describe("cards.json", () => {
     expect(card.links.length).toBeGreaterThan(0);
     for (const link of card.links) {
       expect(link.label.es).toBeTruthy();
-      expect(isHttps(link.url)).toBe(true);
+      expect(link.label.en).toBeTruthy();
+      // One address for every language, or one per language (Wikipedia in Spanish and in English)
+      const urls = typeof link.url === "string" ? [link.url] : [link.url.es, link.url.en];
+      for (const url of urls) expect(isHttps(url)).toBe(true);
+      if (typeof link.url !== "string") expect(link.url.en).toMatch(/^https:\/\/en\.wikipedia\.org\/wiki\//);
     }
   });
 
   it.each(entries.filter(([, card]) => card.image))(
     "%s: the photo has credit, license, source and its file",
     (_key, { image }) => {
-      expect(image.credit).toBeTruthy();
+      if (typeof image.credit === "string") expect(image.credit).toBeTruthy();
+      else expect(image.credit.es && image.credit.en).toBeTruthy();
       expect(image.license).toBeTruthy();
       expect(image.license in texts.card.licenses || /^CC /.test(image.license)).toBe(true);
       expect(isHttps(image.sourceUrl)).toBe(true);
       expect(image.alt.es).toBeTruthy();
+      expect(image.alt.en).toBeTruthy();
       expect(image.width).toBeGreaterThan(0);
       expect(image.height).toBeGreaterThan(0);
       expect(existsSync(new URL(`../../public/${image.file}`, import.meta.url))).toBe(true);

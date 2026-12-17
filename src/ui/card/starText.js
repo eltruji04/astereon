@@ -43,7 +43,8 @@ const designationCache = new Map();
  *   keys: other ways of writing it, for the search ("bet hyi", "hr 98"...)
  */
 export function starDesignation(star, texts) {
-  const cached = designationCache.get(star.id);
+  const key = `${texts.lang}:${star.id}`; // letter names change with the language ("Ni" / "Nu")
+  const cached = designationCache.get(key);
   if (cached !== undefined) return cached;
   const s = texts.card.star;
   const genitive = star.constellation ? texts.constellationGenitives[star.constellation] : null;
@@ -82,7 +83,7 @@ export function starDesignation(star, texts) {
     if (result.kind !== "hip" && star.hip) result.keys.push(s.hip(star.hip));
     result.keys = [...new Set([result.long, result.short, ...result.keys])];
   }
-  designationCache.set(star.id, result);
+  designationCache.set(key, result);
   return result;
 }
 

@@ -106,7 +106,7 @@ function photoHtml(image, texts) {
       <img src="${import.meta.env.BASE_URL}${escapeHtml(image.file)}" alt="${escapeHtml(texts.pick(image.alt))}"
         width="${image.width}" height="${image.height}" decoding="async" />
       <figcaption>
-        <a href="${escapeHtml(image.sourceUrl)}" target="_blank" rel="noopener">${escapeHtml(t.photoCredit(image.credit, license))}</a>
+        <a href="${escapeHtml(image.sourceUrl)}" target="_blank" rel="noopener">${escapeHtml(t.photoCredit(texts.textOf(image.credit), license))}</a>
       </figcaption>
     </figure>`;
 }
@@ -116,7 +116,7 @@ function linksHtml(links, texts) {
   const items = links
     .map(
       (link) =>
-        `<li><a class="card-link" href="${escapeHtml(link.url)}" target="_blank" rel="noopener">` +
+        `<li><a class="card-link" href="${escapeHtml(texts.textOf(link.url))}" target="_blank" rel="noopener">` +
         `<span>${escapeHtml(texts.pick(link.label))}</span>${EXTERNAL_ICON}` +
         `<span class="visually-hidden"> ${escapeHtml(texts.card.newTab)}</span></a></li>`,
     )

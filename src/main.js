@@ -7,7 +7,7 @@
 import "@fontsource-variable/inter"; // fonts served with the app (SIL Open Font License 1.1)
 import "@fontsource-variable/jetbrains-mono";
 import "./styles/index.css";
-import texts from "./i18n/es.js";
+import texts, { LANGUAGE_IDS, saveLanguage } from "./i18n/index.js";
 import { DEG_TO_RAD } from "./astro/angles.js";
 import { createSkyContext, starToHorizontal } from "./astro/coordinates.js";
 import { nightAround } from "./astro/events.js";
@@ -451,6 +451,7 @@ function refreshCard() {
 // Layers and place
 // ---------------------------------------------------------------------------
 
+const REOPEN_LAYERS_KEY = "astereon.reopenLayers";
 const installer = createInstaller(); // a button at the bottom of the layers panel, when the browser allows it
 
 const layersPanel = createLayersPanel(
@@ -495,8 +496,29 @@ const layersPanel = createLayersPanel(
       if (placeChoice.mode !== "montevideo") applyPlace({ mode: "montevideo" });
     },
     onPlaceRefresh: () => askGps(),
+    languages: LANGUAGE_IDS,
+    onLanguageChange(lang) {
+      saveLanguage(lang);
+      // Every panel is drawn again in the new language; the layers panel opens again after the reload
+      try {
+        sessionStorage.setItem(REOPEN_LAYERS_KEY, "1");
+      } catch {
+        // Storage blocked: the panel just stays closed
+      }
+      location.reload();
+    },
   },
 );
+
+// After choosing another language the page reloads: the layers panel comes back open
+try {
+  if (sessionStorage.getItem(REOPEN_LAYERS_KEY)) {
+    sessionStorage.removeItem(REOPEN_LAYERS_KEY);
+    document.getElementById("layers-button").click();
+  }
+} catch {
+  // Storage blocked: nothing to reopen
+}
 
 /**
  * Computes everything again for another place: the sky, the weather, the
@@ -891,14 +913,14 @@ const meteorsLoaded = loadMeteors().then((loaded) => {
 });
 
 // Without it the date panel says nothing happened; the rest works
-loadHistory()
+loadHistory(texts)
   .then((loaded) => {
     data.dayFacts = loaded;
     datePanel.update();
   })
   .catch(() => {});
 
-loadNews()
+loadNews(texts.lang)
   .catch(() => [])
   .then((loaded) => {
     data.news = loaded;

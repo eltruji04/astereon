@@ -1,14 +1,20 @@
-"""Download the latest astronomy news for the "Novedades" tab.
+"""Download the latest astronomy news for the "Novedades" (News) tab.
 
-Three sources in Spanish:
+Three sources, each one in Spanish and in English:
 
-- NASA Ciencia (https://ciencia.nasa.gov), NASA's science news in Spanish.
-  Text in the public domain (US government work).
+- NASA Ciencia (https://ciencia.nasa.gov), NASA's science news in Spanish,
+  and NASA Science (https://science.nasa.gov) in English. Text in the
+  public domain (US government work).
 - ESO, the European Southern Observatory, in Spanish
-  (https://www.eso.org/public/spain/news/). Its telescopes are in Chile.
+  (https://www.eso.org/public/spain/news/) and English
+  (https://www.eso.org/public/news/). Its telescopes are in Chile.
   Press release texts and images: CC BY 4.0.
-- NSF NOIRLab, in Spanish (https://noirlab.edu/public/es/news/): Cerro
-  Tololo, Gemini and the Rubin Observatory. Texts and images: CC BY 4.0.
+- NSF NOIRLab, in Spanish (https://noirlab.edu/public/es/news/) and
+  English (https://noirlab.edu/public/news/): Cerro Tololo, Gemini and the
+  Rubin Observatory. Texts and images: CC BY 4.0.
+
+The Spanish news go to public/data/news.json and the English ones to
+public/data/news-en.json; the app reads the one of its language.
 
 Each source publishes an RSS feed (a list of its latest news, made for other
 sites to show). From each item the app keeps the title, the date, the link,
@@ -20,7 +26,7 @@ with the source's name, and tapping one opens the full article on its site.
 The GitHub Actions workflow runs this script before every build, and every
 6 hours on its own (.github/workflows/deploy.yml). If a source does not
 answer, its news from the last time are kept (from the file already in
-public/data/news.json), and the build goes on.
+public/data/news.json or news-en.json), and the build goes on.
 
 Only the Python standard library is used. From the repository root:
 
@@ -38,10 +44,10 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-OUTPUT = ROOT / "public" / "data" / "news.json"
+DATA = ROOT / "public" / "data"
 USER_AGENT = "astereon-build (GitHub Actions; https://github.com/eltruji04/astereon)"
 
-SOURCES = [
+SOURCES_ES = [
     {
         "id": "nasa",
         "name": "NASA Ciencia",
@@ -63,6 +69,36 @@ SOURCES = [
         "site": "https://noirlab.edu/public/es/",
         "license": "CC BY 4.0",
     },
+]
+
+SOURCES_EN = [
+    {
+        "id": "nasa",
+        "name": "NASA Science",
+        "feed": "https://science.nasa.gov/feed/",
+        "site": "https://science.nasa.gov",
+        "license": "Public domain",
+    },
+    {
+        "id": "eso",
+        "name": "ESO",
+        "feed": "https://www.eso.org/public/news/feed/",
+        "site": "https://www.eso.org/public/",
+        "license": "CC BY 4.0",
+    },
+    {
+        "id": "noirlab",
+        "name": "NOIRLab",
+        "feed": "https://noirlab.edu/public/news/feed/",
+        "site": "https://noirlab.edu/public/",
+        "license": "CC BY 4.0",
+    },
+]
+
+# Each language: its sources, the file it goes to and how to describe it
+LANGUAGES = [
+    {"lang": "es", "name": "Spanish", "sources": SOURCES_ES, "output": DATA / "news.json"},
+    {"lang": "en", "name": "English", "sources": SOURCES_EN, "output": DATA / "news-en.json"},
 ]
 
 PER_SOURCE = 8  # newest items kept from each source
@@ -107,7 +143,8 @@ def looks_spanish(text):
     """Whether a text is more likely Spanish than English.
 
     NOIRLab's Spanish feed sometimes carries a news item it did not
-    translate: those are left out, since the app is in Spanish.
+    translate: those are left out of the Spanish news (and a Spanish item in
+    an English feed would be left out of the English ones).
     """
     words = re.findall(r"[a-záéíóúñü]+", text.lower())
     spanish = sum(word in SPANISH_WORDS for word in words)
@@ -156,17 +193,25 @@ def page_image(url):
     return match.group(1) if match else None
 
 
-def read_feed(source):
-    root = ET.fromstring(get(source["feed"]))
+def repair_xml(data):
+    """Fixes a slip in NASA Science's feed (December 2026): two attributes with
+    no space between them ('..."xmlns:media=...'), which is not valid XML."""
+    return re.sub(rb'"(xmlns:)', rb'" \1', data)
+
+
+def read_feed(source, lang):
+    root = ET.fromstring(repair_xml(get(source["feed"])))
     items = []
     for item in root.find("channel").findall("item"):
         if len(items) == PER_SOURCE:
             break
         title = clean_title(item.findtext("title"))
         summary = clean_text(item.findtext("description"))
-        if not looks_spanish(f"{title} {summary}"):
+        if looks_spanish(f"{title} {summary}") != (lang == "es"):
             continue
         link = https(item.findtext("link", "").strip())
+        if "nasa.gov/people/" in link:
+            continue  # NASA Science's feed also lists staff profiles: not news
         enclosure = item.find("enclosure")
         image = enclosure.get("url") if enclosure is not None else None
         if image is None and source["id"] == "nasa":
@@ -187,10 +232,10 @@ def read_feed(source):
     return items
 
 
-def previous_items():
+def previous_items(output):
     """The news from the last time, by source (used when a source fails)."""
     try:
-        old = json.loads(OUTPUT.read_text(encoding="utf-8"))
+        old = json.loads(output.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
     by_source = {}
@@ -199,32 +244,38 @@ def previous_items():
     return by_source
 
 
-def main():
-    old = previous_items()
+def fetch_language(language):
+    output, sources = language["output"], language["sources"]
+    old = previous_items(output)
     items = []
-    for source in SOURCES:
+    for source in sources:
         try:
-            found = read_feed(source)
+            found = read_feed(source, language["lang"])
             print(f"{source['name']}: {len(found)} news")
         except Exception as error:  # network down, HTTP error, broken feed
             found = old.get(source["id"], [])
             print(f"{source['name']} did not answer ({error}); keeping its {len(found)} news from last time")
         items += found
     if not items:
-        print(f"No news at all; keeping {OUTPUT.relative_to(ROOT)} as it is")
-        return 0
+        print(f"No news at all; keeping {output.relative_to(ROOT)} as it is")
+        return
     items.sort(key=lambda item: item["date"], reverse=True)
     data = {
         "meta": {
-            "description": "Latest astronomy news in Spanish for the app's news tab",
+            "description": f"Latest astronomy news in {language['name']} for the app's news tab",
             "fetchedUtc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "generatedBy": "scripts/data/fetch_news.py",
-            "sources": [{k: source[k] for k in ("id", "name", "feed", "site", "license")} for source in SOURCES],
+            "sources": [{k: source[k] for k in ("id", "name", "feed", "site", "license")} for source in sources],
         },
         "items": items,
     }
-    OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote {OUTPUT.relative_to(ROOT)}: {len(items)} news")
+    output.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Wrote {output.relative_to(ROOT)}: {len(items)} news")
+
+
+def main():
+    for language in LANGUAGES:
+        fetch_language(language)
     return 0
 
 

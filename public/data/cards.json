@@ -8,7 +8,8 @@
     "sun": {
       "type": "star",
       "summary": {
-        "es": "El Sol es una estrella enana amarilla de unos 4.500 millones de años. Está a unos 150 millones de kilómetros de la Tierra y reúne el 99,8 % de toda la masa del sistema solar. Su superficie está a unos 5.500 °C, y su centro, a unos 15 millones de grados."
+        "es": "El Sol es una estrella enana amarilla de unos 4.500 millones de años. Está a unos 150 millones de kilómetros de la Tierra y reúne el 99,8 % de toda la masa del sistema solar. Su superficie está a unos 5.500 °C, y su centro, a unos 15 millones de grados.",
+        "en": "The Sun is a yellow dwarf star about 4.5 billion years old. It is about 150 million kilometers from the Earth and holds 99.8% of all the mass in the solar system. Its surface is at about 5,500 °C, and its core at about 15 million degrees."
       },
       "sources": [
         {
@@ -19,15 +20,20 @@
       "links": [
         {
           "label": {
-            "es": "NASA · El Sol"
+            "es": "NASA · El Sol",
+            "en": "NASA · The Sun"
           },
           "url": "https://science.nasa.gov/sun/"
         },
         {
           "label": {
-            "es": "Wikipedia · Sol"
+            "es": "Wikipedia · Sol",
+            "en": "Wikipedia · Sun"
           },
-          "url": "https://es.wikipedia.org/wiki/Sol"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Sol",
+            "en": "https://en.wikipedia.org/wiki/Sun"
+          }
         }
       ],
       "image": {
@@ -36,9 +42,13 @@
         "height": 960,
         "fit": "contain",
         "alt": {
-          "es": "El disco del Sol, anaranjado, con algunas manchas solares"
+          "es": "El disco del Sol, anaranjado, con algunas manchas solares",
+          "en": "The disk of the Sun, orange, with a few sunspots"
         },
-        "credit": "NASA / SDO y equipos de AIA, EVE y HMI",
+        "credit": {
+          "es": "NASA / SDO y equipos de AIA, EVE y HMI",
+          "en": "NASA / SDO and the AIA, EVE and HMI science teams"
+        },
         "license": "public-domain",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:SDO_20240810_000000_4096_HMIIC_(HMI).jpg"
       }
@@ -46,7 +56,8 @@
     "moon": {
       "type": "moon",
       "summary": {
-        "es": "La Luna está en promedio a 384.400 km y mide menos de un tercio del ancho de la Tierra. Tarda 27 días en dar una vuelta a nuestro alrededor y gira sobre sí misma al mismo ritmo: por eso siempre vemos la misma cara. Como la Tierra también avanza alrededor del Sol, el ciclo de fases que vemos desde acá dura unos 29 días."
+        "es": "La Luna está en promedio a 384.400 km y mide menos de un tercio del ancho de la Tierra. Tarda 27 días en dar una vuelta a nuestro alrededor y gira sobre sí misma al mismo ritmo: por eso siempre vemos la misma cara. Como la Tierra también avanza alrededor del Sol, el ciclo de fases que vemos desde acá dura unos 29 días.",
+        "en": "The Moon is 384,400 km away on average and is less than a third as wide as the Earth. It takes 27 days to go around us and spins on itself at the same pace: that is why we always see the same face. Since the Earth is also moving around the Sun, the cycle of phases we see from here lasts about 29 days."
       },
       "sources": [
         {
@@ -57,15 +68,20 @@
       "links": [
         {
           "label": {
-            "es": "NASA · La Luna"
+            "es": "NASA · La Luna",
+            "en": "NASA · The Moon"
           },
           "url": "https://science.nasa.gov/moon/"
         },
         {
           "label": {
-            "es": "Wikipedia · Luna"
+            "es": "Wikipedia · Luna",
+            "en": "Wikipedia · Moon"
           },
-          "url": "https://es.wikipedia.org/wiki/Luna"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Luna",
+            "en": "https://en.wikipedia.org/wiki/Moon"
+          }
         }
       ],
       "image": {
@@ -74,7 +90,8 @@
         "height": 960,
         "fit": "contain",
         "alt": {
-          "es": "La cara visible de la Luna, con sus cráteres y mares oscuros"
+          "es": "La cara visible de la Luna, con sus cráteres y mares oscuros",
+          "en": "The near side of the Moon, with its craters and dark seas"
         },
         "credit": "NASA / GSFC / Arizona State University (LRO)",
         "license": "public-domain",
@@ -84,7 +101,8 @@
     "mercury": {
       "type": "planet",
       "summary": {
-        "es": "Mercurio es el planeta más chico del sistema solar y el más cercano al Sol, al que le da una vuelta cada 88 días. Gira tan despacio que de un amanecer al siguiente pasan 176 días terrestres. De día llega a 430 °C y de noche baja a −180 °C. No tiene lunas."
+        "es": "Mercurio es el planeta más chico del sistema solar y el más cercano al Sol, al que le da una vuelta cada 88 días. Gira tan despacio que de un amanecer al siguiente pasan 176 días terrestres. De día llega a 430 °C y de noche baja a −180 °C. No tiene lunas.",
+        "en": "Mercury is the smallest planet in the solar system and the closest to the Sun, which it goes around every 88 days. It spins so slowly that 176 Earth days pass from one sunrise to the next. By day it reaches 430 °C and at night it drops to −180 °C. It has no moons."
       },
       "sources": [
         {
@@ -95,15 +113,20 @@
       "links": [
         {
           "label": {
-            "es": "NASA · Mercurio"
+            "es": "NASA · Mercurio",
+            "en": "NASA · Mercury"
           },
           "url": "https://science.nasa.gov/mercury/"
         },
         {
           "label": {
-            "es": "Wikipedia · Mercurio"
+            "es": "Wikipedia · Mercurio",
+            "en": "Wikipedia · Mercury"
           },
-          "url": "https://es.wikipedia.org/wiki/Mercurio_(planeta)"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Mercurio_(planeta)",
+            "en": "https://en.wikipedia.org/wiki/Mercury_(planet)"
+          }
         }
       ],
       "image": {
@@ -112,7 +135,8 @@
         "height": 960,
         "fit": "contain",
         "alt": {
-          "es": "Mercurio, gris y lleno de cráteres"
+          "es": "Mercurio, gris y lleno de cráteres",
+          "en": "Mercury, gray and covered in craters"
         },
         "credit": "NASA / Johns Hopkins APL / Carnegie Institution of Washington (MESSENGER)",
         "license": "public-domain",
@@ -122,7 +146,8 @@
     "venus": {
       "type": "planet",
       "summary": {
-        "es": "Venus es el segundo planeta desde el Sol y es casi tan grande como la Tierra. Es el más caliente de todos, porque su atmósfera espesa atrapa el calor con un efecto invernadero descontrolado. Gira al revés que casi todos los planetas, y tan despacio que su día (243 días terrestres) dura más que su año (225 días). Después del Sol y la Luna, es lo más brillante del cielo."
+        "es": "Venus es el segundo planeta desde el Sol y es casi tan grande como la Tierra. Es el más caliente de todos, porque su atmósfera espesa atrapa el calor con un efecto invernadero descontrolado. Gira al revés que casi todos los planetas, y tan despacio que su día (243 días terrestres) dura más que su año (225 días). Después del Sol y la Luna, es lo más brillante del cielo.",
+        "en": "Venus is the second planet from the Sun and almost as big as the Earth. It is the hottest of all, because its thick atmosphere traps the heat in a runaway greenhouse effect. It spins backward compared with almost every other planet, and so slowly that its day (243 Earth days) is longer than its year (225 days). After the Sun and the Moon, it is the brightest thing in the sky."
       },
       "sources": [
         {
@@ -133,15 +158,20 @@
       "links": [
         {
           "label": {
-            "es": "NASA · Venus"
+            "es": "NASA · Venus",
+            "en": "NASA · Venus"
           },
           "url": "https://science.nasa.gov/venus/"
         },
         {
           "label": {
-            "es": "Wikipedia · Venus"
+            "es": "Wikipedia · Venus",
+            "en": "Wikipedia · Venus"
           },
-          "url": "https://es.wikipedia.org/wiki/Venus_(planeta)"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Venus_(planeta)",
+            "en": "https://en.wikipedia.org/wiki/Venus"
+          }
         }
       ],
       "image": {
@@ -150,9 +180,13 @@
         "height": 720,
         "fit": "contain",
         "alt": {
-          "es": "Venus, cubierto por nubes de color crema"
+          "es": "Venus, cubierto por nubes de color crema",
+          "en": "Venus, covered in cream-colored clouds"
         },
-        "credit": "NASA (Mariner 10), imagen procesada por Omarius257",
+        "credit": {
+          "es": "NASA (Mariner 10), imagen procesada por Omarius257",
+          "en": "NASA (Mariner 10), image processed by Omarius257"
+        },
         "license": "public-domain",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Venus_Mariner_10_true_color.png"
       }
@@ -160,7 +194,8 @@
     "mars": {
       "type": "planet",
       "summary": {
-        "es": "Marte es el cuarto planeta desde el Sol y mide más o menos la mitad que la Tierra. Se ve rojo porque los minerales de hierro de su suelo se oxidan, como un clavo viejo. Su día dura 24,6 horas, casi como el nuestro, pero su año dura 687 días. Tiene dos lunas, Fobos y Deimos, y el volcán más grande del sistema solar: el monte Olimpo."
+        "es": "Marte es el cuarto planeta desde el Sol y mide más o menos la mitad que la Tierra. Se ve rojo porque los minerales de hierro de su suelo se oxidan, como un clavo viejo. Su día dura 24,6 horas, casi como el nuestro, pero su año dura 687 días. Tiene dos lunas, Fobos y Deimos, y el volcán más grande del sistema solar: el monte Olimpo.",
+        "en": "Mars is the fourth planet from the Sun and about half the size of the Earth. It looks red because the iron minerals in its soil rust, like an old nail. Its day lasts 24.6 hours, almost like ours, but its year lasts 687 days. It has two moons, Phobos and Deimos, and the largest volcano in the solar system: Olympus Mons."
       },
       "sources": [
         {
@@ -171,15 +206,20 @@
       "links": [
         {
           "label": {
-            "es": "NASA · Marte"
+            "es": "NASA · Marte",
+            "en": "NASA · Mars"
           },
           "url": "https://science.nasa.gov/mars/"
         },
         {
           "label": {
-            "es": "Wikipedia · Marte"
+            "es": "Wikipedia · Marte",
+            "en": "Wikipedia · Mars"
           },
-          "url": "https://es.wikipedia.org/wiki/Marte_(planeta)"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Marte_(planeta)",
+            "en": "https://en.wikipedia.org/wiki/Mars"
+          }
         }
       ],
       "image": {
@@ -188,7 +228,8 @@
         "height": 720,
         "fit": "contain",
         "alt": {
-          "es": "Marte, rojizo, con manchas oscuras en su superficie"
+          "es": "Marte, rojizo, con manchas oscuras en su superficie",
+          "en": "Mars, reddish, with dark patches on its surface"
         },
         "credit": "NASA",
         "license": "public-domain",
@@ -198,7 +239,8 @@
     "jupiter": {
       "type": "planet",
       "summary": {
-        "es": "Júpiter es el quinto planeta desde el Sol y el más grande de todos. Su Gran Mancha Roja es una tormenta más grande que la Tierra que se observa desde hace más de 300 años. Gira tan rápido que su día dura 9,9 horas, y tarda unos 12 años en dar una vuelta al Sol. Sus cuatro lunas más grandes son Ío, Europa, Ganímedes y Calisto."
+        "es": "Júpiter es el quinto planeta desde el Sol y el más grande de todos. Su Gran Mancha Roja es una tormenta más grande que la Tierra que se observa desde hace más de 300 años. Gira tan rápido que su día dura 9,9 horas, y tarda unos 12 años en dar una vuelta al Sol. Sus cuatro lunas más grandes son Ío, Europa, Ganímedes y Calisto.",
+        "en": "Jupiter is the fifth planet from the Sun and the largest of them all. Its Great Red Spot is a storm bigger than the Earth that has been watched for more than 300 years. It spins so fast that its day lasts 9.9 hours, and it takes about 12 years to go around the Sun. Its four largest moons are Io, Europa, Ganymede and Callisto."
       },
       "sources": [
         {
@@ -209,15 +251,20 @@
       "links": [
         {
           "label": {
-            "es": "NASA · Júpiter"
+            "es": "NASA · Júpiter",
+            "en": "NASA · Jupiter"
           },
           "url": "https://science.nasa.gov/jupiter/"
         },
         {
           "label": {
-            "es": "Wikipedia · Júpiter"
+            "es": "Wikipedia · Júpiter",
+            "en": "Wikipedia · Jupiter"
           },
-          "url": "https://es.wikipedia.org/wiki/J%C3%BApiter_(planeta)"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/J%C3%BApiter_(planeta)",
+            "en": "https://en.wikipedia.org/wiki/Jupiter"
+          }
         }
       ],
       "image": {
@@ -226,9 +273,13 @@
         "height": 940,
         "fit": "contain",
         "alt": {
-          "es": "Júpiter con sus franjas de nubes y la Gran Mancha Roja"
+          "es": "Júpiter con sus franjas de nubes y la Gran Mancha Roja",
+          "en": "Jupiter with its bands of clouds and the Great Red Spot"
         },
-        "credit": "NASA, ESA y A. Simon (Goddard Space Flight Center)",
+        "credit": {
+          "es": "NASA, ESA y A. Simon (Goddard Space Flight Center)",
+          "en": "NASA, ESA and A. Simon (Goddard Space Flight Center)"
+        },
         "license": "public-domain",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jupiter_and_its_shrunken_Great_Red_Spot.jpg"
       }
@@ -236,7 +287,8 @@
     "saturn": {
       "type": "planet",
       "summary": {
-        "es": "Saturno es el sexto planeta desde el Sol y el segundo más grande, después de Júpiter. Gira tan rápido que un día dura solo 10,7 horas, pero tarda 29,4 años en dar una vuelta al Sol. Sus anillos están hechos de miles de millones de pedazos de hielo y roca. Se conoce desde la Antigüedad, porque se ve a simple vista."
+        "es": "Saturno es el sexto planeta desde el Sol y el segundo más grande, después de Júpiter. Gira tan rápido que un día dura solo 10,7 horas, pero tarda 29,4 años en dar una vuelta al Sol. Sus anillos están hechos de miles de millones de pedazos de hielo y roca. Se conoce desde la Antigüedad, porque se ve a simple vista.",
+        "en": "Saturn is the sixth planet from the Sun and the second largest, after Jupiter. It spins so fast that a day lasts only 10.7 hours, but it takes 29.4 years to go around the Sun. Its rings are made of billions of pieces of ice and rock. It has been known since ancient times, because it can be seen with the naked eye."
       },
       "sources": [
         {
@@ -251,15 +303,20 @@
       "links": [
         {
           "label": {
-            "es": "NASA · Saturno"
+            "es": "NASA · Saturno",
+            "en": "NASA · Saturn"
           },
           "url": "https://science.nasa.gov/saturn/"
         },
         {
           "label": {
-            "es": "Wikipedia · Saturno"
+            "es": "Wikipedia · Saturno",
+            "en": "Wikipedia · Saturn"
           },
-          "url": "https://es.wikipedia.org/wiki/Saturno_(planeta)"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Saturno_(planeta)",
+            "en": "https://en.wikipedia.org/wiki/Saturn"
+          }
         }
       ],
       "image": {
@@ -268,7 +325,8 @@
         "height": 465,
         "fit": "cover",
         "alt": {
-          "es": "Saturno y sus anillos, vistos casi de canto por la sonda Cassini"
+          "es": "Saturno y sus anillos, vistos casi de canto por la sonda Cassini",
+          "en": "Saturn and its rings, seen almost edge-on by the Cassini probe"
         },
         "credit": "NASA / JPL / Space Science Institute (Cassini)",
         "license": "public-domain",
@@ -278,7 +336,8 @@
     "uranus": {
       "type": "planet",
       "summary": {
-        "es": "Urano es el séptimo planeta desde el Sol y unas cuatro veces más ancho que la Tierra. Gira casi acostado, con su eje inclinado 98°, como si rodara por su órbita. Un día dura unas 17 horas y una vuelta al Sol, 84 años. Su color verde azulado viene del metano de su atmósfera. Fue el primer planeta descubierto con un telescopio: lo encontró William Herschel en 1781, que al principio creyó que era un cometa o una estrella. A simple vista apenas se ve con un cielo muy oscuro; desde la ciudad hacen falta binoculares."
+        "es": "Urano es el séptimo planeta desde el Sol y unas cuatro veces más ancho que la Tierra. Gira casi acostado, con su eje inclinado 98°, como si rodara por su órbita. Un día dura unas 17 horas y una vuelta al Sol, 84 años. Su color verde azulado viene del metano de su atmósfera. Fue el primer planeta descubierto con un telescopio: lo encontró William Herschel en 1781, que al principio creyó que era un cometa o una estrella. A simple vista apenas se ve con un cielo muy oscuro; desde la ciudad hacen falta binoculares.",
+        "en": "Uranus is the seventh planet from the Sun and about four times as wide as the Earth. It spins almost lying on its side, with its axis tilted 98°, as if it were rolling along its orbit. A day lasts about 17 hours and a trip around the Sun, 84 years. Its blue-green color comes from the methane in its atmosphere. It was the first planet discovered with a telescope: William Herschel found it in 1781, and at first he thought it was a comet or a star. To the naked eye it can barely be seen under a very dark sky; from the city you need binoculars."
       },
       "sources": [
         {
@@ -293,22 +352,28 @@
       "links": [
         {
           "label": {
-            "es": "NASA · Urano"
+            "es": "NASA · Urano",
+            "en": "NASA · Uranus"
           },
           "url": "https://science.nasa.gov/uranus/"
         },
         {
           "label": {
-            "es": "Wikipedia · Urano"
+            "es": "Wikipedia · Urano",
+            "en": "Wikipedia · Uranus"
           },
-          "url": "https://es.wikipedia.org/wiki/Urano_(planeta)"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Urano_(planeta)",
+            "en": "https://en.wikipedia.org/wiki/Uranus"
+          }
         }
       ]
     },
     "neptune": {
       "type": "planet",
       "summary": {
-        "es": "Neptuno es el octavo planeta y el más lejano del sistema solar: está 30 veces más lejos del Sol que la Tierra. Es el único planeta que no se ve a simple vista: hacen falta binoculares o un telescopio. Fue el primero encontrado con cálculos: Urbain Le Verrier predijo dónde tenía que estar y Johann Galle lo encontró en 1846, en su primera noche de búsqueda. Un día dura unas 16 horas y una vuelta al Sol, 165 años. Es el planeta con más viento: pasa los 2.000 km/h."
+        "es": "Neptuno es el octavo planeta y el más lejano del sistema solar: está 30 veces más lejos del Sol que la Tierra. Es el único planeta que no se ve a simple vista: hacen falta binoculares o un telescopio. Fue el primero encontrado con cálculos: Urbain Le Verrier predijo dónde tenía que estar y Johann Galle lo encontró en 1846, en su primera noche de búsqueda. Un día dura unas 16 horas y una vuelta al Sol, 165 años. Es el planeta con más viento: pasa los 2.000 km/h.",
+        "en": "Neptune is the eighth planet and the farthest in the solar system: it is 30 times farther from the Sun than the Earth. It is the only planet that cannot be seen with the naked eye: you need binoculars or a telescope. It was the first one found by calculation: Urbain Le Verrier predicted where it had to be and Johann Galle found it in 1846, on his first night of searching. A day lasts about 16 hours and a trip around the Sun, 165 years. It is the windiest planet: winds there go over 2,000 km/h."
       },
       "sources": [
         {
@@ -319,22 +384,28 @@
       "links": [
         {
           "label": {
-            "es": "NASA · Neptuno"
+            "es": "NASA · Neptuno",
+            "en": "NASA · Neptune"
           },
           "url": "https://science.nasa.gov/neptune/"
         },
         {
           "label": {
-            "es": "Wikipedia · Neptuno"
+            "es": "Wikipedia · Neptuno",
+            "en": "Wikipedia · Neptune"
           },
-          "url": "https://es.wikipedia.org/wiki/Neptuno_(planeta)"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Neptuno_(planeta)",
+            "en": "https://en.wikipedia.org/wiki/Neptune"
+          }
         }
       ]
     },
     "sirius": {
       "type": "star",
       "summary": {
-        "es": "Sirio es la estrella más brillante del cielo de noche: brilla casi el doble que Canopus, la que le sigue. Se ve tan brillante porque es luminosa y está cerca, a 8,6 años luz. En realidad son dos estrellas: Sirio A y una enana blanca muy débil, Sirio B, que giran una alrededor de la otra cada 50 años. Su nombre viene del griego y quiere decir «abrasador». Desde Montevideo llega a 72° de altura."
+        "es": "Sirio es la estrella más brillante del cielo de noche: brilla casi el doble que Canopus, la que le sigue. Se ve tan brillante porque es luminosa y está cerca, a 8,6 años luz. En realidad son dos estrellas: Sirio A y una enana blanca muy débil, Sirio B, que giran una alrededor de la otra cada 50 años. Su nombre viene del griego y quiere decir «abrasador». Desde Montevideo llega a 72° de altura.",
+        "en": "Sirius is the brightest star in the night sky: it shines almost twice as bright as Canopus, the next one. It looks so bright because it is luminous and close, 8.6 light-years away. It is really two stars: Sirius A and a very faint white dwarf, Sirius B, which go around each other every 50 years. Its name comes from Greek and means “scorching”. From Montevideo it reaches 72° high."
       },
       "sources": [
         {
@@ -349,9 +420,13 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · Sirio"
+            "es": "Wikipedia · Sirio",
+            "en": "Wikipedia · Sirius"
           },
-          "url": "https://es.wikipedia.org/wiki/Sirio"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Sirio",
+            "en": "https://en.wikipedia.org/wiki/Sirius"
+          }
         }
       ],
       "image": {
@@ -360,9 +435,13 @@
         "height": 403,
         "fit": "contain",
         "alt": {
-          "es": "Sirio A, muy brillante, y Sirio B, un punto débil al lado, fotografiados por el Hubble"
+          "es": "Sirio A, muy brillante, y Sirio B, un punto débil al lado, fotografiados por el Hubble",
+          "en": "Sirius A, very bright, and Sirius B, a faint dot next to it, photographed by Hubble"
         },
-        "credit": "NASA, ESA, H. Bond (STScI) y M. Barstow (Universidad de Leicester)",
+        "credit": {
+          "es": "NASA, ESA, H. Bond (STScI) y M. Barstow (Universidad de Leicester)",
+          "en": "NASA, ESA, H. Bond (STScI) and M. Barstow (University of Leicester)"
+        },
         "license": "public-domain",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sirius_A_and_B_Hubble_photo.jpg"
       }
@@ -370,7 +449,8 @@
     "canopus": {
       "type": "star",
       "summary": {
-        "es": "Canopus es la segunda estrella más brillante del cielo de noche, después de Sirio. Está a unos 310 años luz y brilla más de 10.000 veces más que el Sol. Es una estrella del cielo del sur: desde Montevideo pasa más de 21 horas por día sobre el horizonte, pero desde Madrid nunca sale. Su nombre viene del griego Kanôbos, el piloto de un barco en la mitología."
+        "es": "Canopus es la segunda estrella más brillante del cielo de noche, después de Sirio. Está a unos 310 años luz y brilla más de 10.000 veces más que el Sol. Es una estrella del cielo del sur: desde Montevideo pasa más de 21 horas por día sobre el horizonte, pero desde Madrid nunca sale. Su nombre viene del griego Kanôbos, el piloto de un barco en la mitología.",
+        "en": "Canopus is the second brightest star in the night sky, after Sirius. It is about 310 light-years away and shines more than 10,000 times brighter than the Sun. It is a star of the southern sky: from Montevideo it spends more than 21 hours a day above the horizon, but from Madrid it never rises. Its name comes from the Greek Kanôbos, a ship's pilot in mythology."
       },
       "sources": [
         {
@@ -385,9 +465,13 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · Canopus"
+            "es": "Wikipedia · Canopus",
+            "en": "Wikipedia · Canopus"
           },
-          "url": "https://es.wikipedia.org/wiki/Canopus"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Canopus",
+            "en": "https://en.wikipedia.org/wiki/Canopus"
+          }
         }
       ],
       "image": {
@@ -396,9 +480,13 @@
         "height": 629,
         "fit": "cover",
         "alt": {
-          "es": "Canopus brillando sobre un campo de estrellas, visto desde la Estación Espacial"
+          "es": "Canopus brillando sobre un campo de estrellas, visto desde la Estación Espacial",
+          "en": "Canopus shining over a field of stars, seen from the Space Station"
         },
-        "credit": "NASA (tripulación de la Estación Espacial, Expedición 6)",
+        "credit": {
+          "es": "NASA (tripulación de la Estación Espacial, Expedición 6)",
+          "en": "NASA (Space Station crew, Expedition 6)"
+        },
         "license": "public-domain",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canopus.jpg"
       }
@@ -406,7 +494,8 @@
     "arcturus": {
       "type": "star",
       "summary": {
-        "es": "Arturo es una gigante roja a 36,7 años luz y la estrella más brillante de la mitad norte del cielo. Es una estrella vieja, de unos 7.100 millones de años, que ya gastó el hidrógeno de su centro y se hinchó: hoy es 25 veces más grande que el Sol y unas 170 veces más luminosa. Desde Montevideo se ve hacia el norte y llega a 36° de altura."
+        "es": "Arturo es una gigante roja a 36,7 años luz y la estrella más brillante de la mitad norte del cielo. Es una estrella vieja, de unos 7.100 millones de años, que ya gastó el hidrógeno de su centro y se hinchó: hoy es 25 veces más grande que el Sol y unas 170 veces más luminosa. Desde Montevideo se ve hacia el norte y llega a 36° de altura.",
+        "en": "Arcturus is a red giant 36.7 light-years away and the brightest star in the northern half of the sky. It is an old star, about 7.1 billion years old, that has used up the hydrogen in its core and swollen: today it is 25 times larger than the Sun and about 170 times as luminous. From Montevideo it is seen toward the north and reaches 36° high."
       },
       "sources": [
         {
@@ -421,9 +510,13 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · Arturo"
+            "es": "Wikipedia · Arturo",
+            "en": "Wikipedia · Arcturus"
           },
-          "url": "https://es.wikipedia.org/wiki/Arturo_(estrella)"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Arturo_(estrella)",
+            "en": "https://en.wikipedia.org/wiki/Arcturus"
+          }
         }
       ],
       "image": {
@@ -432,7 +525,8 @@
         "height": 505,
         "fit": "contain",
         "alt": {
-          "es": "Ilustración que compara el tamaño del Sol, chico, con el de Arturo, mucho más grande"
+          "es": "Ilustración que compara el tamaño del Sol, chico, con el de Arturo, mucho más grande",
+          "en": "Illustration comparing the size of the Sun, small, with Arcturus, much larger"
         },
         "credit": "Daniel William Wilson",
         "license": "CC BY-SA 4.0",
@@ -442,7 +536,8 @@
     "rigil-kentaurus": {
       "type": "star",
       "summary": {
-        "es": "Rigil Kentaurus y su compañera Toliman forman Alfa Centauri, el par de estrellas más cercano que se ve a simple vista: está a 4,3 años luz. A simple vista se ven como una sola, la tercera más brillante del cielo. Rigil Kentaurus se parece al Sol, aunque es un poco más grande y brilla 1,5 veces más. Una tercera estrella del sistema, Próxima Centauri, es la más cercana al Sol. Desde Montevideo nunca se pone: da vueltas alrededor del polo sur del cielo."
+        "es": "Rigil Kentaurus y su compañera Toliman forman Alfa Centauri, el par de estrellas más cercano que se ve a simple vista: está a 4,3 años luz. A simple vista se ven como una sola, la tercera más brillante del cielo. Rigil Kentaurus se parece al Sol, aunque es un poco más grande y brilla 1,5 veces más. Una tercera estrella del sistema, Próxima Centauri, es la más cercana al Sol. Desde Montevideo nunca se pone: da vueltas alrededor del polo sur del cielo.",
+        "en": "Rigil Kentaurus and its companion Toliman make up Alpha Centauri, the nearest pair of stars visible to the naked eye: it is 4.3 light-years away. To the naked eye they look like a single star, the third brightest in the sky. Rigil Kentaurus is similar to the Sun, though a little bigger and 1.5 times as bright. A third star of the system, Proxima Centauri, is the closest to the Sun. From Montevideo it never sets: it circles around the south pole of the sky."
       },
       "sources": [
         {
@@ -457,9 +552,13 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · Alfa Centauri"
+            "es": "Wikipedia · Alfa Centauri",
+            "en": "Wikipedia · Alpha Centauri"
           },
-          "url": "https://es.wikipedia.org/wiki/Alfa_Centauri"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Alfa_Centauri",
+            "en": "https://en.wikipedia.org/wiki/Alpha_Centauri"
+          }
         }
       ],
       "image": {
@@ -468,7 +567,8 @@
         "height": 640,
         "fit": "cover",
         "alt": {
-          "es": "Alfa Centauri y Beta Centauri, dos estrellas muy brillantes sobre la Vía Láctea"
+          "es": "Alfa Centauri y Beta Centauri, dos estrellas muy brillantes sobre la Vía Láctea",
+          "en": "Alpha Centauri and Beta Centauri, two very bright stars over the Milky Way"
         },
         "credit": "Zdeněk Bardon / ESO",
         "license": "CC BY 4.0",
@@ -478,7 +578,8 @@
     "toliman": {
       "type": "star",
       "summary": {
-        "es": "Toliman es la compañera de Rigil Kentaurus: juntas forman Alfa Centauri, a 4,3 años luz, y a simple vista se ven como una sola estrella. Toliman es un poco más chica y más fría que el Sol, y brilla menos de la mitad. Las dos giran alrededor de un centro común. Desde Montevideo nunca se pone: da vueltas alrededor del polo sur del cielo."
+        "es": "Toliman es la compañera de Rigil Kentaurus: juntas forman Alfa Centauri, a 4,3 años luz, y a simple vista se ven como una sola estrella. Toliman es un poco más chica y más fría que el Sol, y brilla menos de la mitad. Las dos giran alrededor de un centro común. Desde Montevideo nunca se pone: da vueltas alrededor del polo sur del cielo.",
+        "en": "Toliman is the companion of Rigil Kentaurus: together they make up Alpha Centauri, 4.3 light-years away, and to the naked eye they look like a single star. Toliman is a little smaller and cooler than the Sun, and less than half as bright. The two go around a common center. From Montevideo it never sets: it circles around the south pole of the sky."
       },
       "sources": [
         {
@@ -493,9 +594,13 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · Alfa Centauri"
+            "es": "Wikipedia · Alfa Centauri",
+            "en": "Wikipedia · Alpha Centauri"
           },
-          "url": "https://es.wikipedia.org/wiki/Alfa_Centauri"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Alfa_Centauri",
+            "en": "https://en.wikipedia.org/wiki/Alpha_Centauri"
+          }
         }
       ],
       "image": {
@@ -504,7 +609,8 @@
         "height": 640,
         "fit": "cover",
         "alt": {
-          "es": "Alfa Centauri y Beta Centauri, dos estrellas muy brillantes sobre la Vía Láctea"
+          "es": "Alfa Centauri y Beta Centauri, dos estrellas muy brillantes sobre la Vía Láctea",
+          "en": "Alpha Centauri and Beta Centauri, two very bright stars over the Milky Way"
         },
         "credit": "Zdeněk Bardon / ESO",
         "license": "CC BY 4.0",
@@ -514,7 +620,8 @@
     "vega": {
       "type": "star",
       "summary": {
-        "es": "Vega es la estrella más brillante de la Lira y está a solo 25 años luz. Fue la primera estrella, después del Sol, a la que se le sacó una foto. Hace unos 14.000 años fue la estrella polar del norte, y lo va a volver a ser cerca del año 13.700. Desde Montevideo se ve baja: como mucho sube 16° sobre el horizonte norte."
+        "es": "Vega es la estrella más brillante de la Lira y está a solo 25 años luz. Fue la primera estrella, después del Sol, a la que se le sacó una foto. Hace unos 14.000 años fue la estrella polar del norte, y lo va a volver a ser cerca del año 13.700. Desde Montevideo se ve baja: como mucho sube 16° sobre el horizonte norte.",
+        "en": "Vega is the brightest star in Lyra and is only 25 light-years away. It was the first star, after the Sun, ever photographed. About 14,000 years ago it was the northern pole star, and it will be again around the year 13,700. From Montevideo it is seen low: it rises at most 16° above the northern horizon."
       },
       "sources": [
         {
@@ -529,9 +636,13 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · Vega"
+            "es": "Wikipedia · Vega",
+            "en": "Wikipedia · Vega"
           },
-          "url": "https://es.wikipedia.org/wiki/Vega"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Vega",
+            "en": "https://en.wikipedia.org/wiki/Vega"
+          }
         }
       ],
       "image": {
@@ -540,7 +651,8 @@
         "height": 960,
         "fit": "cover",
         "alt": {
-          "es": "Vega, una estrella blanca azulada muy brillante"
+          "es": "Vega, una estrella blanca azulada muy brillante",
+          "en": "Vega, a very bright blue-white star"
         },
         "credit": "Stephen Rahn",
         "license": "CC0",
@@ -550,7 +662,8 @@
     "capella": {
       "type": "star",
       "summary": {
-        "es": "Capella parece una sola estrella, pero son cuatro, en dos parejas; las principales son dos gigantes amarillas. Está a 42,9 años luz. Su nombre quiere decir «cabrita» en latín, por la cabra Amaltea de la mitología griega. Desde Montevideo apenas asoma: sube como mucho 9° sobre el horizonte norte."
+        "es": "Capella parece una sola estrella, pero son cuatro, en dos parejas; las principales son dos gigantes amarillas. Está a 42,9 años luz. Su nombre quiere decir «cabrita» en latín, por la cabra Amaltea de la mitología griega. Desde Montevideo apenas asoma: sube como mucho 9° sobre el horizonte norte.",
+        "en": "Capella looks like a single star, but it is four, in two pairs; the main ones are two yellow giants. It is 42.9 light-years away. Its name means “little goat” in Latin, after the goat Amalthea of Greek mythology. From Montevideo it barely peeks out: it rises at most 9° above the northern horizon."
       },
       "sources": [
         {
@@ -565,16 +678,21 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · Capella"
+            "es": "Wikipedia · Capella",
+            "en": "Wikipedia · Capella"
           },
-          "url": "https://es.wikipedia.org/wiki/Capella"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Capella",
+            "en": "https://en.wikipedia.org/wiki/Capella"
+          }
         }
       ]
     },
     "rigel": {
       "type": "star",
       "summary": {
-        "es": "Rigel es una supergigante azul de Orión, a unos 850 años luz. Es enorme: más de 70 veces el radio del Sol y entre 18 y 24 veces su masa, y brilla entre 61.500 y 363.000 veces más que el Sol, según cómo se calcule. Ya gastó el hidrógeno de su centro, y se espera que termine su vida como una supernova. Desde Montevideo llega a 63° de altura."
+        "es": "Rigel es una supergigante azul de Orión, a unos 850 años luz. Es enorme: más de 70 veces el radio del Sol y entre 18 y 24 veces su masa, y brilla entre 61.500 y 363.000 veces más que el Sol, según cómo se calcule. Ya gastó el hidrógeno de su centro, y se espera que termine su vida como una supernova. Desde Montevideo llega a 63° de altura.",
+        "en": "Rigel is a blue supergiant in Orion, about 850 light-years away. It is huge: more than 70 times the Sun's radius and between 18 and 24 times its mass, and it shines between 61,500 and 363,000 times brighter than the Sun, depending on how it is worked out. It has already used up the hydrogen in its core, and it is expected to end its life as a supernova. From Montevideo it reaches 63° high."
       },
       "sources": [
         {
@@ -589,9 +707,13 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · Rigel"
+            "es": "Wikipedia · Rigel",
+            "en": "Wikipedia · Rigel"
           },
-          "url": "https://es.wikipedia.org/wiki/Rigel"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Rigel",
+            "en": "https://en.wikipedia.org/wiki/Rigel"
+          }
         }
       ],
       "image": {
@@ -600,7 +722,8 @@
         "height": 278,
         "fit": "cover",
         "alt": {
-          "es": "La constelación de Orión sobre las antenas del observatorio ALMA, en Chile"
+          "es": "La constelación de Orión sobre las antenas del observatorio ALMA, en Chile",
+          "en": "The constellation Orion over the antennas of the ALMA observatory, in Chile"
         },
         "credit": "ESO / B. Tafreshi (twanight.org)",
         "license": "CC BY 4.0",
@@ -610,7 +733,8 @@
     "procyon": {
       "type": "star",
       "summary": {
-        "es": "Proción es la estrella más brillante del Can Menor y está a solo 11,46 años luz: es una de nuestras vecinas más cercanas. Son dos estrellas: una blanca y una enana blanca muy débil, Proción B, que giran una alrededor de la otra cada 40,84 años. Desde Montevideo se ve hacia el norte y llega a 50° de altura."
+        "es": "Proción es la estrella más brillante del Can Menor y está a solo 11,46 años luz: es una de nuestras vecinas más cercanas. Son dos estrellas: una blanca y una enana blanca muy débil, Proción B, que giran una alrededor de la otra cada 40,84 años. Desde Montevideo se ve hacia el norte y llega a 50° de altura.",
+        "en": "Procyon is the brightest star in Canis Minor and is only 11.46 light-years away: it is one of our nearest neighbors. It is two stars: a white one and a very faint white dwarf, Procyon B, which go around each other every 40.84 years. From Montevideo it is seen toward the north and reaches 50° high."
       },
       "sources": [
         {
@@ -625,9 +749,13 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · Proción"
+            "es": "Wikipedia · Proción",
+            "en": "Wikipedia · Procyon"
           },
-          "url": "https://es.wikipedia.org/wiki/Procyon_(estrella)"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Procyon_(estrella)",
+            "en": "https://en.wikipedia.org/wiki/Procyon"
+          }
         }
       ],
       "image": {
@@ -636,7 +764,8 @@
         "height": 962,
         "fit": "cover",
         "alt": {
-          "es": "Proción vista a través de un telescopio pequeño, con rayos de luz"
+          "es": "Proción vista a través de un telescopio pequeño, con rayos de luz",
+          "en": "Procyon seen through a small telescope, with rays of light"
         },
         "credit": "Kjmiller84",
         "license": "CC BY-SA 4.0",
@@ -646,7 +775,8 @@
     "achernar": {
       "type": "star",
       "summary": {
-        "es": "Achernar es la estrella más brillante del Eridano y está a unos 139 años luz. De las diez estrellas más brillantes del cielo, es la más caliente y la más azul. Gira tan rápido que está achatada. Desde Montevideo nunca se pone, aunque a veces pasa a solo 2° del horizonte sur."
+        "es": "Achernar es la estrella más brillante del Eridano y está a unos 139 años luz. De las diez estrellas más brillantes del cielo, es la más caliente y la más azul. Gira tan rápido que está achatada. Desde Montevideo nunca se pone, aunque a veces pasa a solo 2° del horizonte sur.",
+        "en": "Achernar is the brightest star in Eridanus and is about 139 light-years away. Of the ten brightest stars in the sky, it is the hottest and the bluest. It spins so fast that it is flattened. From Montevideo it never sets, although sometimes it passes only 2° above the southern horizon."
       },
       "sources": [
         {
@@ -661,16 +791,21 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · Achernar"
+            "es": "Wikipedia · Achernar",
+            "en": "Wikipedia · Achernar"
           },
-          "url": "https://es.wikipedia.org/wiki/Achernar"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Achernar",
+            "en": "https://en.wikipedia.org/wiki/Achernar"
+          }
         }
       ]
     },
     "betelgeuse": {
       "type": "star",
       "summary": {
-        "es": "Betelgeuse es una supergigante roja de Orión, y su color rojizo se nota a simple vista. Es gigantesca: si estuviera en el lugar del Sol, llegaría más allá de la órbita de Marte. Su brillo cambia, en un ciclo principal de unos 400 días. Está a entre 400 y 600 años luz: su distancia es difícil de medir. Desde Montevideo se ve hacia el norte y llega a 48° de altura."
+        "es": "Betelgeuse es una supergigante roja de Orión, y su color rojizo se nota a simple vista. Es gigantesca: si estuviera en el lugar del Sol, llegaría más allá de la órbita de Marte. Su brillo cambia, en un ciclo principal de unos 400 días. Está a entre 400 y 600 años luz: su distancia es difícil de medir. Desde Montevideo se ve hacia el norte y llega a 48° de altura.",
+        "en": "Betelgeuse is a red supergiant in Orion, and its reddish color shows to the naked eye. It is gigantic: if it were where the Sun is, it would reach beyond the orbit of Mars. Its brightness changes, in a main cycle of about 400 days. It is between 400 and 600 light-years away: its distance is hard to measure. From Montevideo it is seen toward the north and reaches 48° high."
       },
       "sources": [
         {
@@ -685,9 +820,13 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · Betelgeuse"
+            "es": "Wikipedia · Betelgeuse",
+            "en": "Wikipedia · Betelgeuse"
           },
-          "url": "https://es.wikipedia.org/wiki/Betelgeuse"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Betelgeuse",
+            "en": "https://en.wikipedia.org/wiki/Betelgeuse"
+          }
         }
       ],
       "image": {
@@ -696,7 +835,8 @@
         "height": 960,
         "fit": "contain",
         "alt": {
-          "es": "La superficie de Betelgeuse vista por el radiotelescopio ALMA: un disco anaranjado"
+          "es": "La superficie de Betelgeuse vista por el radiotelescopio ALMA: un disco anaranjado",
+          "en": "The surface of Betelgeuse seen by the ALMA radio telescope: an orange disk"
         },
         "credit": "ALMA (ESO/NAOJ/NRAO) / E. O’Gorman / P. Kervella",
         "license": "CC BY 4.0",
@@ -706,7 +846,8 @@
     "hadar": {
       "type": "star",
       "summary": {
-        "es": "Hadar, también llamada Beta Centauri, es un sistema de tres estrellas en el Centauro. A simple vista es la undécima estrella más brillante del cielo y la segunda de su constelación, después de Alfa Centauri. Está a unos 361 años luz. Desde Montevideo nunca se pone: da vueltas alrededor del polo sur del cielo."
+        "es": "Hadar, también llamada Beta Centauri, es un sistema de tres estrellas en el Centauro. A simple vista es la undécima estrella más brillante del cielo y la segunda de su constelación, después de Alfa Centauri. Está a unos 361 años luz. Desde Montevideo nunca se pone: da vueltas alrededor del polo sur del cielo.",
+        "en": "Hadar, also called Beta Centauri, is a system of three stars in Centaurus. To the naked eye it is the eleventh brightest star in the sky and the second in its constellation, after Alpha Centauri. It is about 361 light-years away. From Montevideo it never sets: it circles around the south pole of the sky."
       },
       "sources": [
         {
@@ -721,9 +862,13 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · Hadar"
+            "es": "Wikipedia · Hadar",
+            "en": "Wikipedia · Beta Centauri"
           },
-          "url": "https://es.wikipedia.org/wiki/Hadar"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Hadar",
+            "en": "https://en.wikipedia.org/wiki/Beta_Centauri"
+          }
         }
       ],
       "image": {
@@ -732,7 +877,8 @@
         "height": 593,
         "fit": "cover",
         "alt": {
-          "es": "Alfa Centauri, Hadar y la Cruz del Sur sobre un paisaje nocturno"
+          "es": "Alfa Centauri, Hadar y la Cruz del Sur sobre un paisaje nocturno",
+          "en": "Alpha Centauri, Hadar and the Southern Cross over a night landscape"
         },
         "credit": "ESO / Claus Madsen",
         "license": "CC BY 4.0",
@@ -742,7 +888,8 @@
     "altair": {
       "type": "star",
       "summary": {
-        "es": "Altair es la estrella más brillante del Águila y está a 16,7 años luz. Gira muy rápido: unos 286 km por segundo en su ecuador. Por eso no es redonda, sino achatada en los polos, algo que se pudo ver combinando varios telescopios. Desde Montevideo se ve hacia el norte y llega a 46° de altura."
+        "es": "Altair es la estrella más brillante del Águila y está a 16,7 años luz. Gira muy rápido: unos 286 km por segundo en su ecuador. Por eso no es redonda, sino achatada en los polos, algo que se pudo ver combinando varios telescopios. Desde Montevideo se ve hacia el norte y llega a 46° de altura.",
+        "en": "Altair is the brightest star in Aquila and is 16.7 light-years away. It spins very fast: about 286 km per second at its equator. That is why it is not round but flattened at the poles, something that could be seen by combining several telescopes. From Montevideo it is seen toward the north and reaches 46° high."
       },
       "sources": [
         {
@@ -757,9 +904,13 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · Altair"
+            "es": "Wikipedia · Altair",
+            "en": "Wikipedia · Altair"
           },
-          "url": "https://es.wikipedia.org/wiki/Alta%C3%ADr"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Alta%C3%ADr",
+            "en": "https://en.wikipedia.org/wiki/Altair"
+          }
         }
       ],
       "image": {
@@ -768,9 +919,13 @@
         "height": 587,
         "fit": "contain",
         "alt": {
-          "es": "Imagen de Altair obtenida combinando telescopios: un disco achatado en los polos"
+          "es": "Imagen de Altair obtenida combinando telescopios: un disco achatado en los polos",
+          "en": "Image of Altair made by combining telescopes: a disk flattened at the poles"
         },
-        "credit": "Ming Zhao y John Monnier; versión de Omnidom 999",
+        "credit": {
+          "es": "Ming Zhao y John Monnier; versión de Omnidom 999",
+          "en": "Ming Zhao and John Monnier; version by Omnidom 999"
+        },
         "license": "public-domain",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Altair_PR_image6_(orange).jpg"
       }
@@ -778,7 +933,8 @@
     "acrux": {
       "type": "star",
       "summary": {
-        "es": "Acrux es la estrella más brillante de la Cruz del Sur y la que está más al sur de la cruz. A simple vista parece una, pero es un sistema de siete estrellas; con un telescopio se ven tres. En 1685 fue el segundo sistema reconocido como estrella doble. Está a 348 años luz. Desde Montevideo nunca se pone: la Cruz del Sur da vueltas alrededor del polo sur del cielo."
+        "es": "Acrux es la estrella más brillante de la Cruz del Sur y la que está más al sur de la cruz. A simple vista parece una, pero es un sistema de siete estrellas; con un telescopio se ven tres. En 1685 fue el segundo sistema reconocido como estrella doble. Está a 348 años luz. Desde Montevideo nunca se pone: la Cruz del Sur da vueltas alrededor del polo sur del cielo.",
+        "en": "Acrux is the brightest star in the Southern Cross and the southernmost star of the cross. To the naked eye it looks like one star, but it is a system of seven; a telescope shows three. In 1685 it was the second system recognized as a double star. It is 348 light-years away. From Montevideo it never sets: the Southern Cross circles around the south pole of the sky."
       },
       "sources": [
         {
@@ -793,9 +949,13 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · Acrux"
+            "es": "Wikipedia · Acrux",
+            "en": "Wikipedia · Acrux"
           },
-          "url": "https://es.wikipedia.org/wiki/%C3%81crux"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/%C3%81crux",
+            "en": "https://en.wikipedia.org/wiki/Acrux"
+          }
         }
       ],
       "image": {
@@ -804,7 +964,8 @@
         "height": 640,
         "fit": "cover",
         "alt": {
-          "es": "La Cruz del Sur sobre la cúpula de un telescopio del observatorio La Silla, en Chile"
+          "es": "La Cruz del Sur sobre la cúpula de un telescopio del observatorio La Silla, en Chile",
+          "en": "The Southern Cross over the dome of a telescope at La Silla Observatory, in Chile"
         },
         "credit": "Y. Beletsky (LCO) / ESO",
         "license": "CC BY 4.0",
@@ -814,7 +975,8 @@
     "aldebaran": {
       "type": "star",
       "summary": {
-        "es": "Aldebarán es una gigante roja en Tauro, a unos 67 años luz. Su nombre viene del árabe y quiere decir «el que sigue». Es una estrella vieja, de más de 6.000 millones de años: aunque tiene casi la misma masa que el Sol, se hinchó hasta 45 veces su tamaño. Se ve en la dirección del cúmulo de las Híades, pero no tiene relación con él. Desde Montevideo llega a 39° de altura, hacia el norte."
+        "es": "Aldebarán es una gigante roja en Tauro, a unos 67 años luz. Su nombre viene del árabe y quiere decir «el que sigue». Es una estrella vieja, de más de 6.000 millones de años: aunque tiene casi la misma masa que el Sol, se hinchó hasta 45 veces su tamaño. Se ve en la dirección del cúmulo de las Híades, pero no tiene relación con él. Desde Montevideo llega a 39° de altura, hacia el norte.",
+        "en": "Aldebaran is a red giant in Taurus, about 67 light-years away. Its name comes from Arabic and means “the follower”. It is an old star, more than 6 billion years old: although it has almost the same mass as the Sun, it has swollen to 45 times its size. It is seen in the direction of the Hyades cluster, but it has nothing to do with it. From Montevideo it reaches 39° high, toward the north."
       },
       "sources": [
         {
@@ -829,9 +991,13 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · Aldebarán"
+            "es": "Wikipedia · Aldebarán",
+            "en": "Wikipedia · Aldebaran"
           },
-          "url": "https://es.wikipedia.org/wiki/Aldebar%C3%A1n"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Aldebar%C3%A1n",
+            "en": "https://en.wikipedia.org/wiki/Aldebaran"
+          }
         }
       ],
       "image": {
@@ -840,7 +1006,8 @@
         "height": 640,
         "fit": "cover",
         "alt": {
-          "es": "Aldebarán, anaranjada, junto al cúmulo de las Híades"
+          "es": "Aldebarán, anaranjada, junto al cúmulo de las Híades",
+          "en": "Aldebaran, orange, next to the Hyades cluster"
         },
         "credit": "Giuseppe Donatiello",
         "license": "CC0",
@@ -850,7 +1017,8 @@
     "spica": {
       "type": "star",
       "summary": {
-        "es": "Spica es la estrella más brillante de Virgo y está a unos 250 años luz. Son tres estrellas: dos tan cercanas entre sí que tienen forma de huevo y solo se pueden separar analizando su luz, y una tercera más lejos. La principal es una gigante azul. Desde Montevideo llega a 66° de altura."
+        "es": "Spica es la estrella más brillante de Virgo y está a unos 250 años luz. Son tres estrellas: dos tan cercanas entre sí que tienen forma de huevo y solo se pueden separar analizando su luz, y una tercera más lejos. La principal es una gigante azul. Desde Montevideo llega a 66° de altura.",
+        "en": "Spica is the brightest star in Virgo and is about 250 light-years away. It is three stars: two so close to each other that they are egg-shaped and can only be told apart by studying their light, and a third one farther away. The main one is a blue giant. From Montevideo it reaches 66° high."
       },
       "sources": [
         {
@@ -865,16 +1033,21 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · Spica"
+            "es": "Wikipedia · Spica",
+            "en": "Wikipedia · Spica"
           },
-          "url": "https://es.wikipedia.org/wiki/Espiga_(estrella)"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Espiga_(estrella)",
+            "en": "https://en.wikipedia.org/wiki/Spica"
+          }
         }
       ]
     },
     "antares": {
       "type": "star",
       "summary": {
-        "es": "Antares es una supergigante roja, el «corazón del escorpión», y su color rojizo se nota a simple vista. Es una de las estrellas más grandes que se ven sin telescopio: si estuviera en el lugar del Sol, llegaría hasta el cinturón de asteroides. Está a unos 550 años luz. Desde Montevideo pasa casi por encima de la cabeza: llega a 81° de altura."
+        "es": "Antares es una supergigante roja, el «corazón del escorpión», y su color rojizo se nota a simple vista. Es una de las estrellas más grandes que se ven sin telescopio: si estuviera en el lugar del Sol, llegaría hasta el cinturón de asteroides. Está a unos 550 años luz. Desde Montevideo pasa casi por encima de la cabeza: llega a 81° de altura.",
+        "en": "Antares is a red supergiant, the “heart of the scorpion”, and its reddish color shows to the naked eye. It is one of the largest stars that can be seen without a telescope: if it were where the Sun is, it would reach the asteroid belt. It is about 550 light-years away. From Montevideo it passes almost overhead: it reaches 81° high."
       },
       "sources": [
         {
@@ -889,16 +1062,21 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · Antares"
+            "es": "Wikipedia · Antares",
+            "en": "Wikipedia · Antares"
           },
-          "url": "https://es.wikipedia.org/wiki/Antares"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Antares",
+            "en": "https://en.wikipedia.org/wiki/Antares"
+          }
         }
       ]
     },
     "pollux": {
       "type": "star",
       "summary": {
-        "es": "Pollux es la estrella más brillante de Géminis: una gigante naranja a 34 años luz, la estrella gigante más cercana al Sol. En 2006 se anunció un planeta que gira a su alrededor, hoy llamado Thestias. Desde Montevideo se ve baja, hacia el norte: sube hasta 27°."
+        "es": "Pollux es la estrella más brillante de Géminis: una gigante naranja a 34 años luz, la estrella gigante más cercana al Sol. En 2006 se anunció un planeta que gira a su alrededor, hoy llamado Thestias. Desde Montevideo se ve baja, hacia el norte: sube hasta 27°.",
+        "en": "Pollux is the brightest star in Gemini: an orange giant 34 light-years away, the nearest giant star to the Sun. In 2006 a planet was announced going around it, today called Thestias. From Montevideo it is seen low, toward the north: it rises to 27°."
       },
       "sources": [
         {
@@ -913,9 +1091,13 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · Pollux"
+            "es": "Wikipedia · Pollux",
+            "en": "Wikipedia · Pollux"
           },
-          "url": "https://es.wikipedia.org/wiki/P%C3%B3lux_(estrella)"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/P%C3%B3lux_(estrella)",
+            "en": "https://en.wikipedia.org/wiki/Pollux_(star)"
+          }
         }
       ],
       "image": {
@@ -924,7 +1106,8 @@
         "height": 431,
         "fit": "cover",
         "alt": {
-          "es": "La constelación de Géminis, con Cástor y Pollux"
+          "es": "La constelación de Géminis, con Cástor y Pollux",
+          "en": "The constellation Gemini, with Castor and Pollux"
         },
         "credit": "Till Credner (AlltheSky.com)",
         "license": "CC BY-SA 3.0",
@@ -934,7 +1117,8 @@
     "fomalhaut": {
       "type": "star",
       "summary": {
-        "es": "Fomalhaut es la estrella más brillante del Pez Austral y está a unos 25 años luz. Tiene a su alrededor un disco de polvo, que se descubrió porque emite más luz infrarroja de la esperada. Desde Montevideo pasa casi justo por encima de la cabeza: llega a 85° de altura."
+        "es": "Fomalhaut es la estrella más brillante del Pez Austral y está a unos 25 años luz. Tiene a su alrededor un disco de polvo, que se descubrió porque emite más luz infrarroja de la esperada. Desde Montevideo pasa casi justo por encima de la cabeza: llega a 85° de altura.",
+        "en": "Fomalhaut is the brightest star in Piscis Austrinus and is about 25 light-years away. It is surrounded by a disk of dust, which was discovered because it gives off more infrared light than expected. From Montevideo it passes almost straight overhead: it reaches 85° high."
       },
       "sources": [
         {
@@ -949,9 +1133,13 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · Fomalhaut"
+            "es": "Wikipedia · Fomalhaut",
+            "en": "Wikipedia · Fomalhaut"
           },
-          "url": "https://es.wikipedia.org/wiki/Fomalhaut"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Fomalhaut",
+            "en": "https://en.wikipedia.org/wiki/Fomalhaut"
+          }
         }
       ],
       "image": {
@@ -960,9 +1148,13 @@
         "height": 641,
         "fit": "cover",
         "alt": {
-          "es": "El anillo de polvo alrededor de Fomalhaut, fotografiado por el Hubble"
+          "es": "El anillo de polvo alrededor de Fomalhaut, fotografiado por el Hubble",
+          "en": "The ring of dust around Fomalhaut, photographed by Hubble"
         },
-        "credit": "NASA, ESA, P. Kalas y otros (Universidad de California, Berkeley)",
+        "credit": {
+          "es": "NASA, ESA, P. Kalas y otros (Universidad de California, Berkeley)",
+          "en": "NASA, ESA, P. Kalas et al. (University of California, Berkeley)"
+        },
         "license": "public-domain",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fomalhaut_with_Disk_Ring_and_extrasolar_planet_b.jpg"
       }
@@ -970,7 +1162,8 @@
     "mimosa": {
       "type": "star",
       "summary": {
-        "es": "Mimosa es la segunda estrella más brillante de la Cruz del Sur, después de Acrux, y la número 20 de todo el cielo. Es un sistema de tres estrellas. Desde Montevideo nunca se pone: como toda la Cruz del Sur, da vueltas alrededor del polo sur del cielo."
+        "es": "Mimosa es la segunda estrella más brillante de la Cruz del Sur, después de Acrux, y la número 20 de todo el cielo. Es un sistema de tres estrellas. Desde Montevideo nunca se pone: como toda la Cruz del Sur, da vueltas alrededor del polo sur del cielo.",
+        "en": "Mimosa is the second brightest star in the Southern Cross, after Acrux, and the 20th in the whole sky. It is a system of three stars. From Montevideo it never sets: like the whole Southern Cross, it circles around the south pole of the sky."
       },
       "sources": [
         {
@@ -985,9 +1178,13 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · Mimosa"
+            "es": "Wikipedia · Mimosa",
+            "en": "Wikipedia · Mimosa"
           },
-          "url": "https://es.wikipedia.org/wiki/Becrux"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Becrux",
+            "en": "https://en.wikipedia.org/wiki/Mimosa_(star)"
+          }
         }
       ],
       "image": {
@@ -996,7 +1193,8 @@
         "height": 640,
         "fit": "cover",
         "alt": {
-          "es": "La Cruz del Sur sobre la cúpula de un telescopio del observatorio La Silla, en Chile"
+          "es": "La Cruz del Sur sobre la cúpula de un telescopio del observatorio La Silla, en Chile",
+          "en": "The Southern Cross over the dome of a telescope at La Silla Observatory, in Chile"
         },
         "credit": "Y. Beletsky (LCO) / ESO",
         "license": "CC BY 4.0",
@@ -1006,7 +1204,8 @@
     "deneb": {
       "type": "star",
       "summary": {
-        "es": "Deneb es una supergigante azul del Cisne y una de las estrellas más lejanas que se ven a simple vista: está a unos 2.030 años luz. Para verse tan brillante desde tan lejos, brilla unas 120.000 veces más que el Sol. Desde Montevideo apenas asoma: sube como mucho 10° sobre el horizonte norte."
+        "es": "Deneb es una supergigante azul del Cisne y una de las estrellas más lejanas que se ven a simple vista: está a unos 2.030 años luz. Para verse tan brillante desde tan lejos, brilla unas 120.000 veces más que el Sol. Desde Montevideo apenas asoma: sube como mucho 10° sobre el horizonte norte.",
+        "en": "Deneb is a blue supergiant in Cygnus and one of the most distant stars visible to the naked eye: it is about 2,030 light-years away. To look so bright from so far, it shines about 120,000 times brighter than the Sun. From Montevideo it barely peeks out: it rises at most 10° above the northern horizon."
       },
       "sources": [
         {
@@ -1021,9 +1220,13 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · Deneb"
+            "es": "Wikipedia · Deneb",
+            "en": "Wikipedia · Deneb"
           },
-          "url": "https://es.wikipedia.org/wiki/Deneb"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Deneb",
+            "en": "https://en.wikipedia.org/wiki/Deneb"
+          }
         }
       ],
       "image": {
@@ -1032,7 +1235,8 @@
         "height": 635,
         "fit": "cover",
         "alt": {
-          "es": "Deneb junto a las nebulosas Norteamérica y Pelícano"
+          "es": "Deneb junto a las nebulosas Norteamérica y Pelícano",
+          "en": "Deneb next to the North America and Pelican nebulae"
         },
         "credit": "Giuseppe Donatiello",
         "license": "CC0",
@@ -1042,7 +1246,8 @@
     "regulus": {
       "type": "star",
       "summary": {
-        "es": "Régulo es la estrella más brillante de Leo y está a unos 79 años luz. Parece una, pero son cuatro estrellas organizadas en dos parejas. Junto con otras cinco estrellas forma «la Hoz», que dibuja la cabeza del león. Desde Montevideo se ve hacia el norte y llega a 43° de altura."
+        "es": "Régulo es la estrella más brillante de Leo y está a unos 79 años luz. Parece una, pero son cuatro estrellas organizadas en dos parejas. Junto con otras cinco estrellas forma «la Hoz», que dibuja la cabeza del león. Desde Montevideo se ve hacia el norte y llega a 43° de altura.",
+        "en": "Regulus is the brightest star in Leo and is about 79 light-years away. It looks like one, but it is four stars arranged in two pairs. Together with five other stars it makes up “the Sickle”, which outlines the lion's head. From Montevideo it is seen toward the north and reaches 43° high."
       },
       "sources": [
         {
@@ -1057,9 +1262,13 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · Régulo"
+            "es": "Wikipedia · Régulo",
+            "en": "Wikipedia · Regulus"
           },
-          "url": "https://es.wikipedia.org/wiki/Regulus"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Regulus",
+            "en": "https://en.wikipedia.org/wiki/Regulus"
+          }
         }
       ],
       "image": {
@@ -1068,7 +1277,8 @@
         "height": 640,
         "fit": "cover",
         "alt": {
-          "es": "Régulo, muy brillante, sobre un campo de estrellas"
+          "es": "Régulo, muy brillante, sobre un campo de estrellas",
+          "en": "Regulus, very bright, over a field of stars"
         },
         "credit": "Giuseppe Donatiello",
         "license": "CC0",
@@ -1078,7 +1288,8 @@
     "lmc": {
       "type": "deepsky",
       "summary": {
-        "es": "La Gran Nube de Magallanes es una galaxia enana que gira alrededor de la nuestra, la Vía Láctea. Está a unos 163.000 años luz y mide unos 32.000 años luz de punta a punta. A simple vista parece un pedazo suelto de la Vía Láctea de unos 10° de largo, veinte veces la Luna llena, pero solo se ve lejos de las luces de la ciudad. Desde Montevideo nunca se pone, y pasa por lo más alto a medianoche en diciembre. Dentro de unos 2.400 millones de años se va a fusionar con la Vía Láctea."
+        "es": "La Gran Nube de Magallanes es una galaxia enana que gira alrededor de la nuestra, la Vía Láctea. Está a unos 163.000 años luz y mide unos 32.000 años luz de punta a punta. A simple vista parece un pedazo suelto de la Vía Láctea de unos 10° de largo, veinte veces la Luna llena, pero solo se ve lejos de las luces de la ciudad. Desde Montevideo nunca se pone, y pasa por lo más alto a medianoche en diciembre. Dentro de unos 2.400 millones de años se va a fusionar con la Vía Láctea.",
+        "en": "The Large Magellanic Cloud is a dwarf galaxy that goes around our own, the Milky Way. It is about 163,000 light-years away and measures about 32,000 light-years from end to end. To the naked eye it looks like a loose piece of the Milky Way about 10° long, twenty times the full Moon, but it can only be seen far from the city lights. From Montevideo it never sets, and it is highest at midnight in December. In about 2.4 billion years it will merge with the Milky Way."
       },
       "sources": [
         {
@@ -1093,9 +1304,13 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · Gran Nube de Magallanes"
+            "es": "Wikipedia · Gran Nube de Magallanes",
+            "en": "Wikipedia · Large Magellanic Cloud"
           },
-          "url": "https://es.wikipedia.org/wiki/Gran_Nube_de_Magallanes"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Gran_Nube_de_Magallanes",
+            "en": "https://en.wikipedia.org/wiki/Large_Magellanic_Cloud"
+          }
         }
       ],
       "image": {
@@ -1104,7 +1319,8 @@
         "height": 635,
         "fit": "cover",
         "alt": {
-          "es": "La Gran Nube de Magallanes: una nube de millones de estrellas con manchas rosadas de gas"
+          "es": "La Gran Nube de Magallanes: una nube de millones de estrellas con manchas rosadas de gas",
+          "en": "The Large Magellanic Cloud: a cloud of millions of stars with pink patches of gas"
         },
         "credit": "NOIRLab / AURA / NSF",
         "license": "CC BY 4.0",
@@ -1114,7 +1330,8 @@
     "smc": {
       "type": "deepsky",
       "summary": {
-        "es": "La Pequeña Nube de Magallanes es otra galaxia enana vecina, con varios cientos de millones de estrellas. Está a unos 200.000 años luz: es uno de los objetos más lejanos que se pueden ver a simple vista. En el cielo mide unos 4°, ocho veces la Luna, y forma pareja con la Gran Nube, que está a unos 20°. Brilla muy poco, así que se ve mejor en noches sin Luna y lejos de la ciudad. Desde Montevideo nunca se pone, y pasa por lo más alto a medianoche en octubre."
+        "es": "La Pequeña Nube de Magallanes es otra galaxia enana vecina, con varios cientos de millones de estrellas. Está a unos 200.000 años luz: es uno de los objetos más lejanos que se pueden ver a simple vista. En el cielo mide unos 4°, ocho veces la Luna, y forma pareja con la Gran Nube, que está a unos 20°. Brilla muy poco, así que se ve mejor en noches sin Luna y lejos de la ciudad. Desde Montevideo nunca se pone, y pasa por lo más alto a medianoche en octubre.",
+        "en": "The Small Magellanic Cloud is another neighboring dwarf galaxy, with several hundred million stars. It is about 200,000 light-years away: one of the most distant objects that can be seen with the naked eye. In the sky it measures about 4°, eight times the Moon, and it pairs with the Large Cloud, about 20° away. It is very faint, so it is best seen on moonless nights far from the city. From Montevideo it never sets, and it is highest at midnight in October."
       },
       "sources": [
         {
@@ -1129,9 +1346,13 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · Pequeña Nube de Magallanes"
+            "es": "Wikipedia · Pequeña Nube de Magallanes",
+            "en": "Wikipedia · Small Magellanic Cloud"
           },
-          "url": "https://es.wikipedia.org/wiki/Peque%C3%B1a_Nube_de_Magallanes"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Peque%C3%B1a_Nube_de_Magallanes",
+            "en": "https://en.wikipedia.org/wiki/Small_Magellanic_Cloud"
+          }
         }
       ],
       "image": {
@@ -1140,9 +1361,13 @@
         "height": 800,
         "fit": "cover",
         "alt": {
-          "es": "La Pequeña Nube de Magallanes: una nube azulada de estrellas con manchas rosadas de gas"
+          "es": "La Pequeña Nube de Magallanes: una nube azulada de estrellas con manchas rosadas de gas",
+          "en": "The Small Magellanic Cloud: a bluish cloud of stars with pink patches of gas"
         },
-        "credit": "CTIO / NOIRLab / NSF / AURA / SMASH / D. Nidever; procesamiento: T. Rector, M. Zamani y D. de Martin",
+        "credit": {
+          "es": "CTIO / NOIRLab / NSF / AURA / SMASH / D. Nidever; procesamiento: T. Rector, M. Zamani y D. de Martin",
+          "en": "CTIO / NOIRLab / NSF / AURA / SMASH / D. Nidever; image processing: T. Rector, M. Zamani and D. de Martin"
+        },
         "license": "CC BY 4.0",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:SMC_-_Noirlab2030b.jpg"
       }
@@ -1150,7 +1375,8 @@
     "omega-centauri": {
       "type": "deepsky",
       "summary": {
-        "es": "Omega Centauri es el cúmulo globular más grande de la Vía Láctea: una bola de unos 10 millones de estrellas, de 150 años luz de diámetro, a unos 17.000 años luz. A simple vista parece una estrella borrosa, y por eso tiene nombre de estrella, la letra griega omega. Edmond Halley fue el primero en darse cuenta, en 1677, de que no era una estrella. Puede ser lo que queda del centro de una galaxia enana que la Vía Láctea deshizo. Desde Montevideo llega a 77° de altura, casi encima de nuestras cabezas, y pasa por ahí a medianoche en abril."
+        "es": "Omega Centauri es el cúmulo globular más grande de la Vía Láctea: una bola de unos 10 millones de estrellas, de 150 años luz de diámetro, a unos 17.000 años luz. A simple vista parece una estrella borrosa, y por eso tiene nombre de estrella, la letra griega omega. Edmond Halley fue el primero en darse cuenta, en 1677, de que no era una estrella. Puede ser lo que queda del centro de una galaxia enana que la Vía Láctea deshizo. Desde Montevideo llega a 77° de altura, casi encima de nuestras cabezas, y pasa por ahí a medianoche en abril.",
+        "en": "Omega Centauri is the largest globular cluster in the Milky Way: a ball of about 10 million stars, 150 light-years across, about 17,000 light-years away. To the naked eye it looks like a fuzzy star, which is why it has a star's name, the Greek letter omega. Edmond Halley was the first to realize, in 1677, that it was not a star. It may be what is left of the core of a dwarf galaxy that the Milky Way pulled apart. From Montevideo it reaches 77° high, almost over our heads, and it is highest at midnight in April."
       },
       "sources": [
         {
@@ -1165,9 +1391,13 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · Omega Centauri"
+            "es": "Wikipedia · Omega Centauri",
+            "en": "Wikipedia · Omega Centauri"
           },
-          "url": "https://es.wikipedia.org/wiki/Omega_Centauri"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Omega_Centauri",
+            "en": "https://en.wikipedia.org/wiki/Omega_Centauri"
+          }
         }
       ],
       "image": {
@@ -1176,7 +1406,8 @@
         "height": 903,
         "fit": "cover",
         "alt": {
-          "es": "Omega Centauri: una bola enorme de estrellas, más apretadas hacia el centro"
+          "es": "Omega Centauri: una bola enorme de estrellas, más apretadas hacia el centro",
+          "en": "Omega Centauri: a huge ball of stars, packed tighter toward the center"
         },
         "credit": "ESO",
         "license": "CC BY 4.0",
@@ -1186,7 +1417,8 @@
     "47-tucanae": {
       "type": "deepsky",
       "summary": {
-        "es": "47 Tucanae es el segundo cúmulo globular más brillante del cielo, después de Omega Centauri. Está a unos 14.500 años luz, mide 120 años luz y un telescopio muestra unas diez mil estrellas, muy apretadas en el centro. Está tan al sur que los astrónomos europeos recién lo anotaron en la década de 1750, cuando Lacaille lo observó desde Sudáfrica. Desde Montevideo nunca se pone: se lo encuentra al lado de la Pequeña Nube de Magallanes, como una estrella borrosa, y pasa por lo más alto a medianoche en octubre."
+        "es": "47 Tucanae es el segundo cúmulo globular más brillante del cielo, después de Omega Centauri. Está a unos 14.500 años luz, mide 120 años luz y un telescopio muestra unas diez mil estrellas, muy apretadas en el centro. Está tan al sur que los astrónomos europeos recién lo anotaron en la década de 1750, cuando Lacaille lo observó desde Sudáfrica. Desde Montevideo nunca se pone: se lo encuentra al lado de la Pequeña Nube de Magallanes, como una estrella borrosa, y pasa por lo más alto a medianoche en octubre.",
+        "en": "47 Tucanae is the second brightest globular cluster in the sky, after Omega Centauri. It is about 14,500 light-years away, measures 120 light-years, and a telescope shows some ten thousand stars, tightly packed in the center. It is so far south that European astronomers only recorded it in the 1750s, when Lacaille observed it from South Africa. From Montevideo it never sets: you find it next to the Small Magellanic Cloud, like a fuzzy star, and it is highest at midnight in October."
       },
       "sources": [
         {
@@ -1201,9 +1433,13 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · 47 Tucanae"
+            "es": "Wikipedia · 47 Tucanae",
+            "en": "Wikipedia · 47 Tucanae"
           },
-          "url": "https://es.wikipedia.org/wiki/47_Tucanae"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/47_Tucanae",
+            "en": "https://en.wikipedia.org/wiki/47_Tucanae"
+          }
         }
       ],
       "image": {
@@ -1212,7 +1448,8 @@
         "height": 600,
         "fit": "cover",
         "alt": {
-          "es": "47 Tucanae: un cúmulo redondo de estrellas, muy brillante en el centro"
+          "es": "47 Tucanae: un cúmulo redondo de estrellas, muy brillante en el centro",
+          "en": "47 Tucanae: a round cluster of stars, very bright in the center"
         },
         "credit": "ESO / M.-R. Cioni / VISTA Magellanic Cloud survey",
         "license": "CC BY 4.0",
@@ -1222,7 +1459,8 @@
     "orion-nebula": {
       "type": "deepsky",
       "summary": {
-        "es": "La Nebulosa de Orión es una nube enorme de gas y polvo donde están naciendo estrellas, la más cercana de su tipo: está a unos 1.300 años luz. A simple vista es la «estrella» borrosa del medio de la espada de Orión. Mide unos 25 años luz, y en el cielo ocupa más o menos un grado, el doble de la Luna llena. Allí los astrónomos vieron discos de gas alrededor de estrellas jóvenes, donde se forman planetas. Desde Montevideo la espada queda arriba de las Tres Marías, y la nebulosa llega a 60° de altura a medianoche en diciembre."
+        "es": "La Nebulosa de Orión es una nube enorme de gas y polvo donde están naciendo estrellas, la más cercana de su tipo: está a unos 1.300 años luz. A simple vista es la «estrella» borrosa del medio de la espada de Orión. Mide unos 25 años luz, y en el cielo ocupa más o menos un grado, el doble de la Luna llena. Allí los astrónomos vieron discos de gas alrededor de estrellas jóvenes, donde se forman planetas. Desde Montevideo la espada queda arriba de las Tres Marías, y la nebulosa llega a 60° de altura a medianoche en diciembre.",
+        "en": "The Orion Nebula is a huge cloud of gas and dust where stars are being born, the nearest of its kind: it is about 1,300 light-years away. To the naked eye it is the fuzzy “star” in the middle of Orion's sword. It measures about 25 light-years, and in the sky it covers about one degree, twice the full Moon. There astronomers saw disks of gas around young stars, where planets form. From Montevideo the sword is above the Three Marys (Orion's Belt), and the nebula reaches 60° high and is highest at midnight in December."
       },
       "sources": [
         {
@@ -1237,9 +1475,13 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · Nebulosa de Orión"
+            "es": "Wikipedia · Nebulosa de Orión",
+            "en": "Wikipedia · Orion Nebula"
           },
-          "url": "https://es.wikipedia.org/wiki/Nebulosa_de_Ori%C3%B3n"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Nebulosa_de_Ori%C3%B3n",
+            "en": "https://en.wikipedia.org/wiki/Orion_Nebula"
+          }
         }
       ],
       "image": {
@@ -1248,9 +1490,13 @@
         "height": 960,
         "fit": "cover",
         "alt": {
-          "es": "La Nebulosa de Orión vista por el Hubble: nubes de gas rojizas y anaranjadas con estrellas jóvenes"
+          "es": "La Nebulosa de Orión vista por el Hubble: nubes de gas rojizas y anaranjadas con estrellas jóvenes",
+          "en": "The Orion Nebula seen by Hubble: reddish and orange clouds of gas with young stars"
         },
-        "credit": "NASA, ESA, M. Robberto (STScI/ESA) y el equipo del Hubble Orion Treasury Project",
+        "credit": {
+          "es": "NASA, ESA, M. Robberto (STScI/ESA) y el equipo del Hubble Orion Treasury Project",
+          "en": "NASA, ESA, M. Robberto (STScI/ESA) and the Hubble Space Telescope Orion Treasury Project Team"
+        },
         "license": "public-domain",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Orion_Nebula_-_Hubble_2006_mosaic.jpg"
       }
@@ -1258,7 +1504,8 @@
     "carina-nebula": {
       "type": "deepsky",
       "summary": {
-        "es": "La Nebulosa de la Quilla es una de las nebulosas más grandes del cielo: cuatro veces más grande que la de Orión, y más brillante. Está a unos 8.500 años luz, y adentro tiene algunas de las estrellas más luminosas que se conocen, como Eta Carinae. Es menos famosa que la de Orión porque está en el cielo del sur: Lacaille la descubrió en 1752 desde el Cabo de Buena Esperanza. Desde Montevideo nunca se pone, y pasa por lo más alto a medianoche en marzo, en medio de la Vía Láctea, al oeste de la Cruz del Sur."
+        "es": "La Nebulosa de la Quilla es una de las nebulosas más grandes del cielo: cuatro veces más grande que la de Orión, y más brillante. Está a unos 8.500 años luz, y adentro tiene algunas de las estrellas más luminosas que se conocen, como Eta Carinae. Es menos famosa que la de Orión porque está en el cielo del sur: Lacaille la descubrió en 1752 desde el Cabo de Buena Esperanza. Desde Montevideo nunca se pone, y pasa por lo más alto a medianoche en marzo, en medio de la Vía Láctea, al oeste de la Cruz del Sur.",
+        "en": "The Carina Nebula is one of the largest nebulae in the sky: four times larger than the Orion Nebula, and brighter. It is about 8,500 light-years away, and inside it are some of the most luminous stars known, such as Eta Carinae. It is less famous than Orion's because it is in the southern sky: Lacaille discovered it in 1752 from the Cape of Good Hope. From Montevideo it never sets, and it is highest at midnight in March, in the middle of the Milky Way, west of the Southern Cross."
       },
       "sources": [
         {
@@ -1273,9 +1520,13 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · Nebulosa de la Quilla"
+            "es": "Wikipedia · Nebulosa de la Quilla",
+            "en": "Wikipedia · Carina Nebula"
           },
-          "url": "https://es.wikipedia.org/wiki/Nebulosa_de_la_Quilla"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Nebulosa_de_la_Quilla",
+            "en": "https://en.wikipedia.org/wiki/Carina_Nebula"
+          }
         }
       ],
       "image": {
@@ -1284,7 +1535,8 @@
         "height": 952,
         "fit": "cover",
         "alt": {
-          "es": "La Nebulosa de la Quilla: nubes de gas brillantes cruzadas por franjas oscuras de polvo"
+          "es": "La Nebulosa de la Quilla: nubes de gas brillantes cruzadas por franjas oscuras de polvo",
+          "en": "The Carina Nebula: bright clouds of gas crossed by dark lanes of dust"
         },
         "credit": "ESO",
         "license": "CC BY 4.0",
@@ -1294,7 +1546,8 @@
     "pleiades": {
       "type": "deepsky",
       "summary": {
-        "es": "Las Pléyades, también llamadas las Siete Hermanas, son el cúmulo de estrellas más fácil de ver a simple vista, incluso desde la ciudad. Están a unos 444 años luz y tienen más de mil estrellas, pero a simple vista se distinguen seis o siete. Son estrellas jóvenes, calientes y azules, que se formaron en los últimos 100 millones de años. Dentro de unos 250 millones de años el grupo se va a dispersar. Desde Montevideo quedan hacia el norte: suben hasta 31° de altura y pasan por ahí a medianoche en noviembre."
+        "es": "Las Pléyades, también llamadas las Siete Hermanas, son el cúmulo de estrellas más fácil de ver a simple vista, incluso desde la ciudad. Están a unos 444 años luz y tienen más de mil estrellas, pero a simple vista se distinguen seis o siete. Son estrellas jóvenes, calientes y azules, que se formaron en los últimos 100 millones de años. Dentro de unos 250 millones de años el grupo se va a dispersar. Desde Montevideo quedan hacia el norte: suben hasta 31° de altura y pasan por ahí a medianoche en noviembre.",
+        "en": "The Pleiades, also called the Seven Sisters, are the easiest star cluster to see with the naked eye, even from the city. They are about 444 light-years away and have more than a thousand stars, but the naked eye picks out six or seven. They are young, hot, blue stars that formed in the last 100 million years. In about 250 million years the group will scatter. From Montevideo they are toward the north: they rise to 31° high and are highest at midnight in November."
       },
       "sources": [
         {
@@ -1309,9 +1562,13 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · Pléyades"
+            "es": "Wikipedia · Pléyades",
+            "en": "Wikipedia · Pleiades"
           },
-          "url": "https://es.wikipedia.org/wiki/Pl%C3%A9yades"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Pl%C3%A9yades",
+            "en": "https://en.wikipedia.org/wiki/Pleiades"
+          }
         }
       ],
       "image": {
@@ -1320,7 +1577,8 @@
         "height": 642,
         "fit": "cover",
         "alt": {
-          "es": "Las Pléyades: estrellas azules rodeadas de un resplandor de polvo"
+          "es": "Las Pléyades: estrellas azules rodeadas de un resplandor de polvo",
+          "en": "The Pleiades: blue stars surrounded by a glow of dust"
         },
         "credit": "Luc Viatour (www.lucnix.be)",
         "license": "CC BY-SA 4.0",
@@ -1330,7 +1588,8 @@
     "southern-pleiades": {
       "type": "deepsky",
       "summary": {
-        "es": "Las Pléyades del Sur, o IC 2602, son un cúmulo abierto en la Quilla, alrededor de la estrella Theta Carinae. Es uno de los cúmulos más cercanos: está a unos 486 años luz. Se ve fácilmente a simple vista, y Lacaille lo descubrió en 1751 desde Sudáfrica. Desde Montevideo nunca se pone, y pasa por lo más alto a medianoche en marzo, cerca de la Nebulosa de la Quilla."
+        "es": "Las Pléyades del Sur, o IC 2602, son un cúmulo abierto en la Quilla, alrededor de la estrella Theta Carinae. Es uno de los cúmulos más cercanos: está a unos 486 años luz. Se ve fácilmente a simple vista, y Lacaille lo descubrió en 1751 desde Sudáfrica. Desde Montevideo nunca se pone, y pasa por lo más alto a medianoche en marzo, cerca de la Nebulosa de la Quilla.",
+        "en": "The Southern Pleiades, or IC 2602, are an open cluster in Carina, around the star Theta Carinae. It is one of the nearest clusters: about 486 light-years away. It is easy to see with the naked eye, and Lacaille discovered it in 1751 from South Africa. From Montevideo it never sets, and it is highest at midnight in March, near the Carina Nebula."
       },
       "sources": [
         {
@@ -1345,9 +1604,13 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · IC 2602"
+            "es": "Wikipedia · IC 2602",
+            "en": "Wikipedia · IC 2602"
           },
-          "url": "https://es.wikipedia.org/wiki/IC_2602"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/IC_2602",
+            "en": "https://en.wikipedia.org/wiki/IC_2602"
+          }
         }
       ],
       "image": {
@@ -1356,7 +1619,8 @@
         "height": 733,
         "fit": "cover",
         "alt": {
-          "es": "Las Pléyades del Sur: un grupo de estrellas brillantes sobre muchas estrellas débiles"
+          "es": "Las Pléyades del Sur: un grupo de estrellas brillantes sobre muchas estrellas débiles",
+          "en": "The Southern Pleiades: a group of bright stars over many faint ones"
         },
         "credit": "Tel Lekatsas",
         "license": "CC BY 2.0",
@@ -1366,7 +1630,8 @@
     "jewel-box": {
       "type": "deepsky",
       "summary": {
-        "es": "El Joyero es un cúmulo abierto de más de mil estrellas, uno de los más jóvenes que se conocen: tiene unos 14 millones de años. Está a unos 6.500 años luz. A simple vista se ve como una estrella borrosa a 1° de Mimosa, una de las estrellas de la Cruz del Sur. El nombre se lo puso John Herschel, que al verlo con su telescopio lo comparó con una joya espléndida. Desde Montevideo nunca se pone, y pasa por lo más alto a medianoche en abril."
+        "es": "El Joyero es un cúmulo abierto de más de mil estrellas, uno de los más jóvenes que se conocen: tiene unos 14 millones de años. Está a unos 6.500 años luz. A simple vista se ve como una estrella borrosa a 1° de Mimosa, una de las estrellas de la Cruz del Sur. El nombre se lo puso John Herschel, que al verlo con su telescopio lo comparó con una joya espléndida. Desde Montevideo nunca se pone, y pasa por lo más alto a medianoche en abril.",
+        "en": "The Jewel Box is an open cluster of more than a thousand stars, one of the youngest known: it is about 14 million years old. It is about 6,500 light-years away. To the naked eye it looks like a fuzzy star 1° from Mimosa, one of the stars of the Southern Cross. John Herschel named it: seeing it through his telescope, he compared it to a splendid piece of jewelry. From Montevideo it never sets, and it is highest at midnight in April."
       },
       "sources": [
         {
@@ -1381,9 +1646,13 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · El Joyero"
+            "es": "Wikipedia · El Joyero",
+            "en": "Wikipedia · Jewel Box"
           },
-          "url": "https://es.wikipedia.org/wiki/El_joyero"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/El_joyero",
+            "en": "https://en.wikipedia.org/wiki/Jewel_Box_(star_cluster)"
+          }
         }
       ],
       "image": {
@@ -1392,7 +1661,8 @@
         "height": 962,
         "fit": "cover",
         "alt": {
-          "es": "El Joyero: estrellas brillantes azules y una anaranjada, juntas como en un collar"
+          "es": "El Joyero: estrellas brillantes azules y una anaranjada, juntas como en un collar",
+          "en": "The Jewel Box: bright blue stars and an orange one, together like in a necklace"
         },
         "credit": "ESO / Y. Beletsky",
         "license": "CC BY 4.0",
@@ -1402,7 +1672,8 @@
     "andromeda-galaxy": {
       "type": "deepsky",
       "summary": {
-        "es": "La Galaxia de Andrómeda es la galaxia grande más cercana a la nuestra: está a unos 2,5 millones de años luz. Mide unos 152.000 años luz y es la más grande del Grupo Local, el grupo de galaxias al que pertenece la Vía Láctea. En noches sin Luna se ve a simple vista como una manchita alargada. Las dos galaxias tienen un 50 % de chances de chocar en los próximos 10.000 millones de años. Desde Montevideo se ve baja, hacia el norte: sube como mucho 14° y pasa por ahí a medianoche en octubre."
+        "es": "La Galaxia de Andrómeda es la galaxia grande más cercana a la nuestra: está a unos 2,5 millones de años luz. Mide unos 152.000 años luz y es la más grande del Grupo Local, el grupo de galaxias al que pertenece la Vía Láctea. En noches sin Luna se ve a simple vista como una manchita alargada. Las dos galaxias tienen un 50 % de chances de chocar en los próximos 10.000 millones de años. Desde Montevideo se ve baja, hacia el norte: sube como mucho 14° y pasa por ahí a medianoche en octubre.",
+        "en": "The Andromeda Galaxy is the nearest large galaxy to ours: it is about 2.5 million light-years away. It measures about 152,000 light-years and is the largest in the Local Group, the group of galaxies the Milky Way belongs to. On moonless nights it can be seen with the naked eye as a small elongated smudge. The two galaxies have a 50% chance of colliding in the next 10 billion years. From Montevideo it is seen low, toward the north: it rises at most 14° and is highest at midnight in October."
       },
       "sources": [
         {
@@ -1417,9 +1688,13 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · Galaxia de Andrómeda"
+            "es": "Wikipedia · Galaxia de Andrómeda",
+            "en": "Wikipedia · Andromeda Galaxy"
           },
-          "url": "https://es.wikipedia.org/wiki/Galaxia_de_Andr%C3%B3meda"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Galaxia_de_Andr%C3%B3meda",
+            "en": "https://en.wikipedia.org/wiki/Andromeda_Galaxy"
+          }
         }
       ],
       "image": {
@@ -1428,7 +1703,8 @@
         "height": 648,
         "fit": "contain",
         "alt": {
-          "es": "La Galaxia de Andrómeda, un óvalo alargado de luz con brazos de polvo, y dos galaxias chicas al lado"
+          "es": "La Galaxia de Andrómeda, un óvalo alargado de luz con brazos de polvo, y dos galaxias chicas al lado",
+          "en": "The Andromeda Galaxy, an elongated oval of light with arms of dust, and two small galaxies next to it"
         },
         "credit": "David (Deddy) Dayag",
         "license": "CC BY-SA 4.0",
@@ -1438,7 +1714,8 @@
     "ptolemy-cluster": {
       "type": "deepsky",
       "summary": {
-        "es": "El Cúmulo de Ptolomeo, o M7, es un cúmulo abierto en Escorpio, cerca del aguijón del escorpión, que se ve fácilmente a simple vista. Se conoce desde la Antigüedad: el astrónomo Ptolomeo lo anotó como una nebulosa en el año 130. Está a unos 980 años luz y tiene unos 200 millones de años. Es el objeto más al sur del catálogo de Messier, y desde Montevideo pasa casi justo por encima de nuestras cabezas: llega a 90° de altura a medianoche en julio."
+        "es": "El Cúmulo de Ptolomeo, o M7, es un cúmulo abierto en Escorpio, cerca del aguijón del escorpión, que se ve fácilmente a simple vista. Se conoce desde la Antigüedad: el astrónomo Ptolomeo lo anotó como una nebulosa en el año 130. Está a unos 980 años luz y tiene unos 200 millones de años. Es el objeto más al sur del catálogo de Messier, y desde Montevideo pasa casi justo por encima de nuestras cabezas: llega a 90° de altura a medianoche en julio.",
+        "en": "The Ptolemy Cluster, or M7, is an open cluster in Scorpius, near the scorpion's stinger, easy to see with the naked eye. It has been known since ancient times: the astronomer Ptolemy recorded it as a nebula in the year 130. It is about 980 light-years away and about 200 million years old. It is the southernmost object in Messier's catalog, and from Montevideo it passes almost straight over our heads: it reaches 90° high and is highest at midnight in July."
       },
       "sources": [
         {
@@ -1453,9 +1730,13 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · Cúmulo de Ptolomeo"
+            "es": "Wikipedia · Cúmulo de Ptolomeo",
+            "en": "Wikipedia · Messier 7"
           },
-          "url": "https://es.wikipedia.org/wiki/C%C3%BAmulo_de_Ptolomeo"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/C%C3%BAmulo_de_Ptolomeo",
+            "en": "https://en.wikipedia.org/wiki/Messier_7"
+          }
         }
       ],
       "image": {
@@ -1464,9 +1745,13 @@
         "height": 960,
         "fit": "cover",
         "alt": {
-          "es": "El Cúmulo de Ptolomeo: estrellas brillantes sobre el fondo lleno de estrellas de la Vía Láctea"
+          "es": "El Cúmulo de Ptolomeo: estrellas brillantes sobre el fondo lleno de estrellas de la Vía Láctea",
+          "en": "The Ptolemy Cluster: bright stars over the star-filled background of the Milky Way"
         },
-        "credit": "N. A. Sharp, programa REU / NOIRLab / NSF / AURA",
+        "credit": {
+          "es": "N. A. Sharp, programa REU / NOIRLab / NSF / AURA",
+          "en": "N. A. Sharp, REU program / NOIRLab / NSF / AURA"
+        },
         "license": "CC BY 4.0",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:M7,_NGC_6475_(noao-m7).jpg"
       }
@@ -1474,7 +1759,8 @@
     "lagoon-nebula": {
       "type": "deepsky",
       "summary": {
-        "es": "La Nebulosa de la Laguna, o M8, es una nube gigante de gas en Sagitario donde están naciendo estrellas. Está a entre 4.000 y 6.000 años luz, mide 110 por 50 años luz y en el cielo es tres veces más larga que la Luna llena. En las fotos se ve rosada, pero con binoculares o telescopio parece gris, porque de noche el ojo casi no distingue colores. La descubrió Giovanni Hodierna en 1654. Desde Montevideo llega a 79° de altura a medianoche en julio."
+        "es": "La Nebulosa de la Laguna, o M8, es una nube gigante de gas en Sagitario donde están naciendo estrellas. Está a entre 4.000 y 6.000 años luz, mide 110 por 50 años luz y en el cielo es tres veces más larga que la Luna llena. En las fotos se ve rosada, pero con binoculares o telescopio parece gris, porque de noche el ojo casi no distingue colores. La descubrió Giovanni Hodierna en 1654. Desde Montevideo llega a 79° de altura a medianoche en julio.",
+        "en": "The Lagoon Nebula, or M8, is a giant cloud of gas in Sagittarius where stars are being born. It is between 4,000 and 6,000 light-years away, measures 110 by 50 light-years, and in the sky it is three times as long as the full Moon. In photos it looks pink, but through binoculars or a telescope it looks gray, because at night the eye can hardly tell colors apart. Giovanni Hodierna discovered it in 1654. From Montevideo it reaches 79° high and is highest at midnight in July."
       },
       "sources": [
         {
@@ -1489,9 +1775,13 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · Nebulosa de la Laguna"
+            "es": "Wikipedia · Nebulosa de la Laguna",
+            "en": "Wikipedia · Lagoon Nebula"
           },
-          "url": "https://es.wikipedia.org/wiki/Nebulosa_de_la_Laguna"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Nebulosa_de_la_Laguna",
+            "en": "https://en.wikipedia.org/wiki/Lagoon_Nebula"
+          }
         }
       ],
       "image": {
@@ -1500,7 +1790,8 @@
         "height": 643,
         "fit": "cover",
         "alt": {
-          "es": "La Nebulosa de la Laguna: una nube rosada de gas con una franja oscura y estrellas jóvenes"
+          "es": "La Nebulosa de la Laguna: una nube rosada de gas con una franja oscura y estrellas jóvenes",
+          "en": "The Lagoon Nebula: a pink cloud of gas with a dark lane and young stars"
         },
         "credit": "ESO / S. Guisard",
         "license": "CC BY 4.0",
@@ -1510,7 +1801,8 @@
     "iss": {
       "type": "satellite",
       "summary": {
-        "es": "La Estación Espacial Internacional es lo más grande que la humanidad puso en órbita: mide 109 metros de punta a punta, casi lo mismo que una cancha de fútbol americano, y pesa unas 420 toneladas. Da una vuelta a la Tierra cada 90 minutos, unas 16 por día, a 8 kilómetros por segundo. Hay gente viviendo a bordo sin interrupción desde noviembre de 2000, y la mantienen cinco agencias espaciales de 15 países. Su órbita llega hasta los 51,6° de latitud, más al sur que Montevideo: por eso a veces pasa casi justo por encima de nuestras cabezas."
+        "es": "La Estación Espacial Internacional es lo más grande que la humanidad puso en órbita: mide 109 metros de punta a punta, casi lo mismo que una cancha de fútbol americano, y pesa unas 420 toneladas. Da una vuelta a la Tierra cada 90 minutos, unas 16 por día, a 8 kilómetros por segundo. Hay gente viviendo a bordo sin interrupción desde noviembre de 2000, y la mantienen cinco agencias espaciales de 15 países. Su órbita llega hasta los 51,6° de latitud, más al sur que Montevideo: por eso a veces pasa casi justo por encima de nuestras cabezas.",
+        "en": "The International Space Station is the largest thing humanity has put in orbit: it measures 109 meters from end to end, almost the length of an American football field, and weighs about 420 tons. It goes around the Earth every 90 minutes, about 16 times a day, at 8 kilometers per second. People have lived on board without a break since November 2000, and five space agencies from 15 countries run it. Its orbit reaches up to 51.6° of latitude, farther south than Montevideo: that is why it sometimes passes almost right overhead."
       },
       "sources": [
         {
@@ -1529,22 +1821,28 @@
       "links": [
         {
           "label": {
-            "es": "NASA · Estación Espacial Internacional"
+            "es": "NASA · Estación Espacial Internacional",
+            "en": "NASA · International Space Station"
           },
           "url": "https://www.nasa.gov/international-space-station/"
         },
         {
           "label": {
-            "es": "Wikipedia · Estación Espacial Internacional"
+            "es": "Wikipedia · Estación Espacial Internacional",
+            "en": "Wikipedia · International Space Station"
           },
-          "url": "https://es.wikipedia.org/wiki/Estaci%C3%B3n_Espacial_Internacional"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Estaci%C3%B3n_Espacial_Internacional",
+            "en": "https://en.wikipedia.org/wiki/International_Space_Station"
+          }
         }
       ]
     },
     "tiangong": {
       "type": "satellite",
       "summary": {
-        "es": "Tiangong es la estación espacial de China, operada por la Agencia Espacial Tripulada de China. Su primer módulo, Tianhe, despegó el 29 de abril de 2021, y en 2022 se le sumaron los módulos Wentian y Mengtian. Pesa unas 100 toneladas, la cuarta parte que la ISS, y viven a bordo tres astronautas que se turnan cada seis meses. Vuela a unos 390 km de altura y su órbita llega hasta los 41,5° de latitud, más al sur que Montevideo: también puede pasar justo por encima de nosotros."
+        "es": "Tiangong es la estación espacial de China, operada por la Agencia Espacial Tripulada de China. Su primer módulo, Tianhe, despegó el 29 de abril de 2021, y en 2022 se le sumaron los módulos Wentian y Mengtian. Pesa unas 100 toneladas, la cuarta parte que la ISS, y viven a bordo tres astronautas que se turnan cada seis meses. Vuela a unos 390 km de altura y su órbita llega hasta los 41,5° de latitud, más al sur que Montevideo: también puede pasar justo por encima de nosotros.",
+        "en": "Tiangong is China's space station, run by the China Manned Space Agency. Its first module, Tianhe, lifted off on April 29, 2021, and in 2022 the Wentian and Mengtian modules joined it. It weighs about 100 tons, a quarter of the ISS, and three astronauts live on board, taking turns every six months. It flies about 390 km high and its orbit reaches up to 41.5° of latitude, farther south than Montevideo: it too can pass right overhead."
       },
       "sources": [
         {
@@ -1567,16 +1865,21 @@
       "links": [
         {
           "label": {
-            "es": "Wikipedia · Estación espacial Tiangong"
+            "es": "Wikipedia · Estación espacial Tiangong",
+            "en": "Wikipedia · Tiangong space station"
           },
-          "url": "https://es.wikipedia.org/wiki/Estaci%C3%B3n_espacial_Tiangong"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Estaci%C3%B3n_espacial_Tiangong",
+            "en": "https://en.wikipedia.org/wiki/Tiangong_space_station"
+          }
         }
       ]
     },
     "hubble": {
       "type": "satellite",
       "summary": {
-        "es": "El telescopio espacial Hubble subió al espacio en 1990 a bordo del transbordador Discovery. Mide 13,2 metros de largo y su espejo principal, 2,4 metros. Da una vuelta a la Tierra cada 95 minutos, a unos 480 km de altura, y cinco tripulaciones de astronautas viajaron hasta él para repararlo y mejorarlo. Sus observaciones ayudaron a medir lo rápido que se expande el universo. Como su órbita solo llega hasta los 28,5° de latitud, desde Montevideo nunca pasa por encima: se ve siempre hacia el norte, a 30° de altura como mucho."
+        "es": "El telescopio espacial Hubble subió al espacio en 1990 a bordo del transbordador Discovery. Mide 13,2 metros de largo y su espejo principal, 2,4 metros. Da una vuelta a la Tierra cada 95 minutos, a unos 480 km de altura, y cinco tripulaciones de astronautas viajaron hasta él para repararlo y mejorarlo. Sus observaciones ayudaron a medir lo rápido que se expande el universo. Como su órbita solo llega hasta los 28,5° de latitud, desde Montevideo nunca pasa por encima: se ve siempre hacia el norte, a 30° de altura como mucho.",
+        "en": "The Hubble Space Telescope went up to space in 1990 aboard the space shuttle Discovery. It is 13.2 meters long and its main mirror measures 2.4 meters. It goes around the Earth every 95 minutes, about 480 km high, and five crews of astronauts traveled up to it to repair and upgrade it. Its observations helped measure how fast the universe is expanding. Since its orbit only reaches up to 28.5° of latitude, from Montevideo it never passes overhead: it is always seen toward the north, at most 30° high."
       },
       "sources": [
         {
@@ -1599,15 +1902,20 @@
       "links": [
         {
           "label": {
-            "es": "NASA · Hubble"
+            "es": "NASA · Hubble",
+            "en": "NASA · Hubble"
           },
           "url": "https://science.nasa.gov/mission/hubble/"
         },
         {
           "label": {
-            "es": "Wikipedia · Telescopio espacial Hubble"
+            "es": "Wikipedia · Telescopio espacial Hubble",
+            "en": "Wikipedia · Hubble Space Telescope"
           },
-          "url": "https://es.wikipedia.org/wiki/Telescopio_espacial_Hubble"
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Telescopio_espacial_Hubble",
+            "en": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope"
+          }
         }
       ]
     }

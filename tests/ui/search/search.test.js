@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import en from "../../../src/i18n/en.js";
 import texts from "../../../src/i18n/es.js";
 import { BODY_IDS, FAINT_PLANET_IDS } from "../../../src/astro/solarSystem.js";
 import { MAX_RESULTS, buildSearchIndex, matchRank, normalize, searchObjects } from "../../../src/ui/search/search.js";
@@ -163,5 +164,32 @@ describe("satellites in the search", () => {
   it("lists both space stations for 'estación'", () => {
     const ids = searchObjects(withSatellites, "estacion").map((entry) => entry.id);
     expect(ids).toEqual(expect.arrayContaining(["iss", "tiangong"]));
+  });
+});
+
+describe("the search in English", () => {
+  const indexEn = buildSearchIndex(
+    stars,
+    BODY_IDS.map((id) => ({ id })),
+    en,
+    constellations,
+    deepSky,
+  );
+  const namesEn = (query) => searchObjects(indexEn, query).map((entry) => entry.name);
+
+  it("finds the bodies, stars and deep sky by their English names", () => {
+    expect(namesEn("jupiter")[0]).toBe("Jupiter");
+    expect(namesEn("sirius")[0]).toBe("Sirius");
+    expect(namesEn("orion nebula")[0]).toBe("Orion Nebula");
+  });
+
+  it("finds a constellation by its Latin name and by its common English name", () => {
+    expect(namesEn("crux")[0]).toBe("Crux");
+    expect(namesEn("southern cross")[0]).toBe("Crux");
+    expect(namesEn("big dipper")[0]).toBe("Ursa Major");
+  });
+
+  it("still finds stars by their Spanish names", () => {
+    expect(namesEn("sirio")[0]).toBe("Sirius");
   });
 });

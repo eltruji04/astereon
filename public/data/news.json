@@ -1,7 +1,7 @@
 {
   "meta": {
     "description": "Latest astronomy news in Spanish for the app's news tab",
-    "fetchedUtc": "2026-12-11T18:33:28Z",
+    "fetchedUtc": "2026-12-17T13:40:49Z",
     "generatedBy": "scripts/data/fetch_news.py",
     "sources": [
       {
@@ -28,6 +28,22 @@
     ]
   },
   "items": [
+    {
+      "source": "noirlab",
+      "title": "Astrónomos descubren en Chile la galaxia con la composición química más prístina jamás observada",
+      "summary": "Un equipo internacional de astrónomos descubrió, con el telescopio Gemini Sur, en Chile, la galaxia químicamente más prístina jamás observada. Denominada UMP-DLA-1, esta galaxia está compuesta casi exclusivamente por hidrógeno y helio, elementos que se formaron durante el Big…",
+      "url": "https://noirlab.edu/public/es/news/noirlab2632/",
+      "date": "2026-12-16T16:00:00Z",
+      "image": "https://storage.noirlab.edu/media/archives/images/thumb300y/noirlab2632a.jpg"
+    },
+    {
+      "source": "noirlab",
+      "title": "Chile celebra junto a DOE y NSF la inauguración del Observatorio Vera C. Rubin",
+      "summary": "El Observatorio Vera C. Rubin de NSF–DOE se inauguró oficialmente hoy en Cerro Pachón, Chile, marcando un hito para la colaboración internacional que hay detrás del observatorio y el inicio de una década de observaciones del cielo del hemisferio sur. Entre los éxitos recientes…",
+      "url": "https://noirlab.edu/public/es/news/noirlab2631/",
+      "date": "2026-12-11T21:56:33Z",
+      "image": "https://storage.noirlab.edu/media/archives/images/thumb300y/noirlab2631a.jpg"
+    },
     {
       "source": "eso",
       "title": "Aumenta un misterio cósmico debido al gas encontrado en la galaxia \"muerta\" más joven",
@@ -163,22 +179,6 @@
       "url": "https://noirlab.edu/public/es/news/noirlab2625/",
       "date": "2026-10-22T16:00:00Z",
       "image": "https://storage.noirlab.edu/media/archives/images/thumb300y/noirlab2625a.jpg"
-    },
-    {
-      "source": "noirlab",
-      "title": "Gemini Norte revela los “nudos de perlas” ocultos en los restos de una supernova observada en 1181",
-      "summary": "El telescopio Gemini Norte, ubicado en Maunakea (Hawai‘i), ha obtenido la imagen más detallada hasta la fecha de Pa 30, el probable remanente de la histórica supernova observada en el año 1181. Las nuevas observaciones revelan que sus famosos filamentos con forma de “fuegos…",
-      "url": "https://noirlab.edu/public/es/news/noirlab2624/",
-      "date": "2026-10-06T16:00:00Z",
-      "image": "https://storage.noirlab.edu/media/archives/images/thumb300y/noirlab2624a.jpg"
-    },
-    {
-      "source": "noirlab",
-      "title": "Chile aporta a un descubrimiento récord: un gigantesco proto-supercúmulo de galaxias",
-      "summary": "Un equipo internacional de astrónomos descubrió el progenitor más lejano de un supercúmulo de galaxias jamás observado. Este hallazgo respalda las teorías existentes sobre la evolución de los cúmulos de galaxias y revela cómo están conectados con la red cósmica más amplia. El…",
-      "url": "https://noirlab.edu/public/es/news/noirlab2622/",
-      "date": "2026-09-08T17:00:00Z",
-      "image": "https://storage.noirlab.edu/media/archives/images/thumb300y/noirlab2622b.jpg"
     },
     {
       "source": "eso",

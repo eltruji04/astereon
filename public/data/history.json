@@ -1,9 +1,9 @@
 {
  "meta": {
-  "about": "What happened in astronomy and spaceflight on each day (step 45). Dates checked against Wikidata or the linked page; texts written for Astereon.",
+  "about": "What happened in astronomy and spaceflight on each day. Dates checked against Wikidata or the linked page; texts written for Astereon.",
   "sources": {
    "Wikidata": "https://www.wikidata.org (CC0 1.0): dates of launch (P619), landing (P620) and discovery (P575)",
-   "links": "Spanish Wikipedia articles (CC BY-SA 4.0) and the pages of NASA, ESO and LIGO"
+   "links": "Spanish and English Wikipedia articles (CC BY-SA 4.0) and the pages of NASA, ESO and LIGO"
   },
   "count": 206
  },
@@ -11,1635 +11,3489 @@
   {
    "date": "1801-01-01",
    "kind": "discovery",
-   "title": "Giuseppe Piazzi descubre Ceres",
-   "text": "El primer asteroide conocido, hoy considerado un planeta enano.",
+   "title": {
+    "es": "Giuseppe Piazzi descubre Ceres",
+    "en": "Giuseppe Piazzi discovers Ceres"
+   },
+   "text": {
+    "es": "El primer asteroide conocido, hoy considerado un planeta enano.",
+    "en": "The first asteroid known, now considered a dwarf planet."
+   },
    "qid": "Q596",
-   "url": "https://es.wikipedia.org/wiki/Ceres_%28planeta_enano%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Ceres_%28planeta_enano%29",
+    "en": "https://en.wikipedia.org/wiki/Ceres_%28dwarf_planet%29"
+   }
   },
   {
    "date": "1959-01-02",
    "kind": "launch",
-   "title": "Luna 1, la primera nave hacia la Luna",
-   "text": "No llega a chocar con la Luna como estaba previsto, pero pasa cerca y queda girando alrededor del Sol.",
+   "title": {
+    "es": "Luna 1, la primera nave hacia la Luna",
+    "en": "Luna 1, the first spacecraft sent to the Moon"
+   },
+   "text": {
+    "es": "No llega a chocar con la Luna como estaba previsto, pero pasa cerca y queda girando alrededor del Sol.",
+    "en": "It misses the Moon instead of hitting it as planned, but passes close by and ends up going around the Sun."
+   },
    "qid": "Q1159913",
-   "url": "https://es.wikipedia.org/wiki/Mechta"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Mechta",
+    "en": "https://en.wikipedia.org/wiki/Luna_1"
+   }
   },
   {
    "date": "2019-01-03",
    "kind": "landing",
-   "title": "Chang'e 4 en la cara oculta de la Luna",
-   "text": "El primer aterrizaje en el lado de la Luna que nunca vemos desde la Tierra.",
+   "title": {
+    "es": "Chang'e 4 en la cara oculta de la Luna",
+    "en": "Chang'e 4 on the far side of the Moon"
+   },
+   "text": {
+    "es": "El primer aterrizaje en el lado de la Luna que nunca vemos desde la Tierra.",
+    "en": "The first landing on the side of the Moon we never see from the Earth."
+   },
    "qid": "Q723045",
-   "url": "https://es.wikipedia.org/wiki/Chang%27e_4"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Chang%27e_4",
+    "en": "https://en.wikipedia.org/wiki/Chang%27e_4"
+   }
   },
   {
    "date": "2004-01-04",
    "kind": "landing",
-   "title": "Spirit llega a Marte",
-   "text": "Se posa en el cráter Gusev y empieza a recorrerlo.",
+   "title": {
+    "es": "Spirit llega a Marte",
+    "en": "Spirit reaches Mars"
+   },
+   "text": {
+    "es": "Se posa en el cráter Gusev y empieza a recorrerlo.",
+    "en": "It lands in Gusev crater and starts exploring it."
+   },
    "qid": "Q176276",
-   "url": "https://es.wikipedia.org/wiki/Spirit"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Spirit",
+    "en": "https://en.wikipedia.org/wiki/Spirit_%28rover%29"
+   }
   },
   {
    "date": "1610-01-07",
    "kind": "discovery",
-   "title": "Galileo ve las lunas de Júpiter",
-   "text": "Con su telescopio ve «estrellitas» junto a Júpiter que se mueven con él: las primeras lunas de otro planeta.",
+   "title": {
+    "es": "Galileo ve las lunas de Júpiter",
+    "en": "Galileo sees Jupiter's moons"
+   },
+   "text": {
+    "es": "Con su telescopio ve «estrellitas» junto a Júpiter que se mueven con él: las primeras lunas de otro planeta.",
+    "en": "With his telescope he sees “little stars” next to Jupiter that move along with it: the first moons of another planet."
+   },
    "qid": "Q3169",
-   "url": "https://es.wikipedia.org/wiki/Gan%C3%ADmedes_%28sat%C3%A9lite%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Gan%C3%ADmedes_%28sat%C3%A9lite%29",
+    "en": "https://en.wikipedia.org/wiki/Ganymede_%28moon%29"
+   }
   },
   {
    "date": "1787-01-11",
    "kind": "discovery",
-   "title": "Herschel descubre Titania y Oberón",
-   "text": "Las dos lunas más grandes de Urano.",
+   "title": {
+    "es": "Herschel descubre Titania y Oberón",
+    "en": "Herschel discovers Titania and Oberon"
+   },
+   "text": {
+    "es": "Las dos lunas más grandes de Urano.",
+    "en": "The two largest moons of Uranus."
+   },
    "qid": "Q3322",
-   "url": "https://es.wikipedia.org/wiki/Titania_%28sat%C3%A9lite%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Titania_%28sat%C3%A9lite%29",
+    "en": "https://en.wikipedia.org/wiki/Titania_%28moon%29"
+   }
   },
   {
    "date": "2005-01-12",
    "kind": "launch",
-   "title": "Despega Deep Impact",
-   "text": "Lanzará un proyectil contra un cometa para ver de qué está hecho por dentro.",
+   "title": {
+    "es": "Despega Deep Impact",
+    "en": "Deep Impact lifts off"
+   },
+   "text": {
+    "es": "Lanzará un proyectil contra un cometa para ver de qué está hecho por dentro.",
+    "en": "It will fire a projectile at a comet to see what it is made of inside."
+   },
    "qid": "Q208231",
-   "url": "https://es.wikipedia.org/wiki/Deep_Impact_%28sonda_espacial%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Deep_Impact_%28sonda_espacial%29",
+    "en": "https://en.wikipedia.org/wiki/Deep_Impact_%28spacecraft%29"
+   }
   },
   {
    "date": "2005-01-14",
    "kind": "landing",
-   "title": "Huygens se posa en Titán",
-   "text": "El aterrizaje más lejano de la historia, en la luna más grande de Saturno.",
+   "title": {
+    "es": "Huygens se posa en Titán",
+    "en": "Huygens lands on Titan"
+   },
+   "text": {
+    "es": "El aterrizaje más lejano de la historia, en la luna más grande de Saturno.",
+    "en": "The most distant landing in history, on Saturn's largest moon."
+   },
    "qid": "Q714789",
-   "url": "https://es.wikipedia.org/wiki/Sonda_Huygens"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Sonda_Huygens",
+    "en": "https://en.wikipedia.org/wiki/Huygens_%28spacecraft%29"
+   }
   },
   {
    "date": "1786-01-17",
    "kind": "discovery",
-   "title": "Pierre Méchain descubre el cometa Encke",
-   "text": "El cometa que vuelve más seguido: cada 3,3 años.",
+   "title": {
+    "es": "Pierre Méchain descubre el cometa Encke",
+    "en": "Pierre Méchain discovers Encke's Comet"
+   },
+   "text": {
+    "es": "El cometa que vuelve más seguido: cada 3,3 años.",
+    "en": "The comet that comes back most often: every 3.3 years."
+   },
    "qid": "Q166940",
-   "url": "https://es.wikipedia.org/wiki/2P/Encke"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/2P/Encke",
+    "en": "https://en.wikipedia.org/wiki/Comet_Encke"
+   }
   },
   {
    "date": "2006-01-19",
    "kind": "launch",
-   "title": "Despega New Horizons",
-   "text": "La nave más rápida al salir de la Tierra: nueve años y medio después, llegará a Plutón.",
+   "title": {
+    "es": "Despega New Horizons",
+    "en": "New Horizons lifts off"
+   },
+   "text": {
+    "es": "La nave más rápida al salir de la Tierra: nueve años y medio después, llegará a Plutón.",
+    "en": "The fastest spacecraft ever launched from the Earth: nine and a half years later, it will reach Pluto."
+   },
    "qid": "Q48461",
-   "url": "https://es.wikipedia.org/wiki/New_Horizons"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/New_Horizons",
+    "en": "https://en.wikipedia.org/wiki/New_Horizons"
+   }
   },
   {
    "date": "2024-01-19",
    "kind": "landing",
-   "title": "SLIM se posa en la Luna",
-   "text": "Japón es el quinto país en posarse en la Luna, con un error de menos de 100 m.",
+   "title": {
+    "es": "SLIM se posa en la Luna",
+    "en": "SLIM lands on the Moon"
+   },
+   "text": {
+    "es": "Japón es el quinto país en posarse en la Luna, con un error de menos de 100 m.",
+    "en": "Japan becomes the fifth country to land on the Moon, less than 100 m from its target."
+   },
    "qid": "Q23773226",
-   "url": "https://es.wikipedia.org/wiki/SLIM_%28m%C3%B3dulo_de_aterrizaje%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/SLIM_%28m%C3%B3dulo_de_aterrizaje%29",
+    "en": "https://en.wikipedia.org/wiki/Smart_Lander_for_Investigating_Moon"
+   }
   },
   {
    "date": "2004-01-25",
    "kind": "landing",
-   "title": "Opportunity llega a Marte",
-   "text": "Cae dentro de un pequeño cráter con rocas que se formaron en agua.",
+   "title": {
+    "es": "Opportunity llega a Marte",
+    "en": "Opportunity reaches Mars"
+   },
+   "text": {
+    "es": "Cae dentro de un pequeño cráter con rocas que se formaron en agua.",
+    "en": "It lands inside a small crater with rocks that formed in water."
+   },
    "qid": "Q193538",
-   "url": "https://es.wikipedia.org/wiki/Opportunity"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Opportunity",
+    "en": "https://en.wikipedia.org/wiki/Opportunity_%28rover%29"
+   }
   },
   {
    "date": "1983-01-26",
    "kind": "launch",
-   "title": "IRAS",
-   "text": "El primer telescopio espacial que mira todo el cielo en luz infrarroja.",
+   "title": {
+    "es": "IRAS",
+    "en": "IRAS"
+   },
+   "text": {
+    "es": "El primer telescopio espacial que mira todo el cielo en luz infrarroja.",
+    "en": "The first space telescope to survey the whole sky in infrared light."
+   },
    "qid": "Q724913",
-   "url": "https://es.wikipedia.org/wiki/IRAS"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/IRAS",
+    "en": "https://en.wikipedia.org/wiki/IRAS"
+   }
   },
   {
    "date": "1986-01-28",
    "kind": "launch",
-   "title": "La tragedia del Challenger",
-   "text": "El transbordador se desintegra 73 segundos después de despegar; mueren sus siete tripulantes.",
+   "title": {
+    "es": "La tragedia del Challenger",
+    "en": "The Challenger disaster"
+   },
+   "text": {
+    "es": "El transbordador se desintegra 73 segundos después de despegar; mueren sus siete tripulantes.",
+    "en": "The shuttle breaks apart 73 seconds after liftoff; its seven crew members die."
+   },
    "qid": "Q19050",
-   "url": "https://es.wikipedia.org/wiki/STS-51-L"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/STS-51-L",
+    "en": "https://en.wikipedia.org/wiki/STS-51-L"
+   }
   },
   {
    "date": "1996-01-30",
    "kind": "discovery",
-   "title": "Descubren el cometa Hyakutake",
-   "text": "Lo encuentra un aficionado japonés; semanas después tenía una cola enorme en el cielo.",
+   "title": {
+    "es": "Descubren el cometa Hyakutake",
+    "en": "Comet Hyakutake is discovered"
+   },
+   "text": {
+    "es": "Lo encuentra un aficionado japonés; semanas después tenía una cola enorme en el cielo.",
+    "en": "A Japanese amateur finds it; weeks later it had a huge tail across the sky."
+   },
    "qid": "Q16741",
-   "url": "https://es.wikipedia.org/wiki/Cometa_Hyakutake"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Cometa_Hyakutake",
+    "en": "https://en.wikipedia.org/wiki/Comet_Hyakutake"
+   }
   },
   {
    "date": "1971-01-31",
    "kind": "launch",
-   "title": "Apolo 14",
-   "text": "Alan Shepard, el primer estadounidense en el espacio, llega a la Luna y juega al golf en ella.",
+   "title": {
+    "es": "Apolo 14",
+    "en": "Apollo 14"
+   },
+   "text": {
+    "es": "Alan Shepard, el primer estadounidense en el espacio, llega a la Luna y juega al golf en ella.",
+    "en": "Alan Shepard, the first American in space, reaches the Moon and plays golf on it."
+   },
    "qid": "Q178871",
-   "url": "https://es.wikipedia.org/wiki/Apolo_14"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Apolo_14",
+    "en": "https://en.wikipedia.org/wiki/Apollo_14"
+   }
   },
   {
    "date": "1958-02-01",
    "kind": "launch",
-   "title": "Explorer 1, el primer satélite de Estados Unidos",
-   "text": "Sus instrumentos descubren los cinturones de radiación que rodean la Tierra, los cinturones de Van Allen.",
+   "title": {
+    "es": "Explorer 1, el primer satélite de Estados Unidos",
+    "en": "Explorer 1, the first US satellite"
+   },
+   "text": {
+    "es": "Sus instrumentos descubren los cinturones de radiación que rodean la Tierra, los cinturones de Van Allen.",
+    "en": "Its instruments discover the belts of radiation around the Earth, the Van Allen belts."
+   },
    "qid": "Q49901",
-   "url": "https://es.wikipedia.org/wiki/Explorer_1"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Explorer_1",
+    "en": "https://en.wikipedia.org/wiki/Explorer_1"
+   }
   },
   {
    "date": "1966-02-03",
    "kind": "landing",
-   "title": "Luna 9 se posa en la Luna",
-   "text": "Es el primer aterrizaje suave en otro mundo, y manda las primeras fotos desde la superficie lunar.",
+   "title": {
+    "es": "Luna 9 se posa en la Luna",
+    "en": "Luna 9 lands on the Moon"
+   },
+   "text": {
+    "es": "Es el primer aterrizaje suave en otro mundo, y manda las primeras fotos desde la superficie lunar.",
+    "en": "It is the first soft landing on another world, and it sends the first photos from the lunar surface."
+   },
    "qid": "Q1159933",
-   "url": "https://es.wikipedia.org/wiki/Luna_9"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Luna_9",
+    "en": "https://en.wikipedia.org/wiki/Luna_9"
+   }
   },
   {
    "date": "1999-02-07",
    "kind": "launch",
-   "title": "Despega Stardust",
-   "text": "Atrapará polvo de la cola de un cometa y lo traerá a la Tierra.",
+   "title": {
+    "es": "Despega Stardust",
+    "en": "Stardust lifts off"
+   },
+   "text": {
+    "es": "Atrapará polvo de la cola de un cometa y lo traerá a la Tierra.",
+    "en": "It will catch dust from a comet's tail and bring it to the Earth."
+   },
    "qid": "Q205747",
-   "url": "https://es.wikipedia.org/wiki/Stardust_%28sonda_espacial%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Stardust_%28sonda_espacial%29",
+    "en": "https://en.wikipedia.org/wiki/Stardust_%28spacecraft%29"
+   }
   },
   {
    "date": "2020-02-10",
    "kind": "launch",
-   "title": "Solar Orbiter",
-   "text": "Sacará las primeras fotos de los polos del Sol.",
+   "title": {
+    "es": "Solar Orbiter",
+    "en": "Solar Orbiter"
+   },
+   "text": {
+    "es": "Sacará las primeras fotos de los polos del Sol.",
+    "en": "It will take the first photos of the Sun's poles."
+   },
    "qid": "Q653731",
-   "url": "https://es.wikipedia.org/wiki/Solar_Orbiter"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Solar_Orbiter",
+    "en": "https://en.wikipedia.org/wiki/Solar_Orbiter"
+   }
   },
   {
    "date": "1970-02-11",
    "kind": "launch",
-   "title": "Osumi, el primer satélite de Japón",
-   "text": "Japón es el cuarto país en poner un satélite en órbita con su propio cohete.",
+   "title": {
+    "es": "Osumi, el primer satélite de Japón",
+    "en": "Ohsumi, Japan's first satellite"
+   },
+   "text": {
+    "es": "Japón es el cuarto país en poner un satélite en órbita con su propio cohete.",
+    "en": "Japan becomes the fourth country to put a satellite in orbit with its own rocket."
+   },
    "qid": "Q166596",
-   "url": "https://es.wikipedia.org/wiki/Osumi_%28sat%C3%A9lite%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Osumi_%28sat%C3%A9lite%29",
+    "en": "https://en.wikipedia.org/wiki/Ohsumi_%28satellite%29"
+   }
   },
   {
    "date": "2010-02-11",
    "kind": "launch",
-   "title": "Solar Dynamics Observatory",
-   "text": "Fotografía el Sol sin pausa en muchos colores, cada pocos segundos.",
+   "title": {
+    "es": "Solar Dynamics Observatory",
+    "en": "Solar Dynamics Observatory"
+   },
+   "text": {
+    "es": "Fotografía el Sol sin pausa en muchos colores, cada pocos segundos.",
+    "en": "It photographs the Sun nonstop in many colors, every few seconds."
+   },
    "qid": "Q382494",
-   "url": "https://es.wikipedia.org/wiki/Solar_Dynamics_Observatory"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Solar_Dynamics_Observatory",
+    "en": "https://en.wikipedia.org/wiki/Solar_Dynamics_Observatory"
+   }
   },
   {
    "date": "1961-02-12",
    "kind": "launch",
-   "title": "Venera 1 sale hacia Venus",
-   "text": "Es la primera nave enviada a otro planeta; se pierde el contacto antes de llegar.",
+   "title": {
+    "es": "Venera 1 sale hacia Venus",
+    "en": "Venera 1 leaves for Venus"
+   },
+   "text": {
+    "es": "Es la primera nave enviada a otro planeta; se pierde el contacto antes de llegar.",
+    "en": "It is the first spacecraft sent to another planet; contact is lost before it gets there."
+   },
    "qid": "Q152500",
-   "url": "https://es.wikipedia.org/wiki/Venera_1"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Venera_1",
+    "en": "https://en.wikipedia.org/wiki/Venera_1"
+   }
   },
   {
    "date": "2001-02-12",
    "kind": "landing",
-   "title": "NEAR Shoemaker se posa en Eros",
-   "text": "La primera nave que toca un asteroide, aunque no había sido diseñada para eso.",
+   "title": {
+    "es": "NEAR Shoemaker se posa en Eros",
+    "en": "NEAR Shoemaker lands on Eros"
+   },
+   "text": {
+    "es": "La primera nave que toca un asteroide, aunque no había sido diseñada para eso.",
+    "en": "The first spacecraft to touch down on an asteroid, though it had not been designed for that."
+   },
    "qid": "Q217188",
-   "url": "https://es.wikipedia.org/wiki/NEAR_Shoemaker"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/NEAR_Shoemaker",
+    "en": "https://en.wikipedia.org/wiki/NEAR_Shoemaker"
+   }
   },
   {
    "date": "1990-02-14",
    "kind": "event",
-   "title": "«Un punto azul pálido»",
-   "text": "Desde 6.000 millones de km, la Voyager 1 fotografía la Tierra como un puntito de luz.",
-   "url": "https://science.nasa.gov/resource/voyager-1s-pale-blue-dot/"
+   "title": {
+    "es": "«Un punto azul pálido»",
+    "en": "“A Pale Blue Dot”"
+   },
+   "text": {
+    "es": "Desde 6.000 millones de km, la Voyager 1 fotografía la Tierra como un puntito de luz.",
+    "en": "From 6 billion km away, Voyager 1 photographs the Earth as a tiny dot of light."
+   },
+   "url": {
+    "es": "https://science.nasa.gov/resource/voyager-1s-pale-blue-dot/",
+    "en": "https://science.nasa.gov/resource/voyager-1s-pale-blue-dot/"
+   }
   },
   {
    "date": "2013-02-15",
    "kind": "event",
-   "title": "El meteoro de Cheliábinsk",
-   "text": "Una roca de unos 20 m explota sobre Rusia; la onda rompe ventanas en toda la ciudad.",
-   "url": "https://es.wikipedia.org/wiki/Evento_de_Cheli%C3%A1binsk"
+   "title": {
+    "es": "El meteoro de Cheliábinsk",
+    "en": "The Chelyabinsk meteor"
+   },
+   "text": {
+    "es": "Una roca de unos 20 m explota sobre Rusia; la onda rompe ventanas en toda la ciudad.",
+    "en": "A rock about 20 m across explodes over Russia; the shock wave breaks windows all over the city."
+   },
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Evento_de_Cheli%C3%A1binsk",
+    "en": "https://en.wikipedia.org/wiki/Chelyabinsk_meteor"
+   }
   },
   {
    "date": "1948-02-16",
    "kind": "discovery",
-   "title": "Gerard Kuiper descubre Miranda",
-   "text": "Una luna de Urano con acantilados de hasta 20 km de alto.",
+   "title": {
+    "es": "Gerard Kuiper descubre Miranda",
+    "en": "Gerard Kuiper discovers Miranda"
+   },
+   "text": {
+    "es": "Una luna de Urano con acantilados de hasta 20 km de alto.",
+    "en": "A moon of Uranus with cliffs up to 20 km high."
+   },
    "qid": "Q3352",
-   "url": "https://es.wikipedia.org/wiki/Miranda_%28sat%C3%A9lite%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Miranda_%28sat%C3%A9lite%29",
+    "en": "https://en.wikipedia.org/wiki/Miranda_%28moon%29"
+   }
   },
   {
    "date": "1930-02-18",
    "kind": "discovery",
-   "title": "Clyde Tombaugh descubre Plutón",
-   "text": "Lo encuentra comparando fotos del cielo tomadas en noches distintas.",
+   "title": {
+    "es": "Clyde Tombaugh descubre Plutón",
+    "en": "Clyde Tombaugh discovers Pluto"
+   },
+   "text": {
+    "es": "Lo encuentra comparando fotos del cielo tomadas en noches distintas.",
+    "en": "He finds it by comparing photos of the sky taken on different nights."
+   },
    "qid": "Q339",
-   "url": "https://es.wikipedia.org/wiki/Plut%C3%B3n_%28planeta_enano%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Plut%C3%B3n_%28planeta_enano%29",
+    "en": "https://en.wikipedia.org/wiki/Pluto"
+   }
   },
   {
    "date": "2021-02-18",
    "kind": "landing",
-   "title": "Perseverance llega a Marte",
-   "text": "Se posa en el cráter Jezero, un antiguo lago, a buscar rastros de vida pasada.",
+   "title": {
+    "es": "Perseverance llega a Marte",
+    "en": "Perseverance reaches Mars"
+   },
+   "text": {
+    "es": "Se posa en el cráter Jezero, un antiguo lago, a buscar rastros de vida pasada.",
+    "en": "It lands in Jezero crater, an ancient lake, to look for traces of past life."
+   },
    "qid": "Q87749354",
-   "url": "https://es.wikipedia.org/wiki/Perseverance"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Perseverance",
+    "en": "https://en.wikipedia.org/wiki/Perseverance_%28rover%29"
+   }
   },
   {
    "date": "1986-02-19",
    "kind": "launch",
-   "title": "Mir",
-   "text": "Despega el primer módulo de la estación espacial Mir, habitada casi sin pausa durante diez años.",
+   "title": {
+    "es": "Mir",
+    "en": "Mir"
+   },
+   "text": {
+    "es": "Despega el primer módulo de la estación espacial Mir, habitada casi sin pausa durante diez años.",
+    "en": "The first module of the Mir space station lifts off; it was lived in almost without a break for ten years."
+   },
    "qid": "Q48604",
-   "url": "https://es.wikipedia.org/wiki/Mir_%28estaci%C3%B3n_espacial%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Mir_%28estaci%C3%B3n_espacial%29",
+    "en": "https://en.wikipedia.org/wiki/Mir"
+   }
   },
   {
    "date": "1962-02-20",
    "kind": "launch",
-   "title": "John Glenn orbita la Tierra",
-   "text": "Es el primer estadounidense en dar vueltas a la Tierra: tres, en casi cinco horas.",
+   "title": {
+    "es": "John Glenn orbita la Tierra",
+    "en": "John Glenn orbits the Earth"
+   },
+   "text": {
+    "es": "Es el primer estadounidense en dar vueltas a la Tierra: tres, en casi cinco horas.",
+    "en": "He is the first American to go around the Earth: three times, in almost five hours."
+   },
    "qid": "Q498533",
-   "url": "https://es.wikipedia.org/wiki/Mercury_Atlas_6"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Mercury_Atlas_6",
+    "en": "https://en.wikipedia.org/wiki/Mercury-Atlas_6"
+   }
   },
   {
    "date": "1987-02-24",
    "kind": "event",
-   "title": "La supernova 1987A",
-   "text": "Se descubre una estrella que explotó en la Gran Nube de Magallanes, visible a simple vista desde el hemisferio sur.",
-   "url": "https://es.wikipedia.org/wiki/SN_1987A"
+   "title": {
+    "es": "La supernova 1987A",
+    "en": "Supernova 1987A"
+   },
+   "text": {
+    "es": "Se descubre una estrella que explotó en la Gran Nube de Magallanes, visible a simple vista desde el hemisferio sur.",
+    "en": "A star that exploded in the Large Magellanic Cloud is discovered, visible to the naked eye from the southern hemisphere."
+   },
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/SN_1987A",
+    "en": "https://en.wikipedia.org/wiki/SN_1987A"
+   }
   },
   {
    "date": "2004-03-02",
    "kind": "launch",
-   "title": "Despega Rosetta",
-   "text": "Viajará diez años para alcanzar un cometa y acompañarlo alrededor del Sol.",
+   "title": {
+    "es": "Despega Rosetta",
+    "en": "Rosetta lifts off"
+   },
+   "text": {
+    "es": "Viajará diez años para alcanzar un cometa y acompañarlo alrededor del Sol.",
+    "en": "It will travel for ten years to reach a comet and go along with it around the Sun."
+   },
    "qid": "Q48572",
-   "url": "https://es.wikipedia.org/wiki/Rosetta_%28sonda_espacial%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Rosetta_%28sonda_espacial%29",
+    "en": "https://en.wikipedia.org/wiki/Rosetta_%28spacecraft%29"
+   }
   },
   {
    "date": "1969-03-03",
    "kind": "launch",
-   "title": "Apolo 9",
-   "text": "Prueba en órbita de la Tierra el módulo lunar, la nave que bajaría a la Luna.",
+   "title": {
+    "es": "Apolo 9",
+    "en": "Apollo 9"
+   },
+   "text": {
+    "es": "Prueba en órbita de la Tierra el módulo lunar, la nave que bajaría a la Luna.",
+    "en": "It tests the lunar module, the craft that would go down to the Moon, in Earth orbit."
+   },
    "qid": "Q203651",
-   "url": "https://es.wikipedia.org/wiki/Apolo_9"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Apolo_9",
+    "en": "https://en.wikipedia.org/wiki/Apollo_9"
+   }
   },
   {
    "date": "2009-03-07",
    "kind": "launch",
-   "title": "Telescopio Kepler",
-   "text": "Mirando siempre la misma parte del cielo, descubrió miles de planetas de otras estrellas.",
+   "title": {
+    "es": "Telescopio Kepler",
+    "en": "Kepler Telescope"
+   },
+   "text": {
+    "es": "Mirando siempre la misma parte del cielo, descubrió miles de planetas de otras estrellas.",
+    "en": "By always watching the same part of the sky, it discovered thousands of planets of other stars."
+   },
    "qid": "Q47272",
-   "url": "https://es.wikipedia.org/wiki/Kepler_%28telescopio_espacial%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Kepler_%28telescopio_espacial%29",
+    "en": "https://en.wikipedia.org/wiki/Kepler_space_telescope"
+   }
   },
   {
    "date": "1781-03-13",
    "kind": "discovery",
-   "title": "William Herschel descubre Urano",
-   "text": "El primer planeta encontrado con telescopio: el sistema solar se agranda al doble.",
+   "title": {
+    "es": "William Herschel descubre Urano",
+    "en": "William Herschel discovers Uranus"
+   },
+   "text": {
+    "es": "El primer planeta encontrado con telescopio: el sistema solar se agranda al doble.",
+    "en": "The first planet found with a telescope: the solar system doubles in size."
+   },
    "qid": "Q324",
-   "url": "https://es.wikipedia.org/wiki/Urano_%28planeta%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Urano_%28planeta%29",
+    "en": "https://en.wikipedia.org/wiki/Uranus"
+   }
   },
   {
    "date": "2016-03-14",
    "kind": "launch",
-   "title": "Despega ExoMars",
-   "text": "Una misión europea y rusa que estudia los gases de la atmósfera de Marte.",
+   "title": {
+    "es": "Despega ExoMars",
+    "en": "ExoMars lifts off"
+   },
+   "text": {
+    "es": "Una misión europea y rusa que estudia los gases de la atmósfera de Marte.",
+    "en": "A European and Russian mission that studies the gases in the atmosphere of Mars."
+   },
    "qid": "Q672135",
-   "url": "https://es.wikipedia.org/wiki/ExoMars"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/ExoMars",
+    "en": "https://en.wikipedia.org/wiki/ExoMars"
+   }
   },
   {
    "date": "1966-03-16",
    "kind": "launch",
-   "title": "Gemini 8: el primer acople en órbita",
-   "text": "Neil Armstrong y David Scott acoplan su nave a otra, sin tripulantes, por primera vez.",
+   "title": {
+    "es": "Gemini 8: el primer acople en órbita",
+    "en": "Gemini 8: the first docking in orbit"
+   },
+   "text": {
+    "es": "Neil Armstrong y David Scott acoplan su nave a otra, sin tripulantes, por primera vez.",
+    "en": "Neil Armstrong and David Scott dock their spacecraft with another, uncrewed one, for the first time."
+   },
    "qid": "Q617651",
-   "url": "https://es.wikipedia.org/wiki/Gemini_8"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Gemini_8",
+    "en": "https://en.wikipedia.org/wiki/Gemini_8"
+   }
   },
   {
    "date": "1958-03-17",
    "kind": "launch",
-   "title": "Vanguard 1",
-   "text": "Un satélite de 1,5 kg que sigue en órbita: es el objeto hecho por humanos más antiguo en el espacio.",
+   "title": {
+    "es": "Vanguard 1",
+    "en": "Vanguard 1"
+   },
+   "text": {
+    "es": "Un satélite de 1,5 kg que sigue en órbita: es el objeto hecho por humanos más antiguo en el espacio.",
+    "en": "A 1.5 kg satellite that is still in orbit: it is the oldest human-made object in space."
+   },
    "qid": "Q676802",
-   "url": "https://es.wikipedia.org/wiki/Vanguard_1"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Vanguard_1",
+    "en": "https://en.wikipedia.org/wiki/Vanguard_1"
+   }
   },
   {
    "date": "1965-03-18",
    "kind": "launch",
-   "title": "La primera caminata espacial",
-   "text": "Alexéi Leónov sale de la Vosjod 2 y flota 12 minutos atado a la nave.",
+   "title": {
+    "es": "La primera caminata espacial",
+    "en": "The first spacewalk"
+   },
+   "text": {
+    "es": "Alexéi Leónov sale de la Vosjod 2 y flota 12 minutos atado a la nave.",
+    "en": "Alexei Leonov steps out of Voskhod 2 and floats for 12 minutes tethered to the spacecraft."
+   },
    "qid": "Q722791",
-   "url": "https://es.wikipedia.org/wiki/Vosjod_2"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Vosjod_2",
+    "en": "https://en.wikipedia.org/wiki/Voskhod_2"
+   }
   },
   {
    "date": "1684-03-21",
    "kind": "discovery",
-   "title": "Cassini descubre Tetis y Dione",
-   "text": "Dos lunas heladas de Saturno, encontradas la misma noche.",
+   "title": {
+    "es": "Cassini descubre Tetis y Dione",
+    "en": "Cassini discovers Tethys and Dione"
+   },
+   "text": {
+    "es": "Dos lunas heladas de Saturno, encontradas la misma noche.",
+    "en": "Two icy moons of Saturn, found on the same night."
+   },
    "qid": "Q15047",
-   "url": "https://es.wikipedia.org/wiki/Tetis_%28sat%C3%A9lite%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Tetis_%28sat%C3%A9lite%29",
+    "en": "https://en.wikipedia.org/wiki/Tethys_%28moon%29"
+   }
   },
   {
    "date": "1993-03-24",
    "kind": "discovery",
-   "title": "Descubren el cometa Shoemaker-Levy 9",
-   "text": "Estaba partido en pedazos por la gravedad de Júpiter, y chocaría contra él un año después.",
+   "title": {
+    "es": "Descubren el cometa Shoemaker-Levy 9",
+    "en": "Comet Shoemaker–Levy 9 is discovered"
+   },
+   "text": {
+    "es": "Estaba partido en pedazos por la gravedad de Júpiter, y chocaría contra él un año después.",
+    "en": "It had been torn into pieces by Jupiter's gravity, and would crash into it a year later."
+   },
    "qid": "Q3076",
-   "url": "https://es.wikipedia.org/wiki/Cometa_Shoemaker-Levy_9"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Cometa_Shoemaker-Levy_9",
+    "en": "https://en.wikipedia.org/wiki/Comet_Shoemaker%E2%80%93Levy_9"
+   }
   },
   {
    "date": "1655-03-25",
    "kind": "discovery",
-   "title": "Christiaan Huygens descubre Titán",
-   "text": "La luna más grande de Saturno, la única con una atmósfera densa.",
+   "title": {
+    "es": "Christiaan Huygens descubre Titán",
+    "en": "Christiaan Huygens discovers Titan"
+   },
+   "text": {
+    "es": "La luna más grande de Saturno, la única con una atmósfera densa.",
+    "en": "Saturn's largest moon, the only one with a thick atmosphere."
+   },
    "qid": "Q2565",
-   "url": "https://es.wikipedia.org/wiki/Tit%C3%A1n_%28sat%C3%A9lite%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Tit%C3%A1n_%28sat%C3%A9lite%29",
+    "en": "https://en.wikipedia.org/wiki/Titan_%28moon%29"
+   }
   },
   {
    "date": "2020-03-27",
    "kind": "discovery",
-   "title": "Descubren el cometa NEOWISE",
-   "text": "Meses después se vio a simple vista, el cometa más brillante en años en el hemisferio norte.",
+   "title": {
+    "es": "Descubren el cometa NEOWISE",
+    "en": "Comet NEOWISE is discovered"
+   },
+   "text": {
+    "es": "Meses después se vio a simple vista, el cometa más brillante en años en el hemisferio norte.",
+    "en": "Months later it could be seen with the naked eye, the brightest comet in years in the northern hemisphere."
+   },
    "qid": "Q90776919",
-   "url": "https://es.wikipedia.org/wiki/C/2020_F3_%28NEOWISE%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/C/2020_F3_%28NEOWISE%29",
+    "en": "https://en.wikipedia.org/wiki/Comet_NEOWISE"
+   }
   },
   {
    "date": "1802-03-28",
    "kind": "discovery",
-   "title": "Heinrich Olbers descubre Palas",
-   "text": "El segundo asteroide: se empieza a ver que entre Marte y Júpiter hay muchos.",
+   "title": {
+    "es": "Heinrich Olbers descubre Palas",
+    "en": "Heinrich Olbers discovers Pallas"
+   },
+   "text": {
+    "es": "El segundo asteroide: se empieza a ver que entre Marte y Júpiter hay muchos.",
+    "en": "The second asteroid: it starts to become clear that there are many between Mars and Jupiter."
+   },
    "qid": "Q3002",
-   "url": "https://es.wikipedia.org/wiki/%282%29_Pallas"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/%282%29_Pallas",
+    "en": "https://en.wikipedia.org/wiki/2_Pallas"
+   }
   },
   {
    "date": "1807-03-29",
    "kind": "discovery",
-   "title": "Olbers descubre Vesta",
-   "text": "El asteroide más brillante: a veces se ve a simple vista.",
+   "title": {
+    "es": "Olbers descubre Vesta",
+    "en": "Olbers discovers Vesta"
+   },
+   "text": {
+    "es": "El asteroide más brillante: a veces se ve a simple vista.",
+    "en": "The brightest asteroid: sometimes it can be seen with the naked eye."
+   },
    "qid": "Q3030",
-   "url": "https://es.wikipedia.org/wiki/%284%29_Vesta"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/%284%29_Vesta",
+    "en": "https://en.wikipedia.org/wiki/4_Vesta"
+   }
   },
   {
    "date": "1966-03-31",
    "kind": "launch",
-   "title": "Luna 10",
-   "text": "Será el primer satélite artificial de la Luna.",
+   "title": {
+    "es": "Luna 10",
+    "en": "Luna 10"
+   },
+   "text": {
+    "es": "Será el primer satélite artificial de la Luna.",
+    "en": "It will be the first artificial satellite of the Moon."
+   },
    "qid": "Q1159895",
-   "url": "https://es.wikipedia.org/wiki/Luna_10"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Luna_10",
+    "en": "https://en.wikipedia.org/wiki/Luna_10"
+   }
   },
   {
    "date": "2005-03-31",
    "kind": "discovery",
-   "title": "Descubren Makemake",
-   "text": "Un planeta enano más allá de Neptuno.",
+   "title": {
+    "es": "Descubren Makemake",
+    "en": "Makemake is discovered"
+   },
+   "text": {
+    "es": "Un planeta enano más allá de Neptuno.",
+    "en": "A dwarf planet beyond Neptune."
+   },
    "qid": "Q604",
-   "url": "https://es.wikipedia.org/wiki/Makemake_%28planeta_enano%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Makemake_%28planeta_enano%29",
+    "en": "https://en.wikipedia.org/wiki/Makemake"
+   }
   },
   {
    "date": "1991-04-05",
    "kind": "launch",
-   "title": "Observatorio Compton",
-   "text": "Un telescopio espacial de rayos gamma, la luz de las explosiones más violentas del universo.",
+   "title": {
+    "es": "Observatorio Compton",
+    "en": "Compton Observatory"
+   },
+   "text": {
+    "es": "Un telescopio espacial de rayos gamma, la luz de las explosiones más violentas del universo.",
+    "en": "A space telescope for gamma rays, the light of the most violent explosions in the universe."
+   },
    "qid": "Q41519",
-   "url": "https://es.wikipedia.org/wiki/Observatorio_de_rayos_gamma_Compton"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Observatorio_de_rayos_gamma_Compton",
+    "en": "https://en.wikipedia.org/wiki/Compton_Gamma_Ray_Observatory"
+   }
   },
   {
    "date": "1973-04-06",
    "kind": "launch",
-   "title": "Despega Pioneer 11",
-   "text": "Será la primera nave en pasar junto a Saturno.",
+   "title": {
+    "es": "Despega Pioneer 11",
+    "en": "Pioneer 11 lifts off"
+   },
+   "text": {
+    "es": "Será la primera nave en pasar junto a Saturno.",
+    "en": "It will be the first spacecraft to fly past Saturn."
+   },
    "qid": "Q59113",
-   "url": "https://es.wikipedia.org/wiki/Pioneer_11"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Pioneer_11",
+    "en": "https://en.wikipedia.org/wiki/Pioneer_11"
+   }
   },
   {
    "date": "2019-04-10",
    "kind": "event",
-   "title": "La primera imagen de un agujero negro",
-   "text": "El Telescopio del Horizonte de Sucesos muestra la sombra del agujero negro de la galaxia M87.",
-   "url": "https://www.eso.org/public/news/eso1907/"
+   "title": {
+    "es": "La primera imagen de un agujero negro",
+    "en": "The first image of a black hole"
+   },
+   "text": {
+    "es": "El Telescopio del Horizonte de Sucesos muestra la sombra del agujero negro de la galaxia M87.",
+    "en": "The Event Horizon Telescope shows the shadow of the black hole in the galaxy M87."
+   },
+   "url": {
+    "es": "https://www.eso.org/public/news/eso1907/",
+    "en": "https://www.eso.org/public/news/eso1907/"
+   }
   },
   {
    "date": "1970-04-11",
    "kind": "launch",
-   "title": "Despega el Apolo 13",
-   "text": "Dos días después, una explosión obliga a suspender la llegada a la Luna.",
+   "title": {
+    "es": "Despega el Apolo 13",
+    "en": "Apollo 13 lifts off"
+   },
+   "text": {
+    "es": "Dos días después, una explosión obliga a suspender la llegada a la Luna.",
+    "en": "Two days later, an explosion forces them to call off the Moon landing."
+   },
    "qid": "Q182252",
-   "url": "https://es.wikipedia.org/wiki/Apolo_13"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Apolo_13",
+    "en": "https://en.wikipedia.org/wiki/Apollo_13"
+   }
   },
   {
    "date": "1961-04-12",
    "kind": "launch",
-   "title": "Yuri Gagarin, el primer ser humano en el espacio",
-   "text": "A bordo de Vostok 1 da una vuelta completa a la Tierra en 108 minutos.",
+   "title": {
+    "es": "Yuri Gagarin, el primer ser humano en el espacio",
+    "en": "Yuri Gagarin, the first human in space"
+   },
+   "text": {
+    "es": "A bordo de Vostok 1 da una vuelta completa a la Tierra en 108 minutos.",
+    "en": "Aboard Vostok 1 he goes once around the Earth in 108 minutes."
+   },
    "qid": "Q182524",
-   "url": "https://es.wikipedia.org/wiki/Vostok_1"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Vostok_1",
+    "en": "https://en.wikipedia.org/wiki/Vostok_1"
+   }
   },
   {
    "date": "1981-04-12",
    "kind": "launch",
-   "title": "Primer vuelo del transbordador espacial",
-   "text": "El Columbia despega en la misión STS-1, justo 20 años después del vuelo de Gagarin.",
+   "title": {
+    "es": "Primer vuelo del transbordador espacial",
+    "en": "First flight of the Space Shuttle"
+   },
+   "text": {
+    "es": "El Columbia despega en la misión STS-1, justo 20 años después del vuelo de Gagarin.",
+    "en": "Columbia lifts off on the STS-1 mission, exactly 20 years after Gagarin's flight."
+   },
    "qid": "Q217543",
-   "url": "https://es.wikipedia.org/wiki/STS-1"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/STS-1",
+    "en": "https://en.wikipedia.org/wiki/STS-1"
+   }
   },
   {
    "date": "2023-04-14",
    "kind": "launch",
-   "title": "Despega JUICE",
-   "text": "La misión europea que estudiará Ganímedes, Calisto y Europa, lunas heladas de Júpiter.",
+   "title": {
+    "es": "Despega JUICE",
+    "en": "JUICE lifts off"
+   },
+   "text": {
+    "es": "La misión europea que estudiará Ganímedes, Calisto y Europa, lunas heladas de Júpiter.",
+    "en": "The European mission that will study Ganymede, Callisto and Europa, icy moons of Jupiter."
+   },
    "qid": "Q63350",
-   "url": "https://es.wikipedia.org/wiki/Jupiter_Icy_Moons_Explorer"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Jupiter_Icy_Moons_Explorer",
+    "en": "https://en.wikipedia.org/wiki/Jupiter_Icy_Moons_Explorer"
+   }
   },
   {
    "date": "1972-04-16",
    "kind": "launch",
-   "title": "Apolo 16",
-   "text": "Explora las tierras altas de la Luna, la zona más clara que se ve a simple vista.",
+   "title": {
+    "es": "Apolo 16",
+    "en": "Apollo 16"
+   },
+   "text": {
+    "es": "Explora las tierras altas de la Luna, la zona más clara que se ve a simple vista.",
+    "en": "It explores the lunar highlands, the lighter areas seen with the naked eye."
+   },
    "qid": "Q188168",
-   "url": "https://es.wikipedia.org/wiki/Apolo_16"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Apolo_16",
+    "en": "https://en.wikipedia.org/wiki/Apollo_16"
+   }
   },
   {
    "date": "1970-04-17",
    "kind": "landing",
-   "title": "El Apolo 13 vuelve a salvo",
-   "text": "Después de dar la vuelta a la Luna con la nave averiada, los tres astronautas regresan vivos.",
+   "title": {
+    "es": "El Apolo 13 vuelve a salvo",
+    "en": "Apollo 13 returns safely"
+   },
+   "text": {
+    "es": "Después de dar la vuelta a la Luna con la nave averiada, los tres astronautas regresan vivos.",
+    "en": "After going around the Moon in the damaged spacecraft, the three astronauts come back alive."
+   },
    "qid": "Q182252",
-   "url": "https://es.wikipedia.org/wiki/Apolo_13"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Apolo_13",
+    "en": "https://en.wikipedia.org/wiki/Apollo_13"
+   }
   },
   {
    "date": "2018-04-18",
    "kind": "launch",
-   "title": "TESS",
-   "text": "Busca planetas alrededor de las estrellas más cercanas y brillantes.",
+   "title": {
+    "es": "TESS",
+    "en": "TESS"
+   },
+   "text": {
+    "es": "Busca planetas alrededor de las estrellas más cercanas y brillantes.",
+    "en": "It looks for planets around the nearest and brightest stars."
+   },
    "qid": "Q1323537",
-   "url": "https://es.wikipedia.org/wiki/Sat%C3%A9lite_de_Sondeo_de_Exoplanetas_en_Tr%C3%A1nsito"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Sat%C3%A9lite_de_Sondeo_de_Exoplanetas_en_Tr%C3%A1nsito",
+    "en": "https://en.wikipedia.org/wiki/Transiting_Exoplanet_Survey_Satellite"
+   }
   },
   {
    "date": "1971-04-19",
    "kind": "launch",
-   "title": "Saliut 1, la primera estación espacial",
-   "text": "La Unión Soviética pone en órbita la primera casa para astronautas.",
+   "title": {
+    "es": "Saliut 1, la primera estación espacial",
+    "en": "Salyut 1, the first space station"
+   },
+   "text": {
+    "es": "La Unión Soviética pone en órbita la primera casa para astronautas.",
+    "en": "The Soviet Union puts the first home for astronauts into orbit."
+   },
    "qid": "Q211761",
-   "url": "https://es.wikipedia.org/wiki/Saliut_1"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Saliut_1",
+    "en": "https://en.wikipedia.org/wiki/Salyut_1"
+   }
   },
   {
    "date": "1975-04-19",
    "kind": "launch",
-   "title": "Aryabhata, el primer satélite de India",
-   "text": "Lleva el nombre de un astrónomo y matemático indio del siglo V.",
+   "title": {
+    "es": "Aryabhata, el primer satélite de India",
+    "en": "Aryabhata, India's first satellite"
+   },
+   "text": {
+    "es": "Lleva el nombre de un astrónomo y matemático indio del siglo V.",
+    "en": "It is named after an Indian astronomer and mathematician of the 5th century."
+   },
    "qid": "Q19706",
-   "url": "https://es.wikipedia.org/wiki/Aryabhata_%28sat%C3%A9lite%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Aryabhata_%28sat%C3%A9lite%29",
+    "en": "https://en.wikipedia.org/wiki/Aryabhata_%28satellite%29"
+   }
   },
   {
    "date": "1967-04-23",
    "kind": "launch",
-   "title": "Soyuz 1",
-   "text": "Vladímir Komarov muere al volver, cuando falla el paracaídas: la primera muerte en un vuelo espacial.",
+   "title": {
+    "es": "Soyuz 1",
+    "en": "Soyuz 1"
+   },
+   "text": {
+    "es": "Vladímir Komarov muere al volver, cuando falla el paracaídas: la primera muerte en un vuelo espacial.",
+    "en": "Vladimir Komarov dies on the way back when the parachute fails: the first death on a spaceflight."
+   },
    "qid": "Q211254",
-   "url": "https://es.wikipedia.org/wiki/Soyuz_1"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Soyuz_1",
+    "en": "https://en.wikipedia.org/wiki/Soyuz_1"
+   }
   },
   {
    "date": "1970-04-24",
    "kind": "launch",
-   "title": "Dong Fang Hong 1, el primer satélite de China",
-   "text": "Desde la órbita transmite la canción «El Oriente es rojo».",
+   "title": {
+    "es": "Dong Fang Hong 1, el primer satélite de China",
+    "en": "Dong Fang Hong 1, China's first satellite"
+   },
+   "text": {
+    "es": "Desde la órbita transmite la canción «El Oriente es rojo».",
+    "en": "From orbit it broadcasts the song “The East Is Red”."
+   },
    "qid": "Q49678",
-   "url": "https://es.wikipedia.org/wiki/Dong_Fang_Hong_1"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Dong_Fang_Hong_1",
+    "en": "https://en.wikipedia.org/wiki/Dong_Fang_Hong_1"
+   }
   },
   {
    "date": "1990-04-24",
    "kind": "launch",
-   "title": "El telescopio espacial Hubble",
-   "text": "Despega el telescopio que cambió la forma de ver el universo.",
+   "title": {
+    "es": "El telescopio espacial Hubble",
+    "en": "The Hubble Space Telescope"
+   },
+   "text": {
+    "es": "Despega el telescopio que cambió la forma de ver el universo.",
+    "en": "The telescope that changed the way we see the universe lifts off."
+   },
    "qid": "Q2513",
-   "url": "https://es.wikipedia.org/wiki/Telescopio_espacial_Hubble"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Telescopio_espacial_Hubble",
+    "en": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope"
+   }
   },
   {
    "date": "1949-05-01",
    "kind": "discovery",
-   "title": "Kuiper descubre Nereida",
-   "text": "Una luna de Neptuno con una órbita muy alargada.",
+   "title": {
+    "es": "Kuiper descubre Nereida",
+    "en": "Kuiper discovers Nereid"
+   },
+   "text": {
+    "es": "Una luna de Neptuno con una órbita muy alargada.",
+    "en": "A moon of Neptune with a very elongated orbit."
+   },
    "qid": "Q16076",
-   "url": "https://es.wikipedia.org/wiki/Nereida_%28sat%C3%A9lite%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Nereida_%28sat%C3%A9lite%29",
+    "en": "https://en.wikipedia.org/wiki/Nereid_%28moon%29"
+   }
   },
   {
    "date": "2024-05-03",
    "kind": "launch",
-   "title": "Despega Chang'e 6",
-   "text": "Traerá las primeras muestras de la cara oculta de la Luna.",
+   "title": {
+    "es": "Despega Chang'e 6",
+    "en": "Chang'e 6 lifts off"
+   },
+   "text": {
+    "es": "Traerá las primeras muestras de la cara oculta de la Luna.",
+    "en": "It will bring back the first samples from the far side of the Moon."
+   },
    "qid": "Q18346001",
-   "url": "https://es.wikipedia.org/wiki/Chang%27e_6"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Chang%27e_6",
+    "en": "https://en.wikipedia.org/wiki/Chang%27e_6"
+   }
   },
   {
    "date": "1989-05-04",
    "kind": "launch",
-   "title": "Despega Magallanes",
-   "text": "Con un radar que atraviesa las nubes, hará el mapa de casi toda la superficie de Venus.",
+   "title": {
+    "es": "Despega Magallanes",
+    "en": "Magellan lifts off"
+   },
+   "text": {
+    "es": "Con un radar que atraviesa las nubes, hará el mapa de casi toda la superficie de Venus.",
+    "en": "With a radar that sees through the clouds, it will map almost the whole surface of Venus."
+   },
    "qid": "Q466932",
-   "url": "https://es.wikipedia.org/wiki/Magallanes_%28misi%C3%B3n_espacial%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Magallanes_%28misi%C3%B3n_espacial%29",
+    "en": "https://en.wikipedia.org/wiki/Magellan_%28spacecraft%29"
+   }
   },
   {
    "date": "1961-05-05",
    "kind": "launch",
-   "title": "Alan Shepard, primer estadounidense en el espacio",
-   "text": "Un vuelo de 15 minutos que sube y baja, sin llegar a dar la vuelta a la Tierra.",
+   "title": {
+    "es": "Alan Shepard, primer estadounidense en el espacio",
+    "en": "Alan Shepard, the first American in space"
+   },
+   "text": {
+    "es": "Un vuelo de 15 minutos que sube y baja, sin llegar a dar la vuelta a la Tierra.",
+    "en": "A 15-minute flight up and down, without going around the Earth."
+   },
    "qid": "Q623903",
-   "url": "https://es.wikipedia.org/wiki/Mercury_Redstone_3"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Mercury_Redstone_3",
+    "en": "https://en.wikipedia.org/wiki/Mercury-Redstone_3"
+   }
   },
   {
    "date": "2018-05-05",
    "kind": "launch",
-   "title": "Despega InSight",
-   "text": "Irá a Marte a escuchar sus terremotos.",
+   "title": {
+    "es": "Despega InSight",
+    "en": "InSight lifts off"
+   },
+   "text": {
+    "es": "Irá a Marte a escuchar sus terremotos.",
+    "en": "It will go to Mars to listen to its quakes."
+   },
    "qid": "Q1660590",
-   "url": "https://es.wikipedia.org/wiki/InSight"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/InSight",
+    "en": "https://en.wikipedia.org/wiki/InSight"
+   }
   },
   {
    "date": "1973-05-14",
    "kind": "launch",
-   "title": "Skylab",
-   "text": "La primera estación espacial de Estados Unidos, con un observatorio para estudiar el Sol.",
+   "title": {
+    "es": "Skylab",
+    "en": "Skylab"
+   },
+   "text": {
+    "es": "La primera estación espacial de Estados Unidos, con un observatorio para estudiar el Sol.",
+    "en": "The first US space station, with an observatory to study the Sun."
+   },
    "qid": "Q190776",
-   "url": "https://es.wikipedia.org/wiki/Skylab"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Skylab",
+    "en": "https://en.wikipedia.org/wiki/Skylab"
+   }
   },
   {
    "date": "2009-05-14",
    "kind": "launch",
-   "title": "Herschel y Planck",
-   "text": "Dos observatorios europeos despegan juntos: uno para el infrarrojo, otro para el eco del Big Bang.",
+   "title": {
+    "es": "Herschel y Planck",
+    "en": "Herschel and Planck"
+   },
+   "text": {
+    "es": "Dos observatorios europeos despegan juntos: uno para el infrarrojo, otro para el eco del Big Bang.",
+    "en": "Two European observatories lift off together: one for the infrared, the other for the echo of the Big Bang."
+   },
    "qid": "Q209630",
-   "url": "https://es.wikipedia.org/wiki/Herschel_%28observatorio_espacial%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Herschel_%28observatorio_espacial%29",
+    "en": "https://en.wikipedia.org/wiki/Herschel_Space_Observatory"
+   }
   },
   {
    "date": "1969-05-18",
    "kind": "launch",
-   "title": "Apolo 10",
-   "text": "El ensayo general: el módulo lunar baja a 15 km de la Luna y vuelve a subir.",
+   "title": {
+    "es": "Apolo 10",
+    "en": "Apollo 10"
+   },
+   "text": {
+    "es": "El ensayo general: el módulo lunar baja a 15 km de la Luna y vuelve a subir.",
+    "en": "The dress rehearsal: the lunar module goes down to 15 km from the Moon and climbs back up."
+   },
    "qid": "Q191746",
-   "url": "https://es.wikipedia.org/wiki/Apolo_10"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Apolo_10",
+    "en": "https://en.wikipedia.org/wiki/Apollo_10"
+   }
   },
   {
    "date": "2008-05-25",
    "kind": "landing",
-   "title": "Phoenix llega a Marte",
-   "text": "Días después encuentra hielo de agua al cavar unos centímetros.",
+   "title": {
+    "es": "Phoenix llega a Marte",
+    "en": "Phoenix reaches Mars"
+   },
+   "text": {
+    "es": "Días después encuentra hielo de agua al cavar unos centímetros.",
+    "en": "Days later it finds water ice by digging a few centimeters."
+   },
    "qid": "Q129091",
-   "url": "https://es.wikipedia.org/wiki/Phoenix_%28sonda%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Phoenix_%28sonda%29",
+    "en": "https://en.wikipedia.org/wiki/Phoenix_%28spacecraft%29"
+   }
   },
   {
    "date": "1971-05-30",
    "kind": "launch",
-   "title": "Despega Mariner 9",
-   "text": "Será la primera nave en orbitar otro planeta, Marte, y fotografiará casi toda su superficie.",
+   "title": {
+    "es": "Despega Mariner 9",
+    "en": "Mariner 9 lifts off"
+   },
+   "text": {
+    "es": "Será la primera nave en orbitar otro planeta, Marte, y fotografiará casi toda su superficie.",
+    "en": "It will be the first spacecraft to orbit another planet, Mars, and will photograph almost all of its surface."
+   },
    "qid": "Q203801",
-   "url": "https://es.wikipedia.org/wiki/Mariner_9"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Mariner_9",
+    "en": "https://en.wikipedia.org/wiki/Mariner_9"
+   }
   },
   {
    "date": "2020-05-30",
    "kind": "launch",
-   "title": "Primer vuelo tripulado de una empresa",
-   "text": "Una cápsula Crew Dragon de SpaceX lleva a dos astronautas de la NASA a la Estación Espacial.",
+   "title": {
+    "es": "Primer vuelo tripulado de una empresa",
+    "en": "First crewed flight by a company"
+   },
+   "text": {
+    "es": "Una cápsula Crew Dragon de SpaceX lleva a dos astronautas de la NASA a la Estación Espacial.",
+    "en": "A SpaceX Crew Dragon capsule takes two NASA astronauts to the Space Station."
+   },
    "qid": "Q47246047",
-   "url": "https://es.wikipedia.org/wiki/Crew_Dragon_Demo-2"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Crew_Dragon_Demo-2",
+    "en": "https://en.wikipedia.org/wiki/Crew_Dragon_Demo-2"
+   }
   },
   {
    "date": "1966-06-02",
    "kind": "landing",
-   "title": "Surveyor 1 se posa en la Luna",
-   "text": "El primer aterrizaje suave de Estados Unidos en la Luna, preparando el camino del Apolo.",
+   "title": {
+    "es": "Surveyor 1 se posa en la Luna",
+    "en": "Surveyor 1 lands on the Moon"
+   },
+   "text": {
+    "es": "El primer aterrizaje suave de Estados Unidos en la Luna, preparando el camino del Apolo.",
+    "en": "The first US soft landing on the Moon, paving the way for Apollo."
+   },
    "qid": "Q837692",
-   "url": "https://es.wikipedia.org/wiki/Surveyor_1"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Surveyor_1",
+    "en": "https://en.wikipedia.org/wiki/Surveyor_1"
+   }
   },
   {
    "date": "2003-06-02",
    "kind": "launch",
-   "title": "Mars Express",
-   "text": "La primera misión de la Agencia Espacial Europea a otro planeta; todavía orbita Marte.",
+   "title": {
+    "es": "Mars Express",
+    "en": "Mars Express"
+   },
+   "text": {
+    "es": "La primera misión de la Agencia Espacial Europea a otro planeta; todavía orbita Marte.",
+    "en": "The European Space Agency's first mission to another planet; it still orbits Mars."
+   },
    "qid": "Q205672",
-   "url": "https://es.wikipedia.org/wiki/Mars_Express"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Mars_Express",
+    "en": "https://en.wikipedia.org/wiki/Mars_Express"
+   }
   },
   {
    "date": "1965-06-03",
    "kind": "launch",
-   "title": "Gemini 4",
-   "text": "Ed White hace la primera caminata espacial de un estadounidense.",
+   "title": {
+    "es": "Gemini 4",
+    "en": "Gemini 4"
+   },
+   "text": {
+    "es": "Ed White hace la primera caminata espacial de un estadounidense.",
+    "en": "Ed White makes the first American spacewalk."
+   },
    "qid": "Q747769",
-   "url": "https://es.wikipedia.org/wiki/Gemini_4"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Gemini_4",
+    "en": "https://en.wikipedia.org/wiki/Gemini_4"
+   }
   },
   {
    "date": "2002-06-04",
    "kind": "discovery",
-   "title": "Descubren Quaoar",
-   "text": "Un mundo helado más allá de Neptuno, con un anillo.",
+   "title": {
+    "es": "Descubren Quaoar",
+    "en": "Quaoar is discovered"
+   },
+   "text": {
+    "es": "Un mundo helado más allá de Neptuno, con un anillo.",
+    "en": "An icy world beyond Neptune, with a ring."
+   },
    "qid": "Q15586",
-   "url": "https://es.wikipedia.org/wiki/%2850000%29_Quaoar"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/%2850000%29_Quaoar",
+    "en": "https://en.wikipedia.org/wiki/Quaoar"
+   }
   },
   {
    "date": "2003-06-10",
    "kind": "launch",
-   "title": "Despega el robot Spirit",
-   "text": "Uno de los dos robots gemelos que buscarán rastros de agua antigua en Marte.",
+   "title": {
+    "es": "Despega el robot Spirit",
+    "en": "The Spirit rover lifts off"
+   },
+   "text": {
+    "es": "Uno de los dos robots gemelos que buscarán rastros de agua antigua en Marte.",
+    "en": "One of the two twin robots that will look for traces of ancient water on Mars."
+   },
    "qid": "Q176276",
-   "url": "https://es.wikipedia.org/wiki/Spirit"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Spirit",
+    "en": "https://en.wikipedia.org/wiki/Spirit_%28rover%29"
+   }
   },
   {
    "date": "2008-06-11",
    "kind": "launch",
-   "title": "Telescopio Fermi",
-   "text": "Mira todo el cielo en rayos gamma cada tres horas.",
+   "title": {
+    "es": "Telescopio Fermi",
+    "en": "Fermi Telescope"
+   },
+   "text": {
+    "es": "Mira todo el cielo en rayos gamma cada tres horas.",
+    "en": "It looks at the whole sky in gamma rays every three hours."
+   },
    "qid": "Q726648",
-   "url": "https://es.wikipedia.org/wiki/Telescopio_Fermi"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Telescopio_Fermi",
+    "en": "https://en.wikipedia.org/wiki/Fermi_Gamma-ray_Space_Telescope"
+   }
   },
   {
    "date": "1963-06-16",
    "kind": "launch",
-   "title": "Valentina Tereshkova, la primera mujer en el espacio",
-   "text": "Pasa casi tres días en órbita a bordo de Vostok 6.",
+   "title": {
+    "es": "Valentina Tereshkova, la primera mujer en el espacio",
+    "en": "Valentina Tereshkova, the first woman in space"
+   },
+   "text": {
+    "es": "Pasa casi tres días en órbita a bordo de Vostok 6.",
+    "en": "She spends almost three days in orbit aboard Vostok 6."
+   },
    "qid": "Q269668",
-   "url": "https://es.wikipedia.org/wiki/Vostok_6"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Vostok_6",
+    "en": "https://en.wikipedia.org/wiki/Vostok_6"
+   }
   },
   {
    "date": "1989-06-16",
    "kind": "discovery",
-   "title": "Voyager 2 descubre Proteo",
-   "text": "Una luna oscura de Neptuno que no se veía desde la Tierra.",
+   "title": {
+    "es": "Voyager 2 descubre Proteo",
+    "en": "Voyager 2 discovers Proteus"
+   },
+   "text": {
+    "es": "Una luna oscura de Neptuno que no se veía desde la Tierra.",
+    "en": "A dark moon of Neptune that could not be seen from the Earth."
+   },
    "qid": "Q16081",
-   "url": "https://es.wikipedia.org/wiki/Proteo_%28sat%C3%A9lite%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Proteo_%28sat%C3%A9lite%29",
+    "en": "https://en.wikipedia.org/wiki/Proteus_%28moon%29"
+   }
   },
   {
    "date": "1983-06-18",
    "kind": "launch",
-   "title": "Sally Ride",
-   "text": "En la misión STS-7 es la primera mujer estadounidense en el espacio.",
+   "title": {
+    "es": "Sally Ride",
+    "en": "Sally Ride"
+   },
+   "text": {
+    "es": "En la misión STS-7 es la primera mujer estadounidense en el espacio.",
+    "en": "On the STS-7 mission she is the first American woman in space."
+   },
    "qid": "Q734688",
-   "url": "https://es.wikipedia.org/wiki/STS-7"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/STS-7",
+    "en": "https://en.wikipedia.org/wiki/STS-7"
+   }
   },
   {
    "date": "2009-06-18",
    "kind": "launch",
-   "title": "Lunar Reconnaissance Orbiter",
-   "text": "Fotografió desde la órbita los lugares donde se posaron las misiones Apolo.",
+   "title": {
+    "es": "Lunar Reconnaissance Orbiter",
+    "en": "Lunar Reconnaissance Orbiter"
+   },
+   "text": {
+    "es": "Fotografió desde la órbita los lugares donde se posaron las misiones Apolo.",
+    "en": "From orbit it photographed the places where the Apollo missions landed."
+   },
    "qid": "Q331778",
-   "url": "https://es.wikipedia.org/wiki/Lunar_Reconnaissance_Orbiter"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Lunar_Reconnaissance_Orbiter",
+    "en": "https://en.wikipedia.org/wiki/Lunar_Reconnaissance_Orbiter"
+   }
   },
   {
    "date": "1978-06-22",
    "kind": "discovery",
-   "title": "James Christy descubre Caronte",
-   "text": "La luna de Plutón, tan grande que los dos giran alrededor de un punto entre ellos.",
+   "title": {
+    "es": "James Christy descubre Caronte",
+    "en": "James Christy discovers Charon"
+   },
+   "text": {
+    "es": "La luna de Plutón, tan grande que los dos giran alrededor de un punto entre ellos.",
+    "en": "Pluto's moon, so large that the two go around a point between them."
+   },
    "qid": "Q6604",
-   "url": "https://es.wikipedia.org/wiki/Caronte_%28sat%C3%A9lite%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Caronte_%28sat%C3%A9lite%29",
+    "en": "https://en.wikipedia.org/wiki/Charon_%28moon%29"
+   }
   },
   {
    "date": "2014-06-26",
    "kind": "discovery",
-   "title": "Descubren Arrokoth",
-   "text": "Un objeto del cinturón de Kuiper con forma de muñeco de nieve, que visitó New Horizons.",
+   "title": {
+    "es": "Descubren Arrokoth",
+    "en": "Arrokoth is discovered"
+   },
+   "text": {
+    "es": "Un objeto del cinturón de Kuiper con forma de muñeco de nieve, que visitó New Horizons.",
+    "en": "A snowman-shaped object of the Kuiper belt, which New Horizons visited."
+   },
    "qid": "Q18325885",
-   "url": "https://es.wikipedia.org/wiki/%28486958%29_Arrokoth"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/%28486958%29_Arrokoth",
+    "en": "https://en.wikipedia.org/wiki/486958_Arrokoth"
+   }
   },
   {
    "date": "1908-06-30",
    "kind": "event",
-   "title": "La explosión de Tunguska",
-   "text": "Una roca del espacio explota sobre Siberia y derriba millones de árboles.",
-   "url": "https://es.wikipedia.org/wiki/Evento_de_Tunguska"
+   "title": {
+    "es": "La explosión de Tunguska",
+    "en": "The Tunguska explosion"
+   },
+   "text": {
+    "es": "Una roca del espacio explota sobre Siberia y derriba millones de árboles.",
+    "en": "A rock from space explodes over Siberia and flattens millions of trees."
+   },
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Evento_de_Tunguska",
+    "en": "https://en.wikipedia.org/wiki/Tunguska_event"
+   }
   },
   {
    "date": "1971-06-30",
    "kind": "landing",
-   "title": "Soyuz 11",
-   "text": "Los tres cosmonautas que habían vivido en la Saliut 1 mueren al volver, por una pérdida de aire en la cápsula.",
+   "title": {
+    "es": "Soyuz 11",
+    "en": "Soyuz 11"
+   },
+   "text": {
+    "es": "Los tres cosmonautas que habían vivido en la Saliut 1 mueren al volver, por una pérdida de aire en la cápsula.",
+    "en": "The three cosmonauts who had lived on Salyut 1 die on the way back, from an air leak in the capsule."
+   },
    "qid": "Q648581",
-   "url": "https://es.wikipedia.org/wiki/Soyuz_11"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Soyuz_11",
+    "en": "https://en.wikipedia.org/wiki/Soyuz_11"
+   }
   },
   {
    "date": "2001-06-30",
    "kind": "launch",
-   "title": "WMAP",
-   "text": "Su mapa del fondo de microondas permitió calcular la edad del universo: unos 13.700 millones de años.",
+   "title": {
+    "es": "WMAP",
+    "en": "WMAP"
+   },
+   "text": {
+    "es": "Su mapa del fondo de microondas permitió calcular la edad del universo: unos 13.700 millones de años.",
+    "en": "Its map of the microwave background made it possible to work out the age of the universe: about 13.7 billion years."
+   },
    "qid": "Q274106",
-   "url": "https://es.wikipedia.org/wiki/WMAP"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/WMAP",
+    "en": "https://en.wikipedia.org/wiki/Wilkinson_Microwave_Anisotropy_Probe"
+   }
   },
   {
    "date": "2023-07-01",
    "kind": "launch",
-   "title": "Telescopio Euclid",
-   "text": "Hará un mapa 3D del universo para entender la materia oscura y la energía oscura.",
+   "title": {
+    "es": "Telescopio Euclid",
+    "en": "Euclid Telescope"
+   },
+   "text": {
+    "es": "Hará un mapa 3D del universo para entender la materia oscura y la energía oscura.",
+    "en": "It will make a 3D map of the universe to understand dark matter and dark energy."
+   },
    "qid": "Q578497",
-   "url": "https://es.wikipedia.org/wiki/Euclid"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Euclid",
+    "en": "https://en.wikipedia.org/wiki/Euclid_%28space_telescope%29"
+   }
   },
   {
    "date": "1985-07-02",
    "kind": "launch",
-   "title": "Despega Giotto",
-   "text": "La nave europea que pasará a 600 km del núcleo del cometa Halley.",
+   "title": {
+    "es": "Despega Giotto",
+    "en": "Giotto lifts off"
+   },
+   "text": {
+    "es": "La nave europea que pasará a 600 km del núcleo del cometa Halley.",
+    "en": "The European spacecraft that will pass 600 km from the nucleus of Halley's Comet."
+   },
    "qid": "Q660356",
-   "url": "https://es.wikipedia.org/wiki/Giotto_%28sonda_espacial%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Giotto_%28sonda_espacial%29",
+    "en": "https://en.wikipedia.org/wiki/Giotto_%28spacecraft%29"
+   }
   },
   {
    "date": "1997-07-04",
    "kind": "landing",
-   "title": "Mars Pathfinder en Marte",
-   "text": "Llega rebotando dentro de bolsas de aire; días después, Sojourner baja a explorar.",
+   "title": {
+    "es": "Mars Pathfinder en Marte",
+    "en": "Mars Pathfinder on Mars"
+   },
+   "text": {
+    "es": "Llega rebotando dentro de bolsas de aire; días después, Sojourner baja a explorar.",
+    "en": "It arrives bouncing inside airbags; days later, Sojourner rolls off to explore."
+   },
    "qid": "Q201771",
-   "url": "https://es.wikipedia.org/wiki/Mars_Pathfinder"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Mars_Pathfinder",
+    "en": "https://en.wikipedia.org/wiki/Mars_Pathfinder"
+   }
   },
   {
    "date": "2005-07-04",
    "kind": "event",
-   "title": "Deep Impact choca con un cometa",
-   "text": "Su proyectil golpea el cometa Tempel 1 y levanta una nube de polvo y hielo.",
-   "url": "https://es.wikipedia.org/wiki/Deep_Impact_(sonda_espacial)"
+   "title": {
+    "es": "Deep Impact choca con un cometa",
+    "en": "Deep Impact hits a comet"
+   },
+   "text": {
+    "es": "Su proyectil golpea el cometa Tempel 1 y levanta una nube de polvo y hielo.",
+    "en": "Its projectile strikes comet Tempel 1 and raises a cloud of dust and ice."
+   },
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Deep_Impact_(sonda_espacial)",
+    "en": "https://en.wikipedia.org/wiki/Deep_Impact_(spacecraft)"
+   }
   },
   {
    "date": "2003-07-08",
    "kind": "launch",
-   "title": "Despega el robot Opportunity",
-   "text": "Iba a durar 90 días en Marte; anduvo más de 14 años y 45 km.",
+   "title": {
+    "es": "Despega el robot Opportunity",
+    "en": "The Opportunity rover lifts off"
+   },
+   "text": {
+    "es": "Iba a durar 90 días en Marte; anduvo más de 14 años y 45 km.",
+    "en": "It was meant to last 90 days on Mars; it drove for more than 14 years and 45 km."
+   },
    "qid": "Q193538",
-   "url": "https://es.wikipedia.org/wiki/Opportunity"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Opportunity",
+    "en": "https://en.wikipedia.org/wiki/Opportunity_%28rover%29"
+   }
   },
   {
    "date": "2011-07-08",
    "kind": "launch",
-   "title": "El último vuelo del transbordador",
-   "text": "El Atlantis despega en la misión STS-135, la última de las 135 del programa.",
+   "title": {
+    "es": "El último vuelo del transbordador",
+    "en": "The last Space Shuttle flight"
+   },
+   "text": {
+    "es": "El Atlantis despega en la misión STS-135, la última de las 135 del programa.",
+    "en": "Atlantis lifts off on the STS-135 mission, the last of the program's 135."
+   },
    "qid": "Q309080",
-   "url": "https://es.wikipedia.org/wiki/STS-135"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/STS-135",
+    "en": "https://en.wikipedia.org/wiki/STS-135"
+   }
   },
   {
    "date": "1962-07-10",
    "kind": "launch",
-   "title": "Telstar",
-   "text": "El primer satélite que retransmite televisión en vivo entre América y Europa.",
+   "title": {
+    "es": "Telstar",
+    "en": "Telstar"
+   },
+   "text": {
+    "es": "El primer satélite que retransmite televisión en vivo entre América y Europa.",
+    "en": "The first satellite to relay live television between America and Europe."
+   },
    "qid": "Q751132",
-   "url": "https://es.wikipedia.org/wiki/Telstar_%28sat%C3%A9lite%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Telstar_%28sat%C3%A9lite%29",
+    "en": "https://en.wikipedia.org/wiki/Telstar_1"
+   }
   },
   {
    "date": "2015-07-14",
    "kind": "event",
-   "title": "New Horizons pasa junto a Plutón",
-   "text": "Por primera vez se ve Plutón de cerca: un mundo con montañas de hielo y un gran «corazón».",
-   "url": "https://science.nasa.gov/mission/new-horizons/"
+   "title": {
+    "es": "New Horizons pasa junto a Plutón",
+    "en": "New Horizons flies past Pluto"
+   },
+   "text": {
+    "es": "Por primera vez se ve Plutón de cerca: un mundo con montañas de hielo y un gran «corazón».",
+    "en": "For the first time Pluto is seen up close: a world with mountains of ice and a big “heart”."
+   },
+   "url": {
+    "es": "https://science.nasa.gov/mission/new-horizons/",
+    "en": "https://science.nasa.gov/mission/new-horizons/"
+   }
   },
   {
    "date": "2023-07-14",
    "kind": "launch",
-   "title": "Despega Chandrayaan-3",
-   "text": "Con ella, India será el primer país en posarse cerca del polo sur de la Luna.",
+   "title": {
+    "es": "Despega Chandrayaan-3",
+    "en": "Chandrayaan-3 lifts off"
+   },
+   "text": {
+    "es": "Con ella, India será el primer país en posarse cerca del polo sur de la Luna.",
+    "en": "With it, India will be the first country to land near the Moon's south pole."
+   },
    "qid": "Q65049774",
-   "url": "https://es.wikipedia.org/wiki/Chandrayaan-3"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Chandrayaan-3",
+    "en": "https://en.wikipedia.org/wiki/Chandrayaan-3"
+   }
   },
   {
    "date": "1969-07-16",
    "kind": "launch",
-   "title": "Despega el Apolo 11",
-   "text": "Neil Armstrong, Buzz Aldrin y Michael Collins salen hacia la Luna en un Saturno V.",
+   "title": {
+    "es": "Despega el Apolo 11",
+    "en": "Apollo 11 lifts off"
+   },
+   "text": {
+    "es": "Neil Armstrong, Buzz Aldrin y Michael Collins salen hacia la Luna en un Saturno V.",
+    "en": "Neil Armstrong, Buzz Aldrin and Michael Collins leave for the Moon on a Saturn V."
+   },
    "qid": "Q43653",
-   "url": "https://es.wikipedia.org/wiki/Apolo_11"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Apolo_11",
+    "en": "https://en.wikipedia.org/wiki/Apollo_11"
+   }
   },
   {
    "date": "1994-07-16",
    "kind": "event",
-   "title": "Un cometa choca contra Júpiter",
-   "text": "Empiezan a caer los pedazos del Shoemaker-Levy 9: las manchas se ven con telescopios chicos.",
-   "url": "https://science.nasa.gov/solar-system/comets/p-shoemaker-levy-9/"
+   "title": {
+    "es": "Un cometa choca contra Júpiter",
+    "en": "A comet hits Jupiter"
+   },
+   "text": {
+    "es": "Empiezan a caer los pedazos del Shoemaker-Levy 9: las manchas se ven con telescopios chicos.",
+    "en": "The pieces of Shoemaker–Levy 9 start falling: the scars can be seen with small telescopes."
+   },
+   "url": {
+    "es": "https://science.nasa.gov/solar-system/comets/p-shoemaker-levy-9/",
+    "en": "https://science.nasa.gov/solar-system/comets/p-shoemaker-levy-9/"
+   }
   },
   {
    "date": "2020-07-19",
    "kind": "launch",
-   "title": "La sonda Hope",
-   "text": "La primera misión interplanetaria de un país árabe, Emiratos Árabes Unidos, rumbo a Marte.",
+   "title": {
+    "es": "La sonda Hope",
+    "en": "The Hope probe"
+   },
+   "text": {
+    "es": "La primera misión interplanetaria de un país árabe, Emiratos Árabes Unidos, rumbo a Marte.",
+    "en": "The first interplanetary mission of an Arab country, the United Arab Emirates, bound for Mars."
+   },
    "qid": "Q21027958",
-   "url": "https://es.wikipedia.org/wiki/Misi%C3%B3n_Hope_Mars"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Misi%C3%B3n_Hope_Mars",
+    "en": "https://en.wikipedia.org/wiki/Emirates_Mars_Mission"
+   }
   },
   {
    "date": "1969-07-20",
    "kind": "event",
-   "title": "Apolo 11 llega a la Luna",
-   "text": "El módulo Eagle se posa en el Mar de la Tranquilidad y, horas después, Neil Armstrong es el primero en pisar la Luna.",
-   "url": "https://www.nasa.gov/history/july-20-1969-one-giant-leap-for-mankind/"
+   "title": {
+    "es": "Apolo 11 llega a la Luna",
+    "en": "Apollo 11 reaches the Moon"
+   },
+   "text": {
+    "es": "El módulo Eagle se posa en el Mar de la Tranquilidad y, horas después, Neil Armstrong es el primero en pisar la Luna.",
+    "en": "The Eagle module lands in the Sea of Tranquility and, hours later, Neil Armstrong is the first to set foot on the Moon."
+   },
+   "url": {
+    "es": "https://www.nasa.gov/history/july-20-1969-one-giant-leap-for-mankind/",
+    "en": "https://www.nasa.gov/history/july-20-1969-one-giant-leap-for-mankind/"
+   }
   },
   {
    "date": "2011-07-21",
    "kind": "landing",
-   "title": "Termina la era del transbordador",
-   "text": "El Atlantis aterriza en Florida y cierra 30 años de vuelos.",
+   "title": {
+    "es": "Termina la era del transbordador",
+    "en": "The Space Shuttle era ends"
+   },
+   "text": {
+    "es": "El Atlantis aterriza en Florida y cierra 30 años de vuelos.",
+    "en": "Atlantis lands in Florida and closes 30 years of flights."
+   },
    "qid": "Q309080",
-   "url": "https://es.wikipedia.org/wiki/STS-135"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/STS-135",
+    "en": "https://en.wikipedia.org/wiki/STS-135"
+   }
   },
   {
    "date": "2019-07-22",
    "kind": "launch",
-   "title": "Despega Chandrayaan-2",
-   "text": "Su orbitador sigue estudiando la Luna.",
+   "title": {
+    "es": "Despega Chandrayaan-2",
+    "en": "Chandrayaan-2 lifts off"
+   },
+   "text": {
+    "es": "Su orbitador sigue estudiando la Luna.",
+    "en": "Its orbiter is still studying the Moon."
+   },
    "qid": "Q325065",
-   "url": "https://es.wikipedia.org/wiki/Chandrayaan-2"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Chandrayaan-2",
+    "en": "https://en.wikipedia.org/wiki/Chandrayaan-2"
+   }
   },
   {
    "date": "1995-07-23",
    "kind": "discovery",
-   "title": "Descubren el cometa Hale-Bopp",
-   "text": "Fue visible a simple vista durante 18 meses, un récord.",
+   "title": {
+    "es": "Descubren el cometa Hale-Bopp",
+    "en": "Comet Hale–Bopp is discovered"
+   },
+   "text": {
+    "es": "Fue visible a simple vista durante 18 meses, un récord.",
+    "en": "It was visible to the naked eye for 18 months, a record."
+   },
    "qid": "Q69854",
-   "url": "https://es.wikipedia.org/wiki/Cometa_Hale-Bopp"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Cometa_Hale-Bopp",
+    "en": "https://en.wikipedia.org/wiki/Comet_Hale%E2%80%93Bopp"
+   }
   },
   {
    "date": "1999-07-23",
    "kind": "launch",
-   "title": "Observatorio Chandra",
-   "text": "El gran telescopio de rayos X de la NASA, para ver gas a millones de grados y agujeros negros.",
+   "title": {
+    "es": "Observatorio Chandra",
+    "en": "Chandra Observatory"
+   },
+   "text": {
+    "es": "El gran telescopio de rayos X de la NASA, para ver gas a millones de grados y agujeros negros.",
+    "en": "NASA's great X-ray telescope, to see gas at millions of degrees and black holes."
+   },
    "qid": "Q49002",
-   "url": "https://es.wikipedia.org/wiki/Observatorio_de_rayos_X_Chandra"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Observatorio_de_rayos_X_Chandra",
+    "en": "https://en.wikipedia.org/wiki/Chandra_X-ray_Observatory"
+   }
   },
   {
    "date": "2015-07-23",
    "kind": "discovery",
-   "title": "Kepler-452 b",
-   "text": "Un planeta parecido a la Tierra, alrededor de una estrella parecida al Sol.",
+   "title": {
+    "es": "Kepler-452 b",
+    "en": "Kepler-452b"
+   },
+   "text": {
+    "es": "Un planeta parecido a la Tierra, alrededor de una estrella parecida al Sol.",
+    "en": "A planet similar to the Earth, around a star similar to the Sun."
+   },
    "qid": "Q20726281",
-   "url": "https://es.wikipedia.org/wiki/Kepler-452b"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Kepler-452b",
+    "en": "https://en.wikipedia.org/wiki/Kepler-452b"
+   }
   },
   {
    "date": "2020-07-23",
    "kind": "launch",
-   "title": "Despega Tianwen-1",
-   "text": "La primera misión de China a Marte, con orbitador, módulo de aterrizaje y robot.",
+   "title": {
+    "es": "Despega Tianwen-1",
+    "en": "Tianwen-1 lifts off"
+   },
+   "text": {
+    "es": "La primera misión de China a Marte, con orbitador, módulo de aterrizaje y robot.",
+    "en": "China's first mission to Mars, with an orbiter, a lander and a rover."
+   },
    "qid": "Q23580572",
-   "url": "https://es.wikipedia.org/wiki/Tianwen-1"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Tianwen-1",
+    "en": "https://en.wikipedia.org/wiki/Tianwen-1"
+   }
   },
   {
    "date": "1969-07-24",
    "kind": "landing",
-   "title": "Vuelve el Apolo 11",
-   "text": "La cápsula cae en el océano Pacífico con los tres astronautas: misión cumplida.",
+   "title": {
+    "es": "Vuelve el Apolo 11",
+    "en": "Apollo 11 comes back"
+   },
+   "text": {
+    "es": "La cápsula cae en el océano Pacífico con los tres astronautas: misión cumplida.",
+    "en": "The capsule splashes down in the Pacific Ocean with the three astronauts: mission accomplished."
+   },
    "qid": "Q43653",
-   "url": "https://es.wikipedia.org/wiki/Apolo_11"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Apolo_11",
+    "en": "https://en.wikipedia.org/wiki/Apollo_11"
+   }
   },
   {
    "date": "1971-07-26",
    "kind": "launch",
-   "title": "Apolo 15",
-   "text": "La primera misión con el vehículo lunar, el «auto» de los astronautas.",
+   "title": {
+    "es": "Apolo 15",
+    "en": "Apollo 15"
+   },
+   "text": {
+    "es": "La primera misión con el vehículo lunar, el «auto» de los astronautas.",
+    "en": "The first mission with the lunar rover, the astronauts' “car”."
+   },
    "qid": "Q194068",
-   "url": "https://es.wikipedia.org/wiki/Apolo_15"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Apolo_15",
+    "en": "https://en.wikipedia.org/wiki/Apollo_15"
+   }
   },
   {
    "date": "1964-07-28",
    "kind": "launch",
-   "title": "Despega Ranger 7",
-   "text": "Tres días después manda miles de fotos de la Luna, cada vez más cerca, antes de chocar contra ella.",
+   "title": {
+    "es": "Despega Ranger 7",
+    "en": "Ranger 7 lifts off"
+   },
+   "text": {
+    "es": "Tres días después manda miles de fotos de la Luna, cada vez más cerca, antes de chocar contra ella.",
+    "en": "Three days later it sends thousands of ever closer photos of the Moon before crashing into it."
+   },
    "qid": "Q862558",
-   "url": "https://en.wikipedia.org/wiki/Ranger_7"
+   "url": {
+    "es": "https://en.wikipedia.org/wiki/Ranger_7",
+    "en": "https://en.wikipedia.org/wiki/Ranger_7"
+   }
   },
   {
    "date": "2020-07-30",
    "kind": "launch",
-   "title": "Despega Perseverance",
-   "text": "Lleva el helicóptero Ingenuity, que hará el primer vuelo en otro planeta.",
+   "title": {
+    "es": "Despega Perseverance",
+    "en": "Perseverance lifts off"
+   },
+   "text": {
+    "es": "Lleva el helicóptero Ingenuity, que hará el primer vuelo en otro planeta.",
+    "en": "It carries the Ingenuity helicopter, which will make the first flight on another planet."
+   },
    "qid": "Q87749354",
-   "url": "https://es.wikipedia.org/wiki/Perseverance"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Perseverance",
+    "en": "https://en.wikipedia.org/wiki/Perseverance_%28rover%29"
+   }
   },
   {
    "date": "2004-08-03",
    "kind": "launch",
-   "title": "Despega MESSENGER",
-   "text": "La primera nave en orbitar Mercurio.",
+   "title": {
+    "es": "Despega MESSENGER",
+    "en": "MESSENGER lifts off"
+   },
+   "text": {
+    "es": "La primera nave en orbitar Mercurio.",
+    "en": "The first spacecraft to orbit Mercury."
+   },
    "qid": "Q182539",
-   "url": "https://es.wikipedia.org/wiki/MESSENGER"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/MESSENGER",
+    "en": "https://en.wikipedia.org/wiki/MESSENGER"
+   }
   },
   {
    "date": "2007-08-04",
    "kind": "launch",
-   "title": "Despega Phoenix",
-   "text": "Irá a la zona polar norte de Marte a buscar hielo bajo el suelo.",
+   "title": {
+    "es": "Despega Phoenix",
+    "en": "Phoenix lifts off"
+   },
+   "text": {
+    "es": "Irá a la zona polar norte de Marte a buscar hielo bajo el suelo.",
+    "en": "It will go to the north polar region of Mars to look for ice below the ground."
+   },
    "qid": "Q129091",
-   "url": "https://es.wikipedia.org/wiki/Phoenix_%28sonda%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Phoenix_%28sonda%29",
+    "en": "https://en.wikipedia.org/wiki/Phoenix_%28spacecraft%29"
+   }
   },
   {
    "date": "2011-08-05",
    "kind": "launch",
-   "title": "Despega Juno hacia Júpiter",
-   "text": "Estudiará qué hay debajo de las nubes de Júpiter pasando sobre sus polos.",
+   "title": {
+    "es": "Despega Juno hacia Júpiter",
+    "en": "Juno lifts off for Jupiter"
+   },
+   "text": {
+    "es": "Estudiará qué hay debajo de las nubes de Júpiter pasando sobre sus polos.",
+    "en": "It will study what lies beneath Jupiter's clouds by passing over its poles."
+   },
    "qid": "Q48546",
-   "url": "https://es.wikipedia.org/wiki/Juno_%28sonda_espacial%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Juno_%28sonda_espacial%29",
+    "en": "https://en.wikipedia.org/wiki/Juno_%28spacecraft%29"
+   }
   },
   {
    "date": "1961-08-06",
    "kind": "launch",
-   "title": "Vostok 2: un día entero en órbita",
-   "text": "Guermán Titov da 17 vueltas a la Tierra y es el primero en dormir en el espacio.",
+   "title": {
+    "es": "Vostok 2: un día entero en órbita",
+    "en": "Vostok 2: a whole day in orbit"
+   },
+   "text": {
+    "es": "Guermán Titov da 17 vueltas a la Tierra y es el primero en dormir en el espacio.",
+    "en": "Gherman Titov goes around the Earth 17 times and is the first to sleep in space."
+   },
    "qid": "Q221678",
-   "url": "https://es.wikipedia.org/wiki/Vostok_2"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Vostok_2",
+    "en": "https://en.wikipedia.org/wiki/Vostok_2"
+   }
   },
   {
    "date": "2012-08-06",
    "kind": "landing",
-   "title": "Curiosity llega a Marte",
-   "text": "Baja colgado de una «grúa del cielo» dentro del cráter Gale.",
+   "title": {
+    "es": "Curiosity llega a Marte",
+    "en": "Curiosity reaches Mars"
+   },
+   "text": {
+    "es": "Baja colgado de una «grúa del cielo» dentro del cráter Gale.",
+    "en": "It is lowered by a “sky crane” into Gale crater."
+   },
    "qid": "Q48485",
-   "url": "https://es.wikipedia.org/wiki/Curiosity"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Curiosity",
+    "en": "https://en.wikipedia.org/wiki/Curiosity_%28rover%29"
+   }
   },
   {
    "date": "1989-08-08",
    "kind": "launch",
-   "title": "Hipparcos",
-   "text": "El satélite europeo que midió con precisión la distancia a más de 100.000 estrellas.",
+   "title": {
+    "es": "Hipparcos",
+    "en": "Hipparcos"
+   },
+   "text": {
+    "es": "El satélite europeo que midió con precisión la distancia a más de 100.000 estrellas.",
+    "en": "The European satellite that precisely measured the distance to more than 100,000 stars."
+   },
    "qid": "Q555846",
-   "url": "https://es.wikipedia.org/wiki/Hipparcos"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Hipparcos",
+    "en": "https://en.wikipedia.org/wiki/Hipparcos"
+   }
   },
   {
    "date": "1773-08-10",
    "kind": "discovery",
-   "title": "Messier ve la galaxia M110",
-   "text": "Una pequeña galaxia compañera de Andrómeda.",
+   "title": {
+    "es": "Messier ve la galaxia M110",
+    "en": "Messier sees the galaxy M110"
+   },
+   "text": {
+    "es": "Una pequeña galaxia compañera de Andrómeda.",
+    "en": "A small companion galaxy of Andromeda."
+   },
    "qid": "Q4662",
-   "url": "https://es.wikipedia.org/wiki/Galaxia_el%C3%ADptica_M110"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Galaxia_el%C3%ADptica_M110",
+    "en": "https://en.wikipedia.org/wiki/Messier_110"
+   }
   },
   {
    "date": "1877-08-12",
    "kind": "discovery",
-   "title": "Asaph Hall descubre Deimos",
-   "text": "La luna más chica de Marte; días después encontró la otra, Fobos.",
+   "title": {
+    "es": "Asaph Hall descubre Deimos",
+    "en": "Asaph Hall discovers Deimos"
+   },
+   "text": {
+    "es": "La luna más chica de Marte; días después encontró la otra, Fobos.",
+    "en": "The smallest moon of Mars; days later he found the other one, Phobos."
+   },
    "qid": "Q7548",
-   "url": "https://es.wikipedia.org/wiki/Deimos_%28sat%C3%A9lite%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Deimos_%28sat%C3%A9lite%29",
+    "en": "https://en.wikipedia.org/wiki/Deimos_%28moon%29"
+   }
   },
   {
    "date": "2005-08-12",
    "kind": "launch",
-   "title": "Mars Reconnaissance Orbiter",
-   "text": "Su cámara ve desde la órbita detalles de Marte del tamaño de una mesa.",
+   "title": {
+    "es": "Mars Reconnaissance Orbiter",
+    "en": "Mars Reconnaissance Orbiter"
+   },
+   "text": {
+    "es": "Su cámara ve desde la órbita detalles de Marte del tamaño de una mesa.",
+    "en": "From orbit, its camera sees details on Mars the size of a table."
+   },
    "qid": "Q183160",
-   "url": "https://es.wikipedia.org/wiki/Mars_Reconnaissance_Orbiter"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Mars_Reconnaissance_Orbiter",
+    "en": "https://en.wikipedia.org/wiki/Mars_Reconnaissance_Orbiter"
+   }
   },
   {
    "date": "2018-08-12",
    "kind": "launch",
-   "title": "Sonda solar Parker",
-   "text": "La nave que más se acercó al Sol, atravesando su atmósfera exterior.",
+   "title": {
+    "es": "Sonda solar Parker",
+    "en": "Parker Solar Probe"
+   },
+   "text": {
+    "es": "La nave que más se acercó al Sol, atravesando su atmósfera exterior.",
+    "en": "The spacecraft that has come closest to the Sun, flying through its outer atmosphere."
+   },
    "qid": "Q899091",
-   "url": "https://es.wikipedia.org/wiki/Sonda_Solar_Parker"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Sonda_Solar_Parker",
+    "en": "https://en.wikipedia.org/wiki/Parker_Solar_Probe"
+   }
   },
   {
    "date": "1898-08-13",
    "kind": "discovery",
-   "title": "Descubren el asteroide Eros",
-   "text": "El primer asteroide conocido que se acerca a la Tierra.",
+   "title": {
+    "es": "Descubren el asteroide Eros",
+    "en": "The asteroid Eros is discovered"
+   },
+   "text": {
+    "es": "El primer asteroide conocido que se acerca a la Tierra.",
+    "en": "The first known asteroid that comes close to the Earth."
+   },
    "qid": "Q16711",
-   "url": "https://es.wikipedia.org/wiki/%28433%29_Eros"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/%28433%29_Eros",
+    "en": "https://en.wikipedia.org/wiki/433_Eros"
+   }
   },
   {
    "date": "1898-08-16",
    "kind": "discovery",
-   "title": "William Pickering descubre Febe",
-   "text": "La primera luna descubierta en una fotografía; gira al revés alrededor de Saturno.",
+   "title": {
+    "es": "William Pickering descubre Febe",
+    "en": "William Pickering discovers Phoebe"
+   },
+   "text": {
+    "es": "La primera luna descubierta en una fotografía; gira al revés alrededor de Saturno.",
+    "en": "The first moon discovered in a photograph; it goes around Saturn backward."
+   },
    "qid": "Q17975",
-   "url": "https://es.wikipedia.org/wiki/Febe_%28sat%C3%A9lite%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Febe_%28sat%C3%A9lite%29",
+    "en": "https://en.wikipedia.org/wiki/Phoebe_%28moon%29"
+   }
   },
   {
    "date": "1960-08-19",
    "kind": "launch",
-   "title": "Belka y Strelka",
-   "text": "Las dos perras de Sputnik 5 son los primeros animales que van a la órbita y vuelven vivos.",
+   "title": {
+    "es": "Belka y Strelka",
+    "en": "Belka and Strelka"
+   },
+   "text": {
+    "es": "Las dos perras de Sputnik 5 son los primeros animales que van a la órbita y vuelven vivos.",
+    "en": "The two dogs of Sputnik 5 are the first animals to go into orbit and come back alive."
+   },
    "qid": "Q823456",
-   "url": "https://es.wikipedia.org/wiki/Sputnik_5"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Sputnik_5",
+    "en": "https://en.wikipedia.org/wiki/Korabl-Sputnik_2"
+   }
   },
   {
    "date": "1975-08-20",
    "kind": "launch",
-   "title": "Despega Viking 1",
-   "text": "Será el primer aterrizaje exitoso y duradero en Marte; buscará señales de vida en su suelo.",
+   "title": {
+    "es": "Despega Viking 1",
+    "en": "Viking 1 lifts off"
+   },
+   "text": {
+    "es": "Será el primer aterrizaje exitoso y duradero en Marte; buscará señales de vida en su suelo.",
+    "en": "It will make the first successful, long-lasting landing on Mars, and look for signs of life in its soil."
+   },
    "qid": "Q210199",
-   "url": "https://es.wikipedia.org/wiki/Viking_1"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Viking_1",
+    "en": "https://en.wikipedia.org/wiki/Viking_1"
+   }
   },
   {
    "date": "1977-08-20",
    "kind": "launch",
-   "title": "Despega Voyager 2",
-   "text": "La única nave que visitó Urano y Neptuno; hoy ya salió de la burbuja que forma el viento del Sol.",
+   "title": {
+    "es": "Despega Voyager 2",
+    "en": "Voyager 2 lifts off"
+   },
+   "text": {
+    "es": "La única nave que visitó Urano y Neptuno; hoy ya salió de la burbuja que forma el viento del Sol.",
+    "en": "The only spacecraft that has visited Uranus and Neptune; today it has left the bubble made by the Sun's wind."
+   },
    "qid": "Q48475",
-   "url": "https://es.wikipedia.org/wiki/Voyager_2"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Voyager_2",
+    "en": "https://en.wikipedia.org/wiki/Voyager_2"
+   }
   },
   {
    "date": "2016-08-24",
    "kind": "discovery",
-   "title": "Próxima Centauri b",
-   "text": "Se anuncia un planeta alrededor de la estrella más cercana al Sol.",
+   "title": {
+    "es": "Próxima Centauri b",
+    "en": "Proxima Centauri b"
+   },
+   "text": {
+    "es": "Se anuncia un planeta alrededor de la estrella más cercana al Sol.",
+    "en": "A planet is announced around the nearest star to the Sun."
+   },
    "qid": "Q26692445",
-   "url": "https://es.wikipedia.org/wiki/Pr%C3%B3xima_Centauri_b"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Pr%C3%B3xima_Centauri_b",
+    "en": "https://en.wikipedia.org/wiki/Proxima_Centauri_b"
+   }
   },
   {
    "date": "2003-08-25",
    "kind": "launch",
-   "title": "Telescopio espacial Spitzer",
-   "text": "Mira el universo en infrarrojo: polvo, estrellas que nacen y planetas de otras estrellas.",
+   "title": {
+    "es": "Telescopio espacial Spitzer",
+    "en": "Spitzer Space Telescope"
+   },
+   "text": {
+    "es": "Mira el universo en infrarrojo: polvo, estrellas que nacen y planetas de otras estrellas.",
+    "en": "It looks at the universe in infrared: dust, stars being born and planets of other stars."
+   },
    "qid": "Q201953",
-   "url": "https://es.wikipedia.org/wiki/Telescopio_espacial_Spitzer"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Telescopio_espacial_Spitzer",
+    "en": "https://en.wikipedia.org/wiki/Spitzer_Space_Telescope"
+   }
   },
   {
    "date": "2012-08-25",
    "kind": "event",
-   "title": "Voyager 1 sale al espacio interestelar",
-   "text": "Cruza el límite de la burbuja que forma el viento del Sol: la primera nave fuera de ella.",
-   "url": "https://science.nasa.gov/mission/voyager/voyager-1/"
+   "title": {
+    "es": "Voyager 1 sale al espacio interestelar",
+    "en": "Voyager 1 reaches interstellar space"
+   },
+   "text": {
+    "es": "Cruza el límite de la burbuja que forma el viento del Sol: la primera nave fuera de ella.",
+    "en": "It crosses the edge of the bubble made by the Sun's wind: the first spacecraft outside it."
+   },
+   "url": {
+    "es": "https://science.nasa.gov/mission/voyager/voyager-1/",
+    "en": "https://science.nasa.gov/mission/voyager/voyager-1/"
+   }
   },
   {
    "date": "1962-08-27",
    "kind": "launch",
-   "title": "Despega Mariner 2",
-   "text": "Será la primera nave en pasar con éxito junto a otro planeta: Venus.",
+   "title": {
+    "es": "Despega Mariner 2",
+    "en": "Mariner 2 lifts off"
+   },
+   "text": {
+    "es": "Será la primera nave en pasar con éxito junto a otro planeta: Venus.",
+    "en": "It will be the first spacecraft to successfully fly past another planet: Venus."
+   },
    "qid": "Q208984",
-   "url": "https://es.wikipedia.org/wiki/Mariner_2"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Mariner_2",
+    "en": "https://en.wikipedia.org/wiki/Mariner_2"
+   }
   },
   {
    "date": "1789-08-28",
    "kind": "discovery",
-   "title": "Herschel descubre Encélado",
-   "text": "Una luna de Saturno que lanza chorros de agua desde un océano bajo el hielo.",
+   "title": {
+    "es": "Herschel descubre Encélado",
+    "en": "Herschel discovers Enceladus"
+   },
+   "text": {
+    "es": "Una luna de Saturno que lanza chorros de agua desde un océano bajo el hielo.",
+    "en": "A moon of Saturn that shoots out jets of water from an ocean beneath its ice."
+   },
    "qid": "Q3303",
-   "url": "https://es.wikipedia.org/wiki/Enc%C3%A9lado_%28sat%C3%A9lite%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Enc%C3%A9lado_%28sat%C3%A9lite%29",
+    "en": "https://en.wikipedia.org/wiki/Enceladus"
+   }
   },
   {
    "date": "1804-09-01",
    "kind": "discovery",
-   "title": "Karl Harding descubre Juno",
-   "text": "El tercer asteroide conocido.",
+   "title": {
+    "es": "Karl Harding descubre Juno",
+    "en": "Karl Harding discovers Juno"
+   },
+   "text": {
+    "es": "El tercer asteroide conocido.",
+    "en": "The third asteroid known."
+   },
    "qid": "Q3009",
-   "url": "https://es.wikipedia.org/wiki/%283%29_Juno"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/%283%29_Juno",
+    "en": "https://en.wikipedia.org/wiki/3_Juno"
+   }
   },
   {
    "date": "1977-09-05",
    "kind": "launch",
-   "title": "Despega Voyager 1",
-   "text": "Hoy es el objeto hecho por humanos más lejano: lleva un disco de oro con sonidos e imágenes de la Tierra.",
+   "title": {
+    "es": "Despega Voyager 1",
+    "en": "Voyager 1 lifts off"
+   },
+   "text": {
+    "es": "Hoy es el objeto hecho por humanos más lejano: lleva un disco de oro con sonidos e imágenes de la Tierra.",
+    "en": "Today it is the most distant human-made object: it carries a golden record with sounds and images of the Earth."
+   },
    "qid": "Q48469",
-   "url": "https://es.wikipedia.org/wiki/Voyager_1"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Voyager_1",
+    "en": "https://en.wikipedia.org/wiki/Voyager_1"
+   }
   },
   {
    "date": "2016-09-08",
    "kind": "launch",
-   "title": "Despega OSIRIS-REx",
-   "text": "Juntará polvo y piedras del asteroide Bennu y los traerá a la Tierra.",
+   "title": {
+    "es": "Despega OSIRIS-REx",
+    "en": "OSIRIS-REx lifts off"
+   },
+   "text": {
+    "es": "Juntará polvo y piedras del asteroide Bennu y los traerá a la Tierra.",
+    "en": "It will collect dust and pebbles from the asteroid Bennu and bring them to the Earth."
+   },
    "qid": "Q604428",
-   "url": "https://es.wikipedia.org/wiki/OSIRIS-REx"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/OSIRIS-REx",
+    "en": "https://en.wikipedia.org/wiki/OSIRIS-REx"
+   }
   },
   {
    "date": "1892-09-09",
    "kind": "discovery",
-   "title": "Edward Barnard descubre Amaltea",
-   "text": "La quinta luna de Júpiter, la última descubierta mirando por el ocular, sin fotografía.",
+   "title": {
+    "es": "Edward Barnard descubre Amaltea",
+    "en": "Edward Barnard discovers Amalthea"
+   },
+   "text": {
+    "es": "La quinta luna de Júpiter, la última descubierta mirando por el ocular, sin fotografía.",
+    "en": "Jupiter's fifth moon, the last one discovered by looking through the eyepiece, without photography."
+   },
    "qid": "Q3257",
-   "url": "https://es.wikipedia.org/wiki/Amaltea_%28sat%C3%A9lite%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Amaltea_%28sat%C3%A9lite%29",
+    "en": "https://en.wikipedia.org/wiki/Amalthea_%28moon%29"
+   }
   },
   {
    "date": "1975-09-09",
    "kind": "launch",
-   "title": "Despega Viking 2",
-   "text": "La gemela de Viking 1, que se posará en otra llanura de Marte.",
+   "title": {
+    "es": "Despega Viking 2",
+    "en": "Viking 2 lifts off"
+   },
+   "text": {
+    "es": "La gemela de Viking 1, que se posará en otra llanura de Marte.",
+    "en": "Viking 1's twin, which will land on another plain of Mars."
+   },
    "qid": "Q212131",
-   "url": "https://es.wikipedia.org/wiki/Viking_2"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Viking_2",
+    "en": "https://en.wikipedia.org/wiki/Viking_2"
+   }
   },
   {
    "date": "1959-09-12",
    "kind": "launch",
-   "title": "Despega Luna 2",
-   "text": "Al día siguiente se convierte en el primer objeto humano en llegar a la Luna, al chocar contra su superficie.",
+   "title": {
+    "es": "Despega Luna 2",
+    "en": "Luna 2 lifts off"
+   },
+   "text": {
+    "es": "Al día siguiente se convierte en el primer objeto humano en llegar a la Luna, al chocar contra su superficie.",
+    "en": "The next day it becomes the first human object to reach the Moon, crashing into its surface."
+   },
    "qid": "Q1159927",
-   "url": "https://es.wikipedia.org/wiki/Luna_2"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Luna_2",
+    "en": "https://en.wikipedia.org/wiki/Luna_2"
+   }
   },
   {
    "date": "2015-09-14",
    "kind": "event",
-   "title": "Las primeras ondas gravitacionales",
-   "text": "LIGO detecta el temblor del espacio que dejó el choque de dos agujeros negros.",
-   "url": "https://www.ligo.caltech.edu/news/ligo20160211"
+   "title": {
+    "es": "Las primeras ondas gravitacionales",
+    "en": "The first gravitational waves"
+   },
+   "text": {
+    "es": "LIGO detecta el temblor del espacio que dejó el choque de dos agujeros negros.",
+    "en": "LIGO detects the trembling of space left by the collision of two black holes."
+   },
+   "url": {
+    "es": "https://www.ligo.caltech.edu/news/ligo20160211",
+    "en": "https://www.ligo.caltech.edu/news/ligo20160211"
+   }
   },
   {
    "date": "1848-09-16",
    "kind": "discovery",
-   "title": "Descubren Hiperión",
-   "text": "Una luna de Saturno con forma de esponja que da tumbos al girar.",
+   "title": {
+    "es": "Descubren Hiperión",
+    "en": "Hyperion is discovered"
+   },
+   "text": {
+    "es": "Una luna de Saturno con forma de esponja que da tumbos al girar.",
+    "en": "A sponge-like moon of Saturn that tumbles as it goes around."
+   },
    "qid": "Q15037",
-   "url": "https://es.wikipedia.org/wiki/Hiperi%C3%B3n_%28sat%C3%A9lite%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Hiperi%C3%B3n_%28sat%C3%A9lite%29",
+    "en": "https://en.wikipedia.org/wiki/Hyperion_%28moon%29"
+   }
   },
   {
    "date": "2021-09-16",
    "kind": "launch",
-   "title": "Inspiration4",
-   "text": "El primer viaje a la órbita sin ningún astronauta profesional a bordo.",
+   "title": {
+    "es": "Inspiration4",
+    "en": "Inspiration4"
+   },
+   "text": {
+    "es": "El primer viaje a la órbita sin ningún astronauta profesional a bordo.",
+    "en": "The first trip to orbit without any professional astronaut on board."
+   },
    "qid": "Q105209621",
-   "url": "https://es.wikipedia.org/wiki/Inspiration4"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Inspiration4",
+    "en": "https://en.wikipedia.org/wiki/Inspiration4"
+   }
   },
   {
    "date": "1789-09-17",
    "kind": "discovery",
-   "title": "Herschel descubre Mimas",
-   "text": "La luna de Saturno con un cráter enorme que la hace parecer un ojo.",
+   "title": {
+    "es": "Herschel descubre Mimas",
+    "en": "Herschel discovers Mimas"
+   },
+   "text": {
+    "es": "La luna de Saturno con un cráter enorme que la hace parecer un ojo.",
+    "en": "The moon of Saturn with a huge crater that makes it look like an eye."
+   },
    "qid": "Q15034",
-   "url": "https://es.wikipedia.org/wiki/Mimas_%28sat%C3%A9lite%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Mimas_%28sat%C3%A9lite%29",
+    "en": "https://en.wikipedia.org/wiki/Mimas"
+   }
   },
   {
    "date": "1970-09-20",
    "kind": "landing",
-   "title": "Luna 16 se posa en la Luna",
-   "text": "La primera nave sin tripulantes que junta muestras de suelo lunar y las trae a la Tierra.",
+   "title": {
+    "es": "Luna 16 se posa en la Luna",
+    "en": "Luna 16 lands on the Moon"
+   },
+   "text": {
+    "es": "La primera nave sin tripulantes que junta muestras de suelo lunar y las trae a la Tierra.",
+    "en": "The first uncrewed spacecraft to collect samples of lunar soil and bring them to the Earth."
+   },
    "qid": "Q858293",
-   "url": "https://es.wikipedia.org/wiki/Luna_16"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Luna_16",
+    "en": "https://en.wikipedia.org/wiki/Luna_16"
+   }
   },
   {
    "date": "1846-09-23",
    "kind": "discovery",
-   "title": "Descubren Neptuno",
-   "text": "Johann Galle lo encuentra casi donde lo habían calculado Le Verrier y Adams: un planeta hallado con matemática.",
+   "title": {
+    "es": "Descubren Neptuno",
+    "en": "Neptune is discovered"
+   },
+   "text": {
+    "es": "Johann Galle lo encuentra casi donde lo habían calculado Le Verrier y Adams: un planeta hallado con matemática.",
+    "en": "Johann Galle finds it almost where Le Verrier and Adams had calculated: a planet found with mathematics."
+   },
    "qid": "Q332",
-   "url": "https://es.wikipedia.org/wiki/Neptuno_%28planeta%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Neptuno_%28planeta%29",
+    "en": "https://en.wikipedia.org/wiki/Neptune"
+   }
   },
   {
    "date": "2007-09-27",
    "kind": "launch",
-   "title": "Despega Dawn",
-   "text": "La única nave que orbitó dos objetos distintos: Vesta y Ceres.",
+   "title": {
+    "es": "Despega Dawn",
+    "en": "Dawn lifts off"
+   },
+   "text": {
+    "es": "La única nave que orbitó dos objetos distintos: Vesta y Ceres.",
+    "en": "The only spacecraft that has orbited two different bodies: Vesta and Ceres."
+   },
    "qid": "Q48558",
-   "url": "https://es.wikipedia.org/wiki/Dawn_%28sonda_espacial%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Dawn_%28sonda_espacial%29",
+    "en": "https://en.wikipedia.org/wiki/Dawn_%28spacecraft%29"
+   }
   },
   {
    "date": "2016-09-30",
    "kind": "landing",
-   "title": "Fin de Rosetta",
-   "text": "Después de dos años junto al cometa 67P, la nave se deja caer sobre él y termina su misión.",
+   "title": {
+    "es": "Fin de Rosetta",
+    "en": "The end of Rosetta"
+   },
+   "text": {
+    "es": "Después de dos años junto al cometa 67P, la nave se deja caer sobre él y termina su misión.",
+    "en": "After two years beside comet 67P, the spacecraft lets itself fall onto it and ends its mission."
+   },
    "qid": "Q48572",
-   "url": "https://es.wikipedia.org/wiki/Rosetta_%28sonda_espacial%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Rosetta_%28sonda_espacial%29",
+    "en": "https://en.wikipedia.org/wiki/Rosetta_%28spacecraft%29"
+   }
   },
   {
    "date": "1957-10-04",
    "kind": "launch",
-   "title": "Sputnik 1, el primer satélite artificial",
-   "text": "La Unión Soviética pone en órbita una esfera de 58 cm que emite un «bip» de radio: empieza la era espacial.",
+   "title": {
+    "es": "Sputnik 1, el primer satélite artificial",
+    "en": "Sputnik 1, the first artificial satellite"
+   },
+   "text": {
+    "es": "La Unión Soviética pone en órbita una esfera de 58 cm que emite un «bip» de radio: empieza la era espacial.",
+    "en": "The Soviet Union puts into orbit a 58 cm sphere that sends out a radio “beep”: the space age begins."
+   },
    "qid": "Q80811",
-   "url": "https://es.wikipedia.org/wiki/Sputnik_1"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Sputnik_1",
+    "en": "https://en.wikipedia.org/wiki/Sputnik_1"
+   }
   },
   {
    "date": "1959-10-04",
    "kind": "launch",
-   "title": "Luna 3 va a ver la cara oculta",
-   "text": "Tres días después saca las primeras fotos del lado de la Luna que nunca se ve desde la Tierra.",
+   "title": {
+    "es": "Luna 3 va a ver la cara oculta",
+    "en": "Luna 3 goes to see the far side"
+   },
+   "text": {
+    "es": "Tres días después saca las primeras fotos del lado de la Luna que nunca se ve desde la Tierra.",
+    "en": "Three days later it takes the first photos of the side of the Moon never seen from the Earth."
+   },
    "qid": "Q942814",
-   "url": "https://es.wikipedia.org/wiki/Luna_3"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Luna_3",
+    "en": "https://en.wikipedia.org/wiki/Luna_3"
+   }
   },
   {
    "date": "1990-10-06",
    "kind": "launch",
-   "title": "Despega Ulysses",
-   "text": "La primera nave que estudia el Sol pasando por encima de sus polos.",
+   "title": {
+    "es": "Despega Ulysses",
+    "en": "Ulysses lifts off"
+   },
+   "text": {
+    "es": "La primera nave que estudia el Sol pasando por encima de sus polos.",
+    "en": "The first spacecraft to study the Sun by passing over its poles."
+   },
    "qid": "Q156081",
-   "url": "https://es.wikipedia.org/wiki/Ulysses_%28sonda_espacial%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Ulysses_%28sonda_espacial%29",
+    "en": "https://en.wikipedia.org/wiki/Ulysses_%28spacecraft%29"
+   }
   },
   {
    "date": "1995-10-06",
    "kind": "discovery",
-   "title": "51 Pegasi b",
-   "text": "Michel Mayor y Didier Queloz anuncian el primer planeta alrededor de una estrella como el Sol.",
+   "title": {
+    "es": "51 Pegasi b",
+    "en": "51 Pegasi b"
+   },
+   "text": {
+    "es": "Michel Mayor y Didier Queloz anuncian el primer planeta alrededor de una estrella como el Sol.",
+    "en": "Michel Mayor and Didier Queloz announce the first planet around a star like the Sun."
+   },
    "qid": "Q242309",
-   "url": "https://es.wikipedia.org/wiki/Dimidio"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Dimidio",
+    "en": "https://en.wikipedia.org/wiki/51_Pegasi_b"
+   }
   },
   {
    "date": "1846-10-10",
    "kind": "discovery",
-   "title": "William Lassell descubre Tritón",
-   "text": "La luna grande de Neptuno, que gira al revés que el planeta.",
+   "title": {
+    "es": "William Lassell descubre Tritón",
+    "en": "William Lassell discovers Triton"
+   },
+   "text": {
+    "es": "La luna grande de Neptuno, que gira al revés que el planeta.",
+    "en": "Neptune's large moon, which goes around backward compared with the planet's spin."
+   },
    "qid": "Q3359",
-   "url": "https://es.wikipedia.org/wiki/Trit%C3%B3n_%28sat%C3%A9lite%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Trit%C3%B3n_%28sat%C3%A9lite%29",
+    "en": "https://en.wikipedia.org/wiki/Triton_%28moon%29"
+   }
   },
   {
    "date": "1968-10-11",
    "kind": "launch",
-   "title": "Apolo 7",
-   "text": "La primera misión Apolo con tripulantes: once días alrededor de la Tierra.",
+   "title": {
+    "es": "Apolo 7",
+    "en": "Apollo 7"
+   },
+   "text": {
+    "es": "La primera misión Apolo con tripulantes: once días alrededor de la Tierra.",
+    "en": "The first Apollo mission with a crew: eleven days around the Earth."
+   },
    "qid": "Q188486",
-   "url": "https://es.wikipedia.org/wiki/Apolo_7"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Apolo_7",
+    "en": "https://en.wikipedia.org/wiki/Apollo_7"
+   }
   },
   {
    "date": "2023-10-13",
    "kind": "launch",
-   "title": "Despega Psyche",
-   "text": "Va hacia un asteroide que podría ser el núcleo metálico de un planeta que no llegó a formarse.",
+   "title": {
+    "es": "Despega Psyche",
+    "en": "Psyche lifts off"
+   },
+   "text": {
+    "es": "Va hacia un asteroide que podría ser el núcleo metálico de un planeta que no llegó a formarse.",
+    "en": "It is heading for an asteroid that could be the metal core of a planet that never finished forming."
+   },
    "qid": "Q21079313",
-   "url": "https://es.wikipedia.org/wiki/Psyche_%28nave_espacial%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Psyche_%28nave_espacial%29",
+    "en": "https://en.wikipedia.org/wiki/Psyche_%28spacecraft%29"
+   }
   },
   {
    "date": "2024-10-14",
    "kind": "launch",
-   "title": "Despega Europa Clipper",
-   "text": "Estudiará si bajo el hielo de Europa, luna de Júpiter, hay un océano que pueda albergar vida.",
+   "title": {
+    "es": "Despega Europa Clipper",
+    "en": "Europa Clipper lifts off"
+   },
+   "text": {
+    "es": "Estudiará si bajo el hielo de Europa, luna de Júpiter, hay un océano que pueda albergar vida.",
+    "en": "It will study whether there is an ocean that could hold life beneath the ice of Europa, a moon of Jupiter."
+   },
    "qid": "Q15637513",
-   "url": "https://es.wikipedia.org/wiki/Europa_Clipper"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Europa_Clipper",
+    "en": "https://en.wikipedia.org/wiki/Europa_Clipper"
+   }
   },
   {
    "date": "1997-10-15",
    "kind": "launch",
-   "title": "Despega Cassini-Huygens",
-   "text": "Pasará 13 años alrededor de Saturno y dejará la sonda Huygens en Titán.",
+   "title": {
+    "es": "Despega Cassini-Huygens",
+    "en": "Cassini–Huygens lifts off"
+   },
+   "text": {
+    "es": "Pasará 13 años alrededor de Saturno y dejará la sonda Huygens en Titán.",
+    "en": "It will spend 13 years around Saturn and drop the Huygens probe on Titan."
+   },
    "qid": "Q165585",
-   "url": "https://es.wikipedia.org/wiki/Cassini-Huygens"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Cassini-Huygens",
+    "en": "https://en.wikipedia.org/wiki/Cassini%E2%80%93Huygens"
+   }
   },
   {
    "date": "2003-10-15",
    "kind": "launch",
-   "title": "Yang Liwei, el primer astronauta de China",
-   "text": "Con Shenzhou 5, China es el tercer país que pone a una persona en órbita por su cuenta.",
+   "title": {
+    "es": "Yang Liwei, el primer astronauta de China",
+    "en": "Yang Liwei, China's first astronaut"
+   },
+   "text": {
+    "es": "Con Shenzhou 5, China es el tercer país que pone a una persona en órbita por su cuenta.",
+    "en": "With Shenzhou 5, China becomes the third country to put a person in orbit on its own."
+   },
    "qid": "Q378417",
-   "url": "https://es.wikipedia.org/wiki/Shenzhou_5"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Shenzhou_5",
+    "en": "https://en.wikipedia.org/wiki/Shenzhou_5"
+   }
   },
   {
    "date": "2021-10-16",
    "kind": "launch",
-   "title": "Despega Lucy",
-   "text": "Visitará los asteroides troyanos, que comparten la órbita de Júpiter.",
+   "title": {
+    "es": "Despega Lucy",
+    "en": "Lucy lifts off"
+   },
+   "text": {
+    "es": "Visitará los asteroides troyanos, que comparten la órbita de Júpiter.",
+    "en": "It will visit the Trojan asteroids, which share Jupiter's orbit."
+   },
    "qid": "Q21076293",
-   "url": "https://es.wikipedia.org/wiki/Lucy_%28sonda_espacial%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Lucy_%28sonda_espacial%29",
+    "en": "https://en.wikipedia.org/wiki/Lucy_%28spacecraft%29"
+   }
   },
   {
    "date": "1967-10-18",
    "kind": "landing",
-   "title": "Venera 4 entra en Venus",
-   "text": "La primera nave que mide desde adentro la atmósfera de otro planeta.",
+   "title": {
+    "es": "Venera 4 entra en Venus",
+    "en": "Venera 4 enters Venus"
+   },
+   "text": {
+    "es": "La primera nave que mide desde adentro la atmósfera de otro planeta.",
+    "en": "The first spacecraft to measure the atmosphere of another planet from the inside."
+   },
    "qid": "Q719613",
-   "url": "https://es.wikipedia.org/wiki/Venera_4"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Venera_4",
+    "en": "https://en.wikipedia.org/wiki/Venera_4"
+   }
   },
   {
    "date": "1977-10-18",
    "kind": "discovery",
-   "title": "Descubren Quirón",
-   "text": "Un objeto entre Saturno y Urano, mitad asteroide y mitad cometa.",
+   "title": {
+    "es": "Descubren Quirón",
+    "en": "Chiron is discovered"
+   },
+   "text": {
+    "es": "Un objeto entre Saturno y Urano, mitad asteroide y mitad cometa.",
+    "en": "An object between Saturn and Uranus, half asteroid and half comet."
+   },
    "qid": "Q15611",
-   "url": "https://es.wikipedia.org/wiki/%282060%29_Quir%C3%B3n"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/%282060%29_Quir%C3%B3n",
+    "en": "https://en.wikipedia.org/wiki/2060_Chiron"
+   }
   },
   {
    "date": "2017-10-19",
    "kind": "event",
-   "title": "ʻOumuamua",
-   "text": "Se descubre el primer objeto que llega al sistema solar desde otra estrella.",
-   "url": "https://es.wikipedia.org/wiki/%CA%BBOumuamua"
+   "title": {
+    "es": "ʻOumuamua",
+    "en": "ʻOumuamua"
+   },
+   "text": {
+    "es": "Se descubre el primer objeto que llega al sistema solar desde otra estrella.",
+    "en": "The first object to reach the solar system from another star is discovered."
+   },
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/%CA%BBOumuamua",
+    "en": "https://en.wikipedia.org/wiki/%CA%BBOumuamua"
+   }
   },
   {
    "date": "2018-10-20",
    "kind": "launch",
-   "title": "Despega BepiColombo",
-   "text": "Una misión de Europa y Japón con dos naves para Mercurio.",
+   "title": {
+    "es": "Despega BepiColombo",
+    "en": "BepiColombo lifts off"
+   },
+   "text": {
+    "es": "Una misión de Europa y Japón con dos naves para Mercurio.",
+    "en": "A mission of Europe and Japan with two spacecraft for Mercury."
+   },
    "qid": "Q113169",
-   "url": "https://es.wikipedia.org/wiki/BepiColombo"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/BepiColombo",
+    "en": "https://en.wikipedia.org/wiki/BepiColombo"
+   }
   },
   {
    "date": "1975-10-22",
    "kind": "landing",
-   "title": "Venera 9 en Venus",
-   "text": "Manda la primera foto tomada desde la superficie de otro planeta.",
+   "title": {
+    "es": "Venera 9 en Venus",
+    "en": "Venera 9 on Venus"
+   },
+   "text": {
+    "es": "Manda la primera foto tomada desde la superficie de otro planeta.",
+    "en": "It sends the first photo taken from the surface of another planet."
+   },
    "qid": "Q728292",
-   "url": "https://es.wikipedia.org/wiki/Venera_9"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Venera_9",
+    "en": "https://en.wikipedia.org/wiki/Venera_9"
+   }
   },
   {
    "date": "2008-10-22",
    "kind": "launch",
-   "title": "Chandrayaan-1, India va a la Luna",
-   "text": "Uno de sus instrumentos ayuda a descubrir moléculas de agua en la superficie lunar.",
+   "title": {
+    "es": "Chandrayaan-1, India va a la Luna",
+    "en": "Chandrayaan-1, India goes to the Moon"
+   },
+   "text": {
+    "es": "Uno de sus instrumentos ayuda a descubrir moléculas de agua en la superficie lunar.",
+    "en": "One of its instruments helps discover water molecules on the lunar surface."
+   },
    "qid": "Q49011",
-   "url": "https://es.wikipedia.org/wiki/Chandrayaan-1"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Chandrayaan-1",
+    "en": "https://en.wikipedia.org/wiki/Chandrayaan-1"
+   }
   },
   {
    "date": "1851-10-24",
    "kind": "discovery",
-   "title": "Lassell descubre Ariel y Umbriel",
-   "text": "Dos lunas de Urano, encontradas la misma noche.",
+   "title": {
+    "es": "Lassell descubre Ariel y Umbriel",
+    "en": "Lassell discovers Ariel and Umbriel"
+   },
+   "text": {
+    "es": "Dos lunas de Urano, encontradas la misma noche.",
+    "en": "Two moons of Uranus, found on the same night."
+   },
    "qid": "Q3343",
-   "url": "https://es.wikipedia.org/wiki/Ariel_%28sat%C3%A9lite%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Ariel_%28sat%C3%A9lite%29",
+    "en": "https://en.wikipedia.org/wiki/Ariel_%28moon%29"
+   }
   },
   {
    "date": "1671-10-25",
    "kind": "discovery",
-   "title": "Cassini descubre Jápeto",
-   "text": "Una luna de Saturno con una cara oscura y otra brillante.",
+   "title": {
+    "es": "Cassini descubre Jápeto",
+    "en": "Cassini discovers Iapetus"
+   },
+   "text": {
+    "es": "Una luna de Saturno con una cara oscura y otra brillante.",
+    "en": "A moon of Saturn with one dark face and one bright face."
+   },
    "qid": "Q17958",
-   "url": "https://es.wikipedia.org/wiki/J%C3%A1peto_%28sat%C3%A9lite%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/J%C3%A1peto_%28sat%C3%A9lite%29",
+    "en": "https://en.wikipedia.org/wiki/Iapetus_%28moon%29"
+   }
   },
   {
    "date": "1981-10-30",
    "kind": "launch",
-   "title": "Despega Venera 13",
-   "text": "Mandará las primeras fotos en color desde la superficie de Venus.",
+   "title": {
+    "es": "Despega Venera 13",
+    "en": "Venera 13 lifts off"
+   },
+   "text": {
+    "es": "Mandará las primeras fotos en color desde la superficie de Venus.",
+    "en": "It will send the first color photos from the surface of Venus."
+   },
    "qid": "Q372064",
-   "url": "https://en.wikipedia.org/wiki/Venera_13"
+   "url": {
+    "es": "https://en.wikipedia.org/wiki/Venera_13",
+    "en": "https://en.wikipedia.org/wiki/Venera_13"
+   }
   },
   {
    "date": "1957-11-03",
    "kind": "launch",
-   "title": "Sputnik 2 lleva a la perra Laika",
-   "text": "Laika es el primer animal en orbitar la Tierra; no había forma de traerla de vuelta.",
+   "title": {
+    "es": "Sputnik 2 lleva a la perra Laika",
+    "en": "Sputnik 2 carries the dog Laika"
+   },
+   "text": {
+    "es": "Laika es el primer animal en orbitar la Tierra; no había forma de traerla de vuelta.",
+    "en": "Laika is the first animal to orbit the Earth; there was no way to bring her back."
+   },
    "qid": "Q190555",
-   "url": "https://es.wikipedia.org/wiki/Sputnik_2"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Sputnik_2",
+    "en": "https://en.wikipedia.org/wiki/Sputnik_2"
+   }
   },
   {
    "date": "1973-11-03",
    "kind": "launch",
-   "title": "Despega Mariner 10",
-   "text": "La primera nave que visita Mercurio y la primera en usar la gravedad de un planeta (Venus) para cambiar de rumbo.",
+   "title": {
+    "es": "Despega Mariner 10",
+    "en": "Mariner 10 lifts off"
+   },
+   "text": {
+    "es": "La primera nave que visita Mercurio y la primera en usar la gravedad de un planeta (Venus) para cambiar de rumbo.",
+    "en": "The first spacecraft to visit Mercury and the first to use a planet's gravity (Venus) to change course."
+   },
    "qid": "Q59131",
-   "url": "https://es.wikipedia.org/wiki/Mariner_10"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Mariner_10",
+    "en": "https://en.wikipedia.org/wiki/Mariner_10"
+   }
   },
   {
    "date": "1999-11-05",
    "kind": "discovery",
-   "title": "HD 209458 b",
-   "text": "El primer planeta visto pasando por delante de su estrella.",
+   "title": {
+    "es": "HD 209458 b",
+    "en": "HD 209458 b"
+   },
+   "text": {
+    "es": "El primer planeta visto pasando por delante de su estrella.",
+    "en": "The first planet seen passing in front of its star."
+   },
    "qid": "Q272085",
-   "url": "https://es.wikipedia.org/wiki/HD_209458_b"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/HD_209458_b",
+    "en": "https://en.wikipedia.org/wiki/HD_209458_b"
+   }
   },
   {
    "date": "2013-11-05",
    "kind": "launch",
-   "title": "Mangalyaan, India va a Marte",
-   "text": "India llega a Marte en su primer intento.",
+   "title": {
+    "es": "Mangalyaan, India va a Marte",
+    "en": "Mangalyaan, India goes to Mars"
+   },
+   "text": {
+    "es": "India llega a Marte en su primer intento.",
+    "en": "India reaches Mars on its first try."
+   },
    "qid": "Q2156739",
-   "url": "https://es.wikipedia.org/wiki/Mars_Orbiter_Mission"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Mars_Orbiter_Mission",
+    "en": "https://en.wikipedia.org/wiki/Mars_Orbiter_Mission"
+   }
   },
   {
    "date": "1996-11-07",
    "kind": "launch",
-   "title": "Despega Mars Global Surveyor",
-   "text": "Hará un mapa de alturas de todo Marte.",
+   "title": {
+    "es": "Despega Mars Global Surveyor",
+    "en": "Mars Global Surveyor lifts off"
+   },
+   "text": {
+    "es": "Hará un mapa de alturas de todo Marte.",
+    "en": "It will make a map of the heights of all of Mars."
+   },
    "qid": "Q206300",
-   "url": "https://es.wikipedia.org/wiki/Mars_Global_Surveyor"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Mars_Global_Surveyor",
+    "en": "https://en.wikipedia.org/wiki/Mars_Global_Surveyor"
+   }
   },
   {
    "date": "1967-11-09",
    "kind": "launch",
-   "title": "Primer vuelo del Saturno V",
-   "text": "El cohete más grande de su época, el que llevaría a los astronautas a la Luna, despega en la misión Apolo 4.",
+   "title": {
+    "es": "Primer vuelo del Saturno V",
+    "en": "First flight of the Saturn V"
+   },
+   "text": {
+    "es": "El cohete más grande de su época, el que llevaría a los astronautas a la Luna, despega en la misión Apolo 4.",
+    "en": "The largest rocket of its time, the one that would take astronauts to the Moon, lifts off on the Apollo 4 mission."
+   },
    "qid": "Q236071",
-   "url": "https://es.wikipedia.org/wiki/Apolo_4"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Apolo_4",
+    "en": "https://en.wikipedia.org/wiki/Apollo_4"
+   }
   },
   {
    "date": "2014-11-12",
    "kind": "landing",
-   "title": "Philae se posa en un cometa",
-   "text": "El primer aterrizaje en un cometa, el 67P; rebota dos veces y queda a la sombra.",
+   "title": {
+    "es": "Philae se posa en un cometa",
+    "en": "Philae lands on a comet"
+   },
+   "text": {
+    "es": "El primer aterrizaje en un cometa, el 67P; rebota dos veces y queda a la sombra.",
+    "en": "The first landing on a comet, 67P; it bounces twice and ends up in the shade."
+   },
    "qid": "Q1041962",
-   "url": "https://es.wikipedia.org/wiki/Philae_%28sonda_espacial%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Philae_%28sonda_espacial%29",
+    "en": "https://en.wikipedia.org/wiki/Philae_%28spacecraft%29"
+   }
   },
   {
    "date": "1969-11-14",
    "kind": "launch",
-   "title": "Apolo 12",
-   "text": "Un rayo golpea el cohete al despegar, pero la misión sigue y llega a la Luna.",
+   "title": {
+    "es": "Apolo 12",
+    "en": "Apollo 12"
+   },
+   "text": {
+    "es": "Un rayo golpea el cohete al despegar, pero la misión sigue y llega a la Luna.",
+    "en": "Lightning strikes the rocket at liftoff, but the mission goes on and reaches the Moon."
+   },
    "qid": "Q188433",
-   "url": "https://es.wikipedia.org/wiki/Apolo_12"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Apolo_12",
+    "en": "https://en.wikipedia.org/wiki/Apollo_12"
+   }
   },
   {
    "date": "2003-11-14",
    "kind": "discovery",
-   "title": "Descubren Sedna",
-   "text": "Uno de los objetos más lejanos del sistema solar: da una vuelta al Sol cada 11.000 años.",
+   "title": {
+    "es": "Descubren Sedna",
+    "en": "Sedna is discovered"
+   },
+   "text": {
+    "es": "Uno de los objetos más lejanos del sistema solar: da una vuelta al Sol cada 11.000 años.",
+    "en": "One of the most distant objects in the solar system: it goes around the Sun every 11,000 years."
+   },
    "qid": "Q15610",
-   "url": "https://es.wikipedia.org/wiki/%2890377%29_Sedna"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/%2890377%29_Sedna",
+    "en": "https://en.wikipedia.org/wiki/Sedna_%28dwarf_planet%29"
+   }
   },
   {
    "date": "2022-11-16",
    "kind": "launch",
-   "title": "Artemis I",
-   "text": "La primera prueba del cohete SLS: la nave Orión da la vuelta a la Luna sin tripulantes.",
+   "title": {
+    "es": "Artemis I",
+    "en": "Artemis I"
+   },
+   "text": {
+    "es": "La primera prueba del cohete SLS: la nave Orión da la vuelta a la Luna sin tripulantes.",
+    "en": "The first test of the SLS rocket: the Orion spacecraft goes around the Moon with no crew."
+   },
    "qid": "Q3389152",
-   "url": "https://es.wikipedia.org/wiki/Artemis_I"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Artemis_I",
+    "en": "https://en.wikipedia.org/wiki/Artemis_I"
+   }
   },
   {
    "date": "1970-11-17",
    "kind": "landing",
-   "title": "Lunojod 1",
-   "text": "El primer vehículo a control remoto que recorre otro mundo: anduvo más de 10 km por la Luna.",
+   "title": {
+    "es": "Lunojod 1",
+    "en": "Lunokhod 1"
+   },
+   "text": {
+    "es": "El primer vehículo a control remoto que recorre otro mundo: anduvo más de 10 km por la Luna.",
+    "en": "The first remote-controlled vehicle to travel across another world: it drove more than 10 km on the Moon."
+   },
    "qid": "Q261052",
-   "url": "https://es.wikipedia.org/wiki/Lunojod_1"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Lunojod_1",
+    "en": "https://en.wikipedia.org/wiki/Lunokhod_1"
+   }
   },
   {
    "date": "1989-11-18",
    "kind": "launch",
-   "title": "COBE",
-   "text": "Mide el «eco» del Big Bang, la radiación de fondo de microondas, con un detalle nunca visto.",
+   "title": {
+    "es": "COBE",
+    "en": "COBE"
+   },
+   "text": {
+    "es": "Mide el «eco» del Big Bang, la radiación de fondo de microondas, con un detalle nunca visto.",
+    "en": "It measures the “echo” of the Big Bang, the cosmic microwave background, in never-before-seen detail."
+   },
    "qid": "Q49445",
-   "url": "https://es.wikipedia.org/wiki/COBE"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/COBE",
+    "en": "https://en.wikipedia.org/wiki/Cosmic_Background_Explorer"
+   }
   },
   {
    "date": "2013-11-18",
    "kind": "launch",
-   "title": "Despega MAVEN",
-   "text": "Estudiará cómo Marte fue perdiendo su atmósfera.",
+   "title": {
+    "es": "Despega MAVEN",
+    "en": "MAVEN lifts off"
+   },
+   "text": {
+    "es": "Estudiará cómo Marte fue perdiendo su atmósfera.",
+    "en": "It will study how Mars lost its atmosphere."
+   },
    "qid": "Q327075",
-   "url": "https://es.wikipedia.org/wiki/MAVEN"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/MAVEN",
+    "en": "https://en.wikipedia.org/wiki/MAVEN"
+   }
   },
   {
    "date": "1998-11-20",
    "kind": "launch",
-   "title": "La Estación Espacial Internacional",
-   "text": "Despega su primer módulo, Zariá; desde el año 2000 siempre hay gente viviendo a bordo.",
+   "title": {
+    "es": "La Estación Espacial Internacional",
+    "en": "The International Space Station"
+   },
+   "text": {
+    "es": "Despega su primer módulo, Zariá; desde el año 2000 siempre hay gente viviendo a bordo.",
+    "en": "Its first module, Zarya, lifts off; since 2000 there have always been people living on board."
+   },
    "qid": "Q25271",
-   "url": "https://es.wikipedia.org/wiki/Estaci%C3%B3n_Espacial_Internacional"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Estaci%C3%B3n_Espacial_Internacional",
+    "en": "https://en.wikipedia.org/wiki/International_Space_Station"
+   }
   },
   {
    "date": "2004-11-20",
    "kind": "launch",
-   "title": "Observatorio Swift",
-   "text": "Gira en segundos para mirar los estallidos de rayos gamma apenas aparecen.",
+   "title": {
+    "es": "Observatorio Swift",
+    "en": "Swift Observatory"
+   },
+   "text": {
+    "es": "Gira en segundos para mirar los estallidos de rayos gamma apenas aparecen.",
+    "en": "It turns in seconds to look at gamma-ray bursts as soon as they appear."
+   },
    "qid": "Q837488",
-   "url": "https://es.wikipedia.org/wiki/Swift_%28observatorio_espacial%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Swift_%28observatorio_espacial%29",
+    "en": "https://en.wikipedia.org/wiki/Neil_Gehrels_Swift_Observatory"
+   }
   },
   {
    "date": "2020-11-23",
    "kind": "launch",
-   "title": "Despega Chang'e 5",
-   "text": "Traerá las primeras muestras de la Luna en 44 años.",
+   "title": {
+    "es": "Despega Chang'e 5",
+    "en": "Chang'e 5 lifts off"
+   },
+   "text": {
+    "es": "Traerá las primeras muestras de la Luna en 44 años.",
+    "en": "It will bring back the first samples of the Moon in 44 years."
+   },
    "qid": "Q10944018",
-   "url": "https://es.wikipedia.org/wiki/Chang%27e_5"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Chang%27e_5",
+    "en": "https://en.wikipedia.org/wiki/Chang%27e_5"
+   }
   },
   {
    "date": "2021-11-24",
    "kind": "launch",
-   "title": "Despega DART",
-   "text": "Chocará contra una pequeña luna de un asteroide para probar si se puede desviar uno.",
+   "title": {
+    "es": "Despega DART",
+    "en": "DART lifts off"
+   },
+   "text": {
+    "es": "Chocará contra una pequeña luna de un asteroide para probar si se puede desviar uno.",
+    "en": "It will crash into a small moon of an asteroid to test whether one can be deflected."
+   },
    "qid": "Q47482008",
-   "url": "https://es.wikipedia.org/wiki/Double_Asteroid_Redirection_Test"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Double_Asteroid_Redirection_Test",
+    "en": "https://en.wikipedia.org/wiki/Double_Asteroid_Redirection_Test"
+   }
   },
   {
    "date": "2011-11-26",
    "kind": "launch",
-   "title": "Despega Curiosity",
-   "text": "Un robot del tamaño de un auto, con un laboratorio a bordo, rumbo a Marte.",
+   "title": {
+    "es": "Despega Curiosity",
+    "en": "Curiosity lifts off"
+   },
+   "text": {
+    "es": "Un robot del tamaño de un auto, con un laboratorio a bordo, rumbo a Marte.",
+    "en": "A car-sized robot with a laboratory on board, bound for Mars."
+   },
    "qid": "Q48485",
-   "url": "https://es.wikipedia.org/wiki/Curiosity"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Curiosity",
+    "en": "https://en.wikipedia.org/wiki/Curiosity_%28rover%29"
+   }
   },
   {
    "date": "2018-11-26",
    "kind": "landing",
-   "title": "InSight llega a Marte",
-   "text": "Registrará más de 1.300 temblores marcianos.",
+   "title": {
+    "es": "InSight llega a Marte",
+    "en": "InSight reaches Mars"
+   },
+   "text": {
+    "es": "Registrará más de 1.300 temblores marcianos.",
+    "en": "It will record more than 1,300 marsquakes."
+   },
    "qid": "Q1660590",
-   "url": "https://es.wikipedia.org/wiki/InSight"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/InSight",
+    "en": "https://en.wikipedia.org/wiki/InSight"
+   }
   },
   {
    "date": "1964-11-28",
    "kind": "launch",
-   "title": "Despega Mariner 4 hacia Marte",
-   "text": "Sus 21 fotos de cerca mostrarán un Marte lleno de cráteres, sin canales.",
+   "title": {
+    "es": "Despega Mariner 4 hacia Marte",
+    "en": "Mariner 4 lifts off for Mars"
+   },
+   "text": {
+    "es": "Sus 21 fotos de cerca mostrarán un Marte lleno de cráteres, sin canales.",
+    "en": "Its 21 close-up photos will show a Mars full of craters, with no canals."
+   },
    "qid": "Q203805",
-   "url": "https://es.wikipedia.org/wiki/Mariner_4"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Mariner_4",
+    "en": "https://en.wikipedia.org/wiki/Mariner_4"
+   }
   },
   {
    "date": "2020-12-01",
    "kind": "landing",
-   "title": "Chang'e 5 se posa en la Luna",
-   "text": "Junta casi 2 kg de suelo lunar y lo manda de vuelta a la Tierra.",
+   "title": {
+    "es": "Chang'e 5 se posa en la Luna",
+    "en": "Chang'e 5 lands on the Moon"
+   },
+   "text": {
+    "es": "Junta casi 2 kg de suelo lunar y lo manda de vuelta a la Tierra.",
+    "en": "It collects almost 2 kg of lunar soil and sends it back to the Earth."
+   },
    "qid": "Q10944018",
-   "url": "https://es.wikipedia.org/wiki/Chang%27e_5"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Chang%27e_5",
+    "en": "https://en.wikipedia.org/wiki/Chang%27e_5"
+   }
   },
   {
    "date": "1971-12-02",
    "kind": "landing",
-   "title": "Mars 3 se posa en Marte",
-   "text": "El primer aterrizaje suave en Marte; transmite apenas unos segundos y se pierde.",
+   "title": {
+    "es": "Mars 3 se posa en Marte",
+    "en": "Mars 3 lands on Mars"
+   },
+   "text": {
+    "es": "El primer aterrizaje suave en Marte; transmite apenas unos segundos y se pierde.",
+    "en": "The first soft landing on Mars; it transmits for only a few seconds and is lost."
+   },
    "qid": "Q718908",
-   "url": "https://es.wikipedia.org/wiki/Mars_3"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Mars_3",
+    "en": "https://en.wikipedia.org/wiki/Mars_3"
+   }
   },
   {
    "date": "1995-12-02",
    "kind": "launch",
-   "title": "SOHO",
-   "text": "El observatorio solar de la ESA y la NASA; además del Sol, descubrió miles de cometas.",
+   "title": {
+    "es": "SOHO",
+    "en": "SOHO"
+   },
+   "text": {
+    "es": "El observatorio solar de la ESA y la NASA; además del Sol, descubrió miles de cometas.",
+    "en": "ESA and NASA's solar observatory; besides the Sun, it has discovered thousands of comets."
+   },
    "qid": "Q320638",
-   "url": "https://es.wikipedia.org/wiki/SOHO"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/SOHO",
+    "en": "https://en.wikipedia.org/wiki/Solar_and_Heliospheric_Observatory"
+   }
   },
   {
    "date": "2014-12-03",
    "kind": "launch",
-   "title": "Despega Hayabusa2",
-   "text": "Irá al asteroide Ryugu a juntar muestras y traerlas a la Tierra.",
+   "title": {
+    "es": "Despega Hayabusa2",
+    "en": "Hayabusa2 lifts off"
+   },
+   "text": {
+    "es": "Irá al asteroide Ryugu a juntar muestras y traerlas a la Tierra.",
+    "en": "It will go to the asteroid Ryugu to collect samples and bring them to the Earth."
+   },
    "qid": "Q2113134",
-   "url": "https://es.wikipedia.org/wiki/Hayabusa_2"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Hayabusa_2",
+    "en": "https://en.wikipedia.org/wiki/Hayabusa2"
+   }
   },
   {
    "date": "1996-12-04",
    "kind": "launch",
-   "title": "Despega Mars Pathfinder",
-   "text": "Llevará a Marte el primer robot con ruedas, Sojourner.",
+   "title": {
+    "es": "Despega Mars Pathfinder",
+    "en": "Mars Pathfinder lifts off"
+   },
+   "text": {
+    "es": "Llevará a Marte el primer robot con ruedas, Sojourner.",
+    "en": "It will take the first wheeled robot to Mars, Sojourner."
+   },
    "qid": "Q201771",
-   "url": "https://es.wikipedia.org/wiki/Mars_Pathfinder"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Mars_Pathfinder",
+    "en": "https://en.wikipedia.org/wiki/Mars_Pathfinder"
+   }
   },
   {
    "date": "2011-12-05",
    "kind": "discovery",
-   "title": "Kepler-22 b",
-   "text": "El primer planeta encontrado por Kepler en la zona donde podría haber agua líquida.",
+   "title": {
+    "es": "Kepler-22 b",
+    "en": "Kepler-22b"
+   },
+   "text": {
+    "es": "El primer planeta encontrado por Kepler en la zona donde podría haber agua líquida.",
+    "en": "The first planet found by Kepler in the zone where there could be liquid water."
+   },
    "qid": "Q47304",
-   "url": "https://es.wikipedia.org/wiki/Kepler-22b"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Kepler-22b",
+    "en": "https://en.wikipedia.org/wiki/Kepler-22b"
+   }
   },
   {
    "date": "1972-12-07",
    "kind": "launch",
-   "title": "Apolo 17, la última misión a la Luna",
-   "text": "Desde la nave se saca «La canica azul», una de las fotos más famosas de la Tierra entera.",
+   "title": {
+    "es": "Apolo 17, la última misión a la Luna",
+    "en": "Apollo 17, the last mission to the Moon"
+   },
+   "text": {
+    "es": "Desde la nave se saca «La canica azul», una de las fotos más famosas de la Tierra entera.",
+    "en": "From the spacecraft the crew takes “The Blue Marble”, one of the most famous photos of the whole Earth."
+   },
    "qid": "Q180971",
-   "url": "https://es.wikipedia.org/wiki/Apolo_17"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Apolo_17",
+    "en": "https://en.wikipedia.org/wiki/Apollo_17"
+   }
   },
   {
    "date": "2022-12-11",
    "kind": "landing",
-   "title": "Vuelve la nave Orión",
-   "text": "Termina Artemis I, el primer paso para volver a llevar personas a la Luna.",
+   "title": {
+    "es": "Vuelve la nave Orión",
+    "en": "The Orion spacecraft comes back"
+   },
+   "text": {
+    "es": "Termina Artemis I, el primer paso para volver a llevar personas a la Luna.",
+    "en": "Artemis I ends, the first step toward taking people back to the Moon."
+   },
    "qid": "Q3389152",
-   "url": "https://es.wikipedia.org/wiki/Artemis_I"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Artemis_I",
+    "en": "https://en.wikipedia.org/wiki/Artemis_I"
+   }
   },
   {
    "date": "1962-12-14",
    "kind": "event",
-   "title": "Mariner 2 pasa junto a Venus",
-   "text": "La primera visita exitosa a otro planeta: mide que su superficie está a más de 400 °C.",
-   "url": "https://es.wikipedia.org/wiki/Mariner_2"
+   "title": {
+    "es": "Mariner 2 pasa junto a Venus",
+    "en": "Mariner 2 flies past Venus"
+   },
+   "text": {
+    "es": "La primera visita exitosa a otro planeta: mide que su superficie está a más de 400 °C.",
+    "en": "The first successful visit to another planet: it measures a surface hotter than 400 °C."
+   },
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Mariner_2",
+    "en": "https://en.wikipedia.org/wiki/Mariner_2"
+   }
   },
   {
    "date": "2009-12-14",
    "kind": "launch",
-   "title": "WISE",
-   "text": "Un telescopio infrarrojo que mapeó todo el cielo y encontró miles de asteroides.",
+   "title": {
+    "es": "WISE",
+    "en": "WISE"
+   },
+   "text": {
+    "es": "Un telescopio infrarrojo que mapeó todo el cielo y encontró miles de asteroides.",
+    "en": "An infrared telescope that mapped the whole sky and found thousands of asteroids."
+   },
    "qid": "Q693552",
-   "url": "https://es.wikipedia.org/wiki/Wide-field_Infrared_Survey_Explorer"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Wide-field_Infrared_Survey_Explorer",
+    "en": "https://en.wikipedia.org/wiki/Wide-field_Infrared_Survey_Explorer"
+   }
   },
   {
    "date": "2013-12-14",
    "kind": "landing",
-   "title": "Chang'e 3 se posa en la Luna",
-   "text": "El primer aterrizaje suave en la Luna en 37 años, con el robot Yutu.",
+   "title": {
+    "es": "Chang'e 3 se posa en la Luna",
+    "en": "Chang'e 3 lands on the Moon"
+   },
+   "text": {
+    "es": "El primer aterrizaje suave en la Luna en 37 años, con el robot Yutu.",
+    "en": "The first soft landing on the Moon in 37 years, with the Yutu rover."
+   },
    "qid": "Q1061879",
-   "url": "https://es.wikipedia.org/wiki/Chang%27e_3"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Chang%27e_3",
+    "en": "https://en.wikipedia.org/wiki/Chang%27e_3"
+   }
   },
   {
    "date": "1965-12-15",
    "kind": "launch",
-   "title": "Gemini 6A se encuentra con Gemini 7",
-   "text": "Dos naves tripuladas se acercan a pocos metros en órbita: el primer encuentro espacial.",
+   "title": {
+    "es": "Gemini 6A se encuentra con Gemini 7",
+    "en": "Gemini 6A meets Gemini 7"
+   },
+   "text": {
+    "es": "Dos naves tripuladas se acercan a pocos metros en órbita: el primer encuentro espacial.",
+    "en": "Two crewed spacecraft come within a few meters of each other in orbit: the first space rendezvous."
+   },
    "qid": "Q378306",
-   "url": "https://es.wikipedia.org/wiki/Gemini_6A"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Gemini_6A",
+    "en": "https://en.wikipedia.org/wiki/Gemini_6A"
+   }
   },
   {
    "date": "1970-12-15",
    "kind": "landing",
-   "title": "Venera 7 se posa en Venus",
-   "text": "La primera nave que transmite datos desde la superficie de otro planeta.",
+   "title": {
+    "es": "Venera 7 se posa en Venus",
+    "en": "Venera 7 lands on Venus"
+   },
+   "text": {
+    "es": "La primera nave que transmite datos desde la superficie de otro planeta.",
+    "en": "The first spacecraft to send data from the surface of another planet."
+   },
    "qid": "Q152800",
-   "url": "https://es.wikipedia.org/wiki/Venera_7"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Venera_7",
+    "en": "https://en.wikipedia.org/wiki/Venera_7"
+   }
   },
   {
    "date": "1972-12-19",
    "kind": "landing",
-   "title": "Vuelve el Apolo 17",
-   "text": "Son los últimos seres humanos que estuvieron en la Luna, hasta hoy.",
+   "title": {
+    "es": "Vuelve el Apolo 17",
+    "en": "Apollo 17 comes back"
+   },
+   "text": {
+    "es": "Son los últimos seres humanos que estuvieron en la Luna, hasta hoy.",
+    "en": "They are the last human beings to have been on the Moon, to this day."
+   },
    "qid": "Q180971",
-   "url": "https://es.wikipedia.org/wiki/Apolo_17"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Apolo_17",
+    "en": "https://en.wikipedia.org/wiki/Apollo_17"
+   }
   },
   {
    "date": "2013-12-19",
    "kind": "launch",
-   "title": "Gaia",
-   "text": "Mide la posición, la distancia y el movimiento de casi 2.000 millones de estrellas.",
+   "title": {
+    "es": "Gaia",
+    "en": "Gaia"
+   },
+   "text": {
+    "es": "Mide la posición, la distancia y el movimiento de casi 2.000 millones de estrellas.",
+    "en": "It measures the position, distance and motion of almost 2 billion stars."
+   },
    "qid": "Q767805",
-   "url": "https://es.wikipedia.org/wiki/Gaia_%28sonda_espacial%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Gaia_%28sonda_espacial%29",
+    "en": "https://en.wikipedia.org/wiki/Gaia_%28spacecraft%29"
+   }
   },
   {
    "date": "1968-12-21",
    "kind": "launch",
-   "title": "Apolo 8 sale hacia la Luna",
-   "text": "Por primera vez, seres humanos dejan la órbita de la Tierra y viajan hasta la Luna.",
+   "title": {
+    "es": "Apolo 8 sale hacia la Luna",
+    "en": "Apollo 8 leaves for the Moon"
+   },
+   "text": {
+    "es": "Por primera vez, seres humanos dejan la órbita de la Tierra y viajan hasta la Luna.",
+    "en": "For the first time, human beings leave Earth orbit and travel to the Moon."
+   },
    "qid": "Q184201",
-   "url": "https://es.wikipedia.org/wiki/Apolo_8"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Apolo_8",
+    "en": "https://en.wikipedia.org/wiki/Apollo_8"
+   }
   },
   {
    "date": "1672-12-23",
    "kind": "discovery",
-   "title": "Cassini descubre Rea",
-   "text": "La segunda luna más grande de Saturno.",
+   "title": {
+    "es": "Cassini descubre Rea",
+    "en": "Cassini discovers Rhea"
+   },
+   "text": {
+    "es": "La segunda luna más grande de Saturno.",
+    "en": "Saturn's second largest moon."
+   },
    "qid": "Q15050",
-   "url": "https://es.wikipedia.org/wiki/Rea_%28sat%C3%A9lite%29"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Rea_%28sat%C3%A9lite%29",
+    "en": "https://en.wikipedia.org/wiki/Rhea_%28moon%29"
+   }
   },
   {
    "date": "1968-12-24",
    "kind": "event",
-   "title": "«Salida de la Tierra»",
-   "text": "Desde la órbita de la Luna, el Apolo 8 fotografía la Tierra asomando sobre el horizonte lunar.",
-   "url": "https://es.wikipedia.org/wiki/Salida_de_la_Tierra"
+   "title": {
+    "es": "«Salida de la Tierra»",
+    "en": "“Earthrise”"
+   },
+   "text": {
+    "es": "Desde la órbita de la Luna, el Apolo 8 fotografía la Tierra asomando sobre el horizonte lunar.",
+    "en": "From lunar orbit, Apollo 8 photographs the Earth rising over the Moon's horizon."
+   },
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Salida_de_la_Tierra",
+    "en": "https://en.wikipedia.org/wiki/Earthrise"
+   }
   },
   {
    "date": "1758-12-25",
    "kind": "event",
-   "title": "Vuelve el cometa Halley",
-   "text": "Johann Palitzsch lo ve regresar, como había calculado Edmond Halley, que no llegó a verlo.",
-   "url": "https://es.wikipedia.org/wiki/Cometa_Halley"
+   "title": {
+    "es": "Vuelve el cometa Halley",
+    "en": "Halley's Comet returns"
+   },
+   "text": {
+    "es": "Johann Palitzsch lo ve regresar, como había calculado Edmond Halley, que no llegó a verlo.",
+    "en": "Johann Palitzsch sees it come back, as Edmond Halley had calculated; Halley did not live to see it."
+   },
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Cometa_Halley",
+    "en": "https://en.wikipedia.org/wiki/Halley%27s_Comet"
+   }
   },
   {
    "date": "2021-12-25",
    "kind": "launch",
-   "title": "Telescopio espacial James Webb",
-   "text": "Despega desde la Guayana Francesa el telescopio más grande enviado al espacio.",
+   "title": {
+    "es": "Telescopio espacial James Webb",
+    "en": "James Webb Space Telescope"
+   },
+   "text": {
+    "es": "Despega desde la Guayana Francesa el telescopio más grande enviado al espacio.",
+    "en": "The largest telescope ever sent into space lifts off from French Guiana."
+   },
    "qid": "Q186447",
-   "url": "https://es.wikipedia.org/wiki/Telescopio_espacial_James_Webb"
+   "url": {
+    "es": "https://es.wikipedia.org/wiki/Telescopio_espacial_James_Webb",
+    "en": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
+   }
   }
  ]
 }

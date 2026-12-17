@@ -34,6 +34,7 @@ describe("strategyFor", () => {
     expect(strategyFor("/astereon/index.html", BASE)).toBe("network-first");
     expect(strategyFor("/astereon/data/satellites.json", BASE)).toBe("network-first");
     expect(strategyFor("/astereon/data/news.json", BASE)).toBe("network-first");
+    expect(strategyFor("/astereon/data/news-en.json", BASE)).toBe("network-first");
   });
 
   it("answers the rest of the app from the phone", () => {
