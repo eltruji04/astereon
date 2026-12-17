@@ -132,7 +132,8 @@ The code is split by what it does, so the astronomy can be read and tested witho
 
 ```text
 src/
-├── main.js        entry point: loads the data and connects the pieces
+├── main.js        entry point: the app's state, drawing the sky, connecting the panels, loading the data
+├── app/           larger pieces of wiring: the pictures to share, guided tours, the night playing, positions
 ├── astro/         astronomy only: time, coordinates, Sun/Moon/planets, satellites, events (no drawing)
 ├── render/        drawing on the canvas: projection, stars, landscape, sky color, pictures to share
 ├── ui/            what the user touches, one folder per feature
