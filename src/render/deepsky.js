@@ -198,4 +198,3 @@ export function drawDeepSkyNames(ctx, size, hits, style, taken = []) {
   ctx.restore();
   return placed;
 }
-

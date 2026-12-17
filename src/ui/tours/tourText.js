@@ -34,7 +34,9 @@ export function leadSentences(text, maxChars = LEAD_MAX_CHARS) {
 
 /** The stop's object as a target for the rise, set and culmination searches. */
 function eventTarget(target, fixed) {
-  return target.kind === "body" ? { kind: "body", id: target.id } : { kind: "star", raHours: fixed.raHours, decDeg: fixed.decDeg };
+  return target.kind === "body"
+    ? { kind: "body", id: target.id }
+    : { kind: "star", raHours: fixed.raHours, decDeg: fixed.decDeg };
 }
 
 /**
@@ -67,7 +69,12 @@ export function stopText(tour, stop, position, { texts, date, location, cards, s
   // Finding the south or the north: its own titles and texts
   if (tour.id === "pole") {
     const words = t.pole[stop.hemisphere];
-    const kind = target.kind === "point" ? t.point : target.kind === "constellation" ? texts.search.constellation : texts.search.star;
+    const kind =
+      target.kind === "point"
+        ? t.point
+        : target.kind === "constellation"
+          ? texts.search.constellation
+          : texts.search.star;
     const why = words.texts[stop.step](Math.round(Math.abs(location.latDeg)));
     return { title: words.titles[stop.step], kind, where, why, hasCard: target.kind === "star" };
   }
@@ -104,10 +111,17 @@ export function stopText(tour, stop, position, { texts, date, location, cards, s
   const lines = [];
   if (tour.id === "brightest") {
     const mag = number(star.mag, 1).replace("-", "−");
-    lines.push(stop.rank === 1 ? t.brightestFirst(mag) : t.brightestRank(stop.rank, mag), lead ? leadSentences(lead, 0) : what);
+    lines.push(
+      stop.rank === 1 ? t.brightestFirst(mag) : t.brightestRank(stop.rank, mag),
+      lead ? leadSentences(lead, 0) : what,
+    );
   } else if (tour.id === "nearest") {
     const ly = details.parts.lightYears ?? number(lightYears(star.distPc), 1);
-    lines.push(stop.rank === 1 ? t.nearestFirst(ly) : t.nearestRank(ly), details.parts.whatIs ?? "", details.parts.light ?? "");
+    lines.push(
+      stop.rank === 1 ? t.nearestFirst(ly) : t.nearestRank(ly),
+      details.parts.whatIs ?? "",
+      details.parts.light ?? "",
+    );
   } else if (tour.id === "colors") {
     if (stop.rank === 1) lines.push(t.colorsFirst);
     lines.push(details.parts.whatIs ?? "", details.parts.surface ?? "");

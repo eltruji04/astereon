@@ -188,7 +188,10 @@ export function createPointMode({ button, hud, video }, { texts, location, onEnt
     }
     let stream;
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: "environment" } },
+        audio: false,
+      });
     } catch (error) {
       onMessage(error?.name === "NotAllowedError" ? words.cameraDenied : words.noCamera);
       return false;
@@ -233,7 +236,14 @@ export function createPointMode({ button, hud, video }, { texts, location, onEnt
       }
     }
     await closeOpenSheet();
-    Object.assign(state, { on: true, vectors: null, lastReadingMs: 0, noNorth: false, iosOffsetDeg: null, adjusting: false });
+    Object.assign(state, {
+      on: true,
+      vectors: null,
+      lastReadingMs: 0,
+      noNorth: false,
+      iosOffsetDeg: null,
+      adjusting: false,
+    });
     history.pushState({ astereonPointing: true }, "");
     window.addEventListener(eventName, onReading);
     document.body.classList.add("pointing");

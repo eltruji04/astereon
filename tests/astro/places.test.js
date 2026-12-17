@@ -7,13 +7,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { nearestCulmination, nextRiseSet, nightAround, nightsBetween } from "../../src/astro/events.js";
-import {
-  FING,
-  MAX_ABS_LAT_DEG,
-  MONTEVIDEO_RADIUS_KM,
-  distanceKm,
-  roundCoordDeg,
-} from "../../src/astro/location.js";
+import { FING, MAX_ABS_LAT_DEG, MONTEVIDEO_RADIUS_KM, distanceKm, roundCoordDeg } from "../../src/astro/location.js";
 import { skyEvents } from "../../src/astro/skyEvents.js";
 import { bodyPosition, toObserver } from "../../src/astro/solarSystem.js";
 import { tonightSky } from "../../src/astro/tonightSky.js";
@@ -82,7 +76,9 @@ describe("the night anywhere up to 65° of latitude", () => {
       const date = new Date(iso);
       const night = nightAround(date, location);
       expect(night.sunset < night.sunrise).toBe(true);
-      expect(nightsBetween(new Date(date - 12 * HOUR_MS), new Date(+date + 12 * HOUR_MS), location).length).toBeGreaterThan(0);
+      expect(
+        nightsBetween(new Date(date - 12 * HOUR_MS), new Date(+date + 12 * HOUR_MS), location).length,
+      ).toBeGreaterThan(0);
       expect(() => tonightSky(date, location, {})).not.toThrow();
     }
   });

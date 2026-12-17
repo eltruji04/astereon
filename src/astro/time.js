@@ -68,10 +68,7 @@ export function greenwichSiderealDegFromJd(jd) {
   const centuries = daysSinceJ2000 / DAYS_PER_CENTURY;
 
   const thetaDeg =
-    280.46061837 +
-    360.98564736629 * daysSinceJ2000 +
-    0.000387933 * centuries ** 2 -
-    centuries ** 3 / 38_710_000;
+    280.46061837 + 360.98564736629 * daysSinceJ2000 + 0.000387933 * centuries ** 2 - centuries ** 3 / 38_710_000;
 
   return normalizeDeg(thetaDeg);
 }

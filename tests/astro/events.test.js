@@ -21,12 +21,8 @@ import { FING } from "../../src/astro/location.js";
 import { precess, precessionAngles } from "../../src/astro/precession.js";
 import { julianDate, localSiderealDeg } from "../../src/astro/time.js";
 
-const horizons = JSON.parse(
-  readFileSync(new URL("../fixtures/horizons-events.json", import.meta.url), "utf-8"),
-);
-const twilight = JSON.parse(
-  readFileSync(new URL("../fixtures/horizons-twilight.json", import.meta.url), "utf-8"),
-);
+const horizons = JSON.parse(readFileSync(new URL("../fixtures/horizons-events.json", import.meta.url), "utf-8"));
+const twilight = JSON.parse(readFileSync(new URL("../fixtures/horizons-twilight.json", import.meta.url), "utf-8"));
 
 const MINUTE_MS = 60_000;
 const HOUR_MS = 60 * MINUTE_MS;
@@ -115,12 +111,8 @@ describe("stars vs the classic formula", () => {
   ])("%s: rise and set", (_name, star) => {
     const meeus = meeusTimes(star, TONIGHT);
     const before = (date) => new Date(date - 2 * HOUR_MS);
-    expect(Math.abs(nextRiseSet(star, before(meeus.rise), FING, "rise") - meeus.rise)).toBeLessThan(
-      TOLERANCE_MS,
-    );
-    expect(Math.abs(nextRiseSet(star, before(meeus.set), FING, "set") - meeus.set)).toBeLessThan(
-      TOLERANCE_MS,
-    );
+    expect(Math.abs(nextRiseSet(star, before(meeus.rise), FING, "rise") - meeus.rise)).toBeLessThan(TOLERANCE_MS);
+    expect(Math.abs(nextRiseSet(star, before(meeus.set), FING, "set") - meeus.set)).toBeLessThan(TOLERANCE_MS);
   });
 
   it("finds no rise or set for a star that never sets from Montevideo", () => {

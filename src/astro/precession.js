@@ -58,10 +58,8 @@ export function precess(raDeg, decDeg, angles) {
   const theta = angles.thetaDeg * DEG_TO_RAD;
 
   const a = Math.cos(dec0) * Math.sin(raPlusZeta);
-  const b =
-    Math.cos(theta) * Math.cos(dec0) * Math.cos(raPlusZeta) - Math.sin(theta) * Math.sin(dec0);
-  const c =
-    Math.sin(theta) * Math.cos(dec0) * Math.cos(raPlusZeta) + Math.cos(theta) * Math.sin(dec0);
+  const b = Math.cos(theta) * Math.cos(dec0) * Math.cos(raPlusZeta) - Math.sin(theta) * Math.sin(dec0);
+  const c = Math.sin(theta) * Math.cos(dec0) * Math.cos(raPlusZeta) + Math.cos(theta) * Math.sin(dec0);
 
   return {
     raDeg: normalizeDeg(Math.atan2(a, b) * RAD_TO_DEG + angles.zDeg),

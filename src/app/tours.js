@@ -49,7 +49,13 @@ export function createTours({
   let tour = null; // the tour running: { id, name, stops, index }
 
   const toursAt = (date) =>
-    buildTours({ date, location: place, stars: data.stars, deepSky: data.deepSky, constellations: data.constellations });
+    buildTours({
+      date,
+      location: place,
+      stars: data.stars,
+      deepSky: data.deepSky,
+      constellations: data.constellations,
+    });
   const stopName = (stop) => nameOf(stop.target);
   const summaryOf = (found, date) =>
     tourSummary(found, stopName, { texts, date, timeZone: place.timeZone, latDeg: place.latDeg });

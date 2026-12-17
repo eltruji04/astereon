@@ -30,7 +30,13 @@ function fakeSky({ litPct = 5, up = [], darkUpFraction = 0, rise = null, set = n
 function fakeForecast(clouds, rains = []) {
   return {
     fetchedAt: at(-12),
-    hours: clouds.map((cloudPct, i) => ({ time: at(i - 2 + 0.5), cloudPct, rainPct: rains[i] ?? 0, tempC: 20, windKmh: 10 })),
+    hours: clouds.map((cloudPct, i) => ({
+      time: at(i - 2 + 0.5),
+      cloudPct,
+      rainPct: rains[i] ?? 0,
+      tempC: 20,
+      windKmh: 10,
+    })),
   };
 }
 // Indexes 2 to 7 of these lists fall on the dark hours (01:00 to 06:00 UTC; darkness is 00:30 to 06:30)
@@ -118,7 +124,15 @@ describe("with the real night of December 11, 2026", () => {
     expect(content.note).toBe("Cielo cubierto, Luna muy fina (9 %) y 6 h de oscuridad total (21:38 a 03:38).");
     expect(content.best).toBe("Sin horas despejadas y oscuras");
     // Moon first, then the planets in the order they show up during the night
-    expect(content.items.map((item) => item.target?.id)).toEqual(["Moon", "Saturn", "Uranus", "Neptune", "Jupiter", "Mars", "Venus"]);
+    expect(content.items.map((item) => item.target?.id)).toEqual([
+      "Moon",
+      "Saturn",
+      "Uranus",
+      "Neptune",
+      "Jupiter",
+      "Mars",
+      "Venus",
+    ]);
     expect(content.highlights).toContain("con binoculares");
     expect(content.highlights).toContain("se pone a las 22:13");
   });

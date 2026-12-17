@@ -76,7 +76,11 @@ export function createPictures({ texts, place, data, nightLandscape }) {
         drawPictureSky(ctx, box, kind, { date, bodies, center, userView }),
       );
       const blob = await new Promise((resolve) => picture.toBlob(resolve, "image/jpeg", JPEG_QUALITY));
-      images.push({ id: format.id, blob, fileName: texts.exportImage.fileName(isoDay(date, place.timeZone), format.id) });
+      images.push({
+        id: format.id,
+        blob,
+        fileName: texts.exportImage.fileName(isoDay(date, place.timeZone), format.id),
+      });
     }
     return {
       images,
@@ -89,7 +93,10 @@ export function createPictures({ texts, place, data, nightLandscape }) {
   function drawPictureSky(ctx, box, kind, { date, bodies, center, userView }) {
     const scale = SKY_SCALE[kind];
     const size = { width: box.width / scale, height: box.height / scale };
-    const sky = Object.assign(document.createElement("canvas"), { width: Math.round(box.width), height: Math.round(box.height) });
+    const sky = Object.assign(document.createElement("canvas"), {
+      width: Math.round(box.width),
+      height: Math.round(box.height),
+    });
     const skyCtx = sky.getContext("2d");
     skyCtx.setTransform(scale, 0, 0, scale, 0, 0);
     const chart = kind === "chart";
@@ -213,7 +220,12 @@ function drawBrightestNames(ctx, size, hits) {
   const overlaps = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
   const inside = (b) => b.x > 2 && b.x + b.w < 2 * r - 2 && Math.hypot(b.x + b.w / 2 - r, b.y + b.h / 2 - r) < r - 6;
   // The objects themselves are taken
-  const taken = brightest.map(({ x, y, radius }) => ({ x: x - radius - 1, y: y - radius - 1, w: 2 * radius + 2, h: 2 * radius + 2 }));
+  const taken = brightest.map(({ x, y, radius }) => ({
+    x: x - radius - 1,
+    y: y - radius - 1,
+    w: 2 * radius + 2,
+    h: 2 * radius + 2,
+  }));
   for (const hit of brightest) {
     const w = ctx.measureText(hit.name).width;
     const { x, y, radius } = hit;

@@ -43,7 +43,13 @@ export function createTonightScreen(element, { texts, location, getSources, getT
     const { forecast, showers, issRecord } = getSources();
     const time = getTime();
     const night = nightAround(time, location);
-    const key = [Math.round(night.sunset / 3_600_000), forecast?.fetchedAt.getTime(), showers.length, issRecord ? 1 : 0, placeKey(location)].join("|");
+    const key = [
+      Math.round(night.sunset / 3_600_000),
+      forecast?.fetchedAt.getTime(),
+      showers.length,
+      issRecord ? 1 : 0,
+      placeKey(location),
+    ].join("|");
     if (cache.key !== key) {
       const sky = tonightSky(time, location, { showers, issRecord });
       const note = nightNote(sky, forecast);

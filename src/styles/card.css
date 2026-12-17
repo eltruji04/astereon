@@ -481,7 +481,9 @@
   white-space: nowrap;
   background: none;
   cursor: pointer;
-  transition: background 200ms var(--ease-out), color 200ms var(--ease-out);
+  transition:
+    background 200ms var(--ease-out),
+    color 200ms var(--ease-out);
 }
 .place-option:hover {
   color: var(--color-text);

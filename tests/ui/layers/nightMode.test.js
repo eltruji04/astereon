@@ -22,7 +22,10 @@ function colorsIn(value) {
 /** [r, g, b] of "#rrggbb", "rgb(r, g, b)" or "rgba(r, g, b, a)". */
 function channels(color) {
   if (color.startsWith("#")) return [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16));
-  return color.match(/[\d.]+/g).slice(0, 3).map(Number);
+  return color
+    .match(/[\d.]+/g)
+    .slice(0, 3)
+    .map(Number);
 }
 
 describe("night sky style", () => {

@@ -60,7 +60,13 @@ describe("place choice", () => {
 
   it("ignores anything unexpected, and works without storage", () => {
     const storage = memoryStorage();
-    for (const bad of ["{", '"gps"', '{"mode":"gps"}', '{"mode":"gps","latDeg":70,"lonDeg":20}', '{"mode":"gps","latDeg":10,"lonDeg":200}']) {
+    for (const bad of [
+      "{",
+      '"gps"',
+      '{"mode":"gps"}',
+      '{"mode":"gps","latDeg":70,"lonDeg":20}',
+      '{"mode":"gps","latDeg":10,"lonDeg":200}',
+    ]) {
       storage.setItem(PLACE_STORAGE_KEY, bad);
       expect(loadPlaceChoice(storage)).toEqual({ mode: "montevideo" });
     }

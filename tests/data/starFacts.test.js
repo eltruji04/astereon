@@ -40,7 +40,9 @@ describe("star distances (HYG, from Hipparcos)", () => {
     // Only where Gaia measured well (error under 5 %): it saturates on the brightest stars
     const differences = checked
       .filter((star) => lightYears(star.distPc) <= MAX_DISTANCE_LY)
-      .filter((star) => gaia[star.hip].gaiaPlxMas > 0 && gaia[star.hip].gaiaPlxErrMas / gaia[star.hip].gaiaPlxMas < 0.05)
+      .filter(
+        (star) => gaia[star.hip].gaiaPlxMas > 0 && gaia[star.hip].gaiaPlxErrMas / gaia[star.hip].gaiaPlxMas < 0.05,
+      )
       .map((star) => {
         const fromGaia = 1000 / gaia[star.hip].gaiaPlxMas;
         return Math.abs(star.distPc - fromGaia) / fromGaia;

@@ -50,13 +50,7 @@ export function bodyPosition(bodyId, date, observer, { refraction = true } = {})
   // ofdate = true: coordinates of date (precession and nutation applied),
   // as Horizon() expects. aberration = true: where the light really appears.
   const equatorial = Equator(bodyId, date, observer, true, true);
-  const horizontal = Horizon(
-    date,
-    observer,
-    equatorial.ra,
-    equatorial.dec,
-    refraction ? "normal" : undefined,
-  );
+  const horizontal = Horizon(date, observer, equatorial.ra, equatorial.dec, refraction ? "normal" : undefined);
   const illumination = Illumination(bodyId, date);
 
   return {

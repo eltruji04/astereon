@@ -9,7 +9,14 @@ const BASE = "/astereon/";
 
 describe("isPrecached", () => {
   it("keeps the app, its data and its icons", () => {
-    for (const file of ["index.html", "assets/index-abc.js", "data/stars.json", "data/landscape-pocitos.json", "icons/icon-192.png", "manifest.webmanifest"]) {
+    for (const file of [
+      "index.html",
+      "assets/index-abc.js",
+      "data/stars.json",
+      "data/landscape-pocitos.json",
+      "icons/icon-192.png",
+      "manifest.webmanifest",
+    ]) {
       expect(isPrecached(file), file).toBe(true);
     }
   });

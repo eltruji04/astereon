@@ -11,14 +11,7 @@
 
 import { RADIUS_KM, bodyOrientation, diskDirections } from "../astro/bodyOrientation.js";
 import { toObserver } from "../astro/solarSystem.js";
-import {
-  SATURN_RINGS,
-  diskAxes,
-  drawPlanetDisk,
-  drawPlanetDot,
-  drawSunDisk,
-  planetDiskRadius,
-} from "./planetDisks.js";
+import { SATURN_RINGS, diskAxes, drawPlanetDisk, drawPlanetDot, drawSunDisk, planetDiskRadius } from "./planetDisks.js";
 import { radiusForAngle } from "./projection.js";
 import { starRadius } from "./starStyle.js";
 
@@ -154,7 +147,11 @@ function drawBodyLabels(ctx, labels, style) {
     for (const shift of LABEL_SHIFTS_PX) {
       const box = { x: label.x, y: label.y + shift - LABEL_HEIGHT_PX / 2, w: width, h: LABEL_HEIGHT_PX };
       const clear = placed.every(
-        (other) => box.x >= other.x + other.w || other.x >= box.x + box.w || box.y >= other.y + other.h || other.y >= box.y + box.h,
+        (other) =>
+          box.x >= other.x + other.w ||
+          other.x >= box.x + box.w ||
+          box.y >= other.y + other.h ||
+          other.y >= box.y + box.h,
       );
       if (!clear) continue;
       placed.push(box);
@@ -174,7 +171,8 @@ function drawPlanet(ctx, point, body, pxPerDeg, style, turned) {
   const diskRadius = view ? planetDiskRadius(view.orientation.angRadiusArcsec, pxPerDeg) : 0;
   const diskShare = Math.min(1, Math.max(0, (diskRadius - dotRadius * 0.9) / DOT_TO_DISK_PX));
 
-  if (diskShare < 1) drawPlanetDot(ctx, point.x, point.y, body.mag, style.dots[body.id], 1 - diskShare, MIN_PLANET_DOT_PX);
+  if (diskShare < 1)
+    drawPlanetDot(ctx, point.x, point.y, body.mag, style.dots[body.id], 1 - diskShare, MIN_PLANET_DOT_PX);
   if (diskShare === 0) return dotRadius;
 
   const radius = Math.max(diskRadius, dotRadius);

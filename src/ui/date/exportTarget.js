@@ -20,7 +20,24 @@
 import { DEG_TO_RAD, RAD_TO_DEG } from "../../astro/angles.js";
 
 /** Constellations people know, best first (IAU abbreviations). */
-export const FAMOUS = ["Cru", "Ori", "Sco", "Cen", "UMa", "Leo", "Sgr", "Tau", "Cyg", "CMa", "Gem", "Car", "Lyr", "Aql", "Peg", "Cas"];
+export const FAMOUS = [
+  "Cru",
+  "Ori",
+  "Sco",
+  "Cen",
+  "UMa",
+  "Leo",
+  "Sgr",
+  "Tau",
+  "Cyg",
+  "CMa",
+  "Gem",
+  "Car",
+  "Lyr",
+  "Aql",
+  "Peg",
+  "Cas",
+];
 
 const MOON_MIN_ALT_DEG = 5;
 const MOON_MIN_PHASE = 0.03;
@@ -62,7 +79,9 @@ export function importantTarget({ date, bodies, events = [], constellations = []
   const body = (id) => bodies.find((b) => b.id === id);
   const up = (b, minAltDeg) => b && b.altDeg >= minAltDeg;
 
-  const eclipse = events.find((e) => (e.type === "solarEclipse" || e.type === "lunarEclipse") && date >= e.begin && date <= e.end);
+  const eclipse = events.find(
+    (e) => (e.type === "solarEclipse" || e.type === "lunarEclipse") && date >= e.begin && date <= e.end,
+  );
   if (eclipse) {
     const id = eclipse.type === "solarEclipse" ? "Sun" : "Moon";
     if (up(body(id), 0)) return at(body(id), "eclipse", [id]);

@@ -321,7 +321,13 @@ function paintSurface(ctx, o, palette) {
     paintBands(ctx, o, o.id === "Jupiter" ? JUPITER_BANDS : SATURN_BANDS, colors);
     if (o.id === "Jupiter") {
       const s = RED_SPOT;
-      softPatch(ctx, o, [s.latDeg, o.subLonDeg + s.offsetLonDeg, s.halfWidthDeg, s.halfHeightDeg], colors.spot, colors.spotHalo);
+      softPatch(
+        ctx,
+        o,
+        [s.latDeg, o.subLonDeg + s.offsetLonDeg, s.halfWidthDeg, s.halfHeightDeg],
+        colors.spot,
+        colors.spotHalo,
+      );
     }
     return;
   }

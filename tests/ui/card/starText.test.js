@@ -12,7 +12,11 @@ const section = (id, title) => details(id).sections.find((s) => s.title === titl
 
 describe("starDesignation", () => {
   it("uses the Greek letter and the Latin genitive", () => {
-    expect(starDesignation(star("hip-2021"), texts)).toMatchObject({ kind: "bayer", short: "β Hyi", long: "Beta Hydri" });
+    expect(starDesignation(star("hip-2021"), texts)).toMatchObject({
+      kind: "bayer",
+      short: "β Hyi",
+      long: "Beta Hydri",
+    });
   });
 
   it("writes the small number of stars that share a letter", () => {
@@ -26,7 +30,11 @@ describe("starDesignation", () => {
   });
 
   it("falls back on the Flamsteed number, then on HR", () => {
-    expect(starDesignation(star("hip-25247"), texts)).toMatchObject({ kind: "flamsteed", short: "29 Ori", long: "29 Orionis" });
+    expect(starDesignation(star("hip-25247"), texts)).toMatchObject({
+      kind: "flamsteed",
+      short: "29 Ori",
+      long: "29 Orionis",
+    });
     expect(starDesignation(star("hip-46701"), texts)).toMatchObject({ kind: "hr", short: "HR 3803", long: "HR 3803" });
   });
 
@@ -83,11 +91,15 @@ describe("starDetails", () => {
       "No tiene nombre propio ni letra griega: 29 es su número en el catálogo de John Flamsteed, publicado en " +
         "1725, que numera las estrellas de cada constelación de oeste a este. Orionis quiere decir «de Orión» en latín.",
     );
-    expect(section("hip-46701", "Su nombre")).toMatch(/^No tiene nombre propio: se la conoce por números de catálogo\. HR 3803 /);
+    expect(section("hip-46701", "Su nombre")).toMatch(
+      /^No tiene nombre propio: se la conoce por números de catálogo\. HR 3803 /,
+    );
   });
 
   it("gives the catalog name of a star with a proper name, with 'del' before a masculine name", () => {
-    expect(section("canopus", "Su nombre de catálogo")).toMatch(/^Su nombre de catálogo es α Carinae \(Alfa Carinae\)\. /);
+    expect(section("canopus", "Su nombre de catálogo")).toMatch(
+      /^Su nombre de catálogo es α Carinae \(Alfa Carinae\)\. /,
+    );
     expect(section("rigil-kentaurus", "Su nombre de catálogo")).toContain(
       "El α¹ la distingue de otra estrella del Centauro con la misma letra.",
     );

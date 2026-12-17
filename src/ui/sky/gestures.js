@@ -49,10 +49,7 @@ export function attachGestures(element, { onDrag, onZoom, onTap }) {
 
     const current = { x: event.clientX, y: event.clientY };
     if (gesture) {
-      gesture.moved = Math.max(
-        gesture.moved,
-        Math.hypot(current.x - gesture.startX, current.y - gesture.startY),
-      );
+      gesture.moved = Math.max(gesture.moved, Math.hypot(current.x - gesture.startX, current.y - gesture.startY));
     }
 
     if (pointers.size === 1) {

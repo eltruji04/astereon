@@ -1,11 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { degToHours, normalizeDeg } from "../../src/astro/angles.js";
-import {
-  JD_J2000,
-  greenwichSiderealDeg,
-  julianDate,
-  localSiderealDeg,
-} from "../../src/astro/time.js";
+import { JD_J2000, greenwichSiderealDeg, julianDate, localSiderealDeg } from "../../src/astro/time.js";
 import { FING } from "../../src/astro/location.js";
 
 /** Converts hours, minutes and seconds of time to degrees. */
@@ -63,7 +58,8 @@ describe("greenwichSiderealDeg", () => {
     function gmstIau2006Deg(date) {
       const du = julianDate(date) - JD_J2000;
       const t = du / 36_525;
-      const eraDeg = 360 * (0.779_057_273_264 + 1.002_737_811_911_354_48 * du);
+      // 1.00273781191135448 in the IERS Conventions; a JavaScript number keeps 17 digits of it
+      const eraDeg = 360 * (0.779_057_273_264 + 1.002_737_811_911_354_6 * du);
       const polyArcsec =
         0.014506 +
         4612.156534 * t +
@@ -82,9 +78,7 @@ describe("greenwichSiderealDeg", () => {
     ];
     for (const ms of dates) {
       const date = new Date(ms);
-      expect(angleDiffDeg(greenwichSiderealDeg(date), gmstIau2006Deg(date))).toBeLessThan(
-        0.0001,
-      );
+      expect(angleDiffDeg(greenwichSiderealDeg(date), gmstIau2006Deg(date))).toBeLessThan(0.0001);
     }
   });
 

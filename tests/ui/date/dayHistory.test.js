@@ -30,7 +30,9 @@ describe("historyFor", () => {
 
   it("uses the day on the place's clocks", () => {
     // 01:30 of the 21st in UTC is still the 20th in Montevideo
-    expect(titles(historyFor(ITEMS, new Date("1969-07-21T01:30:00Z"), MVD).exact)).toEqual(["Apolo 11 llega a la Luna"]);
+    expect(titles(historyFor(ITEMS, new Date("1969-07-21T01:30:00Z"), MVD).exact)).toEqual([
+      "Apolo 11 llega a la Luna",
+    ]);
   });
 
   it("looks a few days around when nothing happened that day, across the new year too", () => {

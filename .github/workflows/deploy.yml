@@ -6,14 +6,14 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: ['main']
+    branches: ["main"]
   # Also allows running it by hand from the Actions tab
   workflow_dispatch:
   # Every 6 hours (at minute 17, a quiet time for GitHub's servers), to
   # download new satellite orbits from CelesTrak and the latest news. GitHub pauses scheduled
   # runs if the repository has no activity for 60 days.
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: "17 */6 * * *"
 
 # Minimum permissions the job needs to publish to Pages
 permissions:
@@ -23,7 +23,7 @@ permissions:
 
 # If two deploys start at once, keep only the newest one
 concurrency:
-  group: 'pages'
+  group: "pages"
   cancel-in-progress: true
 
 jobs:
@@ -39,11 +39,18 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v7
         with:
-          node-version: '26'
-          cache: 'npm'
+          node-version: "26"
+          cache: "npm"
 
       - name: Install dependencies
         run: npm ci
+
+      # Mistakes ESLint can find, and code not formatted with Prettier, stop the job too
+      - name: Lint
+        run: npm run lint
+
+      - name: Check formatting
+        run: npm run format:check
 
       # If any test fails, the job stops here and nothing is published
       - name: Test
@@ -70,7 +77,7 @@ jobs:
       - name: Upload the built site
         uses: actions/upload-pages-artifact@v5
         with:
-          path: './dist'
+          path: "./dist"
 
       - name: Deploy to GitHub Pages
         id: deployment

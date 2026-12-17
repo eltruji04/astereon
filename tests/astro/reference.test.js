@@ -30,8 +30,7 @@ function separationDeg(a, b) {
   const alt1 = a.altDeg * DEG_TO_RAD;
   const alt2 = b.altDeg * DEG_TO_RAD;
   const dAz = (a.azDeg - b.azDeg) * DEG_TO_RAD;
-  const cosSep =
-    Math.sin(alt1) * Math.sin(alt2) + Math.cos(alt1) * Math.cos(alt2) * Math.cos(dAz);
+  const cosSep = Math.sin(alt1) * Math.sin(alt2) + Math.cos(alt1) * Math.cos(alt2) * Math.cos(dAz);
   return Math.acos(Math.min(1, cosSep)) * RAD_TO_DEG;
 }
 

@@ -555,7 +555,8 @@ function flyFrame(now) {
   if (!target || !layers.landscape || target.kind === "point") return;
   const { kind, id } = target;
   const position = whereIs(target);
-  const hidden = kind === "constellation" ? position.altDeg < 0 : !hits.some((hit) => hit.kind === kind && hit.id === id);
+  const hidden =
+    kind === "constellation" ? position.altDeg < 0 : !hits.some((hit) => hit.kind === kind && hit.id === id);
   if (!hidden) return;
   const words = texts.search;
   const name = nameOf(target);
@@ -817,7 +818,8 @@ const satellitesLoaded = loadSatellites().then((loaded) => {
 Promise.allSettled([weatherLoaded, meteorsLoaded, satellitesLoaded]).then(() => {
   noticeBar.update();
   const { sunset } = nightAround(new Date(), place);
-  const busy = userMoved || card.isOpen || layersPanel.isOpen || searchPanel.isOpen || weatherPanel.isOpen || eventsPanel.isOpen;
+  const busy =
+    userMoved || card.isOpen || layersPanel.isOpen || searchPanel.isOpen || weatherPanel.isOpen || eventsPanel.isOpen;
   if (!busy && isNewNight(sunset)) {
     markNightSeen(sunset);
     tonightScreen.open();

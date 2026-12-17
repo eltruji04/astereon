@@ -68,7 +68,12 @@ function windows(event, location) {
     case "solarEclipse":
     case "lunarEclipse":
       return [
-        { kind: "soon", from: new Date(event.begin - ECLIPSE_NOTICE_MIN * MINUTE_MS), to: event.begin, startsAt: event.begin },
+        {
+          kind: "soon",
+          from: new Date(event.begin - ECLIPSE_NOTICE_MIN * MINUTE_MS),
+          to: event.begin,
+          startsAt: event.begin,
+        },
         { kind: "now", from: event.begin, to: event.end },
       ];
     case "conjunction":

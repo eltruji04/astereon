@@ -136,7 +136,9 @@ describe("flying to a tour's stop", () => {
   });
 
   it("is the same as viewTowards with nothing covered", () => {
-    expect(viewTowardsUncovered(from, { azDeg: 80, altDeg: 45 }, size, 0)).toEqual(viewTowards(from, { azDeg: 80, altDeg: 45 }));
+    expect(viewTowardsUncovered(from, { azDeg: 80, altDeg: 45 }, size, 0)).toEqual(
+      viewTowards(from, { azDeg: 80, altDeg: 45 }),
+    );
   });
 
   it("still keeps the horizon above the card for a low object", () => {

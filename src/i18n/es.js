@@ -84,7 +84,12 @@ export default {
   /** Date without weekday, like "10 dic", or "10 dic 2025" with the year. */
   formatDate: (date, timeZone, withYear = false) =>
     date
-      .toLocaleDateString(LOCALE, { timeZone, day: "numeric", month: "short", ...(withYear ? { year: "numeric" } : {}) })
+      .toLocaleDateString(LOCALE, {
+        timeZone,
+        day: "numeric",
+        month: "short",
+        ...(withYear ? { year: "numeric" } : {}),
+      })
       .replace(/[.,]/g, "")
       .replace(/ de /g, " "),
 
@@ -192,7 +197,8 @@ export default {
       // The sky as the city's lights leave it
       city: {
         name: "Cielo de ciudad",
-        description: "lo que dejan ver las luces, según el atlas mundial de contaminación lumínica; apagado, un cielo bien oscuro.",
+        description:
+          "lo que dejan ver las luces, según el atlas mundial de contaminación lumínica; apagado, un cielo bien oscuro.",
       },
     },
     /** After the city's sky description: "Acá: estrellas hasta magnitud 5,1, cielo de suburbio luminoso (Bortle 6)." */
@@ -210,7 +216,8 @@ export default {
         pocitos: "Rambla de Pocitos, cerca del Buceo",
       },
       /** Under the buttons with "Mi ubicación": "34,92° S · 56,17° O · a 3 km de la FING" */
-      here: (coords, km) => `${coords} · ${km < 1 ? "a menos de 1 km" : `a ${km.toLocaleString(LOCALE)} km`} de la FING`,
+      here: (coords, km) =>
+        `${coords} · ${km < 1 ? "a menos de 1 km" : `a ${km.toLocaleString(LOCALE)} km`} de la FING`,
       refresh: "Actualizar",
       refreshLabel: "Volver a pedir la ubicación al GPS",
       searching: "Buscando tu ubicación…",
@@ -315,7 +322,8 @@ export default {
     atTime: (time) => `a las ${time}`,
     point: "Punto del cielo",
     /** Why now: when it is highest during the night (worded to fit any object: "las Pléyades", "la Luna") */
-    culminates: (time, altDeg) => `Su mejor momento esta noche: a las ${time}, cuando llega a lo más alto (${altDeg}° de altura).`,
+    culminates: (time, altDeg) =>
+      `Su mejor momento esta noche: a las ${time}, cuando llega a lo más alto (${altDeg}° de altura).`,
     culminated: (time, altDeg) => `Su mejor momento fue a las ${time}, a ${altDeg}° de altura: conviene no esperar.`,
     falling: "Su mejor momento es al anochecer: conviene no esperar.",
     rising: "Su mejor momento es de madrugada: cuanto más tarde, mejor.",
@@ -327,7 +335,8 @@ export default {
     /** Nearest stars: distance like "8,6" */
     nearestFirst: (lightYears) => `La más cercana de las que se ven ahora: está a ${lightYears} años luz.`,
     nearestRank: (lightYears) => `Está a ${lightYears} años luz.`,
-    colorsFirst: "El color de una estrella dice qué tan caliente es su superficie: las azules son las más calientes y las rojas, las más frías.",
+    colorsFirst:
+      "El color de una estrella dice qué tan caliente es su superficie: las azules son las más calientes y las rojas, las más frías.",
     /** Finding the south or the north: titles and texts of each step */
     pole: {
       south: {
@@ -339,7 +348,8 @@ export default {
             "Rigil Kentaurus y Hadar, al lado de la Cruz, son los Punteros: señalan dónde está. Sirven para no confundirla con la Falsa Cruz, un grupo de estrellas parecido y más grande, sin punteros.",
           (altDeg) =>
             `Prolongá el palo largo de la Cruz unas cuatro veces y media: llegás al polo sur celeste, un lugar sin estrellas brillantes alrededor del cual gira todo el cielo. Está a ${altDeg}° de altura, lo mismo que tu latitud.`,
-          () => "Bajá en línea recta desde el polo hasta el horizonte: ahí está el sur. Así lo podés encontrar sin brújula.",
+          () =>
+            "Bajá en línea recta desde el polo hasta el horizonte: ahí está el sur. Así lo podés encontrar sin brújula.",
         ],
       },
       north: {
@@ -350,7 +360,8 @@ export default {
           () => "Merak y Dubhe, el borde del Carro, son los Punteros: prolongá la línea que las une unas cinco veces.",
           (altDeg) =>
             `Llegás a la estrella Polar, a menos de 1° del polo norte celeste: mientras todo el cielo gira, ella casi no se mueve. Está a ${altDeg}° de altura, lo mismo que tu latitud.`,
-          () => "Bajá en línea recta desde la Polar hasta el horizonte: ahí está el norte. Así lo podés encontrar sin brújula.",
+          () =>
+            "Bajá en línea recta desde la Polar hasta el horizonte: ahí está el norte. Así lo podés encontrar sin brújula.",
         ],
       },
     },
@@ -435,7 +446,16 @@ export default {
     // Conjunctions
     conjunction: (a, b) => `${a} y ${b}, muy juntos`,
     conjunctionDetail: (deg, direction, alt) => `a ${deg}° uno del otro · al ${direction}, a ${alt}° de altura`,
-    bodyNames: { Moon: "La Luna", Mercury: "Mercurio", Venus: "Venus", Mars: "Marte", Jupiter: "Júpiter", Saturn: "Saturno", Uranus: "Urano", Neptune: "Neptuno" },
+    bodyNames: {
+      Moon: "La Luna",
+      Mercury: "Mercurio",
+      Venus: "Venus",
+      Mars: "Marte",
+      Jupiter: "Júpiter",
+      Saturn: "Saturno",
+      Uranus: "Urano",
+      Neptune: "Neptuno",
+    },
     // ISS
     issPass: "Pasa la ISS",
     issPassDetail: (start, end, deg, direction) => `de ${start} a ${end} · hasta ${deg}° · por el ${direction}`,
@@ -499,7 +519,20 @@ export default {
     month: "Mes",
     year: "Año",
     time: "Hora",
-    months: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+    months: [
+      "enero",
+      "febrero",
+      "marzo",
+      "abril",
+      "mayo",
+      "junio",
+      "julio",
+      "agosto",
+      "septiembre",
+      "octubre",
+      "noviembre",
+      "diciembre",
+    ],
     today: "Hoy",
     hundredYears: "Hace 100 años",
     nextEclipse: "Próximo eclipse",
@@ -510,11 +543,18 @@ export default {
     change: "Cambiar fecha",
     /** "Domingo 20 de julio de 1969" */
     longDate: (date, timeZone) => {
-      const text = date.toLocaleDateString(LOCALE, { timeZone, weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      const text = date.toLocaleDateString(LOCALE, {
+        timeZone,
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      });
       return (text.charAt(0).toUpperCase() + text.slice(1)).replace(/,/g, "");
     },
     /** "20 de julio de 1969" */
-    plainDate: (date, timeZone) => date.toLocaleDateString(LOCALE, { timeZone, day: "numeric", month: "long", year: "numeric" }),
+    plainDate: (date, timeZone) =>
+      date.toLocaleDateString(LOCALE, { timeZone, day: "numeric", month: "long", year: "numeric" }),
     /** "20:30 · Montevideo" */
     subtitle: (time, place) => `${time} · ${place}`,
     skyTitle: "Ese día en el cielo",
@@ -523,7 +563,14 @@ export default {
     /** "Un 20 de julio" */
     sameDay: (day, month) => `Un ${day} de ${month}`,
     nearbyTitle: "Cerca de esa fecha",
-    nearby: (days) => (Math.abs(days) === 1 ? (days > 0 ? "1 día después" : "1 día antes") : days > 0 ? `${days} días después` : `${-days} días antes`),
+    nearby: (days) =>
+      Math.abs(days) === 1
+        ? days > 0
+          ? "1 día después"
+          : "1 día antes"
+        : days > 0
+          ? `${days} días después`
+          : `${-days} días antes`,
     noHistory: "No encontramos nada importante en la historia de la astronomía cerca de esta fecha.",
     readMore: "Leer más",
     historySource: "Fechas comprobadas con Wikidata y las fuentes enlazadas",
@@ -535,7 +582,11 @@ export default {
     title: (date) => `El cielo del ${date}`,
     making: "Creando las imágenes…",
     formats: { postal: "Postal", chart: "Carta", story: "Historia" },
-    formatHints: { postal: "4:5 · para redes", chart: "El cielo entero · para imprimir", story: "9:16 · estados e historias" },
+    formatHints: {
+      postal: "4:5 · para redes",
+      chart: "El cielo entero · para imprimir",
+      story: "9:16 · estados e historias",
+    },
     choose: "Elegí cuál querés",
     download: "Descargar",
     share: "Compartir",
@@ -753,19 +804,57 @@ export default {
        * "Ípsilon Carinae", "Ómicron Velorum", "Épsilon Centauri").
        */
       greek: {
-        Alp: ["α", "Alfa"], Bet: ["β", "Beta"], Gam: ["γ", "Gamma"], Del: ["δ", "Delta"],
-        Eps: ["ε", "Épsilon"], Zet: ["ζ", "Zeta"], Eta: ["η", "Eta"], The: ["θ", "Theta"],
-        Iot: ["ι", "Iota"], Kap: ["κ", "Kappa"], Lam: ["λ", "Lambda"], Mu: ["μ", "Mu"],
-        Nu: ["ν", "Ni"], Xi: ["ξ", "Xi"], Omi: ["ο", "Ómicron"], Pi: ["π", "Pi"],
-        Rho: ["ρ", "Rho"], Sig: ["σ", "Sigma"], Tau: ["τ", "Tau"], Ups: ["υ", "Ípsilon"],
-        Phi: ["φ", "Fi"], Chi: ["χ", "Ji"], Psi: ["ψ", "Psi"], Ome: ["ω", "Omega"],
+        Alp: ["α", "Alfa"],
+        Bet: ["β", "Beta"],
+        Gam: ["γ", "Gamma"],
+        Del: ["δ", "Delta"],
+        Eps: ["ε", "Épsilon"],
+        Zet: ["ζ", "Zeta"],
+        Eta: ["η", "Eta"],
+        The: ["θ", "Theta"],
+        Iot: ["ι", "Iota"],
+        Kap: ["κ", "Kappa"],
+        Lam: ["λ", "Lambda"],
+        Mu: ["μ", "Mu"],
+        Nu: ["ν", "Ni"],
+        Xi: ["ξ", "Xi"],
+        Omi: ["ο", "Ómicron"],
+        Pi: ["π", "Pi"],
+        Rho: ["ρ", "Rho"],
+        Sig: ["σ", "Sigma"],
+        Tau: ["τ", "Tau"],
+        Ups: ["υ", "Ípsilon"],
+        Phi: ["φ", "Fi"],
+        Chi: ["χ", "Ji"],
+        Psi: ["ψ", "Psi"],
+        Ome: ["ω", "Omega"],
       },
       /** Place of each letter in the Greek alphabet (same order as `greek`) */
       ordinals: [
-        "primera", "segunda", "tercera", "cuarta", "quinta", "sexta", "séptima", "octava",
-        "novena", "décima", "undécima", "duodécima", "decimotercera", "decimocuarta",
-        "decimoquinta", "decimosexta", "decimoséptima", "decimoctava", "decimonovena",
-        "vigésima", "vigesimoprimera", "vigesimosegunda", "vigesimotercera", "vigesimocuarta",
+        "primera",
+        "segunda",
+        "tercera",
+        "cuarta",
+        "quinta",
+        "sexta",
+        "séptima",
+        "octava",
+        "novena",
+        "décima",
+        "undécima",
+        "duodécima",
+        "decimotercera",
+        "decimocuarta",
+        "decimoquinta",
+        "decimosexta",
+        "decimoséptima",
+        "decimoctava",
+        "decimonovena",
+        "vigésima",
+        "vigesimoprimera",
+        "vigesimosegunda",
+        "vigesimotercera",
+        "vigesimocuarta",
       ],
       /** Superscripts for "Gamma² Velorum" */
       superscripts: ["⁰", "¹", "²", "³", "⁴", "⁵", "⁶", "⁷", "⁸", "⁹"],
@@ -822,9 +911,11 @@ export default {
       nameTitle: "Su nombre",
       catalogNameTitle: "Su nombre de catálogo",
       /** For a star with a proper name: "Su nombre de catálogo es α Carinae (Alfa Carinae)." */
-      catalogName: (written, long) => (written === long ? `Su nombre de catálogo es ${long}.` : `Su nombre de catálogo es ${written} (${long}).`),
+      catalogName: (written, long) =>
+        written === long ? `Su nombre de catálogo es ${long}.` : `Su nombre de catálogo es ${written} (${long}).`,
       noProperName: "No tiene nombre propio ni letra griega:",
-      greekLetter: (symbol, name, ordinal) => `${symbol} (${name.toLowerCase()}) es la ${ordinal} letra del alfabeto griego.`,
+      greekLetter: (symbol, name, ordinal) =>
+        `${symbol} (${name.toLowerCase()}) es la ${ordinal} letra del alfabeto griego.`,
       /** "de la Quilla", "de Orión", "del Centauro" (not "de el Centauro") */
       of: (constellation) => `de ${constellation}`.replace(/^de el /, "del "),
       superscript: (sup, ofConstellation) =>

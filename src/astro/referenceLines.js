@@ -70,9 +70,7 @@ export function eclipticLatitudeDeg(raDeg, decDeg, obliquityDeg) {
   const ra = raDeg * DEG_TO_RAD;
   const dec = decDeg * DEG_TO_RAD;
   const eps = obliquityDeg * DEG_TO_RAD;
-  return (
-    Math.asin(Math.sin(dec) * Math.cos(eps) - Math.cos(dec) * Math.sin(eps) * Math.sin(ra)) * RAD_TO_DEG
-  );
+  return Math.asin(Math.sin(dec) * Math.cos(eps) - Math.cos(dec) * Math.sin(eps) * Math.sin(ra)) * RAD_TO_DEG;
 }
 
 /**

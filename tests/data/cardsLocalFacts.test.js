@@ -27,7 +27,20 @@ const starCards = Object.entries(cards).filter(([key]) => starsById.has(key));
 const deepSkyById = new Map(read("data/deepsky.json").objects.map((o) => [o.id, o]));
 const deepSkyCards = Object.entries(cards).filter(([key]) => deepSkyById.has(key));
 
-const MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+const MONTHS = [
+  "enero",
+  "febrero",
+  "marzo",
+  "abril",
+  "mayo",
+  "junio",
+  "julio",
+  "agosto",
+  "septiembre",
+  "octubre",
+  "noviembre",
+  "diciembre",
+];
 
 /**
  * The month in which an object is highest at midnight (00:00 in Montevideo):

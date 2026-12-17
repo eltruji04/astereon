@@ -36,17 +36,23 @@ const LABEL_EVERY_HOURS = 3;
 // The date is a button that opens the date panel
 const EDIT_ICON =
   '<svg class="time-edit" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
-const PLAY_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+const PLAY_ICON =
+  '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
 const PAUSE_ICON =
   '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
 
-export function createTimePanel(element, { texts, location, getState, onChange, isPlaying = () => false, onPlay, onPickDate }) {
+export function createTimePanel(
+  element,
+  { texts, location, getState, onChange, isPlaying = () => false, onPlay, onPickDate },
+) {
   const t = texts.time;
   const clock = (date) => texts.formatTime(date, location.timeZone);
   // A date of another year says its year ("sáb 20 jul 1969")
   const yearOf = (date) => {
     const year = date.toLocaleDateString(texts.locale, { timeZone: location.timeZone, year: "numeric" });
-    return year === new Date().toLocaleDateString(texts.locale, { timeZone: location.timeZone, year: "numeric" }) ? "" : ` ${year}`;
+    return year === new Date().toLocaleDateString(texts.locale, { timeZone: location.timeZone, year: "numeric" })
+      ? ""
+      : ` ${year}`;
   };
   element.setAttribute("aria-label", t.panel);
   element.setAttribute("role", "group");
@@ -78,7 +84,9 @@ export function createTimePanel(element, { texts, location, getState, onChange, 
     const band = (from, to, className) =>
       `<div class="${className}" style="left:${pct(at(from))};width:${pct(at(to) - at(from))}"></div>`;
     const label = (date, word = "") =>
-      inView(date) ? `<span style="left:${pct(at(date))}">${clock(date)}${word ? `<br><small>${word}</small>` : ""}</span>` : "";
+      inView(date)
+        ? `<span style="left:${pct(at(date))}">${clock(date)}${word ? `<br><small>${word}</small>` : ""}</span>`
+        : "";
 
     const nights = nightsNear(time);
     const bands = [];
@@ -210,4 +218,3 @@ function minutesOfDay(text) {
   const [hours, minutes] = text.split(":").map(Number);
   return hours * 60 + minutes;
 }
-

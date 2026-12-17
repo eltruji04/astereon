@@ -45,11 +45,7 @@ export function createView(center) {
   // look (looking east, right is south). This also works looking straight up.
   const level = [Math.cos(az), -Math.sin(az), 0];
   // Up = right × forward
-  const levelUp = [
-    level[1] * forward[2],
-    -level[0] * forward[2],
-    level[0] * forward[1] - level[1] * forward[0],
-  ];
+  const levelUp = [level[1] * forward[2], -level[0] * forward[2], level[0] * forward[1] - level[1] * forward[0]];
   const roll = (center.rollDeg ?? 0) * DEG_TO_RAD;
   if (roll === 0) return { center, forward, right: level, up: levelUp };
   const cos = Math.cos(roll);

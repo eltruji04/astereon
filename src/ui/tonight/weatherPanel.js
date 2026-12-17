@@ -75,7 +75,10 @@ export function createWeatherPanel({ chip, panel }, { texts, location, getForeca
       `<span>${ICONS.cloud}${percent(hour.cloudPct)}</span>` +
       `<span>${ICONS.rain}${percent(hour.rainPct)}</span>` +
       `<span>${ICONS.temp}${degrees(hour.tempC)}</span>`;
-    chip.setAttribute("aria-label", t.chipLabel(clock(hour.time), percent(hour.cloudPct), percent(hour.rainPct), degrees(hour.tempC)));
+    chip.setAttribute(
+      "aria-label",
+      t.chipLabel(clock(hour.time), percent(hour.cloudPct), percent(hour.rainPct), degrees(hour.tempC)),
+    );
   }
 
   function renderPanel() {

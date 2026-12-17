@@ -1,0 +1,7 @@
+# Built files, data and documents are left as they are
+dist/
+public/
+scripts/
+tests/fixtures/
+package-lock.json
+*.md

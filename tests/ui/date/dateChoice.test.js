@@ -63,7 +63,13 @@ describe("daysInMonth", () => {
 describe("shiftYears", () => {
   it("keeps the day and time", () => {
     const date = zonedDate({ year: 2026, month: 12, day: 14, hour: 21, minute: 0 }, MVD);
-    expect(zonedParts(shiftYears(date, -100, MVD), MVD)).toMatchObject({ year: 1926, month: 12, day: 14, hour: 21, minute: 0 });
+    expect(zonedParts(shiftYears(date, -100, MVD), MVD)).toMatchObject({
+      year: 1926,
+      month: 12,
+      day: 14,
+      hour: 21,
+      minute: 0,
+    });
   });
 
   it("turns a 29th of February into the 28th when needed", () => {

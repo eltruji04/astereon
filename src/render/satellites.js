@@ -192,7 +192,12 @@ export function rightReach(id, angle) {
   const turn = angle + Math.PI / 2;
   let reach = 0;
   for (const [a, b, c, d] of allRects(shape)) {
-    for (const [x, y] of [[a, b], [c, b], [a, d], [c, d]]) {
+    for (const [x, y] of [
+      [a, b],
+      [c, b],
+      [a, d],
+      [c, d],
+    ]) {
       reach = Math.max(reach, ((x - cx) * Math.cos(turn) - (y - cy) * Math.sin(turn)) * scale);
     }
   }

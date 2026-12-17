@@ -67,7 +67,12 @@ describe("currentNotice: eclipses, conjunctions and meteor showers", () => {
   });
 
   it("a conjunction: from sunset that night until an hour after its best moment", () => {
-    const conjunction = { type: "conjunction", bodies: ["Moon", "Venus"], date: new Date("2027-01-20T01:00:00Z"), azDeg: 250 };
+    const conjunction = {
+      type: "conjunction",
+      bodies: ["Moon", "Venus"],
+      date: new Date("2027-01-20T01:00:00Z"),
+      azDeg: 250,
+    };
     const { sunset } = nightAround(conjunction.date, FING);
     expect(currentNotice([conjunction], at(sunset, -5), FING)).toBeNull();
     expect(currentNotice([conjunction], at(sunset, 5), FING)).toMatchObject({ kind: "tonight" });
@@ -76,7 +81,11 @@ describe("currentNotice: eclipses, conjunctions and meteor showers", () => {
 
   it("a meteor shower: from sunset until the sky gets light", () => {
     const night = nightAround(new Date("2026-12-14T03:00:00Z"), FING);
-    const shower = { type: "meteors", date: new Date("2026-12-14T05:39:00Z"), night: { from: night.darkFrom, to: night.darkTo } };
+    const shower = {
+      type: "meteors",
+      date: new Date("2026-12-14T05:39:00Z"),
+      night: { from: night.darkFrom, to: night.darkTo },
+    };
     expect(currentNotice([shower], at(night.sunset, -1), FING)).toBeNull();
     expect(currentNotice([shower], at(night.sunset, 1), FING)).toMatchObject({ kind: "tonight" });
     expect(currentNotice([shower], at(night.darkTo, 1), FING)).toBeNull();

@@ -147,8 +147,7 @@ function pathButtonHtml(texts, pathShown) {
 function template(info, content, texts, style, pathShown) {
   const facts = info.facts
     .map(
-      ({ label, value }) =>
-        `<div class="card-fact"><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`,
+      ({ label, value }) => `<div class="card-fact"><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`,
     )
     .join("");
   return `

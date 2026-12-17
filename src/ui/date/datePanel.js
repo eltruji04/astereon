@@ -29,9 +29,13 @@ const CLOSE_ICON =
   '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 export const CAMERA_ICON = svg('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', 22);
 const HISTORY_ICONS = {
-  launch: svg('<path d="M12 3c3 2.5 4.5 6 4 10l-2 3h-4l-2-3c-.5-4 1-7.5 4-10z"/><circle cx="12" cy="9.5" r="1.5"/><path d="M8.5 14l-2.5 3v2l3-1.5M15.5 14l2.5 3v2l-3-1.5M11 19l1 2.5 1-2.5"/>'),
+  launch: svg(
+    '<path d="M12 3c3 2.5 4.5 6 4 10l-2 3h-4l-2-3c-.5-4 1-7.5 4-10z"/><circle cx="12" cy="9.5" r="1.5"/><path d="M8.5 14l-2.5 3v2l3-1.5M15.5 14l2.5 3v2l-3-1.5M11 19l1 2.5 1-2.5"/>',
+  ),
   landing: svg('<path d="M8 4h8l1 6H7z"/><path d="M7 10l-3 8M17 10l3 8M3 18h3M18 18h3M12 10v4M3 21h18"/>'),
-  discovery: svg('<path d="M4 15l9-5 2 3.5-9 5z"/><path d="M13 10l3-1.7 2 3.5-3 1.7M8 17l-1 4M9.5 16.5l2.5 4.5"/><path d="M18 3l.6 1.4L20 5l-1.4.6L18 7l-.6-1.4L16 5l1.4-.6z"/>'),
+  discovery: svg(
+    '<path d="M4 15l9-5 2 3.5-9 5z"/><path d="M13 10l3-1.7 2 3.5-3 1.7M8 17l-1 4M9.5 16.5l2.5 4.5"/><path d="M18 3l.6 1.4L20 5l-1.4.6L18 7l-.6-1.4L16 5l1.4-.6z"/>',
+  ),
   event: svg('<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/>'),
 };
 
@@ -53,7 +57,10 @@ const escapeHtml = (text) =>
  * @param {() => string} options.placeText where the sky is seen from, for the subtitle
  * @returns {{open: () => void, close: () => void, update: () => void, readonly isOpen: boolean}}
  */
-export function createDatePanel(element, { texts, location, getSources, getState, onGo, onChoose, onMakeImage, placeText }) {
+export function createDatePanel(
+  element,
+  { texts, location, getSources, getState, onGo, onChoose, onMakeImage, placeText },
+) {
   const t = texts.specialDate;
   element.setAttribute("aria-labelledby", "date-title");
   const sheet = createSheet(element, { id: "date" });
@@ -79,7 +86,9 @@ export function createDatePanel(element, { texts, location, getSources, getState
 
   function renderPick() {
     const p = zonedParts(pickFrom, location.timeZone);
-    const months = t.months.map((name, i) => `<option value="${i + 1}"${i + 1 === p.month ? " selected" : ""}>${name}</option>`).join("");
+    const months = t.months
+      .map((name, i) => `<option value="${i + 1}"${i + 1 === p.month ? " selected" : ""}>${name}</option>`)
+      .join("");
     const pad = (value) => String(value).padStart(2, "0");
     element.innerHTML = `${header(t.pickTitle, t.pickHint(DATE_LIMITS.minYear, DATE_LIMITS.maxYear))}
       <div class="card-body date-body">
@@ -127,7 +136,10 @@ export function createDatePanel(element, { texts, location, getSources, getState
       return null;
     }
     const [hour, minute] = (field("time").value || "21:00").split(":").map(Number);
-    return zonedDate({ year, month: Number(field("month").value), day: Number(field("day").value), hour, minute }, location.timeZone);
+    return zonedDate(
+      { year, month: Number(field("month").value), day: Number(field("day").value), hour, minute },
+      location.timeZone,
+    );
   }
 
   function setFields(date) {

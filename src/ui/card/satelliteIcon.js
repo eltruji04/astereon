@@ -36,13 +36,21 @@ export function satelliteIconSvg(id, lit, style) {
   for (const [a, b, c, d] of shape.truss) parts.push(line(a, (b + d) / 2, c, (b + d) / 2, 1.6));
   for (const [a, b, c, d] of shape.lines) parts.push(line(a, b, c, d, 1.2));
   for (const panel of shape.panels) {
-    parts.push(box(panel, lit ? `fill="${color}" fill-opacity=".55" stroke="${color}" stroke-width="1"` : `fill="none" stroke="${color}" stroke-width="1.2"`));
+    parts.push(
+      box(
+        panel,
+        lit
+          ? `fill="${color}" fill-opacity=".55" stroke="${color}" stroke-width="1"`
+          : `fill="none" stroke="${color}" stroke-width="1.2"`,
+      ),
+    );
     const [a, b, c, d] = panel;
     if (!lit) continue;
     const long = d - b > c - a;
     for (let n = 1; n < shape.cells; n++) {
       const f = n / shape.cells;
-      if (long) parts.push(`<path d="M${X(a)} ${Y(b + (d - b) * f)}H${X(c)}" stroke="${cellColor}" stroke-width=".8"/>`);
+      if (long)
+        parts.push(`<path d="M${X(a)} ${Y(b + (d - b) * f)}H${X(c)}" stroke="${cellColor}" stroke-width=".8"/>`);
       else parts.push(`<path d="M${X(a + (c - a) * f)} ${Y(b)}V${Y(d)}" stroke="${cellColor}" stroke-width=".8"/>`);
     }
   }

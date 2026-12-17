@@ -36,8 +36,13 @@ describe("nameFromAnswer", () => {
   });
 
   it("falls back to a town, a village or a bigger area", () => {
-    expect(nameFromAnswer({ address: { village: "Aiguá", country: "Uruguay" } })).toEqual({ name: "Aiguá", country: "Uruguay" });
-    expect(nameFromAnswer({ address: { state: "Tierra del Fuego", country: "Argentina" } }).name).toBe("Tierra del Fuego");
+    expect(nameFromAnswer({ address: { village: "Aiguá", country: "Uruguay" } })).toEqual({
+      name: "Aiguá",
+      country: "Uruguay",
+    });
+    expect(nameFromAnswer({ address: { state: "Tierra del Fuego", country: "Argentina" } }).name).toBe(
+      "Tierra del Fuego",
+    );
     expect(nameFromAnswer({ error: "Unable to geocode" })).toBeNull();
   });
 });
@@ -45,17 +50,25 @@ describe("nameFromAnswer", () => {
 describe("findPlaceName", () => {
   it("says Montevideo there, without asking anyone", async () => {
     const fetchImpl = vi.fn();
-    expect(await findPlaceName(FING, texts, { fetchImpl, storage: memoryStorage() })).toMatchObject({ name: "Montevideo" });
+    expect(await findPlaceName(FING, texts, { fetchImpl, storage: memoryStorage() })).toMatchObject({
+      name: "Montevideo",
+    });
     expect(fetchImpl).not.toHaveBeenCalled();
   });
 
   it("asks OpenStreetMap once per place and keeps the answer", async () => {
     const storage = memoryStorage();
     const fetchImpl = answer(MADRID_ANSWER);
-    expect(await findPlaceName(MADRID, texts, { fetchImpl, storage })).toEqual({ name: "Madrid", country: "España", source: "osm" });
+    expect(await findPlaceName(MADRID, texts, { fetchImpl, storage })).toEqual({
+      name: "Madrid",
+      country: "España",
+      source: "osm",
+    });
     expect(await findPlaceName(MADRID, texts, { fetchImpl, storage })).toMatchObject({ name: "Madrid" });
     expect(fetchImpl).toHaveBeenCalledTimes(1);
-    expect(JSON.parse(storage.getItem(PLACE_NAMES_STORAGE_KEY))).toEqual({ "40.42,-3.70": { name: "Madrid", country: "España" } });
+    expect(JSON.parse(storage.getItem(PLACE_NAMES_STORAGE_KEY))).toEqual({
+      "40.42,-3.70": { name: "Madrid", country: "España" },
+    });
   });
 
   it("writes the coordinates when there is no answer", async () => {
@@ -67,6 +80,8 @@ describe("findPlaceName", () => {
       country: null,
       source: "coords",
     });
-    expect((await findPlaceName(MADRID, texts, { fetchImpl: answer({}, false), storage: memoryStorage() })).source).toBe("coords");
+    expect(
+      (await findPlaceName(MADRID, texts, { fetchImpl: answer({}, false), storage: memoryStorage() })).source,
+    ).toBe("coords");
   });
 });

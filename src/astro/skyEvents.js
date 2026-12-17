@@ -206,7 +206,11 @@ export function eclipseEvents(from, to, location) {
  */
 export function lunarEclipsesBetween(from, to) {
   const eclipses = [];
-  for (let lunar = SearchLunarEclipse(from); lunar.peak.date <= to; lunar = SearchLunarEclipse(lunar.peak.AddDays(10))) {
+  for (
+    let lunar = SearchLunarEclipse(from);
+    lunar.peak.date <= to;
+    lunar = SearchLunarEclipse(lunar.peak.AddDays(10))
+  ) {
     eclipses.push({
       type: "lunarEclipse",
       kind: lunar.kind, // "penumbral", "partial" or "total"
@@ -274,7 +278,8 @@ function bestVisibleMoment(a, b, near, location, observer) {
     const hb = Horizon(date, observer, pb.ra, pb.dec);
     if (ha.altitude < VISIBLE_ALT_DEG || hb.altitude < VISIBLE_ALT_DEG) continue;
     const sepDeg = separationDeg(pa, pb);
-    if (!best || sepDeg < best.sepDeg) best = { date, sepDeg, altDeg: (ha.altitude + hb.altitude) / 2, azDeg: ha.azimuth };
+    if (!best || sepDeg < best.sepDeg)
+      best = { date, sepDeg, altDeg: (ha.altitude + hb.altitude) / 2, azDeg: ha.azimuth };
   }
   return best;
 }

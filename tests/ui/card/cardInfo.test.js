@@ -6,9 +6,7 @@ import texts from "../../../src/i18n/es.js";
 import { satelliteRecord } from "../../../src/astro/satellites.js";
 import { cardInfo, sizeText } from "../../../src/ui/card/cardInfo.js";
 
-const { stars } = JSON.parse(
-  readFileSync(new URL("../../../public/data/stars.json", import.meta.url), "utf-8"),
-);
+const { stars } = JSON.parse(readFileSync(new URL("../../../public/data/stars.json", import.meta.url), "utf-8"));
 const { objects: deepSky } = JSON.parse(
   readFileSync(new URL("../../../public/data/deepsky.json", import.meta.url), "utf-8"),
 );

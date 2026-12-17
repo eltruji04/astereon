@@ -135,7 +135,11 @@ describe("satellite details", () => {
   });
 
   it("draws a trail around the moment", () => {
-    const track = satelliteTrack(records.iss, new Date("2026-12-11T04:24:00Z"), FING, { beforeS: 30, afterS: 30, stepS: 10 });
+    const track = satelliteTrack(records.iss, new Date("2026-12-11T04:24:00Z"), FING, {
+      beforeS: 30,
+      afterS: 30,
+      stepS: 10,
+    });
     expect(track).toHaveLength(7);
     expect(track[3].date.toISOString()).toBe("2026-12-11T04:24:00.000Z");
   });

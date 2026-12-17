@@ -218,9 +218,9 @@ export function buildTours({ date, location, stars, deepSky, constellations }) {
   }
 
   // The planets and the Moon
-  const planets = PLANET_IDS.map((id) => at({ kind: "body", id }, bodies.get(id), { faint: FAINT_PLANET_IDS.includes(id) })).filter(
-    high(MIN_ALT_DEG.planets),
-  );
+  const planets = PLANET_IDS.map((id) =>
+    at({ kind: "body", id }, bodies.get(id), { faint: FAINT_PLANET_IDS.includes(id) }),
+  ).filter(high(MIN_ALT_DEG.planets));
 
   // Stars: the brightest with a name, the nearest, and the colors
   const named = stars.filter((star) => star.name);

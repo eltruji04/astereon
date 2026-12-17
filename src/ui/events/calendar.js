@@ -97,7 +97,10 @@ function localDay(date, timeZone) {
 
 /** "20261212T233100Z": a moment in UTC, as calendars write it. */
 function compactUtc(date) {
-  return date.toISOString().replace(/\.\d{3}/, "").replace(/[-:]/g, "");
+  return date
+    .toISOString()
+    .replace(/\.\d{3}/, "")
+    .replace(/[-:]/g, "");
 }
 
 /** "20261223" and the day after, for all-day entries. */

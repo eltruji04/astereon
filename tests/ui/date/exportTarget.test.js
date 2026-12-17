@@ -19,13 +19,22 @@ describe("separationDeg and midpoint", () => {
 
 describe("importantTarget", () => {
   it("prefers an eclipse happening at that moment", () => {
-    const events = [{ type: "solarEclipse", begin: new Date("2027-02-06T14:00:00Z"), end: new Date("2027-02-06T16:30:00Z") }];
+    const events = [
+      { type: "solarEclipse", begin: new Date("2027-02-06T14:00:00Z"), end: new Date("2027-02-06T16:30:00Z") },
+    ];
     const bodies = [body("Sun", 40, 270, -26.7), body("Moon", 40, 270, -10, 0)];
-    expect(importantTarget({ date, bodies, events })).toMatchObject({ reason: "eclipse", ids: ["Sun"], altDeg: 40, azDeg: 270 });
+    expect(importantTarget({ date, bodies, events })).toMatchObject({
+      reason: "eclipse",
+      ids: ["Sun"],
+      altDeg: 40,
+      azDeg: 270,
+    });
   });
 
   it("does not choose an eclipse that has ended", () => {
-    const events = [{ type: "solarEclipse", begin: new Date("2027-02-06T10:00:00Z"), end: new Date("2027-02-06T12:00:00Z") }];
+    const events = [
+      { type: "solarEclipse", begin: new Date("2027-02-06T10:00:00Z"), end: new Date("2027-02-06T12:00:00Z") },
+    ];
     const bodies = [body("Sun", 40, 270, -26.7)];
     expect(importantTarget({ date, bodies, events }).reason).toBe("south");
   });
@@ -40,12 +49,21 @@ describe("importantTarget", () => {
   });
 
   it("skips a Moon that is almost new, or too low", () => {
-    expect(importantTarget({ date, bodies: [body("Moon", 30, 100, -5, 0.01), body("Saturn", 40, 20, 0.8)] }).ids).toEqual(["Saturn"]);
-    expect(importantTarget({ date, bodies: [body("Moon", 2, 100, -10, 0.9), body("Saturn", 40, 20, 0.8)] }).ids).toEqual(["Saturn"]);
+    expect(
+      importantTarget({ date, bodies: [body("Moon", 30, 100, -5, 0.01), body("Saturn", 40, 20, 0.8)] }).ids,
+    ).toEqual(["Saturn"]);
+    expect(
+      importantTarget({ date, bodies: [body("Moon", 2, 100, -10, 0.9), body("Saturn", 40, 20, 0.8)] }).ids,
+    ).toEqual(["Saturn"]);
   });
 
   it("takes the brightest planet high enough, never Uranus or Neptune", () => {
-    const bodies = [body("Saturn", 40, 20, 0.8), body("Venus", 8, 250, -4), body("Mars", 50, 120, 1.2), body("Uranus", 70, 0, 5.7)];
+    const bodies = [
+      body("Saturn", 40, 20, 0.8),
+      body("Venus", 8, 250, -4),
+      body("Mars", 50, 120, 1.2),
+      body("Uranus", 70, 0, 5.7),
+    ];
     expect(importantTarget({ date, bodies })).toMatchObject({ reason: "planet", ids: ["Saturn"] });
   });
 
@@ -55,7 +73,10 @@ describe("importantTarget", () => {
       { id: "Cru", altDeg: 20, azDeg: 170 },
       { id: "Sco", altDeg: 80, azDeg: 90 },
     ];
-    expect(importantTarget({ date, bodies: [], constellations })).toMatchObject({ reason: "constellation", ids: ["Ori"] });
+    expect(importantTarget({ date, bodies: [], constellations })).toMatchObject({
+      reason: "constellation",
+      ids: ["Ori"],
+    });
     expect(importantTarget({ date, bodies: [] })).toEqual({ altDeg: 45, azDeg: 180, reason: "south", ids: [] });
   });
 });

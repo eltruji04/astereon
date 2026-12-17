@@ -87,10 +87,12 @@ describe("buildTours: 16/12/2026, 22:30, from the FING", () => {
   it("the season: 8 highlights of December, every kind, each one with a card", () => {
     const season = byId(tours, "season");
     expect(season.stops).toHaveLength(MAX_STOPS.season);
-    for (const id of ["Saturn", "pleiades", "orion-nebula", "lmc", "sirius", "canopus"]) expect(ids(season)).toContain(id);
+    for (const id of ["Saturn", "pleiades", "orion-nebula", "lmc", "sirius", "canopus"])
+      expect(ids(season)).toContain(id);
     const kinds = new Set(season.stops.map((stop) => stop.target.kind));
     expect([...kinds].sort()).toEqual(["body", "deepsky", "star"]);
-    for (const { kind, id } of SEASON_HIGHLIGHTS) expect(cards[kind === "body" ? id.toLowerCase() : id], id).toBeDefined();
+    for (const { kind, id } of SEASON_HIGHLIGHTS)
+      expect(cards[kind === "body" ? id.toLowerCase() : id], id).toBeDefined();
   });
 
   it("the season goes around the sky in one sweep", () => {
@@ -102,20 +104,27 @@ describe("buildTours: 16/12/2026, 22:30, from the FING", () => {
   it("the planets tonight: the Moon, Saturn, and Uranus and Neptune for binoculars", () => {
     const planets = byId(tours, "planets");
     expect(ids(planets).sort()).toEqual(["Moon", "Neptune", "Saturn", "Uranus"]);
-    expect(planets.stops.filter((stop) => stop.faint).map((stop) => stop.target.id).sort()).toEqual(["Neptune", "Uranus"]);
+    expect(
+      planets.stops
+        .filter((stop) => stop.faint)
+        .map((stop) => stop.target.id)
+        .sort(),
+    ).toEqual(["Neptune", "Uranus"]);
   });
 
   it("the brightest stars, in order, Sirius first", () => {
     const brightest = byId(tours, "brightest").stops;
     expect(brightest[0].target.id).toBe("sirius");
     expect(brightest.map((stop) => stop.rank)).toEqual(brightest.map((_, i) => i + 1));
-    for (let i = 1; i < brightest.length; i++) expect(brightest[i].star.mag).toBeGreaterThanOrEqual(brightest[i - 1].star.mag);
+    for (let i = 1; i < brightest.length; i++)
+      expect(brightest[i].star.mag).toBeGreaterThanOrEqual(brightest[i - 1].star.mag);
   });
 
   it("the nearest stars, by distance, Sirius first (Alpha Centauri is too low)", () => {
     const nearest = byId(tours, "nearest").stops;
     expect(nearest[0].target.id).toBe("sirius");
-    for (let i = 1; i < nearest.length; i++) expect(nearest[i].star.distPc).toBeGreaterThanOrEqual(nearest[i - 1].star.distPc);
+    for (let i = 1; i < nearest.length; i++)
+      expect(nearest[i].star.distPc).toBeGreaterThanOrEqual(nearest[i - 1].star.distPc);
   });
 
   it("the colors, from the hottest star to the coolest", () => {
@@ -135,7 +144,10 @@ describe("buildTours: 16/12/2026, 22:30, from the FING", () => {
 
   it("a stop is where the sky draws it", () => {
     const sirius = byId(tours, "brightest").stops[0];
-    const expected = starToHorizontal(stars.find((s) => s.id === "sirius"), createSkyContext(NIGHT, FING));
+    const expected = starToHorizontal(
+      stars.find((s) => s.id === "sirius"),
+      createSkyContext(NIGHT, FING),
+    );
     expect(sirius.altDeg).toBeCloseTo(expected.altDeg, 6);
     expect(sirius.azDeg).toBeCloseTo(expected.azDeg, 6);
   });

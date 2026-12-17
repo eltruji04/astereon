@@ -65,7 +65,7 @@ const map = milkyWayFromPixels(readPng("../../public/data/milkyway.png"));
  * vol. 1, §1.5.3, eq. 1.5.11); its transpose goes back.
  */
 const A_G = [
-  [-0.0548755604, -0.873437090, -0.4838350155],
+  [-0.0548755604, -0.87343709, -0.4838350155],
   [0.4941094279, -0.44482963, 0.7469822445],
   [-0.867666149, -0.1980763734, 0.4559837762],
 ];
@@ -119,8 +119,12 @@ describe("milkyway.png", () => {
     // Nebula", oldid 1382650201)
     expect(sampleMilkyWay(map, "levels", 12.8333 * 15, -62.5)).toBeLessThan(0.5);
     // On both sides of it along the band, 8° away, there is Milky Way
-    expect(sampleMilkyWay(map, "levels", 12.8333 * 15 - 8 / Math.cos((62.5 * Math.PI) / 180), -62)).toBeGreaterThanOrEqual(1);
-    expect(sampleMilkyWay(map, "levels", 12.8333 * 15 + 8 / Math.cos((62.5 * Math.PI) / 180), -62)).toBeGreaterThanOrEqual(1);
+    expect(
+      sampleMilkyWay(map, "levels", 12.8333 * 15 - 8 / Math.cos((62.5 * Math.PI) / 180), -62),
+    ).toBeGreaterThanOrEqual(1);
+    expect(
+      sampleMilkyWay(map, "levels", 12.8333 * 15 + 8 / Math.cos((62.5 * Math.PI) / 180), -62),
+    ).toBeGreaterThanOrEqual(1);
   });
 
   it("has a glow that is the outlines blurred: smooth, never brighter than the brightest outline", () => {

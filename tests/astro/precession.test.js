@@ -31,7 +31,7 @@ describe("precession", () => {
     expect(result.decDeg).toBeCloseTo(dmsToDeg(49, 20, 54.54), 4);
   });
 
-  it("shifts stars by roughly 50\" per year (about 0.37° from 2000 to 2026)", () => {
+  it('shifts stars by roughly 50" per year (about 0.37° from 2000 to 2026)', () => {
     // A star on the celestial equator at RA 0h moves almost only in RA,
     // by about 3.07 s of time (46") per year.
     const jd2026 = JD_J2000 + 26.94 * 365.25;

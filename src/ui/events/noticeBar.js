@@ -127,7 +127,8 @@ export function createNoticeBar(element, { texts, location, getSources, onShow }
   function update() {
     const now = new Date();
     const notice = currentNotice(eventsNow(now), now, location, new Set(Object.keys(closed)));
-    const same = shown && notice && shown.id === notice.id && shown.kind === notice.kind && shown.minutes === notice.minutes;
+    const same =
+      shown && notice && shown.id === notice.id && shown.kind === notice.kind && shown.minutes === notice.minutes;
     if (!same && (shown || notice)) render(notice);
   }
 

@@ -110,7 +110,16 @@ describe("directionOf and groundAltDeg", () => {
 
 describe("sceneItems", () => {
   // A 10 m square building, 100 m north of us, 20 m tall
-  const box = { h: 20, b: 0, p: [[-5, 95], [5, 95], [5, 105], [-5, 105]] };
+  const box = {
+    h: 20,
+    b: 0,
+    p: [
+      [-5, 95],
+      [5, 95],
+      [5, 105],
+      [-5, 105],
+    ],
+  };
 
   it("keeps only the walls that face us (here, the south one)", () => {
     const walls = sceneItems({ buildings: [box], trees: [] }, 300);
@@ -125,7 +134,16 @@ describe("sceneItems", () => {
   });
 
   it("orders everything from farthest to nearest, for the painter's algorithm", () => {
-    const items = sceneItems({ buildings: [box], trees: [[0, 50, 10], [0, 300, 10]] }, 300);
+    const items = sceneItems(
+      {
+        buildings: [box],
+        trees: [
+          [0, 50, 10],
+          [0, 300, 10],
+        ],
+      },
+      300,
+    );
     const distances = items.map((item) => item.d);
     expect(distances).toEqual([...distances].sort((a, b) => b - a));
   });
@@ -133,7 +151,16 @@ describe("sceneItems", () => {
 
 describe("skylineOf", () => {
   it("rises to the top of a building, and stays flat elsewhere", () => {
-    const box = { h: 20, b: 0, p: [[-5, 95], [5, 95], [5, 105], [-5, 105]] };
+    const box = {
+      h: 20,
+      b: 0,
+      p: [
+        [-5, 95],
+        [5, 95],
+        [5, 105],
+        [-5, 105],
+      ],
+    };
     const skyline = skylineOf(sceneItems({ buildings: [box], trees: [] }, 300));
     // The south wall's top, straight north: atan((20 − 1.6) / 95)
     expect(skylineAltDeg(skyline, 0)).toBeCloseTo((Math.atan(18.4 / 95) * 180) / Math.PI, 1);
@@ -185,10 +212,13 @@ describe("landscape-fing.json", () => {
   it("has Torre Patria as the tallest building, behind the Facultad (east)", () => {
     // 26 floors × 3.2 m = 83.2 m, about 370 m away: atan(81.6 / 370) ≈ 12.4–12.7°
     const walls = items.filter((item) => item.kind === "wall");
-    const tallest = walls.reduce((best, wall) => {
-      const alt = directionOf(wall.a[0], wall.a[1], wall.top).altDeg;
-      return alt > best.alt ? { alt, az: directionOf(wall.a[0], wall.a[1], 0).azDeg } : best;
-    }, { alt: 0, az: 0 });
+    const tallest = walls.reduce(
+      (best, wall) => {
+        const alt = directionOf(wall.a[0], wall.a[1], wall.top).altDeg;
+        return alt > best.alt ? { alt, az: directionOf(wall.a[0], wall.a[1], 0).azDeg } : best;
+      },
+      { alt: 0, az: 0 },
+    );
     expect(tallest.alt).toBeGreaterThan(12);
     expect(tallest.alt).toBeLessThan(13.5);
     expect(tallest.az).toBeGreaterThan(90);

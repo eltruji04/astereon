@@ -52,7 +52,12 @@ describe("meteor shower maxima against the IMO calendars", () => {
   });
 
   it("tells how the Geminids look from Montevideo on the night of their maximum", () => {
-    const [gem] = meteorShowerEvents([shower("gem")], new Date("2026-12-11T12:00:00Z"), new Date("2026-12-31T00:00:00Z"), FING);
+    const [gem] = meteorShowerEvents(
+      [shower("gem")],
+      new Date("2026-12-11T12:00:00Z"),
+      new Date("2026-12-31T00:00:00Z"),
+      FING,
+    );
     // The radiant (δ = +33°) culminates at 90° − (34.9° + 33°) ≈ 22° over the north
     expect(gem.radiantMaxAltDeg).toBeGreaterThan(20);
     expect(gem.radiantMaxAltDeg).toBeLessThan(23);
@@ -65,7 +70,12 @@ describe("meteor shower maxima against the IMO calendars", () => {
 
   it("leaves out showers whose radiant never rises over Montevideo in the dark", () => {
     // Quadrantids (δ = +49°) and Ursids (δ = +76°): from 35° south they stay below the horizon
-    const events = meteorShowerEvents([shower("qua"), shower("urs")], new Date("2026-12-15T00:00:00Z"), new Date("2027-01-10T00:00:00Z"), FING);
+    const events = meteorShowerEvents(
+      [shower("qua"), shower("urs")],
+      new Date("2026-12-15T00:00:00Z"),
+      new Date("2027-01-10T00:00:00Z"),
+      FING,
+    );
     expect(events).toEqual([]);
   });
 });
@@ -111,7 +121,10 @@ describe("eclipses against NASA", () => {
   it.each(nasa.lunar.map((e) => [e.date, e]))("lunar eclipse of %s: middle and length", (date, want) => {
     // NASA gives Terrestrial Time (TD): UT = TD − ΔT
     const greatestUtc = new Date(new Date(want.greatestTd) - want.deltaTSeconds * 1000);
-    const [eclipse] = lunarEclipsesBetween(new Date(new Date(date) - 2 * 86_400_000), new Date(new Date(date).getTime() + 2 * 86_400_000));
+    const [eclipse] = lunarEclipsesBetween(
+      new Date(new Date(date) - 2 * 86_400_000),
+      new Date(new Date(date).getTime() + 2 * 86_400_000),
+    );
     expect(eclipse.kind).toBe(want.kind);
     expect(minutesApart(eclipse.date, greatestUtc)).toBeLessThan(2);
     expect(Math.abs((eclipse.end - eclipse.begin) / MINUTE_MS - want.penumbralDurationMinutes)).toBeLessThan(2);
@@ -161,7 +174,14 @@ describe("skyEvents", () => {
     const from = new Date("2026-12-11T12:00:00Z");
     const events = skyEvents(from, FING, { showers, issRecord: iss });
     const types = new Set(events.map((e) => e.type));
-    expect([...types].sort()).toEqual(["conjunction", "issPass", "lunarEclipse", "meteors", "moonPhase", "solarEclipse"]);
+    expect([...types].sort()).toEqual([
+      "conjunction",
+      "issPass",
+      "lunarEclipse",
+      "meteors",
+      "moonPhase",
+      "solarEclipse",
+    ]);
     for (let i = 1; i < events.length; i++) expect(events[i].date >= events[i - 1].date).toBe(true);
     expect(events.at(-1).date - from).toBeLessThan(91 * 86_400_000);
   });

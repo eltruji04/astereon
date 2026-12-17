@@ -64,8 +64,7 @@ export function tonightSky(date, location, { showers = [], issRecord = null } = 
   const night = nightAround(date, location);
   const samples = sampleNight(night, location);
 
-  const visible = (sample, body) =>
-    sample.sun.altDeg <= DARK_ENOUGH_SUN_ALT_DEG && body.altDeg >= VISIBLE_MIN_ALT_DEG;
+  const visible = (sample, body) => sample.sun.altDeg <= DARK_ENOUGH_SUN_ALT_DEG && body.altDeg >= VISIBLE_MIN_ALT_DEG;
 
   // Planets: when they can be seen, brightest first
   const planets = [];
@@ -188,4 +187,3 @@ function eventsTonight(night, location, { showers, issRecord }) {
   }
   return events.sort((a, b) => a.date - b.date);
 }
-

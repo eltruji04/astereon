@@ -63,13 +63,19 @@ const ICONS = {
   // A globe with its equator; the Sun on a tilted path; an arc over
   // the horizon through the zenith; circles and lines of the grid
   equator: svg('<circle cx="12" cy="12" r="8.5"/><path d="M2 12h20"/><path d="M12 3.5v2M12 18.5v2"/>'),
-  ecliptic: svg('<path d="M2.5 18.5L21.5 5.5"/><circle cx="12" cy="12" r="3.2"/><circle cx="5.5" cy="16.4" r="1"/><circle cx="18.5" cy="7.6" r="1"/>'),
+  ecliptic: svg(
+    '<path d="M2.5 18.5L21.5 5.5"/><circle cx="12" cy="12" r="3.2"/><circle cx="5.5" cy="16.4" r="1"/><circle cx="18.5" cy="7.6" r="1"/>',
+  ),
   meridian: svg('<path d="M2 19h20M4 19a8 8 0 0116 0"/><circle cx="12" cy="11" r="1.6"/>'),
-  altAzGrid: svg('<path d="M2 19h20M5 19a7 7 0 0114 0M8.5 19a3.5 3.5 0 017 0M12 8v11M6.5 12.5L9.6 16M17.5 12.5L14.4 16"/>'),
+  altAzGrid: svg(
+    '<path d="M2 19h20M5 19a7 7 0 0114 0M8.5 19a3.5 3.5 0 017 0M12 8v11M6.5 12.5L9.6 16M17.5 12.5L14.4 16"/>',
+  ),
   landscape: svg('<path d="M2 20h20M4 20v-6h4v6M10 20V7h5v13M17 20v-9h3v9"/>'),
   skyColor: svg('<path d="M3 18h18M7 18a5 5 0 0110 0M12 5v3M5.6 8.6l2 2M18.4 8.6l-2 2M3 13.5h2M19 13.5h2"/>'),
   // Buildings under the glow of their lights
-  city: svg('<path d="M2 21h20M5 21v-6h4v6M10 21v-9h4v9M15 21v-5h4v5"/><path d="M4 9.5a10 10 0 0116 0M7 6.5a7.5 7.5 0 0110 0" stroke-dasharray="1.6 2.2"/>'),
+  city: svg(
+    '<path d="M2 21h20M5 21v-6h4v6M10 21v-9h4v9M15 21v-5h4v5"/><path d="M4 9.5a10 10 0 0116 0M7 6.5a7.5 7.5 0 0110 0" stroke-dasharray="1.6 2.2"/>',
+  ),
   night: svg(
     '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
   ),
@@ -131,7 +137,8 @@ export function createLayersPanel(
   /** Name and description of a button. Far from Montevideo the landscape is a flat ground. */
   const item = (id) => {
     if (id === "night") return t.night;
-    if (id === "landscape" && !hasLandscape(getPlace().location)) return { ...t.items.landscape, description: t.flatGround };
+    if (id === "landscape" && !hasLandscape(getPlace().location))
+      return { ...t.items.landscape, description: t.flatGround };
     // What the city's lights leave at this place
     const city = id === "city" ? getCitySky() : null;
     if (city) return { ...t.items.city, description: `${t.items.city.description} ${t.cityHere(city)}` };

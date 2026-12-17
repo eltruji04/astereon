@@ -19,7 +19,10 @@ const svg = (paths, size = 20) =>
 
 /** A winding route between two points: the tours' button. */
 export const tourIcon = (size = 20) =>
-  svg('<circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h6a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h6"/>', size);
+  svg(
+    '<circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h6a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h6"/>',
+    size,
+  );
 
 /** One line icon per tour, in the style of the layers buttons. */
 const ICONS = {
@@ -27,10 +30,16 @@ const ICONS = {
     '<path d="M12 3l1.8 4.6 4.9.3-3.8 3.1 1.2 4.8L12 13.2 7.9 15.8l1.2-4.8-3.8-3.1 4.9-.3z"/><path d="M5 20h14"/>',
     22,
   ),
-  planets: svg('<circle cx="12" cy="12" r="4.5"/><path d="M3.5 14.5c-1 1.8 1.6 3 5.6 2.2 4.5-.9 9.4-3.6 11-6.2 1-1.7-.4-2.8-3.3-2.6"/>'),
+  planets: svg(
+    '<circle cx="12" cy="12" r="4.5"/><path d="M3.5 14.5c-1 1.8 1.6 3 5.6 2.2 4.5-.9 9.4-3.6 11-6.2 1-1.7-.4-2.8-3.3-2.6"/>',
+  ),
   brightest: svg('<path d="M12 4v16M4 12h16M6.5 6.5l11 11M17.5 6.5l-11 11"/>'),
-  nearest: svg('<circle cx="5" cy="12" r="2"/><circle cx="18" cy="12" r="3"/><path d="M8.5 12h5" stroke-dasharray="2 2"/>'),
-  deepsky: svg('<ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-25 12 12)"/><circle cx="12" cy="12" r="1.5"/>'),
+  nearest: svg(
+    '<circle cx="5" cy="12" r="2"/><circle cx="18" cy="12" r="3"/><path d="M8.5 12h5" stroke-dasharray="2 2"/>',
+  ),
+  deepsky: svg(
+    '<ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-25 12 12)"/><circle cx="12" cy="12" r="1.5"/>',
+  ),
   colors: svg('<circle cx="7" cy="9" r="3"/><circle cx="17" cy="9" r="3"/><circle cx="12" cy="17" r="3"/>'),
   pole: svg('<circle cx="12" cy="12" r="9"/><path d="M12 7l2.5 5L12 17l-2.5-5z"/>'),
 };

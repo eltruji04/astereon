@@ -257,7 +257,9 @@ body.pointing .point-button {
   /* Light with a thin dark edge: visible over the night, the blue day sky and the camera */
   border: 2px solid var(--color-text);
   border-radius: 50%;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 35%), inset 0 0 0 1px rgb(0 0 0 / 35%);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 35%),
+    inset 0 0 0 1px rgb(0 0 0 / 35%);
   opacity: 0.85;
 }
 .point-reticle::before,

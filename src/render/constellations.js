@@ -123,9 +123,7 @@ export function drawConstellationNames(ctx, size, frame, constellations, sky, st
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   // The chosen one first, then the most prominent: they keep their place if names collide
-  const ordered = [...constellations].sort(
-    (a, b) => (b.id === selectedId) - (a.id === selectedId) || a.rank - b.rank,
-  );
+  const ordered = [...constellations].sort((a, b) => (b.id === selectedId) - (a.id === selectedId) || a.rank - b.rank);
   for (const constellation of ordered) {
     const chosen = constellation.id === selectedId;
     if (!chosen && !showsName(constellation.rank, pxPerDeg, style.label.minPxPerDeg)) continue;
@@ -146,7 +144,10 @@ export function drawConstellationNames(ctx, size, frame, constellations, sky, st
           // (one pixel is about 1/pxPerDeg degrees of altitude)
           hidden: isHidden(altDeg - (shift + NAME_HEIGHT_PX / 2) / pxPerDeg, azDeg),
         }))
-        .filter(({ box, hidden }) => !hidden && box.x >= 0 && box.x + box.w <= size.width && box.y >= 0 && box.y + box.h <= size.height);
+        .filter(
+          ({ box, hidden }) =>
+            !hidden && box.x >= 0 && box.x + box.w <= size.width && box.y >= 0 && box.y + box.h <= size.height,
+        );
       const spot = spots.find(({ box }) => !used.some((t) => overlaps(box, t))) ?? (chosen ? spots[0] : null);
       if (!spot) continue;
       used.push(spot.box);

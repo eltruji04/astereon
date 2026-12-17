@@ -13,9 +13,7 @@ import { FING } from "../../src/astro/location.js";
 import { toObserver } from "../../src/astro/solarSystem.js";
 import { fitView } from "../../src/render/projection.js";
 
-const horizons = JSON.parse(
-  readFileSync(new URL("../fixtures/horizons-orientation.json", import.meta.url), "utf8"),
-);
+const horizons = JSON.parse(readFileSync(new URL("../fixtures/horizons-orientation.json", import.meta.url), "utf8"));
 const wrap = (deg) => ((((deg + 180) % 360) + 360) % 360) - 180;
 const toRad = Math.PI / 180;
 

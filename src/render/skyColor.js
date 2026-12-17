@@ -116,7 +116,8 @@ export function skyColorAt(colors, upSin, sunCos, sunAltDeg, shape) {
   const h = (1 - Math.max(0, upSin)) ** shape.horizonPower; // 1 at the horizon, 0 straight up
   let g = Math.exp(-(1 - sunCos) * shape.glowSpread) * (0.35 + 0.65 * h);
   // The bright aureole right around the Sun, while it is up or just set
-  if (sunAltDeg > shape.aureole.untilSunAltDeg) g += Math.exp(-(1 - sunCos) * shape.aureole.spread) * shape.aureole.strength;
+  if (sunAltDeg > shape.aureole.untilSunAltDeg)
+    g += Math.exp(-(1 - sunCos) * shape.aureole.spread) * shape.aureole.strength;
   return mixColor(mixColor(colors.zenith, colors.horizon, h), colors.glow, Math.min(1, g));
 }
 

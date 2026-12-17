@@ -1,11 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  j2000Axes,
-  milkyWayFromPixels,
-  sampleMilkyWay,
-  starDust,
-  vectorToJ2000,
-} from "../../src/astro/milkyWay.js";
+import { j2000Axes, milkyWayFromPixels, sampleMilkyWay, starDust, vectorToJ2000 } from "../../src/astro/milkyWay.js";
 import { createSkyContext, starToHorizontal } from "../../src/astro/coordinates.js";
 import { FING } from "../../src/astro/location.js";
 
@@ -19,13 +13,17 @@ const toVector = ({ altDeg, azDeg }) => {
 /** A tiny map: 8 × 4 pixels, with given red and green values (0 to 255). */
 function tinyMap(red, green = red) {
   const data = new Uint8Array(8 * 4 * 4);
-  for (let i = 0; i < 32; i++) data.set([red(i % 8, Math.floor(i / 8)), green(i % 8, Math.floor(i / 8)), 0, 255], i * 4);
+  for (let i = 0; i < 32; i++)
+    data.set([red(i % 8, Math.floor(i / 8)), green(i % 8, Math.floor(i / 8)), 0, 255], i * 4);
   return milkyWayFromPixels({ width: 8, height: 4, data });
 }
 
 describe("milkyWayFromPixels", () => {
   it("reads the outlines from red and the glow from green, from 0 to 5", () => {
-    const map = tinyMap(() => 255, () => 51);
+    const map = tinyMap(
+      () => 255,
+      () => 51,
+    );
     expect(map.levels[0]).toBeCloseTo(5, 6);
     expect(map.glow[0]).toBeCloseTo(1, 6);
   });

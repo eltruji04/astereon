@@ -35,7 +35,9 @@ describe("leadSentences", () => {
   });
 
   it("does not cut inside a number or before a lowercase word", () => {
-    expect(leadSentences("Tiene 4.500 millones de años. Es una estrella.")).toBe("Tiene 4.500 millones de años. Es una estrella.");
+    expect(leadSentences("Tiene 4.500 millones de años. Es una estrella.")).toBe(
+      "Tiene 4.500 millones de años. Es una estrella.",
+    );
     expect(leadSentences("Está a 160.000 años luz. Se ve.")).toBe("Está a 160.000 años luz. Se ve.");
   });
 
@@ -55,19 +57,23 @@ describe("stopText", () => {
     expect(nebula.kind).toBe("Nebulosa");
     expect(nebula.where).toMatch(/^hacia el noreste · \d+° de altura$/);
     expect(nebula.why).toMatch(/^La Nebulosa de Orión es una nube enorme de gas/);
-    expect(nebula.why).toMatch(/Su mejor momento esta noche: a las 00:\d\d, cuando llega a lo más alto \(60° de altura\)\.$/);
+    expect(nebula.why).toMatch(
+      /Su mejor momento esta noche: a las 00:\d\d, cuando llega a lo más alto \(60° de altura\)\.$/,
+    );
     expect(nebula.hasCard).toBe(true);
   });
 
   it("says the time when the sky shows another one", () => {
-    expect(stopText(tour("season"), tour("season").stops[0], tour("season").stops[0], { ...context, simulated: true }).where).toMatch(
-      / · a las 22:30$/,
-    );
+    expect(
+      stopText(tour("season"), tour("season").stops[0], tour("season").stops[0], { ...context, simulated: true }).where,
+    ).toMatch(/ · a las 22:30$/);
   });
 
   it("the brightest: the rank and the magnitude, with a real minus sign", () => {
     expect(textOf("brightest", "sirius").why).toMatch(/^La más brillante de las que se ven ahora: magnitud −1,4 /);
-    expect(textOf("brightest", "canopus").why).toMatch(/^La 2\.ª más brillante de las que se ven ahora: magnitud −0,6\./);
+    expect(textOf("brightest", "canopus").why).toMatch(
+      /^La 2\.ª más brillante de las que se ven ahora: magnitud −0,6\./,
+    );
   });
 
   it("the nearest: the distance and when its light left", () => {
@@ -102,7 +108,12 @@ describe("stopText", () => {
 
 describe("tourSummary", () => {
   const summary = (id) =>
-    tourSummary(tour(id), (stop) => stop.target.id, { texts, date: NIGHT, timeZone: FING.timeZone, latDeg: FING.latDeg });
+    tourSummary(tour(id), (stop) => stop.target.id, {
+      texts,
+      date: NIGHT,
+      timeZone: FING.timeZone,
+      latDeg: FING.latDeg,
+    });
 
   it("names the season after the month of the place", () => {
     expect(summary("season").name).toBe("El cielo de diciembre");

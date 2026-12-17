@@ -231,12 +231,7 @@ export function drawSky(ctx, size, scene) {
     if (!point) continue;
     const radius = starRadius(star.mag, style.star.sizes);
     const reach = radius * (style.star.halo ? 4 : 1);
-    if (
-      point.x < -reach ||
-      point.y < -reach ||
-      point.x > size.width + reach ||
-      point.y > size.height + reach
-    ) {
+    if (point.x < -reach || point.y < -reach || point.x > size.width + reach || point.y > size.height + reach) {
       continue; // off screen
     }
 
@@ -282,27 +277,45 @@ export function drawSky(ctx, size, scene) {
   const selectedBodyId = selected?.kind === "body" ? selected.id : null;
   if (layers.planets) {
     hits.push(
-      ...drawBodies(ctx, size, frame, bodies.filter(
-        // The Sun and the Moon always; planets once the sky is dark enough for them
-        (body) => body.id === "Sun" || body.id === "Moon" || body.mag < cityLimitMag || isSelected("body", body.id),
-      ), style.bodies, texts.bodies, {
-        date,
-        observer,
-        // The Moon's earthshine shows only in a dark sky (fully from magnitude 4 on)
-        darkSky: Math.min(1, Math.max(0, (limitMag - 1) / 3)),
-        selectedId: selectedBodyId,
-        showNames: layers.names,
-        belowHorizon: !layers.landscape,
-        isHidden: hidden,
-      }),
+      ...drawBodies(
+        ctx,
+        size,
+        frame,
+        bodies.filter(
+          // The Sun and the Moon always; planets once the sky is dark enough for them
+          (body) => body.id === "Sun" || body.id === "Moon" || body.mag < cityLimitMag || isSelected("body", body.id),
+        ),
+        style.bodies,
+        texts.bodies,
+        {
+          date,
+          observer,
+          // The Moon's earthshine shows only in a dark sky (fully from magnitude 4 on)
+          darkSky: Math.min(1, Math.max(0, (limitMag - 1) / 3)),
+          selectedId: selectedBodyId,
+          showNames: layers.names,
+          belowHorizon: !layers.landscape,
+          isHidden: hidden,
+        },
+      ),
     );
   }
 
   // The trails (under the names, the ground and the landscape) and the chosen object's path
   if (trails) {
     const ratio = ctx.getTransform().a;
-    const key = [view.azDeg, view.altDeg, view.fovDeg, size.width, size.height, style.background,
-      observer.latDeg, observer.lonDeg, layers.stars, layers.planets].join("|");
+    const key = [
+      view.azDeg,
+      view.altDeg,
+      view.fovDeg,
+      size.width,
+      size.height,
+      style.background,
+      observer.latDeg,
+      observer.lonDeg,
+      layers.stars,
+      layers.planets,
+    ].join("|");
     prepareTrails(trails, key, date, Math.round(size.width * ratio), Math.round(size.height * ratio));
     if (trails.recording) {
       for (const hit of hits) {
@@ -319,12 +332,20 @@ export function drawSky(ctx, size, scene) {
   // Satellites go over everything else in the sky: they are much closer
   if (layers.satellites && scene.satellites?.length) {
     hits.push(
-      ...drawSatellites(ctx, size, frame, satellitesAt(scene.satellites, date, observer), style.satellites, texts.satellites.short, {
-        selectedId: selected?.kind === "satellite" ? selected.id : null,
-        showNames: layers.names,
-        belowHorizon: !layers.landscape,
-        isHidden: hidden,
-      }),
+      ...drawSatellites(
+        ctx,
+        size,
+        frame,
+        satellitesAt(scene.satellites, date, observer),
+        style.satellites,
+        texts.satellites.short,
+        {
+          selectedId: selected?.kind === "satellite" ? selected.id : null,
+          showNames: layers.names,
+          belowHorizon: !layers.landscape,
+          isHidden: hidden,
+        },
+      ),
     );
   }
 
@@ -346,7 +367,12 @@ export function drawSky(ctx, size, scene) {
           h: 18,
         }))
     : [];
-  for (const label of placeLabels(unselected, (text) => ctx.measureText(text).width, style.bodies.label.gap, bodyNameBoxes)) {
+  for (const label of placeLabels(
+    unselected,
+    (text) => ctx.measureText(text).width,
+    style.bodies.label.gap,
+    bodyNameBoxes,
+  )) {
     ctx.fillText(label.text, label.x, label.y);
     starNameBoxes.push({ x: label.x, y: label.y - 8, w: ctx.measureText(label.text).width, h: 16 });
   }
@@ -410,8 +436,7 @@ export function drawSky(ctx, size, scene) {
   }
   drawCardinals(ctx, size, frame, texts.cardinals, style.cardinals);
 
-  const selectedHit =
-    selected && hits.find((hit) => hit.kind === selected.kind && hit.id === selected.id);
+  const selectedHit = selected && hits.find((hit) => hit.kind === selected.kind && hit.id === selected.id);
   if (selectedHit) {
     drawSelection(ctx, size, selectedHit, style.selection, selectionLabel(selectedHit, texts));
   } else if (

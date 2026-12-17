@@ -36,7 +36,13 @@ describe("serviceWorkerCode", () => {
 
   it("keeps everything but the photos", () => {
     const { precache } = serviceWorkerCode(fakeSite(SITE), "/astereon/");
-    expect(precache).toEqual(["assets/index-abc.js", "data/news.json", "data/satellites.json", "data/stars.json", "index.html"]);
+    expect(precache).toEqual([
+      "assets/index-abc.js",
+      "data/news.json",
+      "data/satellites.json",
+      "data/stars.json",
+      "index.html",
+    ]);
   });
 
   it("makes a worker that runs, with its values and rules", () => {

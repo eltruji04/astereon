@@ -7,16 +7,9 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { DEG_TO_RAD, RAD_TO_DEG } from "../../src/astro/angles.js";
 import { FING } from "../../src/astro/location.js";
-import {
-  BODY_IDS,
-  bodyPosition,
-  solarSystemPositions,
-  toObserver,
-} from "../../src/astro/solarSystem.js";
+import { BODY_IDS, bodyPosition, solarSystemPositions, toObserver } from "../../src/astro/solarSystem.js";
 
-const horizons = JSON.parse(
-  readFileSync(new URL("../fixtures/horizons-positions.json", import.meta.url), "utf-8"),
-);
+const horizons = JSON.parse(readFileSync(new URL("../fixtures/horizons-positions.json", import.meta.url), "utf-8"));
 const observer = toObserver(FING);
 
 /** Accuracy goal from the project doc. */
@@ -27,8 +20,7 @@ function separationDeg(a, b) {
   const alt1 = a.altDeg * DEG_TO_RAD;
   const alt2 = b.altDeg * DEG_TO_RAD;
   const cosSep =
-    Math.sin(alt1) * Math.sin(alt2) +
-    Math.cos(alt1) * Math.cos(alt2) * Math.cos((a.azDeg - b.azDeg) * DEG_TO_RAD);
+    Math.sin(alt1) * Math.sin(alt2) + Math.cos(alt1) * Math.cos(alt2) * Math.cos((a.azDeg - b.azDeg) * DEG_TO_RAD);
   return Math.acos(Math.min(1, cosSep)) * RAD_TO_DEG;
 }
 

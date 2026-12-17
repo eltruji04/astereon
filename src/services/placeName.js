@@ -45,7 +45,8 @@ export function reverseUrl({ latDeg, lonDeg }, lang = "es") {
  */
 export function nameFromAnswer(answer) {
   const a = answer?.address ?? {};
-  const name = a.city ?? a.town ?? a.village ?? a.municipality ?? a.county ?? a.state ?? a.country ?? answer?.name ?? null;
+  const name =
+    a.city ?? a.town ?? a.village ?? a.municipality ?? a.county ?? a.state ?? a.country ?? answer?.name ?? null;
   if (!name) return null;
   return { name, country: a.country && a.country !== name ? a.country : null };
 }
@@ -66,7 +67,11 @@ function readCache(storage) {
  * @param {object} [deps] for the tests
  * @returns {Promise<{name: string, country: string | null, source: "montevideo" | "osm" | "coords"}>}
  */
-export async function findPlaceName(location, texts, { fetchImpl = globalThis.fetch, storage = globalThis.localStorage } = {}) {
+export async function findPlaceName(
+  location,
+  texts,
+  { fetchImpl = globalThis.fetch, storage = globalThis.localStorage } = {},
+) {
   if (hasLandscape(location)) return { name: texts.place.names.montevideo, country: null, source: "montevideo" };
   const cache = readCache(storage);
   const key = cacheKey(location);

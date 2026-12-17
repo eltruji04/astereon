@@ -8,7 +8,13 @@ const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "
 const { stars } = read("../../../public/data/stars.json");
 const { constellations } = read("../../../public/data/constellations.json");
 const { objects: deepSky } = read("../../../public/data/deepsky.json");
-const index = buildSearchIndex(stars, BODY_IDS.map((id) => ({ id })), texts, constellations, deepSky);
+const index = buildSearchIndex(
+  stars,
+  BODY_IDS.map((id) => ({ id })),
+  texts,
+  constellations,
+  deepSky,
+);
 const names = (query) => searchObjects(index, query).map((entry) => entry.name);
 
 describe("normalize", () => {
@@ -48,7 +54,11 @@ describe("searchObjects", () => {
   });
 
   it("works before the constellations load", () => {
-    const early = buildSearchIndex(stars, BODY_IDS.map((id) => ({ id })), texts);
+    const early = buildSearchIndex(
+      stars,
+      BODY_IDS.map((id) => ({ id })),
+      texts,
+    );
     expect(early.some((entry) => entry.kind === "constellation")).toBe(false);
   });
 

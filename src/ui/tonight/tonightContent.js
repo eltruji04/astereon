@@ -108,7 +108,10 @@ export function skyHighlights(sky, texts, location) {
       moon.set && moon.set > from && !moon.rise
         ? t.moonSets(clock(moon.set), direction(best.azDeg))
         : t.moonDetail(clock(from), clock(to), direction(best.azDeg));
-    add(from, TONIGHT_ICONS.moon, t.moonTitle(moon.waxing, number(moon.litPct)), detail, best.date, { kind: "body", id: "Moon" });
+    add(from, TONIGHT_ICONS.moon, t.moonTitle(moon.waxing, number(moon.litPct)), detail, best.date, {
+      kind: "body",
+      id: "Moon",
+    });
   }
   for (const planet of sky.planets) {
     const { from, to, best } = planet;
@@ -120,7 +123,15 @@ export function skyHighlights(sky, texts, location) {
     const { title, detail } = describeEvent(event, texts, location);
     // ISS passes and eclipses already say their times
     const timed = event.type === "issPass" || event.type.endsWith("Eclipse");
-    add(event.date, EVENT_ICONS[event.type], title, timed ? detail : `${clock(event.date)} · ${detail}`, event.date, eventTarget(event), event);
+    add(
+      event.date,
+      EVENT_ICONS[event.type],
+      title,
+      timed ? detail : `${clock(event.date)} · ${detail}`,
+      event.date,
+      eventTarget(event),
+      event,
+    );
   }
   entries.sort((a, b) => a.from - b.from);
   const items = entries.map(({ date, target, event }) => ({ date, target, event }));

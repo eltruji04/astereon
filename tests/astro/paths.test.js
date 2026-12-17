@@ -33,7 +33,11 @@ describe("samplePath", () => {
     // the path is within 5 minutes (one step) of it, at the same altitude
     const path = samplePath(canopusAt, night.sunset, night.sunrise);
     const highest = path.reduce((a, b) => (b.altDeg > a.altDeg ? b : a));
-    const culmination = nearestCulmination({ kind: "star", raHours: canopus.raHours, decDeg: canopus.decDeg }, TONIGHT, FING);
+    const culmination = nearestCulmination(
+      { kind: "star", raHours: canopus.raHours, decDeg: canopus.decDeg },
+      TONIGHT,
+      FING,
+    );
     expect(Math.abs(highest.date - culmination.date)).toBeLessThanOrEqual(PATH_STEP_MS);
     expect(highest.altDeg).toBeCloseTo(culmination.altDeg, 1);
   });
@@ -57,7 +61,11 @@ describe("wholeHours", () => {
 
   it("works where the clock is half an hour off from UTC (India, UTC+5:30)", () => {
     const hours = wholeHours(new Date("2026-12-13T00:00:00Z"), new Date("2026-12-13T03:00:00Z"), "Asia/Kolkata");
-    expect(hours.map((h) => h.date.toISOString())).toEqual(["2026-12-13T00:30:00.000Z", "2026-12-13T01:30:00.000Z", "2026-12-13T02:30:00.000Z"]);
+    expect(hours.map((h) => h.date.toISOString())).toEqual([
+      "2026-12-13T00:30:00.000Z",
+      "2026-12-13T01:30:00.000Z",
+      "2026-12-13T02:30:00.000Z",
+    ]);
     expect(hours.map((h) => h.hour)).toEqual([6, 7, 8]);
   });
 });

@@ -57,7 +57,13 @@ describe("parseForecast and hourAt", () => {
 
   it("finds tonight at 22:00 in Montevideo (01:00 UTC)", () => {
     const hour = hourAt(forecast, new Date("2026-12-12T01:00:00Z"));
-    expect(hour).toEqual({ time: new Date("2026-12-12T01:00:00Z"), cloudPct: 51, rainPct: 11, tempC: 20.4, windKmh: 23.2 });
+    expect(hour).toEqual({
+      time: new Date("2026-12-12T01:00:00Z"),
+      cloudPct: 51,
+      rainPct: 11,
+      tempC: 20.4,
+      windKmh: 23.2,
+    });
     // 22:20 still counts as 22:00; 22:40 is closer to 23:00
     expect(hourAt(forecast, new Date("2026-12-12T01:20:00Z")).cloudPct).toBe(51);
     expect(hourAt(forecast, new Date("2026-12-12T01:40:00Z")).cloudPct).toBe(48);
@@ -78,7 +84,8 @@ describe("nightHours", () => {
   it("lists tonight from the hour after sunset to the hour after sunrise", () => {
     const night = nightAround(new Date("2026-12-12T01:00:00Z"), FING); // sunset 19:51, sunrise 05:24
     const hours = nightHours(forecast, night);
-    const local = (h) => h.time.toLocaleTimeString("es-UY", { timeZone: FING.timeZone, hour: "2-digit", hourCycle: "h23" });
+    const local = (h) =>
+      h.time.toLocaleTimeString("es-UY", { timeZone: FING.timeZone, hour: "2-digit", hourCycle: "h23" });
     expect(local(hours[0])).toBe("20");
     expect(local(hours.at(-1))).toBe("06");
     expect(hours).toHaveLength(11);

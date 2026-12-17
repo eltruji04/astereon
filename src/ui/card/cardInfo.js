@@ -45,7 +45,9 @@ export function cardInfo(object, date, location, texts, { simulated = false } = 
 
   // A deep-sky object stays still among the stars: it rises and sets like one
   const fixed = object.kind === "star" ? object.star : object.kind === "deepsky" ? object.object : null;
-  const target = fixed ? { kind: "star", raHours: fixed.raHours, decDeg: fixed.decDeg } : { kind: "body", id: object.id };
+  const target = fixed
+    ? { kind: "star", raHours: fixed.raHours, decDeg: fixed.decDeg }
+    : { kind: "body", id: object.id };
   const { symbol, name: latinName } = constellationOf(target, date, location);
   const constellation = texts.constellations[symbol] ?? latinName;
 
@@ -230,7 +232,11 @@ function satelliteCardInfo(object, date, location, texts, simulated) {
 
   const when = t.when(simulated ? clock(date) : null);
   const howTo = [
-    !up ? s.howToDown(when) : lit ? s.howToLit(when, direction, number(altDeg)) : s.howToShadow(when, direction, number(altDeg)),
+    !up
+      ? s.howToDown(when)
+      : lit
+        ? s.howToLit(when, direction, number(altDeg))
+        : s.howToShadow(when, direction, number(altDeg)),
     s.whyTwilight,
   ];
 
@@ -251,6 +257,11 @@ function satelliteCardInfo(object, date, location, texts, simulated) {
     icon: { kind: "satellite", id: object.id, lit },
     facts,
     howTo,
-    passes: { title: s.passesTitle, items, empty: items.length ? null : s.noPasses(placeName(texts, location)), note: s.passesNote },
+    passes: {
+      title: s.passesTitle,
+      items,
+      empty: items.length ? null : s.noPasses(placeName(texts, location)),
+      note: s.passesNote,
+    },
   };
 }

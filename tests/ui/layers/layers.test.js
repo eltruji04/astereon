@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { LAYER_GROUPS, LAYER_IDS, STORAGE_KEY, isShown, layerOf, loadLayers, parseLayers, saveLayers } from "../../../src/ui/layers/layers.js";
+import {
+  LAYER_GROUPS,
+  LAYER_IDS,
+  STORAGE_KEY,
+  isShown,
+  layerOf,
+  loadLayers,
+  parseLayers,
+  saveLayers,
+} from "../../../src/ui/layers/layers.js";
 
 const ALL = {
   names: true,
@@ -33,7 +42,11 @@ describe("parseLayers", () => {
   });
 
   it("shows the Milky Way to someone who saved their layers before it existed", () => {
-    expect(parseLayers('{"names":true,"stars":true,"deepsky":false}')).toEqual({ ...ALL, deepsky: false, milkyWay: true });
+    expect(parseLayers('{"names":true,"stars":true,"deepsky":false}')).toEqual({
+      ...ALL,
+      deepsky: false,
+      milkyWay: true,
+    });
   });
 
   it("keeps what was saved", () => {
@@ -41,7 +54,10 @@ describe("parseLayers", () => {
   });
 
   it("shows the constellations to someone who saved their layers before constellations existed", () => {
-    expect(parseLayers('{"names":true,"planets":true,"stars":false,"landscape":true}')).toEqual({ ...ALL, stars: false });
+    expect(parseLayers('{"names":true,"planets":true,"stars":false,"landscape":true}')).toEqual({
+      ...ALL,
+      stars: false,
+    });
   });
 
   it("hides the teaching lines to someone who saved their layers before, and remembers them once on", () => {

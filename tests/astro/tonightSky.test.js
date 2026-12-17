@@ -28,7 +28,8 @@ const issRecord = satelliteRecord(elements.find((s) => s.id === "iss").omm);
 const { showers } = read("../../public/data/meteors.json");
 
 const MINUTE_MS = 60_000;
-const horizonsTime = (body, type) => new Date(horizons.find((e) => e.body === body && e.type === type && e.utc < "2027").utc);
+const horizonsTime = (body, type) =>
+  new Date(horizons.find((e) => e.body === body && e.type === type && e.utc < "2027").utc);
 const minutesApart = (a, b) => Math.abs(a - b) / MINUTE_MS;
 const observer = toObserver(FING);
 const altAt = (id, date) => bodyPosition(id, date, observer).altDeg;
@@ -112,7 +113,9 @@ describe("tonight's events", () => {
   it("lists the ISS's visible passes of the night, as Heavens-Above does", () => {
     for (const sky of [dec10, dec11]) {
       const passes = sky.events.filter((e) => e.type === "issPass" && e.date > heavensAboveFrom);
-      const expected = heavensAbove.filter((p) => new Date(p.highest) > sky.night.sunset && new Date(p.highest) < sky.night.sunrise);
+      const expected = heavensAbove.filter(
+        (p) => new Date(p.highest) > sky.night.sunset && new Date(p.highest) < sky.night.sunrise,
+      );
       expect(passes).toHaveLength(expected.length);
       expect(expected.length).toBe(1);
       // Within 3 seconds (Heavens-Above gives whole seconds)

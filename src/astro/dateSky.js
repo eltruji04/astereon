@@ -27,9 +27,10 @@ const SAME_EVENT_MS = 60_000;
 export function dateSky(date, location, { showers = [] } = {}, dayStart = null) {
   const sky = tonightSky(date, location, { showers, issRecord: null });
   if (dayStart && dayStart < sky.night.sunset) {
-    const daytime = [...moonPhaseEvents(dayStart, sky.night.sunset), ...eclipseEvents(dayStart, sky.night.sunset, location)].filter(
-      (event) => event.date >= dayStart && event.date < sky.night.sunset,
-    );
+    const daytime = [
+      ...moonPhaseEvents(dayStart, sky.night.sunset),
+      ...eclipseEvents(dayStart, sky.night.sunset, location),
+    ].filter((event) => event.date >= dayStart && event.date < sky.night.sunset);
     const known = (event) =>
       sky.events.some((other) => other.type === event.type && Math.abs(other.date - event.date) < SAME_EVENT_MS);
     sky.events = [...daytime.filter((event) => !known(event)), ...sky.events].sort((a, b) => a.date - b.date);

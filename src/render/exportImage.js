@@ -138,7 +138,8 @@ function drawChart(ctx, c, drawSky) {
   text(ctx, fit(ctx, `${c.date} · ${c.time}`, width, 700, 54), cx, y, { size: 54, weight: 700, align: "center" });
   y += 56;
   const line = c.history ? c.history.line : c.what;
-  if (line) text(ctx, fit(ctx, line, width, 500, 30), cx, y, { size: 30, weight: 500, color: COLORS.gold, align: "center" });
+  if (line)
+    text(ctx, fit(ctx, line, width, 500, 30), cx, y, { size: 30, weight: 500, color: COLORS.gold, align: "center" });
   brand(ctx, c, cx, H - 52, 40, "center");
 }
 
@@ -184,7 +185,8 @@ function drawStory(ctx, c, drawSky) {
       text(ctx, line, x, y, { size: 28, color: "#C9CDDD" });
     }
   }
-  if (c.what) text(ctx, fit(ctx, c.what, width, 400, 26), x, box.y + box.height - 48, { size: 26, color: COLORS.muted });
+  if (c.what)
+    text(ctx, fit(ctx, c.what, width, 400, 26), x, box.y + box.height - 48, { size: 26, color: COLORS.muted });
 }
 
 // ---------------------------------------------------------------------------

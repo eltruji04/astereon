@@ -106,8 +106,10 @@ export function nakedEyeLimit(skyMag, fieldFactor = TYPICAL_FIELD_FACTOR) {
   const mu = Math.min(25, skyMag);
   const observer = 2.5 * Math.log10(fieldFactor);
   let limitMag;
-  if (mu < 19.82) limitMag = 0.27 * mu + 0.8; // eq. 90
-  else if (mu < 21.51) limitMag = 0.383 * mu - 1.44; // eq. 91
+  if (mu < 19.82)
+    limitMag = 0.27 * mu + 0.8; // eq. 90
+  else if (mu < 21.51)
+    limitMag = 0.383 * mu - 1.44; // eq. 91
   else limitMag = 0.426 * mu - 2.365; // eq. 55
   return { limitMag: limitMag - observer, extrapolated: mu < 18 };
 }
@@ -174,4 +176,3 @@ export function citySky(map, place) {
   const { limitMag, extrapolated } = nakedEyeLimit(skyMag);
   return { ratio, skyMag, limitMag, extrapolated, bortle: bortleClass(skyMag) };
 }
-

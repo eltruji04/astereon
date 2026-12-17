@@ -175,7 +175,11 @@ npm run dev      # start a local server at http://localhost:5173/astereon/
 npm run build    # build the site into dist/
 npm run preview  # serve the built site locally
 npm test         # run the automated tests
+npm run lint     # look for mistakes with ESLint
+npm run format   # format the code with Prettier
 ```
+
+Every push to `main` runs ESLint, checks the formatting and runs the tests before publishing.
 
 The reference positions used by the tests come from Astropy and JPL Horizons (scripts in `scripts/reference/`). To regenerate the Astropy ones (only needed if the stars or dates change):
 

@@ -14,9 +14,7 @@ import { julianDate } from "../../src/astro/time.js";
 const hmsToDeg = (h, m, s) => (h + m / 60 + s / 3600) * 15;
 const dmsToDeg = (d, m, s) => Math.sign(d || 1) * (Math.abs(d) + m / 60 + s / 3600);
 
-const { stars } = JSON.parse(
-  readFileSync(new URL("../../public/data/stars.json", import.meta.url), "utf-8"),
-);
+const { stars } = JSON.parse(readFileSync(new URL("../../public/data/stars.json", import.meta.url), "utf-8"));
 const findStar = (id) => stars.find((star) => star.id === id);
 
 /** Midnight in Montevideo on 2026-12-10 is 03:00 UTC. */
@@ -109,11 +107,7 @@ describe("the sky from Montevideo (sanity checks)", () => {
     );
 
     // Expected lowest altitude, using Acrux's declination for this date
-    const ofDate = precess(
-      hoursToDeg(acrux.raHours),
-      acrux.decDeg,
-      precessionAngles(julianDate(MIDNIGHT_MVD)),
-    );
+    const ofDate = precess(hoursToDeg(acrux.raHours), acrux.decDeg, precessionAngles(julianDate(MIDNIGHT_MVD)));
     const expectedMinDeg = Math.abs(ofDate.decDeg) - (90 - Math.abs(FING.latDeg));
 
     expect(Math.min(...geometric)).toBeGreaterThan(0);

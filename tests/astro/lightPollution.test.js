@@ -61,7 +61,12 @@ describe("nakedEyeLimit (Crumey 2014)", () => {
 
   it("matches the F = 2 values that Wikipedia tabulates from Crumey", () => {
     // "Limiting magnitude", oldid 1381581221: 18.5 → 5.0, 19.5 → 5.3, 20.5 → 5.7, 21.5 → 6.0
-    for (const [sky, limit] of [[18.5, 5.0], [19.5, 5.3], [20.5, 5.7], [21.5, 6.0]]) {
+    for (const [sky, limit] of [
+      [18.5, 5.0],
+      [19.5, 5.3],
+      [20.5, 5.7],
+      [21.5, 6.0],
+    ]) {
       expect(nakedEyeLimit(sky).limitMag).toBeCloseTo(limit, 1);
     }
   });
