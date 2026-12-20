@@ -1,5 +1,7 @@
 # Astereon
 
+[![Tests and publication](https://github.com/eltruji04/astereon/actions/workflows/deploy.yml/badge.svg)](https://github.com/eltruji04/astereon/actions/workflows/deploy.yml) [![Latest release](https://img.shields.io/github/v/release/eltruji04/astereon?color=8B5CF6)](https://github.com/eltruji04/astereon/releases) [![License: MIT](https://img.shields.io/badge/license-MIT-8B5CF6)](LICENSE)
+
 **Tonight's sky, open to everyone.** A free web app that shows the sky above you right now, helps you recognize what you see, and explains it along the way. Made in Montevideo, mobile-first, and usable anywhere.
 
 🔭 **Open it now:** [eltruji04.github.io/astereon](https://eltruji04.github.io/astereon/). No download, no account and nothing to pay.
@@ -8,13 +10,17 @@
 
 *[Leer en español más abajo.](#en-español)*
 
-| The sky tonight | Tonight in 30 seconds | An object card |
-| --- | --- | --- |
-| ![The sky from Montevideo at night, with Sirius, Canopus and the Magellanic Clouds over the Facultad de Ingeniería](docs/screenshots/phone-sky.jpg) | ![Tonight's summary: a verdict, the clouds hour by hour and what can be seen](docs/screenshots/phone-tonight.jpg) | ![Saturn zoomed in, with its rings, and its card with a Cassini photo](docs/screenshots/phone-card.jpg) |
-| **Lines that teach** | **The night in 20 seconds** | **Layers** |
-| ![The ecliptic with Saturn, Neptune and Uranus on it and where the Sun is each month, the celestial equator, the meridian and the altitude grid](docs/screenshots/phone-lines.jpg) | ![Star trails circling the south celestial pole, like a long-exposure photo](docs/screenshots/phone-trails.jpg) | ![The layers panel with the "Para aprender" group](docs/screenshots/phone-layers.jpg) |
+**Contents:** [Why Astereon](#why-astereon) · [What you can do](#what-you-can-do-with-it) · [Your first night](#your-first-night-with-astereon) · [Concepts](#concepts-you-will-meet) · [Accuracy](#accurate-on-purpose) · [Under the hood](#under-the-hood) · [Data](#data) · [Found a mistake?](#found-a-mistake) · [License](#license) · [En español](#en-español)
 
-![On a computer: Saturn's card next to the sky, with the ecliptic, the Moon and the Sun's place each month](docs/screenshots/desktop.jpg)
+| The sky tonight | Tonight in 30 seconds | Jupiter and its moons |
+| --- | --- | --- |
+| ![The sky from Montevideo at night, with Sirius, Canopus and the Magellanic Clouds over the Facultad de Ingeniería](docs/screenshots/phone-sky.jpg) | ![Tonight's summary: a verdict, the clouds hour by hour and what can be seen](docs/screenshots/phone-tonight.jpg) | ![Jupiter zoomed in with Ganymede, Europa and Callisto, and its card with a Hubble photo](docs/screenshots/phone-card.jpg) |
+| **The Milky Way** | **The city from the Lookout** | **A guided tour** |
+| ![The Milky Way from Orion to the Southern Cross on a moonless night](docs/screenshots/phone-milkyway.jpg) | ![The city lights and the river seen from the Lookout of the Intendencia, 80 m up, with the Southern Cross above](docs/screenshots/phone-mirador.jpg) | ![The December sky tour stopped at Betelgeuse, with why it is worth a look](docs/screenshots/phone-tour.jpg) |
+| **Lines that teach** | **The night in 20 seconds** | **Layers** |
+| ![The ecliptic with the Moon and Uranus near it and where the Sun is each month, the celestial equator and the meridian with the zenith](docs/screenshots/phone-lines.jpg) | ![Star trails circling the south celestial pole, like a long-exposure photo](docs/screenshots/phone-trails.jpg) | ![The layers panel with the Simple, Observe and Learn modes](docs/screenshots/phone-layers.jpg) |
+
+![On a computer: Jupiter's card next to the sky, with the ecliptic, the celestial equator and the meridian](docs/screenshots/desktop.jpg)
 
 ---
 
@@ -27,7 +33,7 @@ Astereon wants to close that gap. Its goal is to bring more people to astronomy 
 - **Free and open.** The app costs nothing, has no ads, needs no account and keeps no analytics. Its code is open source (MIT) and its data comes from public, citable sources, credited below.
 - **Learning by looking.** Every object tells its own story: what it is, how far away it is, why it has that color, where its name comes from, and how to find it tonight. The concepts appear when you need them, not before.
 - **Made to go outside.** A summary of tonight, a cloud forecast and a red mode that protects your night vision turn the phone into an observing companion, even without internet.
-- **Rooted in a place.** The horizon is a 3D model of Montevideo's waterfront, the Rambla del Parque Rodó with the Facultad de Ingeniería, so the sky on the screen looks like the one you see from the street; or the whole city seen from the Mirador of the Intendencia, 80 m up. With the phone's GPS, the sky follows you anywhere up to 65° of latitude.
+- **Rooted in a place.** The horizon is a 3D model of Montevideo's waterfront, the Rambla del Parque Rodó with the Facultad de Ingeniería, so the sky on the screen looks like the one you see from the street; or the whole city seen from the Mirador of the Intendencia, 80 m up ("Lookout" in the layers panel). With the phone's GPS, the sky follows you anywhere up to 65° of latitude.
 
 ## What you can do with it
 
@@ -72,10 +78,10 @@ Astereon wants to close that gap. Its goal is to bring more people to astronomy 
 ## Your first night with Astereon
 
 1. Open the app at dusk and read the welcome screen: it tells you whether the night is good for observing and what to look for.
-2. Tap "Ver el cielo", then "Apuntar" at the bottom right (or "Probar" on the card the first night), and hold the phone up: the sky on the screen follows it. If the drawing does not sit on the real sky, tap "Ajustar".
-3. Tap the brightest point you see. If it does not twinkle, it is probably a planet: its card says which one and when it sets. Not sure where to start? Tap "Recorridos" and follow the tour of the month.
-4. Open the layers panel, turn on **Eclíptica** and notice that the planets and the Moon line up along it.
-5. Before going outside, turn on **Modo rojo**, and give your eyes about twenty minutes to adapt to the dark.
+2. Tap "See the sky", then "Point" at the bottom right (or "Try it" on the card the first night), and hold the phone up: the sky on the screen follows it. If the drawing does not sit on the real sky, tap "Adjust".
+3. Tap the brightest point you see. If it does not twinkle, it is probably a planet: its card says which one and when it sets. Not sure where to start? Tap "Tours" and follow the tour of the month.
+4. Open the layers panel, turn on **Ecliptic** and notice that the planets and the Moon line up along it.
+5. Before going outside, turn on **Red mode**, and give your eyes about twenty minutes to adapt to the dark.
 
 ## Concepts you will meet
 
@@ -91,6 +97,10 @@ Astereon wants to close that gap. Its goal is to bring more people to astronomy 
 | Ephemerides and conjunctions | Planet positions, the events panel |
 | Satellite orbits (orbital elements, SGP4) | The ISS, Tiangong and Hubble, and their passes |
 | Meteor showers and radiants | The events panel |
+| Light pollution and limiting magnitude (the Bortle scale) | The city's sky: how faint a star you can see from where you are, and why fewer stars show low in the sky |
+| The Milky Way and the galactic plane | The Milky Way layer: our galaxy seen from inside, a band around the sky, brightest toward its center in Sagittarius |
+| Moons and their orbits | Jupiter's four big moons, which change sides from one night to the next and hide behind Jupiter or in its shadow |
+| The Earth's curvature and the dip of the horizon | From the Lookout, 80 m up, the river meets the sky a third of a degree below the true horizon |
 | Magnetic and true north (magnetic declination) | Pointing the phone: in Montevideo the compass points almost 12° west of true north, and the app corrects it |
 
 ## Accurate on purpose
@@ -117,21 +127,21 @@ Astereon is also a learning project in web development, built one step at a time
 - **Star catalog:** the [HYG Database](https://codeberg.org/astronexus/hyg), filtered by a Python script (see [Data](#data)). Star positions (precession, sidereal time, altitude/azimuth, refraction) are computed by the app's own code in `src/astro/`.
 - **Sun, Moon and planets:** [Astronomy Engine](https://github.com/cosinekitty/astronomy) (MIT). It also gives rise, set and culmination times for the object card.
 - **Fonts:** [Inter](https://github.com/rsms/inter) and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), both under the [SIL Open Font License 1.1](https://openfontlicense.org), served with the app through [Fontsource](https://fontsource.org) (no requests to third-party font servers).
-- **3D landscapes:** `scripts/data/build_landscape.py` turns OpenStreetMap data (building outlines and floors, coast, parks, streets) into a small model; the app draws it once as a 360° panorama and then only places columns of it on the sky, so dragging stays smooth on a phone. If towers close behind a viewpoint rise high above the horizon, the strip is made taller and each column is placed in pieces that follow the projection's curve.
-- **The view from the Mirador:** `scripts/data/build_mirador.py` (with NumPy) builds the city seen from the Mirador Panorámico of the Intendencia, on the 22nd floor, 80 m above the street. From there almost everything is below the horizon, so the scene has heights above sea level: the ground's comes from the [Copernicus DEM GLO-30](https://registry.opendata.aws/copernicus-dem/) (a surface model, so the lowest value around each point is taken as the ground), and far things sink behind the Earth's curve (with the usual refraction coefficient k = 0.13). The buildings within 1.5 km, and those of 70 m or more up to 5 km, are drawn in 3D with their roofs; the rest of the city is lights on the roofs and along the main streets (specks of roofs by day). The horizon line goes where the river meets the sky, a third of a degree below the true horizon. From up there Torre El Gaucho, next door, rises about 13°, and the Cerro is barely a bump on the horizon: its top is about the height of your eyes.
+- **3D landscapes:** `scripts/data/build_landscape.py` turns OpenStreetMap data (building outlines and floors, coast, parks, streets) into a small model; the app draws it once as a 360° panorama and then only places columns of it on the sky, so dragging stays smooth on a phone.
+- **The view from the Mirador ("Lookout"):** `scripts/data/build_mirador.py` (with NumPy) builds the city seen from the Mirador Panorámico of the Intendencia, on the 22nd floor, 80 m above the street. From there almost everything is below the horizon, so the scene has heights above sea level: the ground's comes from the [Copernicus DEM GLO-30](https://registry.opendata.aws/copernicus-dem/) (a surface model, so the lowest value around each point is taken as the ground), and far things sink behind the Earth's curve (with the usual refraction coefficient k = 0.13). The buildings within 1.5 km, and those of 70 m or more up to 5 km, are drawn in 3D with their roofs; the rest of the city is lights on the roofs and along the main streets (specks of roofs by day). The horizon line goes where the river meets the sky, a third of a degree below the true horizon. From up there Torre El Gaucho, next door, rises about 13°, and the Cerro is barely a bump on the horizon: its top is about the height of your eyes.
 - **Constellations:** stick figures and names for the 88 constellations, from [d3-celestial](https://github.com/ofrohn/d3-celestial), placed on the sky with the same code as the stars. Names of the less prominent ones appear when zooming in, and they move aside so they never cover a bright star or another name.
 - **Milky Way:** `scripts/data/build_milkyway.py` turns the 5 brightness outlines of [d3-celestial](https://github.com/ofrohn/d3-celestial) into a small picture of the whole sky (an equirectangular map in J2000 coordinates, 76 KB), plus a blurred copy for the glow. On each frame the app takes a point every few pixels of the screen, turns it back into a direction on the sky and reads the map there, as it does for the sky's color; then it scatters about 4,800 faint dots fixed on the sky, more where the map is brighter. These dots suggest the countless stars too faint to see one by one: they are not real stars. The Milky Way fades in with the Sun between 15° and 18° below the horizon and is dimmed by up to 80 % by a full Moon above the horizon, an approximation of the app's own.
 - **The city's sky:** `scripts/data/build_lightpollution.py` (with NumPy) averages the [New World Atlas of Artificial Night Sky Brightness](https://doi.org/10.5880/gfz.1.4.2016.001) (Falchi et al. 2016: the zenith brightness that artificial light adds, from satellite data of 2015, on a 30″ grid) into blocks of 0.1° and stores each as one byte, the logarithm of its ratio to the natural sky (540 KB from 85° N to 60° S). The app adds the natural sky (22.0 mag/arcsec²) and turns the total into the faintest star a typical observer sees straight up with the straight-line fits of [Crumey (2014)](https://doi.org/10.1093/mnras/stu992), MNRAS 442, 2600 (field factor F = 2). Below that, a star loses 0.3 magnitudes for each extra air mass (Kasten and Young's formula; 0.3 is the "typical site" value of Schaefer 1991, PASP 103, 645), so fewer stars show low in the sky. The atlas gives only the brightness straight up, so the glow near the horizon, the haze's look and its fading at dusk are the app's own approximation. The Milky Way, the deep sky and the constellations use the limit straight up; over the camera the city's sky is not applied (the real one is there).
 - **Deep sky:** 12 galaxies, star clusters and nebulae that can be seen without a telescope from Montevideo (the Magellanic Clouds, Omega Centauri, the Orion and Carina nebulae…), from [OpenNGC](https://github.com/mattiaverga/OpenNGC). Each one is drawn at its real size, shaped like a sky-atlas symbol, and has its own card with a photo.
 - **Satellites:** [satellite.js](https://github.com/shashwatak/satellite-js) (MIT) runs the SGP4 model on orbital elements from [CelesTrak](https://celestrak.org). The elements change every few hours, so the publishing workflow downloads them before each build and also runs every 6 hours on its own (one request per satellite, within CelesTrak's usage policy). The app finds the visible passes itself: at least 10° high, with a dark sky (Sun 6° below the horizon) and the satellite lit by the Sun.
-- **Installable and offline:** a web app manifest and a service worker written by hand (`src/pwa/`), no libraries. When the app is built, a small Vite plugin lists the files to keep on the phone (about 2.2 MB: code, fonts, star, sky, city-light and landscape data) and gives the worker a version fingerprint, so each publication replaces the old copy. The page and the satellites' orbits are asked from the internet first; everything else from the phone first; card photos are kept the first time they are seen.
+- **Installable and offline:** a web app manifest and a service worker written by hand (`src/pwa/`), no libraries. When the app is built, a small Vite plugin lists the files to keep on the phone (about 3 MB: code, fonts, star, sky, city-light and landscape data) and gives the worker a version fingerprint, so each publication replaces the old copy. The page and the satellites' orbits are asked from the internet first; everything else from the phone first; card photos are kept the first time they are seen.
 - **Weather:** [Open-Meteo](https://open-meteo.com)'s free forecast API (no key, data under CC BY 4.0), asked by each phone at most once an hour; the last forecast is kept in the browser, so it also shows offline.
 - **Events:** eclipses, Moon phases and conjunctions are computed with Astronomy Engine for the next 90 days; meteor showers come from the IMO's Meteor Shower Calendar, whose maxima are given as solar longitudes (J2000.0) that the app turns into moments for any year. Expected meteors per hour from Montevideo: the ZHR times the sine of the radiant's highest altitude in the dark; showers whose radiant never rises here (the Quadrantids, the Ursids) are left out.
 - **Tonight's summary:** the night is sampled every 10 minutes from sunset to sunrise. A planet counts as visible when it is at least 10° high with the Sun at least 6° below the horizon (the same rule as the ISS's passes). The verdict is the app's own rule, not an official scale: it looks at the forecast's hours of full darkness (Sun below −18°); an hour is clear with at most 30 % cloud cover and 30 % chance of rain, and the Moon spoils it when it is at least half lit and up during at least half of the dark hours.
 - **Pointing the phone:** the browser's orientation sensors (the W3C DeviceOrientation events) give three angles; `src/ui/point/orientation.js` turns them into where the camera looks and how the screen is tilted, and the projection gained a roll so the sky turns with the phone. The compass finds magnetic north: in Montevideo it is turned to true north with the magnetic declination, −11.8° (the International Geomagnetic Reference Field, IGRF-14, from the [British Geological Survey](https://geomag.bgs.ac.uk)); elsewhere, and for the phone's own compass errors, "Adjust" does it by hand. Over the camera, the sky is drawn at the camera's field of view, estimated for a typical main camera (about 26 mm equivalent), since browsers do not say what a camera sees. The camera's picture never leaves the phone.
 - **Two languages:** every text the user reads is in `src/i18n/es.js` or `src/i18n/en.js`, two files with the same keys (a test checks that neither has a text the other lacks, and another that the code itself contains no Spanish); `src/i18n/index.js` picks one when the app opens. Data files keep their texts as `{"es": …, "en": …}`: the object cards, the history of each day (with links to Spanish or English Wikipedia) and the names of stars, deep-sky objects and meteor showers. In English, constellations go by their official Latin names ("Crux", "Scorpius"). The news come from each source's own feed in that language. Changing the language reloads the page, so every panel is drawn again.
 - **What it teaches about the web:** canvas drawing, touch gestures, working with APIs and JSON, progressive web apps, Git and GitHub, and continuous deployment.
-- **Tests:** 1,621 automated tests with [Vitest](https://vitest.dev/), run before every publication.
+- **Tests:** more than 1,600 automated tests with [Vitest](https://vitest.dev/), run before every publication.
 
 ### Project structure
 
@@ -171,6 +181,7 @@ Astereon follows [Semantic Versioning](https://semver.org/). While the version s
 | Version | Main features |
 | --- | --- |
 | **0.1.0** | The first public release. The sky at the current moment from Montevideo or from wherever you are: stars, the Sun, the Moon and all the planets with detail when zooming in, constellations, deep-sky objects, the ISS and two other satellites, object cards with photos, layers and the lines that teach, red mode, the Parque Rodó and Pocitos landscapes, time control with the night timelapse, search, tonight's summary, weather, events, news, alerts, installable and offline, pointing the phone at the sky, and the sky of a special date with pictures to share |
+| **Unreleased** (next: 0.2.0) | On `main` and on the published site, not yet in a release: guided tours, the Milky Way, the city's sky, English, edge arrows and the Simple, Observe and Learn modes, the night's events under the time bar, Jupiter's four big moons, the view from the Lookout of the Intendencia (which replaces the Pocitos landscape), and a more compact time control and layers panel |
 
 ### Run it locally
 
@@ -205,7 +216,7 @@ With the GPS, the sky is computed for the phone's position instead, rounded to 0
 
 ## Data
 
-Star data is prepared ahead of time with a Python script (standard library only) and saved as JSON in `public/data/`. The sources are pinned to exact versions and checked by checksum, so the output is reproducible:
+The data is prepared ahead of time with Python scripts in `scripts/data/` and saved in `public/data/`. Most use only the standard library; the two that read large rasters need NumPy, from the same virtual environment as Astropy (see [Run it locally](#run-it-locally)). The sources are pinned to exact versions and checked by checksum, so the output is reproducible:
 
 ```bash
 python3 scripts/data/build_stars.py               # stars down to magnitude 5 (default)
@@ -216,6 +227,11 @@ python3 scripts/data/build_milkyway.py            # the Milky Way map
 scripts/.venv/bin/python scripts/data/build_lightpollution.py   # the city's lights (needs NumPy and the atlas, see the script)
 python3 scripts/data/fetch_satellites.py          # satellite orbits (the workflow runs it every 6 hours)
 python3 scripts/data/build_history.py             # what happened on each day (dates checked against Wikidata)
+python3 scripts/data/build_meteors.py             # the main meteor showers (IMO calendar)
+python3 scripts/data/build_landscape.py           # the Parque Rodó landscape (downloads from OpenStreetMap)
+scripts/.venv/bin/python scripts/data/build_mirador.py   # the view from the Lookout (needs NumPy, OpenStreetMap and the Copernicus tile, see the script)
+python3 scripts/data/fetch_news.py                # the latest news, in Spanish and English (the workflow runs it every 6 hours)
+python3 scripts/data/fetch_images.py --only io    # card photos from Wikimedia Commons (all of them without --only)
 ```
 
 | File | Contents | Source | License |
@@ -227,15 +243,19 @@ python3 scripts/data/build_history.py             # what happened on each day (d
 | `public/data/lightpollution.png` | How much artificial light brightens the night sky straight up, 3600 × 1451 gray pixels of 0.1° from 85° N to 60° S: 0 under 1 % of the natural sky, else 1 + 25 · (log10(artificial / natural) + 2); made by `scripts/data/build_lightpollution.py` | Falchi, F.; Cinzano, P.; Duriscoe, D.; Kyba, C. C. M.; Elvidge, C. D.; Baugh, K.; Portnov, B.; Rybnikova, N. A.; Furgoni, R. (2016): *Supplement to: The New World Atlas of Artificial Night Sky Brightness*, V. 1.1, GFZ Data Services, [doi:10.5880/gfz.1.4.2016.001](https://doi.org/10.5880/gfz.1.4.2016.001); and the paper: *The new world atlas of artificial night sky brightness*, Science Advances 2(6), e1600377, [doi:10.1126/sciadv.1600377](https://doi.org/10.1126/sciadv.1600377) | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): **non-commercial use only**. Astereon is free and has no ads; anyone reusing this file must keep it non-commercial |
 | `public/data/deepsky.json` | 12 galaxies, star clusters and nebulae: position (J2000), type, size, magnitude and constellation | [OpenNGC](https://github.com/mattiaverga/OpenNGC) v20260501 by Mattia Verga | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `public/data/satellites.json` | Orbital elements (OMM, for SGP4) of the ISS, Tiangong and Hubble, refreshed by `scripts/data/fetch_satellites.py` | [CelesTrak](https://celestrak.org), from US Space Force data | Freely available; CelesTrak asks for one download per update at most |
-| `public/data/cards.json` | Object cards for the Sun, Moon, planets, 22 bright stars, the 12 deep-sky objects and the 3 satellites: short texts written for Astereon in Spanish and English, links to learn more (Wikipedia in the reader's language), and photo credits | Facts from [NASA](https://www.nasa.gov) and [NASA Science](https://science.nasa.gov) fact pages and English Wikipedia (pinned revisions), listed per card; Montevideo facts computed by the app | Texts: MIT, like the code |
-| `public/images/` | 35 photos, reduced to at most 960 px wide by `scripts/data/fetch_images.py` | [Wikimedia Commons](https://commons.wikimedia.org) (NASA, ESA, ESO, NOIRLab and others) | Each photo keeps its own license (public domain, CC0, CC BY or CC BY-SA), shown in its card with its author and a link to its source |
+| `public/data/cards.json` | Object cards for the Sun, Moon, planets, 22 bright stars, the 12 deep-sky objects, the 3 satellites and Jupiter's 4 big moons: short texts written for Astereon in Spanish and English, links to learn more (Wikipedia in the reader's language), and photo credits | Facts from [NASA](https://www.nasa.gov) and [NASA Science](https://science.nasa.gov) fact pages and English Wikipedia (pinned revisions), listed per card; Montevideo facts computed by the app | Texts: MIT, like the code |
+| `public/images/` | 39 photos, reduced to at most 960 px wide by `scripts/data/fetch_images.py` | [Wikimedia Commons](https://commons.wikimedia.org) (NASA, ESA, ESO, NOIRLab and others) | Each photo keeps its own license (public domain, CC0, CC BY or CC BY-SA), shown in its card with its author and a link to its source |
 | `public/data/landscape-fing.json` | 3D landscape seen from the Rambla Wilson, with the Facultad de Ingeniería behind: building outlines and heights, ground (water, sand, green areas, streets) and stylized park trees, made by `scripts/data/build_landscape.py` | [OpenStreetMap](https://www.openstreetmap.org), via the Overpass API | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), © OpenStreetMap contributors |
 | `public/data/landscape-mirador.json` | The city seen from the Mirador of the Intendencia, 80 m up: buildings near it and the tallest ones in 3D, the rest as lights, and the ground's height to 30 km, made by `scripts/data/build_mirador.py` | Buildings, parks, coast and streets: [OpenStreetMap](https://www.openstreetmap.org), via the Overpass API. Ground heights: Copernicus DEM GLO-30, tile `Copernicus_DSM_COG_10_S35_00_W057_00_DEM` from the [public copy on AWS](https://registry.opendata.aws/copernicus-dem/) (SHA-256 fixed in the script) | OpenStreetMap: [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), © OpenStreetMap contributors. Copernicus DEM: licence *COP-DEM-GLO-30-F Global 30m Full, Free & Open*, which allows reproduction, distribution and adaptation free of charge with this notice: "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved". The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30. Astereon is not endorsed by them |
 | `public/data/meteors.json` | 17 main meteor showers: activity, maximum (solar longitude), radiant, speed, ZHR, made by `scripts/data/build_meteors.py` | International Meteor Organization, [2027 Meteor Shower Calendar](https://www.imo.net/files/meteor-shower/cal2027.pdf) (J. Rendtel, ed.), Table 5 | Facts, with their source |
 | `public/data/history.json` | 206 facts of the history of astronomy and spaceflight (launches, landings, discoveries) by day of the year, made by `scripts/data/build_history.py` from the lists in `scripts/data/history_es.json` and `history_en.json` (Spanish and English) | Dates from [Wikidata](https://www.wikidata.org) (launch P619, landing P620 and discovery P575, checked against the list's own dates) or, for 15 events, from the linked NASA, ESO, LIGO or Wikipedia page; "Read more" opens the Wikipedia article in the reader's language | Wikidata: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/); texts written for Astereon (MIT) |
 | Place names in the pictures (not stored in the repository: asked by the app, only outside Montevideo) | The city, town or village for the GPS position, rounded to 0.01° | OpenStreetMap's [Nominatim](https://nominatim.org), following its [usage policy](https://operations.osmfoundation.org/policies/nominatim/): only when a picture is made, once per place (kept in the browser) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), © OpenStreetMap contributors, credited next to the pictures |
-| Weather forecast (not stored in the repository: asked by the app) | Hourly cloud cover, chance of rain, temperature and wind for the FING, a week ahead | [Open-Meteo.com](https://open-meteo.com) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), credited in the app's weather panel |
+| Weather forecast (not stored in the repository: asked by the app) | Hourly cloud cover, chance of rain, temperature and wind for where you are (rounded to about 1 km), a week ahead | [Open-Meteo.com](https://open-meteo.com) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), credited in the app's weather panel |
 | `public/data/news.json` and `news-en.json` | Latest news (title, date, link, a short summary and the picture each site publishes with it), in Spanish and in English, refreshed by `scripts/data/fetch_news.py` from the sources' RSS feeds | In Spanish: [NASA Ciencia](https://ciencia.nasa.gov/feed/), [ESO](https://www.eso.org/public/spain/news/feed/) and [NOIRLab](https://noirlab.edu/public/es/news/feed/); in English: [NASA Science](https://science.nasa.gov/feed/), [ESO](https://www.eso.org/public/news/feed/) and [NOIRLab](https://noirlab.edu/public/news/feed/) | NASA: public domain (US government work); ESO and NOIRLab: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credited in the app; pictures are shown from the sources' sites |
+
+## Found a mistake?
+
+An app that teaches has to be right. If a position, a time, a name or a text looks wrong, or something does not work on your phone, please [open an issue](https://github.com/eltruji04/astereon/issues) and say what you saw, where you were, and the date and time the app showed. Suggestions are welcome too.
 
 ## License
 
@@ -250,6 +270,10 @@ The code is under the [MIT](LICENSE) license: you are free to use it, study it a
 🔭 **Abrila ahora:** [eltruji04.github.io/astereon](https://eltruji04.github.io/astereon/). No hay que descargar nada, crear una cuenta ni pagar.
 
 🌐 **En español y en inglés.** Abre en el idioma del celular o la computadora (en español si está en español, si no en inglés), y en Capas → Idioma se cambia cuando quieras.
+
+| El cielo esta noche | Esta noche en 30 segundos | Júpiter y sus lunas |
+| --- | --- | --- |
+| ![El cielo desde Montevideo de noche, con Sirio, Canopus y las Nubes de Magallanes sobre la Facultad de Ingeniería](docs/screenshots/phone-sky-es.jpg) | ![El resumen de la noche: veredicto, nubes hora por hora y qué se ve](docs/screenshots/phone-tonight-es.jpg) | ![Júpiter ampliado con Ganimedes, Europa y Calisto, y su ficha con una foto del Hubble](docs/screenshots/phone-card-es.jpg) |
 
 ### Por qué existe
 
@@ -276,6 +300,10 @@ Una app que enseña tiene que estar bien. Pruebas automáticas comparan las posi
 
 ### Cómo está hecha
 
-Todo corre en el navegador, sin servidor propio, y se publica gratis en GitHub Pages. Está escrita en JavaScript con Vite, y los datos se preparan con scripts de Python. Además de una herramienta para observar, es un proyecto para aprender astronomía y programación paso a paso: cada función está pensada alrededor de un concepto real, y 1.621 pruebas automáticas cuidan que todo siga funcionando. El código está bajo licencia MIT, y cada dato y cada foto mantienen el crédito y la licencia de su fuente.
+Todo corre en el navegador, sin servidor propio, y se publica gratis en GitHub Pages. Está escrita en JavaScript con Vite, y los datos se preparan con scripts de Python. Además de una herramienta para observar, es un proyecto para aprender astronomía y programación paso a paso: cada función está pensada alrededor de un concepto real, y más de 1.600 pruebas automáticas cuidan que todo siga funcionando. El código está bajo licencia MIT, y cada dato y cada foto mantienen el crédito y la licencia de su fuente.
 
-Las versiones siguen el [versionado semántico](https://semver.org/lang/es/). Mientras empiecen con 0 (la primera es la **0.1.0**), la app está en desarrollo inicial y cualquier cosa puede cambiar; la 1.0.0 será la primera versión estable.
+Las versiones siguen el [versionado semántico](https://semver.org/lang/es/). Mientras empiecen con 0 (la primera es la **0.1.0**), la app está en desarrollo inicial y cualquier cosa puede cambiar; la 1.0.0 será la primera versión estable. Lo que se sumó después de la 0.1.0 (recorridos, Vía Láctea, cielo de ciudad, inglés, lunas de Júpiter, el Mirador…) ya está en la app publicada y entra en la próxima, la 0.2.0.
+
+### ¿Encontraste un error?
+
+Si una posición, una hora, un nombre o un texto parece estar mal, o algo no anda en tu celular, [abrí un issue](https://github.com/eltruji04/astereon/issues) (se puede escribir en español) contando qué viste, dónde estabas y qué fecha y hora mostraba la app. Las sugerencias también son bienvenidas.
