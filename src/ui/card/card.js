@@ -170,6 +170,7 @@ function template(info, content, texts, style, pathShown) {
       <p class="card-text">${info.howTo.map(escapeHtml).join(" ")}</p>
       ${info.path ? pathButtonHtml(texts, pathShown) : ""}
       ${(info.sections ?? []).map(({ title, text }) => `<h3>${escapeHtml(title)}</h3><p class="card-text">${escapeHtml(text)}</p>`).join("")}
+      ${content?.curious ? `<h3>${escapeHtml(texts.card.curiousTitle)}</h3><p class="card-text">${escapeHtml(texts.pick(content.curious))}</p>` : ""}
       ${info.passes ? passesHtml(info.passes) : ""}
       ${content?.links?.length ? linksHtml(content.links, texts) : ""}
     </div>`;

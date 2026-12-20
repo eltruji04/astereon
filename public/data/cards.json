@@ -1925,6 +1925,10 @@
         "es": "Ío es la más cercana a Júpiter de sus cuatro lunas grandes y un poco más grande que nuestra Luna. Tiene cientos de volcanes, con lagos de lava y llanuras de roca fundida que renuevan su superficie todo el tiempo. Júpiter la estira y la aprieta con sus mareas, que suben y bajan su suelo hasta 100 metros, y ese roce la calienta por dentro. Da una vuelta a Júpiter en menos de dos días: de una noche a la siguiente suele cambiar de lado.",
         "en": "Io is the closest to Jupiter of its four big moons and a bit larger than our Moon. It has hundreds of volcanoes, with lava lakes and plains of molten rock that keep renewing its surface. Jupiter stretches and squeezes it with its tides, which raise and lower its ground by up to 100 meters, and that rubbing heats it from inside. It goes around Jupiter in less than two days: from one night to the next it usually switches sides."
       },
+      "curious": {
+        "es": "Entre Ío y Júpiter se forma una corriente eléctrica de hasta 400.000 voltios y 3 millones de amperios, que produce rayos en la parte alta de la atmósfera de Júpiter.",
+        "en": "Between Io and Jupiter an electric current builds up, with up to 400,000 volts and 3 million amperes, and it makes lightning in Jupiter's upper atmosphere."
+      },
       "sources": [
         {
           "label": "NASA Science, «Io: Facts»",
@@ -1953,13 +1957,30 @@
             "en": "https://en.wikipedia.org/wiki/Io_(moon)"
           }
         }
-      ]
+      ],
+      "image": {
+        "file": "images/io.jpg",
+        "width": 960,
+        "height": 960,
+        "fit": "contain",
+        "alt": {
+          "es": "Ío, amarilla y anaranjada, salpicada de manchas oscuras de sus volcanes",
+          "en": "Io, yellow and orange, dotted with the dark spots of its volcanoes"
+        },
+        "credit": "NASA / JPL / University of Arizona (Galileo)",
+        "license": "public-domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Io_highest_resolution_true_color.jpg"
+      }
     },
     "europa": {
       "type": "moon",
       "summary": {
         "es": "Europa es la más chica de las cuatro lunas grandes de Júpiter, un poco más chica que nuestra Luna. Está cubierta de hielo cruzado por grietas rojizas, y esa superficie es joven: tiene menos de 100 millones de años. Debajo de una capa de hielo de 15 a 25 km habría un océano de agua salada que podría tener el doble de agua que todos los océanos de la Tierra. Da una vuelta a Júpiter en tres días y medio.",
         "en": "Europa is the smallest of Jupiter's four big moons, a bit smaller than our Moon. It is covered in ice crossed by reddish cracks, and that surface is young: less than 100 million years old. Under a shell of ice 15 to 25 km thick there seems to be an ocean of salty water that could hold twice as much water as all of the Earth's oceans. It goes around Jupiter in three and a half days."
+      },
+      "curious": {
+        "es": "En noviembre de 2019, un equipo dirigido por la NASA detectó por primera vez vapor de agua sobre su superficie, con un telescopio en Hawái. Es posible que lance chorros de agua de hasta 160 km de alto.",
+        "en": "In November 2019, a team led by NASA detected water vapor above its surface for the first time, with a telescope in Hawaii. It may be shooting out plumes of water up to 160 km high."
       },
       "sources": [
         {
@@ -1989,13 +2010,30 @@
             "en": "https://en.wikipedia.org/wiki/Europa_(moon)"
           }
         }
-      ]
+      ],
+      "image": {
+        "file": "images/europa.jpg",
+        "width": 960,
+        "height": 960,
+        "fit": "contain",
+        "alt": {
+          "es": "Europa, blanca y lisa, cruzada por grietas rojizas",
+          "en": "Europa, white and smooth, crossed by reddish cracks"
+        },
+        "credit": "NASA / JPL / DLR (Galileo)",
+        "license": "public-domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Europa-moon-with-margins.jpg"
+      }
     },
     "ganymede": {
       "type": "moon",
       "summary": {
         "es": "Ganimedes es la luna más grande del sistema solar: es más grande que Mercurio y que Plutón. Es la única luna conocida que tiene su propio campo magnético. Bajo una corteza de hielo de unos 150 km tendría un océano de unos 100 km de profundidad. Da una vuelta a Júpiter en poco más de 7 días, y es la más brillante de las cuatro en los binoculares.",
         "en": "Ganymede is the largest moon in the Solar System: it is bigger than Mercury and Pluto. It is the only moon known to have its own magnetic field. Under a crust of ice about 150 km thick there seems to be an ocean about 100 km deep. It goes around Jupiter in a little over 7 days, and it is the brightest of the four in binoculars."
+      },
+      "curious": {
+        "es": "Su océano escondido se descubrió mirando sus auroras con el telescopio Hubble: el agua salada frena el balanceo de las auroras, que se mueven 2° en vez de los 6° que se moverían sin océano.",
+        "en": "Its hidden ocean was found by watching its auroras with the Hubble telescope: the salty water slows down how the auroras rock back and forth, so they move 2° instead of the 6° they would move without an ocean."
       },
       "sources": [
         {
@@ -2005,6 +2043,10 @@
         {
           "label": "JPL, «Planetary Satellite Physical Parameters»",
           "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        },
+        {
+          "label": "NASA Science, «NASA's Hubble Observations Suggest Underground Ocean on Jupiter's Largest Moon» (12/3/2015)",
+          "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-observations-suggest-underground-ocean-on-jupiters-largest-moon/"
         }
       ],
       "links": [
@@ -2025,13 +2067,33 @@
             "en": "https://en.wikipedia.org/wiki/Ganymede_(moon)"
           }
         }
-      ]
+      ],
+      "image": {
+        "file": "images/ganymede.jpg",
+        "width": 860,
+        "height": 860,
+        "fit": "contain",
+        "alt": {
+          "es": "Ganimedes, con zonas oscuras llenas de cráteres y zonas claras con surcos",
+          "en": "Ganymede, with dark cratered regions and light grooved ones"
+        },
+        "credit": {
+          "es": "NASA / JPL (Galileo), editada por PlanetUser",
+          "en": "NASA / JPL (Galileo), edited by PlanetUser"
+        },
+        "license": "public-domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ganymede_g1_true-edit1.jpg"
+      }
     },
     "callisto": {
       "type": "moon",
       "summary": {
         "es": "Calisto es la segunda luna más grande de Júpiter, casi del tamaño del planeta Mercurio. Su superficie tiene unos 4.000 millones de años y es la más llena de cráteres del sistema solar; no tiene volcanes activos. Es la más lejana de las cuatro y tarda casi 17 días en dar una vuelta a Júpiter, así que en los binoculares es la que más se aleja de él.",
         "en": "Callisto is Jupiter's second largest moon, about the size of the planet Mercury. Its surface is about 4 billion years old and the most heavily cratered in the Solar System; it has no active volcanoes. It is the farthest of the four and takes almost 17 days to go around Jupiter, so in binoculars it is the one that strays farthest from it."
+      },
+      "curious": {
+        "es": "Durante mucho tiempo se la consideró un bloque de roca y hielo, pero podría tener un océano salado a unos 250 km bajo su superficie.",
+        "en": "For a long time it was thought to be just a lump of rock and ice, but it may have a salty ocean about 250 km below its surface."
       },
       "sources": [
         {
@@ -2061,7 +2123,20 @@
             "en": "https://en.wikipedia.org/wiki/Callisto_(moon)"
           }
         }
-      ]
+      ],
+      "image": {
+        "file": "images/callisto.jpg",
+        "width": 740,
+        "height": 753,
+        "fit": "contain",
+        "alt": {
+          "es": "Calisto, oscura y cubierta de cráteres claros",
+          "en": "Callisto, dark and covered in bright craters"
+        },
+        "credit": "NASA / JPL / DLR (Galileo)",
+        "license": "public-domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Callisto.jpg"
+      }
     }
   }
 }

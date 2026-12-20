@@ -909,6 +909,8 @@ export default {
     /** "01:49 · 72°" */
     timeAltitude: (time, deg) => `${time} · ${deg}°`,
     howToTitle: "How to observe it",
+    // After "How to observe it", in the cards that have one (Jupiter's moons)
+    curiousTitle: "A curious fact",
     /** "Now", or "At 03:00" when another time was picked with the time control. */
     when: (time) => (time ? `At ${time}` : "Now"),
     howToUp: (when, direction, deg) => `${when} it is in the ${direction}, ${deg}° above the horizon.`,

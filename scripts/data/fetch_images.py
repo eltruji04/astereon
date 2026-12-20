@@ -282,6 +282,35 @@ PHOTOS = {
         "fit": "cover",
         "alt": {"es": "La Nebulosa de la Laguna: una nube rosada de gas con una franja oscura y estrellas jóvenes", "en": "The Lagoon Nebula: a pink cloud of gas with a dark lane and young stars"},
     },
+    # Jupiter's four big moons, by the Galileo spacecraft (1996 to 1999), in their real colors
+    "io": {
+        "file": "File:Io highest resolution true color.jpg",
+        "commonsLicense": "Public domain", "license": "public-domain",
+        "credit": "NASA / JPL / University of Arizona (Galileo)",
+        "fit": "contain",
+        "alt": {"es": "Ío, amarilla y anaranjada, salpicada de manchas oscuras de sus volcanes", "en": "Io, yellow and orange, dotted with the dark spots of its volcanoes"},
+    },
+    "europa": {
+        "file": "File:Europa-moon-with-margins.jpg",
+        "commonsLicense": "Public domain", "license": "public-domain",
+        "credit": "NASA / JPL / DLR (Galileo)",
+        "fit": "contain",
+        "alt": {"es": "Europa, blanca y lisa, cruzada por grietas rojizas", "en": "Europa, white and smooth, crossed by reddish cracks"},
+    },
+    "ganymede": {
+        "file": "File:Ganymede g1 true-edit1.jpg",
+        "commonsLicense": "Public domain", "license": "public-domain",
+        "credit": {"es": "NASA / JPL (Galileo), editada por PlanetUser", "en": "NASA / JPL (Galileo), edited by PlanetUser"},
+        "fit": "contain",
+        "alt": {"es": "Ganimedes, con zonas oscuras llenas de cráteres y zonas claras con surcos", "en": "Ganymede, with dark cratered regions and light grooved ones"},
+    },
+    "callisto": {
+        "file": "File:Callisto.jpg",
+        "commonsLicense": "Public domain", "license": "public-domain",
+        "credit": "NASA / JPL / DLR (Galileo)",
+        "fit": "contain",
+        "alt": {"es": "Calisto, oscura y cubierta de cráteres claros", "en": "Callisto, dark and covered in bright craters"},
+    },
 }
 
 # Not used: "Antares anf Rho Ophiuchi region (34197635065).jpg" is marked

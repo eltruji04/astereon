@@ -42,6 +42,18 @@ describe("cards.json", () => {
     for (const id of MOON_IDS) expect(cards[id], id).toBeDefined();
   });
 
+  it.each(entries.filter(([, card]) => card.curious))("%s has its curious fact in both languages", (_key, card) => {
+    expect(card.curious.es.length).toBeGreaterThan(40);
+    expect(card.curious.en.length).toBeGreaterThan(40);
+  });
+
+  it("has a curious fact and a photo for each of Jupiter's moons", () => {
+    for (const id of MOON_IDS) {
+      expect(cards[id].curious, id).toBeDefined();
+      expect(cards[id].image, id).toBeDefined();
+    }
+  });
+
   it("has a card for every satellite", () => {
     for (const satellite of satellites) expect(cards[satellite.id], satellite.id).toBeDefined();
   });
