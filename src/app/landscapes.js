@@ -1,5 +1,5 @@
 /**
- * The 3D landscapes (Parque Rodó, Pocitos and the Mirador). Each one is downloaded the
+ * The 3D landscapes (Parque Rodó and the Mirador). Each one is downloaded the
  * first time it is chosen, and its 360° panorama is drawn once per color
  * style and amount of daylight, the first time it is needed. The sky never
  * waits for them.

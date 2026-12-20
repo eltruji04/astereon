@@ -9,7 +9,7 @@
   left: 12px;
   right: 12px;
   bottom: calc(12px + env(safe-area-inset-bottom));
-  padding: 8px 14px 14px;
+  padding: 6px 12px 8px; /* tight, so more sky shows above it */
   color: var(--color-text);
   background: var(--color-surface);
   backdrop-filter: blur(16px);
@@ -111,11 +111,15 @@
 /* The bar: 12 hours, the moment shown always at the center (the needle) */
 .time-bar {
   position: relative;
-  height: 98px; /* 64 px, and two lines with what happens during the night */
-  margin: 6px 0 0;
+  height: 64px; /* the hours, the bar and sunset, dark and sunrise */
+  margin: 2px 0 0;
   touch-action: none; /* the drag is handled in timePanel.js */
   cursor: grab;
   border-radius: 10px;
+}
+/* With something happening in the hours shown, one more line for it (none by day) */
+.time-bar.has-marks {
+  height: 82px;
 }
 .time-bar:active {
   cursor: grabbing;
@@ -219,8 +223,8 @@
   border-radius: 50%;
   background: var(--color-text);
 }
-/* ...and under the bar its icon and name ("Luna ↓"), or the time if several happen together;
-   a label that would touch the one before goes one line lower (top set in timePanel.js) */
+/* ...and under the bar its icon and name ("Luna ↓"), or the time if several happen together
+   (a label that would touch the one before joins it: one line) */
 .bar-marks span {
   position: absolute;
   top: 64px;

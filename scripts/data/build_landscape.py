@@ -1,6 +1,7 @@
 """Build the 3D landscapes from OpenStreetMap data: the Rambla del Parque
 Rodó with the Facultad de Ingeniería behind and the Rambla de
-Pocitos.
+Pocitos. The app no longer shows Pocitos (taken out in December 2026); it
+can still be built here with --landscape pocitos.
 
 Parque Rodó: the viewpoint is on the Rambla Wilson, at the point closest to
 the Facultad. Pocitos: on the rambla, at the point closest to the chosen

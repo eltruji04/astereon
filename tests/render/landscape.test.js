@@ -13,7 +13,6 @@ import {
 
 const readScene = (file) => JSON.parse(readFileSync(new URL(`../../public/data/${file}`, import.meta.url), "utf-8"));
 const scene = readScene("landscape-fing.json");
-const pocitos = readScene("landscape-pocitos.json");
 
 /** The ground kind under a point (1 is water): find its ring, then the run that covers its azimuth. */
 function groundKindAt(landscape, x, y) {
@@ -233,53 +232,14 @@ describe("landscape-fing.json", () => {
   });
 });
 
-describe("landscape-pocitos.json", () => {
-  const items = sceneItems(pocitos, 300);
-  const skyline = skylineOf(items);
-
-  it("credits OpenStreetMap, as its license (ODbL) requires", () => {
-    expect(pocitos.meta.license).toMatch(/ODbL/);
-    expect(pocitos.meta.attribution).toMatch(/OpenStreetMap contributors/);
-  });
-
-  it("is seen from the rambla near the Buceo end of the beach, the chosen spot", () => {
-    const { latDeg, lonDeg } = pocitos.meta.viewpoint;
-    expect(metersBetween(latDeg, lonDeg, -34.9095, -56.1425)).toBeLessThan(50);
-    // About 2.5 km from the FING, where the sky is computed
-    expect(metersBetween(latDeg, lonDeg, -34.91973, -56.16687)).toBeLessThan(3000);
-  });
-
-  it("has buildings, and towers added only where OpenStreetMap has none on the rambla", () => {
-    expect(pocitos.buildings.length).toBeGreaterThan(300);
-    const filled = pocitos.buildings.filter((b) => b.fill);
-    expect(filled.length).toBeGreaterThan(0);
-    expect(filled.length).toBeLessThan(pocitos.buildings.length / 5);
-    for (const tower of filled) expect(tower.h).toBe(32); // 10 floors × 3.2 m
-    expect(pocitos.buildings.some((b) => b.fing)).toBe(false);
-  });
-
-  it("has the open river to the south and southeast", () => {
-    const farRing = pocitos.ground.at(-1);
-    const isWater = (az) => farRing.some(([from, to, kind]) => kind === 1 && from <= az && az < to);
-    for (let az = 110; az <= 200; az += 5) expect(isWater(az)).toBe(true);
-    // Nothing on the horizon from south-southeast to southwest (a low
-    // building on the beach, 50 m away, covers part of the southeast)
-    for (let az = 140; az <= 220; az += 1) expect(skylineAltDeg(skyline, az)).toBeLessThan(0.5);
-  });
-
-  it("has no building standing on the water and no tree touching a building", () => {
-    expect(buildingsOnWater(pocitos)).toEqual([]);
-    expect(treesTouchingBuildings(pocitos)).toEqual([]);
-  });
-
-  it("gets a taller panorama strip: the towers behind the rambla rise far above 18°", () => {
-    const highest = Math.max(...skyline.altDeg);
-    expect(highest).toBeGreaterThan(40);
+describe("panoramaLayout", () => {
+  it("gets a taller strip when towers close by rise far above 18°", () => {
+    // Like the Rambla de Pocitos (a landscape the app had until December
+    // 2026): towers right behind the viewpoint reached about 60°
+    const skyline = { altDeg: [2, 15, 61.3, 40, 0] };
     const layout = panoramaLayout(skyline);
-    expect(layout.topAltDeg).toBeGreaterThan(highest);
+    expect(layout.topAltDeg).toBe(64); // 2° above the highest point, rounded up
+    expect(layout.pxPerDeg).toBeLessThan(PANORAMA.pxPerDeg); // fewer pixels per degree, to save memory
     expect(layout.bottomAltDeg).toBe(PANORAMA.bottomAltDeg);
-    // Not much more memory than the Parque Rodó strip at 16 px per degree up to 18°
-    const pixels = (l) => 360 * l.pxPerDeg * (l.topAltDeg - l.bottomAltDeg) * l.pxPerDeg;
-    expect(pixels(layout)).toBeLessThan(2.5 * pixels(PANORAMA));
   });
 });

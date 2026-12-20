@@ -16,7 +16,7 @@
  *   A button is lit (violet) when it is on. The line under the grid shows
  *   the description of the last one tapped, so nothing is lost from the
  *   old list.
- * - "Desde dónde mirás": one choice of four, Parque Rodó, Pocitos, Mirador or
+ * - "Desde dónde mirás": one choice of three, Parque Rodó, Mirador or
  *   "Mi ubicación" (the GPS), instead of two pairs of buttons (landscape
  *   and place), which looked alike. Under it, where that is, or the
  *   coordinates with an "Actualizar" button.
@@ -95,7 +95,7 @@ const ICONS = {
  * @param {object} options.texts from i18n
  * @param {() => object} options.getLayers the layers shown now
  * @param {(layers: object) => void} options.onChange a layer button was tapped
- * @param {() => string} options.getLandscape the landscape chosen now ("fing", "pocitos" or "mirador")
+ * @param {() => string} options.getLandscape the landscape chosen now ("fing" or "mirador")
  * @param {(id: string) => void} options.onLandscapeChange another landscape was chosen
  * @param {ReturnType<import("./install.js").createInstaller>} [options.installer] installing the app
  * @param {() => boolean} options.getNight whether night mode is on
@@ -301,7 +301,7 @@ export function createLayersPanel(
     if (where) {
       if (where === "gps") onPlaceChoose("gps");
       else {
-        // Parque Rodó, Pocitos and the Mirador are Montevideo, with that landscape
+        // Parque Rodó and the Mirador are Montevideo, with that landscape
         onPlaceChoose("montevideo");
         if (where !== getLandscape()) onLandscapeChange(where);
       }

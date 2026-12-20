@@ -293,12 +293,11 @@ export default {
     night: { name: "Modo rojo", description: "todo en rojo, para cuidar la vista en la oscuridad" },
     /** "Paisaje" description far from Montevideo, where there is no rambla */
     flatGround: "lejos de Montevideo, un suelo liso; sin él se ve lo que está bajo el horizonte",
-    // Where the sky is seen from: the three landscapes and the GPS in one choice of four buttons
+    // Where the sky is seen from: the two landscapes and the GPS in one choice of three buttons
     place: {
-      options: { fing: "Parque Rodó", pocitos: "Pocitos", mirador: "Mirador", gps: "Mi ubicación" },
+      options: { fing: "Parque Rodó", mirador: "Mirador", gps: "Mi ubicación" },
       where: {
         fing: "Rambla del Parque Rodó, frente a la Facultad",
-        pocitos: "Rambla de Pocitos, cerca del Buceo",
         mirador: "Mirador de la Intendencia, piso 22, a 80 m de altura",
       },
       /** Under the buttons with "Mi ubicación": "34,92° S · 56,17° O · a 3 km de la FING" */

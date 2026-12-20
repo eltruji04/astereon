@@ -49,19 +49,19 @@ export function hasLandscape(location) {
 }
 
 /**
- * "Desde dónde mirás": one choice with four buttons instead of
- * two pairs (the landscape and the place, which looked alike). Parque Rodó,
- * Pocitos and the Mirador are Montevideo with that landscape; "Mi ubicación"
- * is the GPS, and inside Montevideo it keeps the landscape chosen last.
+ * "Desde dónde mirás": one choice with three buttons instead of
+ * two pairs (the landscape and the place, which looked alike). Parque Rodó
+ * and the Mirador are Montevideo with that landscape; "Mi ubicación" is the
+ * GPS, and inside Montevideo it keeps the landscape chosen last.
  */
-export const WHERE_IDS = ["fing", "pocitos", "mirador", "gps"];
+export const WHERE_IDS = ["fing", "mirador", "gps"];
 
 /**
  * Which of the three buttons is lit.
  *
  * @param {{id?: string}} location the place the sky is computed from now
- * @param {"fing" | "pocitos" | "mirador"} landscapeId the landscape chosen last
- * @returns {"fing" | "pocitos" | "mirador" | "gps"}
+ * @param {"fing" | "mirador"} landscapeId the landscape chosen last
+ * @returns {"fing" | "mirador" | "gps"}
  */
 export const chosenWhere = (location, landscapeId) => (location.id === "gps" ? "gps" : landscapeId);
 
@@ -70,7 +70,7 @@ export const chosenWhere = (location, landscapeId) => (location.id === "gps" ? "
  * or the coordinates (with an "Actualizar" button next to them).
  *
  * @param {object} texts from i18n
- * @param {{location: object, status: null | string, landscapeId: "fing" | "pocitos" | "mirador"}} state
+ * @param {{location: object, status: null | string, landscapeId: "fing" | "mirador"}} state
  *   status: "searching", an error reason (texts.layers.place.errors) or null
  * @returns {{text: string, error: boolean, refresh: boolean}}
  */

@@ -153,8 +153,9 @@ export function createTimePanel(
     }
     // What happens during the night, in a row under the bar (labels that touch become one)
     const marks = nights.flatMap(marksOf);
-    const groups = groupMarks(marks, (date) => (at(date) / 100) * width, markWidth, clock).filter((group) =>
-      fitsInBar(group.x, group.width, width),
+    // One line: what would touch the label before joins it ("☾ ♄ 00:34")
+    const groups = groupMarks(marks, (date) => (at(date) / 100) * width, markWidth, clock, { rows: 1 }).filter(
+      (group) => fitsInBar(group.x, group.width, width),
     );
     const dots = marks.filter((mark) => inView(mark.date)).map((mark) => `<i style="left:${pct(at(mark.date))}"></i>`);
     shownGroups = groups;
@@ -201,7 +202,7 @@ export function createTimePanel(
           aria-label="${isPlaying() ? t.pause : t.play}">${isPlaying() ? PAUSE_ICON : PLAY_ICON}</button>
         <button class="time-now" type="button" data-now aria-label="${t.nowLabel}" ${state.live ? "disabled" : ""}>${t.now}</button>
       </div>
-      <div class="time-bar" role="slider" tabindex="0" aria-label="${t.slider}"
+      <div class="time-bar${lane.length ? " has-marks" : ""}" role="slider" tabindex="0" aria-label="${t.slider}"
         aria-valuemin="0" aria-valuemax="1439" aria-valuenow="${minutesOfDay(clock(time))}"
         aria-valuetext="${t.sliderValue(clock(time), darkNow)}">
         <div class="bar-scale">

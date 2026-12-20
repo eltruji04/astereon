@@ -320,12 +320,11 @@ export default {
     night: { name: "Red mode", description: "everything in red, to protect your eyes in the dark" },
     /** "Landscape" description far from Montevideo, where there is no rambla */
     flatGround: "far from Montevideo, flat ground; without it you see what is below the horizon",
-    // Where the sky is seen from: the three landscapes and the GPS in one choice of four buttons
+    // Where the sky is seen from: the two landscapes and the GPS in one choice of three buttons
     place: {
-      options: { fing: "Parque Rodó", pocitos: "Pocitos", mirador: "Lookout", gps: "My location" },
+      options: { fing: "Parque Rodó", mirador: "Lookout", gps: "My location" },
       where: {
         fing: "Parque Rodó waterfront, in front of the Engineering School",
-        pocitos: "Pocitos waterfront, near Buceo",
         mirador: "City Hall lookout (Intendencia), 22nd floor, 80 m up",
       },
       /** Under the buttons with "My location": "34.92° S · 56.17° W · 3 km from the FING" */

@@ -39,9 +39,10 @@ export const PANORAMA = {
 const BAND_DEG = 27;
 
 /**
- * The panorama strip for a scene: the Parque Rodó fits in PANORAMA, but on
- * the Rambla de Pocitos the towers right behind the viewpoint
- * rise up to about 60°. Then the strip goes 2° above the highest point of
+ * The panorama strip for a scene: the Parque Rodó fits in PANORAMA, but
+ * towers right behind a viewpoint can rise up to about 60° (they did on the
+ * Rambla de Pocitos, a landscape the app had until December 2026). Then
+ * the strip goes 2° above the highest point of
  * the skyline, with fewer pixels per degree so it does not use too much
  * memory on a phone (16 px per degree up to 60° would be 27 MB per color style).
  *
@@ -176,7 +177,7 @@ export function skylineOf(items) {
  * Draws the whole scene into a new panorama strip (done once, and again
  * if the colors change, for night mode).
  *
- * @param {object} scene from landscape-fing.json or landscape-pocitos.json
+ * @param {object} scene from landscape-fing.json
  * @param {Array<object>} items from sceneItems()
  * @param {object} colors SKY_STYLE.landscape (or the night version)
  * @param {(width: number, height: number) => HTMLCanvasElement} createCanvas
@@ -349,7 +350,7 @@ export function buildPanorama(scene, items, colors, createCanvas, layout = PANOR
 /**
  * Places the panorama on the sky: one thin column every half degree, each
  * stretched between where the projection puts its top, bottom and side.
- * A strip taller than BAND_DEG (Pocitos) is placed in several pieces per
+ * A strip taller than BAND_DEG (tall towers close by) is placed in several pieces per
  * column, each with its own stretch, so it follows the projection's curve.
  *
  * @param {CanvasRenderingContext2D} ctx

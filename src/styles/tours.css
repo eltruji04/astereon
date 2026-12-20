@@ -10,7 +10,7 @@
   z-index: 7;
   left: 16px;
   bottom: 160px;
-  height: 48px;
+  height: 44px; /* like "Apuntar": the smallest a button should be for a finger */
   padding: 0 18px 0 14px;
   border-radius: 999px;
 }

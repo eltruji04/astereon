@@ -15,15 +15,21 @@ function memoryStorage() {
 
 describe("landscape choice", () => {
   it("starts with the Parque Rodó, the landscape of v1", () => {
-    expect(LANDSCAPE_IDS).toEqual(["fing", "pocitos", "mirador"]);
+    expect(LANDSCAPE_IDS).toEqual(["fing", "mirador"]);
     expect(loadLandscapeChoice(memoryStorage())).toBe("fing");
   });
 
-  it("remembers Pocitos between visits", () => {
+  it("remembers the Mirador between visits", () => {
     const storage = memoryStorage();
-    saveLandscapeChoice("pocitos", storage);
-    expect(storage.getItem(LANDSCAPE_STORAGE_KEY)).toBe("pocitos");
-    expect(loadLandscapeChoice(storage)).toBe("pocitos");
+    saveLandscapeChoice("mirador", storage);
+    expect(storage.getItem(LANDSCAPE_STORAGE_KEY)).toBe("mirador");
+    expect(loadLandscapeChoice(storage)).toBe("mirador");
+  });
+
+  it("goes back to the Parque Rodó for someone who had chosen Pocitos (no longer in the app)", () => {
+    const storage = memoryStorage();
+    storage.setItem(LANDSCAPE_STORAGE_KEY, "pocitos");
+    expect(loadLandscapeChoice(storage)).toBe("fing");
   });
 
   it("ignores anything unexpected, and works without storage", () => {
@@ -39,10 +45,11 @@ describe("landscape choice", () => {
       },
     };
     expect(loadLandscapeChoice(broken)).toBe("fing");
-    expect(() => saveLandscapeChoice("pocitos", broken)).not.toThrow();
+    expect(() => saveLandscapeChoice("mirador", broken)).not.toThrow();
   });
 
   it("names the data file of each one", () => {
-    expect(landscapeFile("pocitos")).toBe("landscape-pocitos.json");
+    expect(landscapeFile("fing")).toBe("landscape-fing.json");
+    expect(landscapeFile("mirador")).toBe("landscape-mirador.json");
   });
 });
