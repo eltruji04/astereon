@@ -9,6 +9,7 @@
 
 import { DEG_TO_RAD } from "../astro/angles.js";
 import { starToHorizontal } from "../astro/coordinates.js";
+import { fillLabel } from "./labelHalo.js";
 
 /**
  * Which constellations get their name written, by how spread out the sky is
@@ -152,7 +153,7 @@ export function drawConstellationNames(ctx, size, frame, constellations, sky, st
       if (!spot) continue;
       used.push(spot.box);
       ctx.fillStyle = look.color;
-      ctx.fillText(text, p.x, spot.y);
+      fillLabel(ctx, text, p.x, spot.y, look.halo);
     }
   }
   ctx.restore();

@@ -10,6 +10,10 @@
 // Same font as the rest of the interface (see --font-sans in src/styles/main.css)
 export const FONT = "'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
 
+// Dark edge around the names on the sky (src/render/labelHalo.js): black, so
+// it also fits the night mode, and half transparent, so it stays soft
+const LABEL_HALO = "rgba(0, 0, 0, 0.6)";
+
 export const SKY_STYLE = {
   background: "#0b0e1a",
   star: {
@@ -44,7 +48,7 @@ export const SKY_STYLE = {
       color: "rgb(240, 234, 220)",
       edge: "rgba(40, 30, 20, 0.7)", // ring around a moon crossing in front of Jupiter
       shadow: "rgba(240, 234, 220, 0.45)", // a moon in Jupiter's shadow: only its outline
-      label: { font: `500 11px ${FONT}`, color: "rgba(232, 234, 242, 0.75)", gap: 12 },
+      label: { font: `500 11px ${FONT}`, color: "rgba(232, 234, 242, 0.75)", gap: 12, halo: LABEL_HALO },
     },
     // Far away, planets are dots like the stars, with these tints
     dots: {
@@ -109,7 +113,7 @@ export const SKY_STYLE = {
     },
     // The real Sun and Moon are only ~0.5° wide: drawn bigger to be visible
     minDiskRadius: 9,
-    label: { color: "#9aa0b8", font: `500 12px ${FONT}`, gap: 6 },
+    label: { color: "#9aa0b8", font: `500 12px ${FONT}`, gap: 6, halo: LABEL_HALO },
   },
   // 3D landscape: a night scene, lit softly from the northwest.
   // Colors given as [r, g, b] are mixed in src/render/landscape3d.js.
@@ -152,6 +156,7 @@ export const SKY_STYLE = {
       uppercase: true,
       letterSpacing: "1.5px",
       minPxPerDeg: { 2: 4, 3: 7 },
+      halo: LABEL_HALO,
     },
     // The constellation chosen in the search
     selected: {
@@ -166,7 +171,7 @@ export const SKY_STYLE = {
     lineWidth: 0.8,
     minRadius: 5, // smallest radius drawn, in CSS px
     tapRadius: 14, // taps count this close to the middle, even on a big object
-    label: { font: `500 11px ${FONT}`, color: "rgba(125, 211, 252, 0.6)" },
+    label: { font: `500 11px ${FONT}`, color: "rgba(125, 211, 252, 0.6)", halo: LABEL_HALO },
   },
   // The Milky Way as a glow with star dust (see src/render/milkyWay.js):
   // a bluish white glow, its strength `glowAlpha` · (value / 5)^`glowExponent`
@@ -196,7 +201,7 @@ export const SKY_STYLE = {
     color: "rgb(134, 239, 172)",
     shadowColor: "rgba(134, 239, 172, 0.45)",
     cellColor: "rgba(11, 14, 26, 0.85)",
-    label: { font: `600 12px ${FONT}`, color: "rgba(134, 239, 172, 0.95)", gap: 4 },
+    label: { font: `600 12px ${FONT}`, color: "rgba(134, 239, 172, 0.95)", gap: 4, halo: LABEL_HALO },
   },
   // The sky's color by the Sun's altitude, realistic (see
   // src/render/skyColor.js). `keys`: [Sun's altitude, color straight

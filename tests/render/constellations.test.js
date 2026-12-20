@@ -115,6 +115,7 @@ describe("drawConstellationNames", () => {
       restore() {},
       measureText: (text) => ({ width: text.length * 6 }),
       fillText: (text, x, y) => written.push({ text, x, y }),
+      strokeText() {}, // the dark edge around the letters
     };
   };
   const size = { width: 400, height: 400 };

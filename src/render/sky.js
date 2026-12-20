@@ -31,6 +31,7 @@ import { j2000Axes } from "../astro/milkyWay.js";
 import { drawMilkyWay, milkyWayVisibility } from "./milkyWay.js";
 import { cityGlowStrength, drawCityGlow } from "./cityGlow.js";
 import { limitAt } from "../astro/lightPollution.js";
+import { LABEL_HALO_MAX_SUN_ALT_DEG, fillLabel, withoutLabelHalos } from "./labelHalo.js";
 
 /**
  * Layers when nothing else is said, in the order the layers panel lists
@@ -104,7 +105,7 @@ export const ALL_LAYERS = {
  * @returns {import("../ui/sky/picking.js").Hit[]} where each object was drawn, for taps
  */
 export function drawSky(ctx, size, scene) {
-  const { stars, bodies, date, observer, view, style, texts, selected = null } = scene;
+  const { stars, bodies, date, observer, view, texts, selected = null } = scene;
   const layers = { ...ALL_LAYERS, ...scene.layers };
   // With the landscape layer on, objects behind the ground or a building are hidden
   const landscape = layers.landscape ? (scene.landscape ?? null) : null;
@@ -117,11 +118,13 @@ export function drawSky(ctx, size, scene) {
   // twilight, a lighter sky where fainter objects fade away
   const { daySky, limitMag, city, cityLimitMag } = skyLimits({
     bodies,
-    style,
+    style: scene.style,
     layers,
     city: scene.city,
     overCamera: scene.overCamera,
   });
+  // Names get a dark edge only on a dark sky (on a light one it looks like an outline)
+  const style = daySky && daySky.altDeg > LABEL_HALO_MAX_SUN_ALT_DEG ? withoutLabelHalos(scene.style) : scene.style;
   if (scene.overCamera) {
     ctx.clearRect(0, 0, size.width, size.height);
     // Over a light picture (by day, or the city's glow) names and lines need a dark edge
@@ -380,7 +383,7 @@ export function drawSky(ctx, size, scene) {
     style.bodies.label.gap,
     bodyNameBoxes,
   )) {
-    ctx.fillText(label.text, label.x, label.y);
+    fillLabel(ctx, label.text, label.x, label.y, style.bodies.label.halo);
     starNameBoxes.push({ x: label.x, y: label.y - 8, w: ctx.measureText(label.text).width, h: 16 });
   }
   ctx.restore();

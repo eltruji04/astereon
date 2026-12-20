@@ -10,6 +10,7 @@
  */
 
 import { MAX_ELEMENTS_AGE_DAYS, elementsAgeDays, satellitePosition } from "../astro/satellites.js";
+import { fillLabel } from "./labelHalo.js";
 
 /** How bright a satellite counts as when choosing what was tapped (see picking.js). */
 export const TAP_MAG = 1;
@@ -79,7 +80,7 @@ export function drawSatellites(ctx, size, frame, satellites, style, names, optio
       ctx.font = style.label.font;
       ctx.fillStyle = lit ? style.label.color : style.shadowColor;
       ctx.textBaseline = "middle";
-      ctx.fillText(names[id], point.x + rightReach(id, angle) + style.label.gap, point.y - 6);
+      fillLabel(ctx, names[id], point.x + rightReach(id, angle) + style.label.gap, point.y - 6, style.label.halo);
     }
     hits.push({ kind: "satellite", id, x: point.x, y: point.y, radius: ICON_RADIUS, mag: TAP_MAG, name: names[id] });
   }

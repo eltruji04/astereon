@@ -218,17 +218,33 @@
 .card-photo {
   margin: 0 0 12px;
 }
+.card-photo-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #000;
+}
 .card-photo img {
+  position: relative;
+  z-index: 1; /* above the blurred copy */
   display: block;
   width: 100%;
   height: 180px;
-  border-radius: 14px;
-  background: #000;
   object-fit: cover;
 }
-/* Round objects like the Moon are shown whole, on black */
+/* Round objects like the Moon, and tall pictures, are shown whole... */
 .card-photo-contain img {
   object-fit: contain;
+}
+/* ...over the same picture blurred and darker, filling the frame */
+.card-photo .card-photo-fill {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.2); /* the blur fades the edges: these stay outside the frame */
+  filter: blur(18px) brightness(0.55);
 }
 .card-photo figcaption {
   margin-top: 6px;
@@ -616,6 +632,9 @@
 [data-night] .card-photo img,
 [data-night] .card-icon svg {
   filter: url("#night-red");
+}
+[data-night] .card-photo .card-photo-fill {
+  filter: url("#night-red") blur(18px) brightness(0.55);
 }
 
 /* "Ver su camino esta noche", under "Cómo observarlo" */

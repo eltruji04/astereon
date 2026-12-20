@@ -16,6 +16,7 @@ import { drawJupiterMoons, placeMoons } from "./jupiterMoons.js";
 import { SATURN_RINGS, diskAxes, drawPlanetDisk, drawPlanetDot, drawSunDisk, planetDiskRadius } from "./planetDisks.js";
 import { radiusForAngle } from "./projection.js";
 import { starRadius } from "./starStyle.js";
+import { fillLabel } from "./labelHalo.js";
 
 /** Apparent radius of the Sun and the Moon: about 0.27° (both ~0.5° wide). */
 const DISK_RADIUS_DEG = 0.27;
@@ -188,7 +189,7 @@ function drawBodyLabels(ctx, labels, style) {
       );
       if (!clear) continue;
       placed.push(box);
-      ctx.fillText(label.text, left, label.y + shift);
+      fillLabel(ctx, label.text, left, label.y + shift, style.halo);
       break;
     }
   }

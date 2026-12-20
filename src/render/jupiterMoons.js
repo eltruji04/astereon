@@ -10,6 +10,8 @@
  * (up to 26 radii away) still fits on a phone.
  */
 
+import { fillLabel } from "./labelHalo.js";
+
 /** Distance in Jupiter radii → drawn distance in radii: r^0.55 (Callisto, 26 → 6). */
 const MOON_DISTANCE_POWER = 0.55;
 
@@ -127,7 +129,7 @@ export function drawJupiterMoons(ctx, placed, center, radius, style, names, opti
         if (!clear || Math.hypot(nearX - center.x, nearY - center.y) <= radius + 3) continue;
         taken.push(box);
         ctx.textAlign = "left";
-        ctx.fillText(text, box.x + 3, spot.y);
+        fillLabel(ctx, text, box.x + 3, spot.y, style.label.halo);
         break;
       }
     }

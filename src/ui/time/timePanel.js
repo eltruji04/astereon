@@ -37,6 +37,18 @@ const LABEL_EVERY_HOURS = 3;
 
 /** How wide a mark's label is: its icons (12 px and a gap) and its letters (10 px JetBrains Mono: 0.6 em each). */
 const markWidth = (label, icons) => icons * 14 + label.length * 6 + 2;
+/** "21:44" in 10 px JetBrains Mono: 5 letters of 0.6 em. */
+const CLOCK_WIDTH_PX = 30;
+/** About how wide a letter of "puesta" or "salida" is (10 px Inter). */
+const WORD_CHAR_PX = 5.5;
+
+/**
+ * Whether a name centered at `centerPx` fits whole between the ends of the
+ * bar (0 to `barWidthPx`), so none is shown cut in half.
+ */
+export function fitsInBar(centerPx, labelWidthPx, barWidthPx) {
+  return centerPx - labelWidthPx / 2 >= 0 && centerPx + labelWidthPx / 2 <= barWidthPx;
+}
 const escapeAttribute = (text) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 
 /**
@@ -119,10 +131,13 @@ export function createTimePanel(
     const at = (date) => barPosition(date, time) * 100;
     const inView = (date) => at(date) > -15 && at(date) < 115;
     const pct = (value) => `${value.toFixed(2)}%`;
+    // Names are centered on their moment: one that would be cut by an end of the bar is left out
+    const width = element.querySelector(".bar-scale")?.clientWidth || 300;
+    const fits = (date, labelWidth) => fitsInBar((at(date) / 100) * width, labelWidth, width);
     const band = (from, to, className) =>
       `<div class="${className}" style="left:${pct(at(from))};width:${pct(at(to) - at(from))}"></div>`;
     const label = (date, word = "") =>
-      inView(date)
+      fits(date, Math.max(CLOCK_WIDTH_PX, word.length * WORD_CHAR_PX))
         ? `<span style="left:${pct(at(date))}">${clock(date)}${word ? `<br><small>${word}</small>` : ""}</span>`
         : "";
 
@@ -137,10 +152,9 @@ export function createTimePanel(
       events.push(label(night.sunrise, t.sunrise));
     }
     // What happens during the night, in a row under the bar (labels that touch become one)
-    const width = element.querySelector(".bar-scale")?.clientWidth || 300;
     const marks = nights.flatMap(marksOf);
-    const groups = groupMarks(marks, (date) => (at(date) / 100) * width, markWidth, clock).filter(
-      (group) => group.x > -group.width && group.x < width + group.width,
+    const groups = groupMarks(marks, (date) => (at(date) / 100) * width, markWidth, clock).filter((group) =>
+      fitsInBar(group.x, group.width, width),
     );
     const dots = marks.filter((mark) => inView(mark.date)).map((mark) => `<i style="left:${pct(at(mark.date))}"></i>`);
     shownGroups = groups;
@@ -160,7 +174,7 @@ export function createTimePanel(
       const text = clock(hour);
       const labeled = Number(text.slice(0, 2)) % LABEL_EVERY_HOURS === 0;
       hours.push(`<i class="${labeled ? "major" : ""}" style="left:${pct(at(hour))}"></i>`);
-      if (labeled) hours.push(`<b style="left:${pct(at(hour))}">${text}</b>`);
+      if (labeled && fits(hour, CLOCK_WIDTH_PX)) hours.push(`<b style="left:${pct(at(hour))}">${text}</b>`);
     }
 
     // Where the real "now" is, when another time is shown

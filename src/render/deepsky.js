@@ -13,6 +13,7 @@
 
 import { DEG_TO_RAD } from "../astro/angles.js";
 import { starToHorizontal } from "../astro/coordinates.js";
+import { fillLabel } from "./labelHalo.js";
 
 /** How bright every deep-sky object counts as when choosing what was tapped (see picking.js). */
 export const TAP_MAG = 2.5;
@@ -191,7 +192,7 @@ export function drawDeepSkyNames(ctx, size, hits, style, taken = []) {
       used.push(box);
       placed.push(box);
       ctx.textAlign = spot.align;
-      ctx.fillText(hit.name, spot.x, spot.y);
+      fillLabel(ctx, hit.name, spot.x, spot.y, style.label.halo);
       break;
     }
   }

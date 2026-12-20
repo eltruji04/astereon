@@ -443,6 +443,41 @@ function showCard() {
   card.show(info, data.cards[cardKey(selected)] ?? null, { pathShown: objectPath.isOf(selected) });
 }
 
+const cardElement = document.getElementById("card");
+const CARD_CLEARANCE_PX = 28; // room for the selection ring and its name
+
+/**
+ * After a tap opens the card: if the card covers the tapped point, the view
+ * turns so the object is seen. On phones the card is a sheet at the bottom
+ * and the object goes to the middle of the sky above it; on computers the
+ * card is at the top right and the object goes to the middle of the screen.
+ * While pointing the phone the sensors move the view, so nothing moves.
+ *
+ * The card's box is read from its layout (offset*), not from
+ * getBoundingClientRect, which would include the sliding-in transform.
+ *
+ * @param {{x: number, y: number}} point where the finger or the mouse was
+ */
+function keepClearOfCard(point) {
+  if (pointMode.isOn || !selected) return;
+  const top = cardElement.offsetTop;
+  const left = cardElement.offsetLeft;
+  const bottom = top + cardElement.offsetHeight;
+  const right = left + cardElement.offsetWidth;
+  const m = CARD_CLEARANCE_PX;
+  const covered = point.x > left - m && point.x < right + m && point.y > top - m && point.y < bottom + m;
+  if (!covered) return;
+  const position = whereIs(selected);
+  const sheet = bottom >= screenSize.height - 1; // a sheet from the bottom, not the corner card
+  const to = sheet
+    ? viewTowardsUncovered(view, position, screenSize, screenSize.height - top, MIN_ALT_DEG)
+    : viewTowards(view, position, MIN_ALT_DEG);
+  userMoved = true;
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  flight = { from: view, to, start: performance.now() - (reduceMotion ? FLY_DURATION_MS : 0), target: null };
+  requestAnimationFrame(flyFrame);
+}
+
 /** Writes the open card again, for a new moment or new data. */
 function refreshCard() {
   if (card.isOpen && selected) showCard();
@@ -848,6 +883,7 @@ attachGestures(canvas, {
     if (hit) {
       selected = { kind: hit.kind, id: hit.id };
       showCard();
+      keepClearOfCard(point);
     } else {
       // Tapping empty sky closes whatever panel is open; the card's onClose clears the selection
       // (a constellation chosen in the search has no card: clear it here)

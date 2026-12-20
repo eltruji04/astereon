@@ -99,14 +99,31 @@ function iconSvg(icon, style) {
 const EXTERNAL_ICON =
   '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-/** Photo with its credit and license, linked to where it comes from. */
-function photoHtml(image, texts) {
+/**
+ * Photo with its credit and license, linked to where it comes from. A photo
+ * shown whole ("contain") does not fill the frame. The Sun, the Moon, the
+ * planets and Jupiter's moons are pictured on black space and stay on black;
+ * behind a star's or a galaxy's photo (with a sky of its own) goes the same
+ * picture, blurred and darker, instead of black bands at its sides (the same
+ * file, so nothing more is downloaded).
+ *
+ * @param {object} image from cards.json
+ * @param {object} texts
+ * @param {boolean} blurredFill whether the object's photo has a sky of its own
+ */
+function photoHtml(image, texts, blurredFill) {
   const t = texts.card;
   const license = t.licenses[image.license] ?? image.license;
+  const contain = image.fit === "contain";
+  const fill = contain && blurredFill;
+  const src = `${import.meta.env.BASE_URL}${escapeHtml(image.file)}`;
   return `
-    <figure class="card-photo card-photo-${image.fit === "contain" ? "contain" : "cover"}">
-      <img src="${import.meta.env.BASE_URL}${escapeHtml(image.file)}" alt="${escapeHtml(texts.pick(image.alt))}"
-        width="${image.width}" height="${image.height}" decoding="async" />
+    <figure class="card-photo card-photo-${contain ? "contain" : "cover"}">
+      <div class="card-photo-frame">
+        <img src="${src}" alt="${escapeHtml(texts.pick(image.alt))}"
+          width="${image.width}" height="${image.height}" decoding="async" />
+        ${fill ? `<img class="card-photo-fill" src="${src}" alt="" aria-hidden="true" decoding="async" />` : ""}
+      </div>
       <figcaption>
         <a href="${escapeHtml(image.sourceUrl)}" target="_blank" rel="noopener">${escapeHtml(t.photoCredit(texts.textOf(image.credit), license))}</a>
       </figcaption>
@@ -163,7 +180,7 @@ function template(info, content, texts, style, pathShown) {
       <button class="card-close" type="button" data-action="close" aria-label="${escapeHtml(texts.card.close)}">${CLOSE_ICON}</button>
     </header>
     <div class="card-body">
-      ${content?.image ? photoHtml(content.image, texts) : ""}
+      ${content?.image ? photoHtml(content.image, texts, info.icon.kind === "star" || info.icon.kind === "deepsky") : ""}
       ${content?.summary ? `<p class="card-summary">${escapeHtml(texts.pick(content.summary))}</p>` : ""}
       <dl class="card-facts">${facts}</dl>
       <h3>${escapeHtml(texts.card.howToTitle)}</h3>
