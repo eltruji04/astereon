@@ -14,6 +14,7 @@ describe("isPrecached", () => {
       "assets/index-abc.js",
       "data/stars.json",
       "data/landscape-pocitos.json",
+      "data/landscape-mirador.json",
       "icons/icon-192.png",
       "manifest.webmanifest",
     ]) {

@@ -525,6 +525,13 @@
     font-size: 13px;
   }
 }
+/* "Desde dónde mirás" has four places: a long name ("Parque Rodó", "Mi ubicación") goes on two lines */
+.where-choice .place-option {
+  padding: 2px 4px;
+  font-size: 13px;
+  line-height: 1.15;
+  white-space: normal;
+}
 @media (prefers-reduced-motion: reduce) {
   .place-option {
     transition: none;

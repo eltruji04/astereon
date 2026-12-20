@@ -272,7 +272,7 @@ export default {
       },
       landscape: {
         name: "Paisaje",
-        description: "la rambla en 3D, con sus edificios; sin él se ve lo que está bajo el horizonte",
+        description: "la rambla o la ciudad en 3D, con sus edificios; sin él se ve lo que está bajo el horizonte",
       },
       // Not objects, the sky's color by the Sun's altitude
       skyColor: {
@@ -293,12 +293,13 @@ export default {
     night: { name: "Modo rojo", description: "todo en rojo, para cuidar la vista en la oscuridad" },
     /** "Paisaje" description far from Montevideo, where there is no rambla */
     flatGround: "lejos de Montevideo, un suelo liso; sin él se ve lo que está bajo el horizonte",
-    // Where the sky is seen from: the two landscapes and the GPS in one choice of three buttons
+    // Where the sky is seen from: the three landscapes and the GPS in one choice of four buttons
     place: {
-      options: { fing: "Parque Rodó", pocitos: "Pocitos", gps: "Mi ubicación" },
+      options: { fing: "Parque Rodó", pocitos: "Pocitos", mirador: "Mirador", gps: "Mi ubicación" },
       where: {
         fing: "Rambla del Parque Rodó, frente a la Facultad",
         pocitos: "Rambla de Pocitos, cerca del Buceo",
+        mirador: "Mirador de la Intendencia, piso 22, a 80 m de altura",
       },
       /** Under the buttons with "Mi ubicación": "34,92° S · 56,17° O · a 3 km de la FING" */
       here: (coords, km) =>
@@ -321,6 +322,9 @@ export default {
     // Credit required by OpenStreetMap's license for the landscapes
     landscapeCredit: "Paisajes: © colaboradores de OpenStreetMap",
     landscapeCreditUrl: "https://www.openstreetmap.org/copyright",
+    // The Mirador's terrain: the full notice its license asks for is in the README (linked)
+    terrainCredit: "Relieve del mirador: Copernicus WorldDEM-30, © DLR e.V. y © Airbus (ESA y Unión Europea)",
+    terrainCreditUrl: "https://github.com/eltruji04/astereon#data",
     // Installing the app: only when the browser allows it, a small button at the bottom
     install: {
       button: "Instalar app",

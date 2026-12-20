@@ -16,10 +16,10 @@
  *   A button is lit (violet) when it is on. The line under the grid shows
  *   the description of the last one tapped, so nothing is lost from the
  *   old list.
- * - "Desde dónde mirás": one choice of three, Parque Rodó, Pocitos or
- *   "Mi ubicación" (the GPS), instead of the two pairs of buttons of steps
- *   28 and 35 (landscape and place), which looked alike. Under it, where
- *   that is, or the coordinates with an "Actualizar" button.
+ * - "Desde dónde mirás": one choice of four, Parque Rodó, Pocitos, Mirador or
+ *   "Mi ubicación" (the GPS), instead of two pairs of buttons (landscape
+ *   and place), which looked alike. Under it, where that is, or the
+ *   coordinates with an "Actualizar" button.
  * - "Idioma": Español | English, each name in its own language, so it can
  *   be found whatever language the app is in. Choosing one reloads the page.
  * - At the bottom, small: the credits and, when the browser can install
@@ -95,7 +95,7 @@ const ICONS = {
  * @param {object} options.texts from i18n
  * @param {() => object} options.getLayers the layers shown now
  * @param {(layers: object) => void} options.onChange a layer button was tapped
- * @param {() => string} options.getLandscape the landscape chosen now ("fing" or "pocitos")
+ * @param {() => string} options.getLandscape the landscape chosen now ("fing", "pocitos" or "mirador")
  * @param {(id: string) => void} options.onLandscapeChange another landscape was chosen
  * @param {ReturnType<import("./install.js").createInstaller>} [options.installer] installing the app
  * @param {() => boolean} options.getNight whether night mode is on
@@ -184,7 +184,7 @@ export function createLayersPanel(
     return `<div class="place-choice mode-choice" role="radiogroup" aria-label="${t.groups.mode}">${buttons}</div>`;
   };
 
-  /** "Desde dónde mirás": three buttons and the line under them. */
+  /** "Desde dónde mirás": four buttons and the line under them. */
   const where = () => {
     const { location, status } = getPlace();
     const landscapeId = getLandscape();
@@ -199,7 +199,7 @@ export function createLayersPanel(
       : "";
     return `
       <h3 class="layers-group" id="layers-group-where">${t.groups.where}</h3>
-      <div class="place-choice" role="radiogroup" aria-labelledby="layers-group-where">${buttons}</div>
+      <div class="place-choice where-choice" role="radiogroup" aria-labelledby="layers-group-where">${buttons}</div>
       <p class="place-status${line.error ? " place-error" : ""}" aria-live="polite">${line.text}${refresh}</p>`;
   };
 
@@ -217,6 +217,9 @@ export function createLayersPanel(
       <div class="place-choice" role="radiogroup" aria-labelledby="layers-group-language">${buttons}</div>`;
   };
 
+  /** The Mirador's terrain is credited while it is the landscape on the horizon. */
+  const miradorShown = () => getLandscape() === "mirador" && hasLandscape(getPlace().location);
+
   const footer = () => {
     const install = installer?.available
       ? `<button class="install-button" type="button" data-action="install" aria-label="${t.install.label}" title="${t.install.label}">${INSTALL_ICON}${t.install.button}</button>`
@@ -226,6 +229,7 @@ export function createLayersPanel(
         <p class="layers-credits">
           <a href="${t.allCreditsUrl}" target="_blank" rel="noopener">${t.allCredits}</a>
           <a href="${t.landscapeCreditUrl}" target="_blank" rel="noopener">${t.landscapeCredit}</a>
+          ${miradorShown() ? `<a href="${t.terrainCreditUrl}" target="_blank" rel="noopener">${t.terrainCredit}</a>` : ""}
         </p>
         ${install}
       </div>`;
@@ -297,7 +301,7 @@ export function createLayersPanel(
     if (where) {
       if (where === "gps") onPlaceChoose("gps");
       else {
-        // Parque Rodó and Pocitos are Montevideo, with that landscape
+        // Parque Rodó, Pocitos and the Mirador are Montevideo, with that landscape
         onPlaceChoose("montevideo");
         if (where !== getLandscape()) onLandscapeChange(where);
       }

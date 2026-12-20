@@ -126,6 +126,11 @@ export const SKY_STYLE = {
     tree: [18, 38, 34],
     haze: [11, 14, 26], // far things fade toward this
     window: "rgba(255, 210, 140, 0.8)",
+    // Seen from the Mirador: far ground fades toward a gray a little lighter
+    // than the night sky (so the hills' outline still reads), and the city's lights
+    farHaze: [26, 29, 46],
+    cityLight: "rgba(255, 200, 130, 0.85)",
+    streetLight: "rgba(255, 165, 85, 0.8)",
     // The Facultad, drawn in more detail (from photos): light concrete,
     // a ribbon of windows on each floor, and a ground floor on pilotis
     fingDark: [44, 46, 62],
@@ -223,6 +228,10 @@ export const SKY_STYLE = {
       tree: [44, 74, 50],
       haze: [150, 188, 226],
       window: "rgba(70, 90, 120, 0.6)",
+      farHaze: [150, 188, 226],
+      // By day the far city (drawn as lights at night) shows as specks of roofs, lighter than the land
+      cityLight: "rgba(140, 144, 156, 0.9)",
+      streetLight: "rgba(255, 165, 85, 0)",
       fingDark: [112, 112, 120],
       fingLit: [214, 212, 204],
       fingGlass: "rgba(60, 80, 110, 0.85)",
@@ -362,6 +371,9 @@ export function nightSkyStyle(red) {
       tree: [40, 6, 4],
       haze: [0, 0, 0],
       window: shade(0.55),
+      farHaze: [16, 2, 1],
+      cityLight: shade(0.6),
+      streetLight: shade(0.45),
       fingDark: [40, 4, 2],
       fingLit: [Math.round(red[0] * 0.55), Math.round(red[1] * 0.33), Math.round(red[2] * 0.3)],
       fingGlass: "rgba(8, 0, 0, 0.85)",

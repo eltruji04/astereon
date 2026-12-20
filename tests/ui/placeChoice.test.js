@@ -140,7 +140,7 @@ describe("Desde dónde mirás", () => {
   const carrasco = { ...gps, latDeg: -34.88, lonDeg: -56.05, timeZone: "America/Montevideo" };
 
   it("lights the landscape in Montevideo, and 'Mi ubicación' with the GPS", () => {
-    expect(WHERE_IDS).toEqual(["fing", "pocitos", "gps"]);
+    expect(WHERE_IDS).toEqual(["fing", "pocitos", "mirador", "gps"]);
     expect(chosenWhere(MONTEVIDEO, "fing")).toBe("fing");
     expect(chosenWhere(MONTEVIDEO, "pocitos")).toBe("pocitos");
     expect(chosenWhere(FING, "pocitos")).toBe("pocitos"); // tests pass FING without id
@@ -155,9 +155,11 @@ describe("Desde dónde mirás", () => {
       error: false,
       refresh: false,
     });
-    expect(whereLine(texts, { location: MONTEVIDEO, status: null, landscapeId: "pocitos" }).text).toBe(
-      texts.layers.place.where.pocitos,
-    );
+    for (const id of ["pocitos", "mirador"]) {
+      expect(whereLine(texts, { location: MONTEVIDEO, status: null, landscapeId: id }).text).toBe(
+        texts.layers.place.where[id],
+      );
+    }
   });
 
   it("with the GPS, the coordinates, the distance to the FING and 'Actualizar'", () => {

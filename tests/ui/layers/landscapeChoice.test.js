@@ -15,7 +15,7 @@ function memoryStorage() {
 
 describe("landscape choice", () => {
   it("starts with the Parque Rodó, the landscape of v1", () => {
-    expect(LANDSCAPE_IDS).toEqual(["fing", "pocitos"]);
+    expect(LANDSCAPE_IDS).toEqual(["fing", "pocitos", "mirador"]);
     expect(loadLandscapeChoice(memoryStorage())).toBe("fing");
   });
 

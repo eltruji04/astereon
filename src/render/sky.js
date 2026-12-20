@@ -81,9 +81,10 @@ export const ALL_LAYERS = {
  *   place (citySky in src/astro/lightPollution.js), used with the `city` layer; none until it loads
  * @param {Array<{id: string, record: object}>} [scene.satellites] the ISS, Tiangong and Hubble,
  *   ready for SGP4 (see src/astro/satellites.js)
- * @param {{skyline: {stepDeg: number, altDeg: number[]}, panorama: HTMLCanvasElement | null} | null}
- *   [scene.landscape] the 3D landscape: its panorama is drawn on the horizon, and
- *   whatever is behind its skyline is hidden, like in the real sky
+ * @param {{skyline: {stepDeg: number, altDeg: number[]}, panorama: HTMLCanvasElement | null,
+ *   horizonAltDeg?: number} | null} [scene.landscape] the 3D landscape: its panorama is drawn on
+ *   the horizon, and whatever is behind its skyline is hidden, like in the real sky; seen from
+ *   high up, the horizon line goes lower, at horizonAltDeg
  * @param {{points: Array, hours: Array} | null} [scene.path] an object's path during
  *   the night (see src/render/skyPath.js), drawn under the ground and the landscape
  * @param {object | null} [scene.trails] star trails while the night plays (see
@@ -435,7 +436,7 @@ export function drawSky(ctx, size, scene) {
   if (scene.overCamera) {
     drawHorizonLine(ctx, frame, style.horizon);
   } else if (layers.landscape) {
-    drawGround(ctx, size, frame, horizonStyle);
+    drawGround(ctx, size, frame, horizonStyle, landscape?.horizonAltDeg ?? 0);
     if (landscape?.panorama) drawPanorama(ctx, size, frame, landscape.panorama);
   } else {
     drawHorizonLine(ctx, frame, style.horizon);

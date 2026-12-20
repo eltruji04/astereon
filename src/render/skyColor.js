@@ -157,9 +157,9 @@ export function mixLandscape(night, day, t) {
     const mixed = mixColor(parseColor(night[key]), parseColor(dayColor), t);
     colors[key] = Array.isArray(dayColor) ? mixed.map(Math.round) : css(mixed);
   }
+  // Lights stay on until it is quite light
   if (t < 0.6) {
-    colors.window = night.window;
-    colors.fingWindow = night.fingWindow;
+    for (const key of ["window", "fingWindow", "cityLight", "streetLight"]) colors[key] = night[key];
   }
   return colors;
 }

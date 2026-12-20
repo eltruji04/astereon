@@ -299,7 +299,7 @@ export default {
       },
       landscape: {
         name: "Landscape",
-        description: "the rambla in 3D, with its buildings; without it you see what is below the horizon",
+        description: "the rambla or the city in 3D, with its buildings; without it you see what is below the horizon",
       },
       // Not objects, the sky's color by the Sun's altitude
       skyColor: {
@@ -320,12 +320,13 @@ export default {
     night: { name: "Red mode", description: "everything in red, to protect your eyes in the dark" },
     /** "Landscape" description far from Montevideo, where there is no rambla */
     flatGround: "far from Montevideo, flat ground; without it you see what is below the horizon",
-    // Where the sky is seen from: the two landscapes and the GPS in one choice of three buttons
+    // Where the sky is seen from: the three landscapes and the GPS in one choice of four buttons
     place: {
-      options: { fing: "Parque Rodó", pocitos: "Pocitos", gps: "My location" },
+      options: { fing: "Parque Rodó", pocitos: "Pocitos", mirador: "Lookout", gps: "My location" },
       where: {
         fing: "Parque Rodó waterfront, in front of the Engineering School",
         pocitos: "Pocitos waterfront, near Buceo",
+        mirador: "City Hall lookout (Intendencia), 22nd floor, 80 m up",
       },
       /** Under the buttons with "My location": "34.92° S · 56.17° W · 3 km from the FING" */
       here: (coords, km) =>
@@ -348,6 +349,9 @@ export default {
     // Credit required by OpenStreetMap's license for the landscapes
     landscapeCredit: "Landscapes: © OpenStreetMap contributors",
     landscapeCreditUrl: "https://www.openstreetmap.org/copyright",
+    // The Mirador's terrain: the full notice its license asks for is in the README (linked)
+    terrainCredit: "Lookout terrain: Copernicus WorldDEM-30, © DLR e.V. and © Airbus (ESA and European Union)",
+    terrainCreditUrl: "https://github.com/eltruji04/astereon#data",
     // Installing the app: only when the browser allows it, a small button at the bottom
     install: {
       button: "Install app",

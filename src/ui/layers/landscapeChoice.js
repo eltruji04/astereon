@@ -1,22 +1,22 @@
 /**
  * Which landscape is on the horizon: the Rambla del Parque Rodó
- * with the Facultad or the Rambla de Pocitos. Chosen with two
- * buttons under "Paisaje" in the layers panel, and remembered between
- * visits like the layers (see layers.js).
+ * with the Facultad, the Rambla de Pocitos or the city seen from the
+ * Mirador of the Intendencia. Chosen in "Desde dónde mirás" in the layers
+ * panel, and remembered between visits like the layers (see layers.js).
  *
- * The sky is still computed at the FING (src/astro/location.js): Pocitos is
- * about 2.5 km away, which moves the stars by less than 0.03°.
+ * The sky is still computed at the FING (src/astro/location.js): Pocitos and
+ * the Mirador are about 2.5 km away, which moves the stars by less than 0.03°.
  */
 
 export const LANDSCAPE_STORAGE_KEY = "astereon.landscape.v1";
 
 /** The landscapes, in the order the buttons show them; the first is the default. */
-export const LANDSCAPE_IDS = ["fing", "pocitos"];
+export const LANDSCAPE_IDS = ["fing", "pocitos", "mirador"];
 
-/** The data file of each one, in public/data/ (made by scripts/data/build_landscape.py). */
+/** The data file of each one, in public/data/ (made by scripts/data/build_landscape.py and build_mirador.py). */
 export const landscapeFile = (id) => `landscape-${id}.json`;
 
-/** @returns {"fing" | "pocitos"} the landscape chosen last time; Parque Rodó by default */
+/** @returns {"fing" | "pocitos" | "mirador"} the landscape chosen last time; Parque Rodó by default */
 export function loadLandscapeChoice(storage = globalThis.localStorage) {
   try {
     const saved = storage.getItem(LANDSCAPE_STORAGE_KEY);

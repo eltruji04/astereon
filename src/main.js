@@ -136,7 +136,7 @@ let timeState = liveState(); // the moment shown: now, or one the user picked
 let layers = loadLayers(); // what is shown, remembered between visits
 let night = loadNightMode(); // red night mode, remembered too
 applyNightMode(night);
-let landscapeId = loadLandscapeChoice(); // Parque Rodó or Pocitos
+let landscapeId = loadLandscapeChoice(); // Parque Rodó, Pocitos or the Mirador
 let forecast; // from Open-Meteo: undefined until it answers, null if there is none
 let searchIndex = []; // filled when the stars arrive
 
@@ -555,7 +555,7 @@ function askGps() {
   placeStatus = "searching";
   layersPanel.refresh();
   askPosition().then((answer) => {
-    if (request !== placeRequest) return; // Parque Rodó or Pocitos was chosen meanwhile
+    if (request !== placeRequest) return; // a landscape of Montevideo was chosen meanwhile
     placeStatus = answer.ok ? null : answer.reason;
     if (answer.ok && placeKey(placeLocation(answer.choice)) !== placeKey(place)) applyPlace(answer.choice);
     layersPanel.refresh();

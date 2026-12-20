@@ -25,11 +25,11 @@ export function skylineAltDeg(landscape, azDeg) {
   return altDeg[i % altDeg.length] * (1 - t) + altDeg[(i + 1) % altDeg.length] * t;
 }
 
-/** Screen points of the whole horizon, one per degree of azimuth. */
-function horizonPoints(frame) {
+/** Screen points of the whole horizon (at altDeg), one per degree of azimuth. */
+function horizonPoints(frame, altDeg = 0) {
   const points = [];
   for (let azDeg = 0; azDeg < 360; azDeg += 1) {
-    const p = frame.toScreen(0, azDeg);
+    const p = frame.toScreen(altDeg, azDeg);
     if (p) points.push(p);
   }
   return points;
@@ -72,9 +72,11 @@ export function levelHorizon(size, frame) {
  * @param {string} style.line horizon line color
  * @param {number} style.lineWidth
  * @param {string} [style.glow] optional soft glow along the horizon
+ * @param {number} [altDeg] where the horizon is drawn: 0, or a little lower
+ *   seen from high up, where the river meets the sky (the Mirador)
  */
-export function drawGround(ctx, size, frame, style) {
-  const points = horizonPoints(frame);
+export function drawGround(ctx, size, frame, style, altDeg = 0) {
+  const points = horizonPoints(frame, altDeg);
   if (points.length < 3) return;
 
   const horizonPath = new Path2D();
