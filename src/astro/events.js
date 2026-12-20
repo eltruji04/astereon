@@ -126,8 +126,10 @@ export function nextRiseSet(target, date, location, which) {
  * @param {Date} date
  * @param {{latDeg: number, lonDeg: number}} location
  * @returns {{up: boolean, event:
- *   {type: "set" | "rise", date: Date} | {type: "allNight"} | {type: "notTonight"}}}
- *   allNight: up now and does not set before sunrise.
+ *   {type: "set" | "rise", date: Date} | {type: "allNight" | "untilDawn"} | {type: "notTonight"}}}
+ *   allNight: up since the last sunset and does not set before sunrise.
+ *   untilDawn: up now, does not set before sunrise, but rose after sunset
+ *   (Jupiter rising at midnight is not up "all night").
  *   notTonight: below the horizon and does not rise before sunrise.
  *   For the Sun the night does not apply: it gets its next rise or set.
  */
@@ -141,7 +143,10 @@ export function tonight(target, date, location) {
   const beforeSunrise = when && (isSun || !sunrise || when < sunrise);
 
   if (beforeSunrise) return { up, event: { type: up ? "set" : "rise", date: when } };
-  return { up, event: { type: up ? "allNight" : "notTonight" } };
+  if (!up) return { up, event: { type: "notTonight" } };
+  const sunset = SearchRiseSet(Body.Sun, observer, -1, date, -1);
+  const upAtSunset = !sunset || altitudeDeg(toAeBody(target), sunset.date, observer) > 0;
+  return { up, event: { type: upAtSunset ? "allNight" : "untilDawn" } };
 }
 
 /**

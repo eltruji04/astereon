@@ -734,6 +734,7 @@ export default {
     hours: (hours) => `${hours} h`,
     best: (from, to) => `Lo mejor: de ${from} a ${to}`,
     noBest: "Sin horas despejadas y oscuras",
+    noBestMoon: "Despejado, pero con la Luna arriba en todas las horas oscuras",
     // Short facts
     factDark: "Oscuro",
     factMoon: "Luna",
@@ -872,6 +873,7 @@ export default {
       elements: "Datos de la órbita",
     },
     allNight: "toda la noche",
+    untilDawn: "hasta el amanecer",
     notTonight: "no esta noche",
     magnitude: (mag) => `${mag} mag`,
     degrees: (deg) => `${deg}°`,

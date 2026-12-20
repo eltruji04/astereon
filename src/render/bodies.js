@@ -51,6 +51,7 @@ const MIN_PLANET_DOT_PX = 1.2;
  *   a position behind the landscape
  * @param {Record<string, string>} [options.moonNames] names of Jupiter's moons
  * @param {string | null} [options.selectedMoonId] the selected moon of Jupiter
+ * @param {Array<object> | null} [options.nameBoxes] gets the boxes where the names were written
  * @returns {import("../ui/sky/picking.js").Hit[]} where each body was drawn
  */
 export function drawBodies(ctx, size, frame, bodies, style, names, options = {}) {
@@ -64,6 +65,7 @@ export function drawBodies(ctx, size, frame, bodies, style, names, options = {})
     isHidden = null,
     moonNames = {},
     selectedMoonId = null,
+    nameBoxes = null,
   } = options;
   const pxPerDeg = frame.scale * radiusForAngle(1);
   const realDiskRadius = frame.scale * radiusForAngle(DISK_RADIUS_DEG);
@@ -155,7 +157,10 @@ export function drawBodies(ctx, size, frame, bodies, style, names, options = {})
     });
   }
 
-  if (labels.length) drawBodyLabels(ctx, labels, style.label);
+  if (labels.length) {
+    const placed = drawBodyLabels(ctx, labels, style.label);
+    nameBoxes?.push(...placed);
+  }
   ctx.restore();
   return hits;
 }
@@ -169,6 +174,7 @@ const LABEL_HEIGHT_PX = 14;
  * and Neptune were 3° apart in December 2026): the brighter one keeps its
  * place, the other one moves a line down or up, or is left out (it shows
  * again when zooming in).
+ * @returns {Array<{x: number, y: number, w: number, h: number}>} where the names went
  */
 function drawBodyLabels(ctx, labels, style) {
   ctx.font = style.font;
@@ -193,6 +199,7 @@ function drawBodyLabels(ctx, labels, style) {
       break;
     }
   }
+  return placed;
 }
 
 /**

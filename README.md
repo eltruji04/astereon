@@ -176,12 +176,12 @@ tests/             Vitest, with the same folders as src/, and fixtures/ with the
 
 ### Versions
 
-Astereon follows [Semantic Versioning](https://semver.org/). While the version starts with 0 the app is in its initial development and anything may change; 1.0.0 will mark the first version considered stable. From then on, a new **minor** version (1.1.0) adds features, a **patch** (1.0.1) only fixes things, and a new **major** version (2.0.0) means a change that breaks what people already rely on, such as settings saved on the phone or the format of a shared link.
+Astereon follows [Semantic Versioning](https://semver.org/). Versions starting with 0 were its initial development; **1.0.0** is the first version considered stable and complete. From now on, a new **minor** version (1.1.0) adds features, a **patch** (1.0.1) only fixes things, and a new **major** version (2.0.0) means a change that breaks what people already rely on, such as settings saved on the phone or the format of a shared link.
 
 | Version | Main features |
 | --- | --- |
 | **0.1.0** | The first public release. The sky at the current moment from Montevideo or from wherever you are: stars, the Sun, the Moon and all the planets with detail when zooming in, constellations, deep-sky objects, the ISS and two other satellites, object cards with photos, layers and the lines that teach, red mode, the Parque Rodó and Pocitos landscapes, time control with the night timelapse, search, tonight's summary, weather, events, news, alerts, installable and offline, pointing the phone at the sky, and the sky of a special date with pictures to share |
-| **Unreleased** (next: 0.2.0) | On `main` and on the published site, not yet in a release: guided tours, the Milky Way, the city's sky, English, edge arrows and the Simple, Observe and Learn modes, the night's events under the time bar, Jupiter's four big moons, the view from the Lookout of the Intendencia (which replaces the Pocitos landscape), and a more compact time control and layers panel |
+| **1.0.0** | The first stable version, complete for now. Everything in 0.1.0, plus guided tours, the Milky Way, the city's sky from the world atlas of light pollution, English, edge arrows and the Simple, Observe and Learn modes, the night's events under the time bar, Jupiter's four big moons with their own cards, the view from the Lookout of the Intendencia (which replaces the Pocitos landscape), and a more compact time control and layers panel |
 
 ### Run it locally
 
@@ -302,7 +302,7 @@ Una app que enseña tiene que estar bien. Pruebas automáticas comparan las posi
 
 Todo corre en el navegador, sin servidor propio, y se publica gratis en GitHub Pages. Está escrita en JavaScript con Vite, y los datos se preparan con scripts de Python. Además de una herramienta para observar, es un proyecto para aprender astronomía y programación paso a paso: cada función está pensada alrededor de un concepto real, y más de 1.600 pruebas automáticas cuidan que todo siga funcionando. El código está bajo licencia MIT, y cada dato y cada foto mantienen el crédito y la licencia de su fuente.
 
-Las versiones siguen el [versionado semántico](https://semver.org/lang/es/). Mientras empiecen con 0 (la primera es la **0.1.0**), la app está en desarrollo inicial y cualquier cosa puede cambiar; la 1.0.0 será la primera versión estable. Lo que se sumó después de la 0.1.0 (recorridos, Vía Láctea, cielo de ciudad, inglés, lunas de Júpiter, el Mirador…) ya está en la app publicada y entra en la próxima, la 0.2.0.
+Las versiones siguen el [versionado semántico](https://semver.org/lang/es/). Las que empezaban con 0 (la primera fue la **0.1.0**) eran el desarrollo inicial; la **1.0.0** es la primera versión estable y completa por ahora: suma a la 0.1.0 los recorridos guiados, la Vía Láctea, el cielo de ciudad, el inglés, los modos de Capas, las lunas de Júpiter y la vista desde el Mirador de la Intendencia.
 
 ### ¿Encontraste un error?
 

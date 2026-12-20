@@ -758,6 +758,7 @@ export default {
     hours: (hours) => `${hours} h`,
     best: (from, to) => `Best: from ${from} to ${to}`,
     noBest: "No clear dark hours",
+    noBestMoon: "Clear, but with the Moon up in every dark hour",
     // Short facts
     factDark: "Dark",
     factMoon: "Moon",
@@ -896,6 +897,7 @@ export default {
       elements: "Orbit data",
     },
     allNight: "all night",
+    untilDawn: "until dawn",
     notTonight: "not tonight",
     magnitude: (mag) => `${mag} mag`,
     degrees: (deg) => `${deg}°`,

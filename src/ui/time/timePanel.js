@@ -41,6 +41,8 @@ const markWidth = (label, icons) => icons * 14 + label.length * 6 + 2;
 const CLOCK_WIDTH_PX = 30;
 /** About how wide a letter of "puesta" or "salida" is (10 px Inter). */
 const WORD_CHAR_PX = 5.5;
+/** Space kept between the "now" word and a time next to it. */
+const NOW_GAP_PX = 8;
 
 /**
  * Whether a name centered at `centerPx` fits whole between the ends of the
@@ -136,10 +138,21 @@ export function createTimePanel(
     const fits = (date, labelWidth) => fitsInBar((at(date) / 100) * width, labelWidth, width);
     const band = (from, to, className) =>
       `<div class="${className}" style="left:${pct(at(from))};width:${pct(at(to) - at(from))}"></div>`;
-    const label = (date, word = "") =>
-      fits(date, Math.max(CLOCK_WIDTH_PX, word.length * WORD_CHAR_PX))
+    // Where the real "now" is, when another time is shown: its word sits on
+    // the same line as the sunset, dark and sunrise times, so those that
+    // would touch it are left out (the bands still show where they are)
+    const now = new Date();
+    const showNow = !state.live && inView(now);
+    const nowX = (at(now) / 100) * width;
+    const nowHalfPx = (t.live.length * WORD_CHAR_PX + NOW_GAP_PX) / 2;
+    const clearOfNow = (date, labelWidth) =>
+      !showNow || Math.abs((at(date) / 100) * width - nowX) >= labelWidth / 2 + nowHalfPx;
+    const label = (date, word = "") => {
+      const labelWidth = Math.max(CLOCK_WIDTH_PX, word.length * WORD_CHAR_PX);
+      return fits(date, labelWidth) && clearOfNow(date, labelWidth)
         ? `<span style="left:${pct(at(date))}">${clock(date)}${word ? `<br><small>${word}</small>` : ""}</span>`
         : "";
+    };
 
     const nights = nightsNear(time);
     const bands = [];
@@ -178,12 +191,7 @@ export function createTimePanel(
       if (labeled && fits(hour, CLOCK_WIDTH_PX)) hours.push(`<b style="left:${pct(at(hour))}">${text}</b>`);
     }
 
-    // Where the real "now" is, when another time is shown
-    const now = new Date();
-    const nowMark =
-      !state.live && inView(now)
-        ? `<div class="bar-now" style="left:${pct(at(now))}"><span>${t.live}</span></div>`
-        : "";
+    const nowMark = showNow ? `<div class="bar-now" style="left:${pct(at(now))}"><span>${t.live}</span></div>` : "";
 
     element.innerHTML = `
       <div class="time-row">

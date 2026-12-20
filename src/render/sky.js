@@ -278,6 +278,7 @@ export function drawSky(ctx, size, scene) {
   }
 
   const selectedBodyId = selected?.kind === "body" ? selected.id : null;
+  const planetNameBoxes = []; // where the planets' names went, for the marks drawn later
   if (layers.planets) {
     hits.push(
       ...drawBodies(
@@ -306,6 +307,7 @@ export function drawSky(ctx, size, scene) {
           isHidden: hidden,
           moonNames: texts.jupiterMoons,
           selectedMoonId: selected?.kind === "moon" ? selected.id : null,
+          nameBoxes: planetNameBoxes,
         },
       ),
     );
@@ -433,7 +435,7 @@ export function drawSky(ctx, size, scene) {
     drawReferenceLabels(ctx, size, frame, referenceLines, style.referenceLines, texts.referenceLines, {
       isHidden: hidden,
       view,
-      taken: [...bodyBoxes, ...starNameBoxes, ...deepSkyNameBoxes],
+      taken: [...bodyBoxes, ...planetNameBoxes, ...starNameBoxes, ...deepSkyNameBoxes],
     });
   }
   if (scene.overCamera) {

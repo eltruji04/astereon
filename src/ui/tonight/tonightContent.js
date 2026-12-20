@@ -76,7 +76,13 @@ export function tonightContent({ sky, note, forecast, isTonight }, texts, locati
     level: note.level,
     verdict: note.level ? t.levels[note.level] : t.noForecast,
     note: noteText,
-    best: note.level ? (note.best ? t.best(clock(note.best.from), clock(note.best.to)) : t.noBest) : "",
+    best: note.level
+      ? note.best
+        ? t.best(clock(note.best.from), clock(note.best.to))
+        : note.clearHours > 0
+          ? t.noBestMoon // clear dark hours, but the Moon is up in all of them
+          : t.noBest
+      : "",
     facts,
     clouds,
     highlights,

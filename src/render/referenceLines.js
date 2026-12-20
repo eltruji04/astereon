@@ -229,8 +229,15 @@ export function drawReferenceLabels(ctx, size, frame, prepared, style, texts, { 
       ctx.beginPath();
       ctx.arc(p.x, p.y, style.monthDotRadius, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillText(text, p.x, p.y + 12);
-      used.push({ x: p.x - 4, y: p.y - 4, w: 8, h: 8 }, { x: p.x - width / 2, y: p.y + 5, w: width, h: 14 });
+      used.push({ x: p.x - 4, y: p.y - 4, w: 8, h: 8 });
+      // The month under its dot, or above it if a name is already there
+      // (a planet on the ecliptic); with no room, only the dot
+      const box = [12, -12]
+        .map((dy) => ({ x: p.x - width / 2, y: p.y + dy - 7, w: width, h: 14 }))
+        .find((candidate) => !used.some((other) => overlaps(candidate, other)));
+      if (!box) continue;
+      ctx.fillText(text, p.x, box.y + 7);
+      used.push(box);
     }
   }
 

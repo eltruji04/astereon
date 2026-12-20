@@ -101,6 +101,22 @@ describe("the best stretch", () => {
   });
 });
 
+describe("the line under the verdict", () => {
+  const content = (sky, forecast) =>
+    tonightContent({ sky, note: nightNote(sky, forecast), forecast, isTonight: true }, texts, FING).best;
+
+  it("says the clear dark hours all have the Moon up, instead of 'no clear dark hours'", () => {
+    const sky = fakeSky({ litPct: 98, up: [{ from: at(-3), to: at(9) }], darkUpFraction: 1 });
+    expect(content(sky, fakeForecast(DARK_CLEAR))).toBe(
+      "Despejado, pero con la Luna arriba en todas las horas oscuras",
+    );
+  });
+
+  it("says there are no clear dark hours when the clouds cover them", () => {
+    expect(content(fakeSky(), fakeForecast(DARK_CLEAR.map(() => 90)))).toBe("Sin horas despejadas y oscuras");
+  });
+});
+
 describe("with the real night of December 11, 2026", () => {
   // Open-Meteo's answer at 2026-12-11 for the FING: cloudy from 21:00 to 04:00 in Montevideo
   const data = JSON.parse(readFileSync(new URL("../../fixtures/open-meteo-2026-12-11.json", import.meta.url), "utf-8"));

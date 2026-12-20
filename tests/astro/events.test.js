@@ -144,6 +144,12 @@ describe("tonight", () => {
     expect(tonight(RIGIL_KENTAURUS, TONIGHT, FING).event.type).toBe("allNight");
   });
 
+  it("Jupiter rising after sunset is up until dawn, not all night", () => {
+    // 25/12/2026 at 01:40 in Montevideo: Jupiter rose at about 23:30 and sets after sunrise
+    const date = new Date("2026-12-25T04:40:00Z");
+    expect(tonight({ kind: "body", id: "Jupiter" }, date, FING)).toEqual({ up: true, event: { type: "untilDawn" } });
+  });
+
   it("Saturn is up and sets at about 02:00", () => {
     const { up, event } = tonight({ kind: "body", id: "Saturn" }, TONIGHT, FING);
     expect(up).toBe(true);

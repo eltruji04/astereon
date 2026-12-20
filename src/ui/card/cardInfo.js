@@ -150,6 +150,8 @@ function riseSetFact(event, t, clock) {
       return { label: t.facts.rises, value: clock(event.date) };
     case "allNight":
       return { label: t.facts.visible, value: t.allNight };
+    case "untilDawn":
+      return { label: t.facts.visible, value: t.untilDawn };
     default:
       return { label: t.facts.visible, value: t.notTonight };
   }
