@@ -210,3 +210,32 @@ describe("cardInfo: a very short pass", () => {
     expect(info.passes.items[0]).toEqual({ day: "vie 18 dic", text: "23:46 · hasta 11° · al suroeste" });
   });
 });
+
+describe("cardInfo for Jupiter's moons", () => {
+  // 24/12/2026 at 03:30 in Montevideo: Europa in Jupiter's shadow, Callisto far to one side
+  const NIGHT = new Date("2026-12-24T06:30:00Z");
+  const FAR_NIGHT = new Date("2026-12-25T06:30:00Z"); // Io behind Jupiter
+
+  it("says where Europa is and that it cannot be seen in Jupiter's shadow", () => {
+    const info = cardInfo({ kind: "moon", id: "europa" }, NIGHT, FING, texts, { simulated: true });
+    const facts = factsOf(info);
+    expect(info.title).toBe("Europa");
+    expect(info.subtitle).toBe("Luna de Júpiter · en Leo");
+    expect(facts["Junto a Júpiter"]).toBe("en la sombra de Júpiter");
+    expect(facts["Diámetro"]).toBe("3.122 km");
+    expect(facts["Una vuelta a Júpiter"]).toBe("3,55 días");
+    expect(info.howTo.at(-1)).toBe("Esta luna no se ve: está en la sombra de Júpiter.");
+    expect(info.path).toBe(false);
+  });
+
+  it("gives how far and to which side a visible moon is", () => {
+    const facts = factsOf(cardInfo({ kind: "moon", id: "callisto" }, NIGHT, FING, texts));
+    expect(facts["Junto a Júpiter"]).toMatch(/^\d+,\d′ al (este|oeste|norte|sur)$/);
+    expect(facts["Una vuelta a Júpiter"]).toBe("16,7 días");
+  });
+
+  it("says when a moon is behind Jupiter", () => {
+    const facts = factsOf(cardInfo({ kind: "moon", id: "io" }, FAR_NIGHT, FING, texts));
+    expect(facts["Junto a Júpiter"]).toBe("detrás de Júpiter");
+  });
+});

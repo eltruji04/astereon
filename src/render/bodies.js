@@ -10,7 +10,9 @@
  */
 
 import { RADIUS_KM, bodyOrientation, diskDirections } from "../astro/bodyOrientation.js";
+import { jupiterMoons } from "../astro/jupiterMoons.js";
 import { toObserver } from "../astro/solarSystem.js";
+import { drawJupiterMoons, placeMoons } from "./jupiterMoons.js";
 import { SATURN_RINGS, diskAxes, drawPlanetDisk, drawPlanetDot, drawSunDisk, planetDiskRadius } from "./planetDisks.js";
 import { radiusForAngle } from "./projection.js";
 import { starRadius } from "./starStyle.js";
@@ -46,6 +48,8 @@ const MIN_PLANET_DOT_PX = 1.2;
  *   (when the landscape is hidden)
  * @param {(altDeg: number, azDeg: number) => boolean} [options.isHidden] true for
  *   a position behind the landscape
+ * @param {Record<string, string>} [options.moonNames] names of Jupiter's moons
+ * @param {string | null} [options.selectedMoonId] the selected moon of Jupiter
  * @returns {import("../ui/sky/picking.js").Hit[]} where each body was drawn
  */
 export function drawBodies(ctx, size, frame, bodies, style, names, options = {}) {
@@ -57,6 +61,8 @@ export function drawBodies(ctx, size, frame, bodies, style, names, options = {})
     showNames = true,
     belowHorizon = false,
     isHidden = null,
+    moonNames = {},
+    selectedMoonId = null,
   } = options;
   const pxPerDeg = frame.scale * radiusForAngle(1);
   const realDiskRadius = frame.scale * radiusForAngle(DISK_RADIUS_DEG);
@@ -87,6 +93,7 @@ export function drawBodies(ctx, size, frame, bodies, style, names, options = {})
     };
 
     let radius;
+    let moonsShown = false;
     if (body.id === "Sun") {
       radius = Math.max(realDiskRadius, style.minDiskRadius);
       drawSunDisk(ctx, point.x, point.y, radius, style.disk);
@@ -104,11 +111,36 @@ export function drawBodies(ctx, size, frame, bodies, style, names, options = {})
         ctx.fill();
       }
     } else {
-      radius = drawPlanet(ctx, point, body, pxPerDeg, style, turned);
+      const planet = drawPlanet(ctx, point, body, pxPerDeg, style, turned);
+      radius = planet.radius;
+      // Jupiter's moons appear with its disk
+      if (body.id === "Jupiter" && planet.diskShare > 0) {
+        moonsShown = planet.diskShare > 0.5;
+        const placed = placeMoons(
+          point,
+          planet.diskRadius,
+          planet.view.axes,
+          jupiterMoons(date, planet.view.orientation),
+        );
+        hits.push(
+          ...drawJupiterMoons(ctx, placed, point, planet.diskRadius, style.moons, moonNames, {
+            alpha: planet.diskShare,
+            selectedId: selectedMoonId,
+          }),
+        );
+      }
     }
 
     if (showNames && body.id !== selectedId) {
-      labels.push({ text: names[body.id], x: point.x + radius + style.label.gap, y: point.y, mag: body.mag });
+      // With its moons on both sides, Jupiter's name goes above its disk
+      const above = body.id === "Jupiter" && moonsShown;
+      labels.push({
+        text: names[body.id],
+        x: above ? point.x : point.x + radius + style.label.gap,
+        y: above ? point.y - radius - style.label.gap - 2 : point.y,
+        mag: body.mag,
+        centered: above,
+      });
     }
 
     hits.push({
@@ -144,8 +176,9 @@ function drawBodyLabels(ctx, labels, style) {
   const placed = [];
   for (const label of [...labels].sort((a, b) => a.mag - b.mag)) {
     const width = ctx.measureText(label.text).width;
+    const left = label.centered ? label.x - width / 2 : label.x;
     for (const shift of LABEL_SHIFTS_PX) {
-      const box = { x: label.x, y: label.y + shift - LABEL_HEIGHT_PX / 2, w: width, h: LABEL_HEIGHT_PX };
+      const box = { x: left, y: label.y + shift - LABEL_HEIGHT_PX / 2, w: width, h: LABEL_HEIGHT_PX };
       const clear = placed.every(
         (other) =>
           box.x >= other.x + other.w ||
@@ -155,7 +188,7 @@ function drawBodyLabels(ctx, labels, style) {
       );
       if (!clear) continue;
       placed.push(box);
-      ctx.fillText(label.text, label.x, label.y + shift);
+      ctx.fillText(label.text, left, label.y + shift);
       break;
     }
   }
@@ -163,7 +196,9 @@ function drawBodyLabels(ctx, labels, style) {
 
 /**
  * A planet: a dot far away, then the dot fades into a disk as it grows.
- * @returns {number} how far it reaches from its center (Saturn: its rings)
+ * @returns {{radius: number, diskRadius: number, diskShare: number, view: object | null}}
+ *   radius: how far it reaches from its center (Saturn: its rings);
+ *   diskShare: 0 (a dot) to 1 (a disk)
  */
 function drawPlanet(ctx, point, body, pxPerDeg, style, turned) {
   const dotRadius = Math.max(starRadius(body.mag), MIN_PLANET_DOT_PX);
@@ -173,14 +208,14 @@ function drawPlanet(ctx, point, body, pxPerDeg, style, turned) {
 
   if (diskShare < 1)
     drawPlanetDot(ctx, point.x, point.y, body.mag, style.dots[body.id], 1 - diskShare, MIN_PLANET_DOT_PX);
-  if (diskShare === 0) return dotRadius;
+  if (diskShare === 0) return { radius: dotRadius, diskRadius: 0, diskShare, view };
 
   const radius = Math.max(diskRadius, dotRadius);
   ctx.save();
   ctx.globalAlpha *= diskShare;
   drawPlanetDisk(ctx, point.x, point.y, radius, view.orientation, view.axes, style.disk);
   ctx.restore();
-  return body.id === "Saturn" ? radius * SATURN_RINGS.aOuter : radius;
+  return { radius: body.id === "Saturn" ? radius * SATURN_RINGS.aOuter : radius, diskRadius: radius, diskShare, view };
 }
 
 // Rough apparent radius (″) before computing the orientation, only to know

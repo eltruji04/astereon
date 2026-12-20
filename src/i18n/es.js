@@ -73,6 +73,8 @@ export default {
     Uranus: "Urano",
     Neptune: "Neptuno",
   },
+  // Jupiter's four big moons (the Galilean moons), by Astronomy Engine key
+  jupiterMoons: { io: "Ío", europa: "Europa", ganymede: "Ganimedes", callisto: "Calisto" },
   /** Clock time in 24 h format, like "01:49", in the given time zone. */
   formatTime: (date, timeZone) =>
     date.toLocaleTimeString(LOCALE, { timeZone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }),
@@ -829,6 +831,26 @@ export default {
       howToDown: (when) => `${when} está debajo del horizonte.`,
       whyTwilight:
         "Se ve mejor un rato después de la puesta del Sol o antes de la salida: el cielo ya está oscuro, pero allá arriba todavía le da el Sol. A medianoche suele estar en la sombra de la Tierra.",
+    },
+    // Jupiter's four big moons
+    moon: {
+      /** "Luna de Júpiter · en Cáncer" */
+      subtitle: (constellation) => `Luna de Júpiter · en ${constellation}`,
+      whereLabel: "Junto a Júpiter",
+      sides: { east: "al este", west: "al oeste", north: "al norte", south: "al sur" },
+      /** "3,2′ al este" */
+      apart: (distance, side) => `${distance} ${side}`,
+      arcsec: (value) => `${value}″`,
+      behind: "detrás de Júpiter",
+      inShadow: "en la sombra de Júpiter",
+      inFront: "delante de Júpiter",
+      diameter: "Diámetro",
+      period: "Una vuelta a Júpiter",
+      days: (value) => `${value} días`,
+      howToUp: (when, direction, deg) =>
+        `${when} Júpiter está al ${direction}, a ${deg}° sobre el horizonte. Con binoculares apoyados en algo firme, sus lunas se ven como puntitos en línea a su lado.`,
+      /** "Esta luna no se ve: está detrás de Júpiter." */
+      notSeen: (where) => `Esta luna no se ve: está ${where}.`,
     },
     facts: {
       brightness: "Brillo",

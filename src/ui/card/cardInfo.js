@@ -8,6 +8,7 @@ import { compassIndex } from "../../astro/angles.js";
 import { createSkyContext, starToHorizontal } from "../../astro/coordinates.js";
 import { constellationOf, nearestCulmination, tonight } from "../../astro/events.js";
 import { MAX_ELEMENTS_AGE_DAYS, elementsAgeDays, findPasses, satellitePosition } from "../../astro/satellites.js";
+import { MOON_FACTS, jupiterMoons } from "../../astro/jupiterMoons.js";
 import { bodyPosition, toObserver } from "../../astro/solarSystem.js";
 import { placeName } from "../placeChoice.js";
 import { starDetails, starTitle } from "./starText.js";
@@ -16,10 +17,11 @@ const KM_PER_AU = 149_597_870.7;
 
 /**
  * @param {{kind: "star", star: object} | {kind: "body", id: string} | {kind: "deepsky", object: object}
- *   | {kind: "satellite", id: string, record: object}} object
+ *   | {kind: "satellite", id: string, record: object} | {kind: "moon", id: string}} object
  *   a star from stars.json, a Solar System body by Astronomy Engine id, a
  *   galaxy, cluster or nebula from deepsky.json, or a satellite
- *   ready for SGP4 (see src/astro/satellites.js)
+ *   ready for SGP4 (see src/astro/satellites.js), or one of Jupiter's four big
+ *   moons (see src/astro/jupiterMoons.js)
  * @param {Date} date
  * @param {{latDeg: number, lonDeg: number, timeZone: string}} location
  * @param {object} texts from i18n
@@ -42,6 +44,7 @@ export function cardInfo(object, date, location, texts, { simulated = false } = 
   const number = (value, digits = 0) => texts.formatNumber(value, digits);
   const clock = (moment) => texts.formatTime(moment, location.timeZone);
   if (object.kind === "satellite") return satelliteCardInfo(object, date, location, texts, simulated);
+  if (object.kind === "moon") return moonCardInfo(object, date, location, texts, simulated);
 
   // A deep-sky object stays still among the stars: it rises and sets like one
   const fixed = object.kind === "star" ? object.star : object.kind === "deepsky" ? object.object : null;
@@ -263,5 +266,62 @@ function satelliteCardInfo(object, date, location, texts, simulated) {
       empty: items.length ? null : s.noPasses(placeName(texts, location)),
       note: s.passesNote,
     },
+  };
+}
+
+/**
+ * One of Jupiter's four big moons: where it is next to Jupiter now, its size
+ * and how long it takes to go around. It is where Jupiter is, and needs binoculars.
+ */
+function moonCardInfo(object, date, location, texts, simulated) {
+  const t = texts.card;
+  const m = t.moon;
+  const number = (value, digits = 0) => texts.formatNumber(value, digits);
+  const clock = (moment) => texts.formatTime(moment, location.timeZone);
+  const jupiter = bodyPosition("Jupiter", date, toObserver(location));
+  const moon = jupiterMoons(date).find((each) => each.id === object.id);
+  const { symbol, name: latinName } = constellationOf({ kind: "body", id: "Jupiter" }, date, location);
+  const constellation = texts.constellations[symbol] ?? latinName;
+  const altDeg = Math.round(jupiter.altDeg);
+  const direction = texts.directions[compassIndex(jupiter.azDeg)];
+  const facts = MOON_FACTS[object.id];
+
+  // Next to Jupiter: hidden, in its shadow, crossing in front, or how far and to which side
+  let where;
+  if (moon.behind) where = m.behind;
+  else if (moon.inShadow) where = m.inShadow;
+  else if (moon.inFront) where = m.inFront;
+  else {
+    const side =
+      Math.abs(moon.eastArcsec) >= Math.abs(moon.northArcsec)
+        ? moon.eastArcsec > 0
+          ? m.sides.east
+          : m.sides.west
+        : moon.northArcsec > 0
+          ? m.sides.north
+          : m.sides.south;
+    const apart =
+      moon.sepArcsec >= 60 ? t.sizeArcmin(number(moon.sepArcsec / 60, 1)) : m.arcsec(number(moon.sepArcsec));
+    where = m.apart(apart, side);
+  }
+
+  const altitudeLabel = simulated ? t.facts.altitudeAt(clock(date)) : t.facts.altitudeNow;
+  const when = t.when(simulated ? clock(date) : null);
+  const howTo = [jupiter.altDeg > 0 ? m.howToUp(when, direction, number(altDeg)) : t.howToDown(when)];
+  if (jupiter.altDeg > 0 && (moon.behind || moon.inShadow || moon.inFront)) howTo.push(m.notSeen(where));
+
+  return {
+    title: texts.jupiterMoons[object.id],
+    subtitle: m.subtitle(constellation),
+    icon: { kind: "moon" },
+    facts: [
+      { label: t.facts.brightness, value: t.magnitude(number(moon.mag, 1)) },
+      { label: altitudeLabel, value: t.altitudeDirection(number(altDeg), direction) },
+      { label: m.whereLabel, value: where },
+      { label: m.diameter, value: t.km(number(facts.diameterKm)) },
+      { label: m.period, value: m.days(number(facts.periodDays, facts.periodDays < 10 ? 2 : 1)) },
+    ],
+    howTo,
+    path: false,
   };
 }

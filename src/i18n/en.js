@@ -80,6 +80,8 @@ export default {
     Uranus: "Uranus",
     Neptune: "Neptune",
   },
+  // Jupiter's four big moons (the Galilean moons), by Astronomy Engine key
+  jupiterMoons: { io: "Io", europa: "Europa", ganymede: "Ganymede", callisto: "Callisto" },
   /** Clock time in 24 h format, like "01:49", in the given time zone. */
   formatTime: (date, timeZone) =>
     date.toLocaleTimeString(LOCALE, { timeZone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }),
@@ -853,6 +855,26 @@ export default {
       howToDown: (when) => `${when} it is below the horizon.`,
       whyTwilight:
         "It is best seen a while after sunset or before sunrise: the sky is already dark, but up there the Sun still shines on it. Around midnight it is usually in the Earth's shadow.",
+    },
+    // Jupiter's four big moons
+    moon: {
+      /** "Moon of Jupiter · in Cancer" */
+      subtitle: (constellation) => `Moon of Jupiter · in ${constellation}`,
+      whereLabel: "Next to Jupiter",
+      sides: { east: "east", west: "west", north: "north", south: "south" },
+      /** "3.2′ east" */
+      apart: (distance, side) => `${distance} ${side}`,
+      arcsec: (value) => `${value}″`,
+      behind: "behind Jupiter",
+      inShadow: "in Jupiter's shadow",
+      inFront: "in front of Jupiter",
+      diameter: "Diameter",
+      period: "Once around Jupiter",
+      days: (value) => `${value} days`,
+      howToUp: (when, direction, deg) =>
+        `${when} Jupiter is in the ${direction}, ${deg}° above the horizon. With binoculars resting on something steady, its moons show as little dots in a line beside it.`,
+      /** "This moon can't be seen: it is behind Jupiter." */
+      notSeen: (where) => `This moon can't be seen: it is ${where}.`,
     },
     facts: {
       brightness: "Brightness",

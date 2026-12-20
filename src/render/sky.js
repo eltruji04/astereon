@@ -282,7 +282,12 @@ export function drawSky(ctx, size, scene) {
         frame,
         bodies.filter(
           // The Sun and the Moon always; planets once the sky is dark enough for them
-          (body) => body.id === "Sun" || body.id === "Moon" || body.mag < cityLimitMag || isSelected("body", body.id),
+          (body) =>
+            body.id === "Sun" ||
+            body.id === "Moon" ||
+            body.mag < cityLimitMag ||
+            isSelected("body", body.id) ||
+            (body.id === "Jupiter" && selected?.kind === "moon"),
         ),
         style.bodies,
         texts.bodies,
@@ -295,6 +300,8 @@ export function drawSky(ctx, size, scene) {
           showNames: layers.names,
           belowHorizon: !layers.landscape,
           isHidden: hidden,
+          moonNames: texts.jupiterMoons,
+          selectedMoonId: selected?.kind === "moon" ? selected.id : null,
         },
       ),
     );

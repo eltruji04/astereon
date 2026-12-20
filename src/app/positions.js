@@ -46,6 +46,8 @@ export function createPositions(place, data) {
       // SGP4 can fail (very old orbit data): then it counts as below the horizon
       return satellitePosition(data.satellitesById.get(id).record, date, place) ?? { altDeg: -90, azDeg: 0 };
     }
+    // Jupiter's moons are less than 0.2° from it: where Jupiter is
+    if (kind === "moon") id = "Jupiter";
     if (exact) return bodyPosition(id, date, toObserver(place));
     return bodiesAt(date).find((body) => body.id === id);
   }

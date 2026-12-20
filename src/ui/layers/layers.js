@@ -121,6 +121,7 @@ export function layerOf(kind) {
   return {
     star: "stars",
     body: "planets",
+    moon: "planets", // Jupiter's moons come with Jupiter
     constellation: "constellations",
     deepsky: "deepsky",
     satellite: "satellites",

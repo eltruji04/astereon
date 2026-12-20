@@ -5,6 +5,7 @@
  */
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { MOON_IDS } from "../../src/astro/jupiterMoons.js";
 import { BODY_IDS } from "../../src/astro/solarSystem.js";
 import texts from "../../src/i18n/es.js";
 
@@ -19,6 +20,7 @@ const knownKeys = new Set([
   ...BODY_IDS.map((id) => id.toLowerCase()),
   ...deepSky.map((o) => o.id),
   ...satellites.map((s) => s.id),
+  ...MOON_IDS,
 ]);
 const entries = Object.entries(cards);
 const isHttps = (url) => new URL(url).protocol === "https:";
@@ -34,6 +36,10 @@ describe("cards.json", () => {
 
   it("has a card with a photo for every deep-sky object", () => {
     for (const object of deepSky) expect(cards[object.id]?.image, object.id).toBeDefined();
+  });
+
+  it("has a card for each of Jupiter's four big moons", () => {
+    for (const id of MOON_IDS) expect(cards[id], id).toBeDefined();
   });
 
   it("has a card for every satellite", () => {

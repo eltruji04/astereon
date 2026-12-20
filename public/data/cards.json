@@ -239,7 +239,7 @@
     "jupiter": {
       "type": "planet",
       "summary": {
-        "es": "Júpiter es el quinto planeta desde el Sol y el más grande de todos. Su Gran Mancha Roja es una tormenta más grande que la Tierra que se observa desde hace más de 300 años. Gira tan rápido que su día dura 9,9 horas, y tarda unos 12 años en dar una vuelta al Sol. Sus cuatro lunas más grandes son Ío, Europa, Ganímedes y Calisto.",
+        "es": "Júpiter es el quinto planeta desde el Sol y el más grande de todos. Su Gran Mancha Roja es una tormenta más grande que la Tierra que se observa desde hace más de 300 años. Gira tan rápido que su día dura 9,9 horas, y tarda unos 12 años en dar una vuelta al Sol. Sus cuatro lunas más grandes son Ío, Europa, Ganimedes y Calisto.",
         "en": "Jupiter is the fifth planet from the Sun and the largest of them all. Its Great Red Spot is a storm bigger than the Earth that has been watched for more than 300 years. It spins so fast that its day lasts 9.9 hours, and it takes about 12 years to go around the Sun. Its four largest moons are Io, Europa, Ganymede and Callisto."
       },
       "sources": [
@@ -1915,6 +1915,150 @@
           "url": {
             "es": "https://es.wikipedia.org/wiki/Telescopio_espacial_Hubble",
             "en": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope"
+          }
+        }
+      ]
+    },
+    "io": {
+      "type": "moon",
+      "summary": {
+        "es": "Ío es la más cercana a Júpiter de sus cuatro lunas grandes y un poco más grande que nuestra Luna. Tiene cientos de volcanes, con lagos de lava y llanuras de roca fundida que renuevan su superficie todo el tiempo. Júpiter la estira y la aprieta con sus mareas, que suben y bajan su suelo hasta 100 metros, y ese roce la calienta por dentro. Da una vuelta a Júpiter en menos de dos días: de una noche a la siguiente suele cambiar de lado.",
+        "en": "Io is the closest to Jupiter of its four big moons and a bit larger than our Moon. It has hundreds of volcanoes, with lava lakes and plains of molten rock that keep renewing its surface. Jupiter stretches and squeezes it with its tides, which raise and lower its ground by up to 100 meters, and that rubbing heats it from inside. It goes around Jupiter in less than two days: from one night to the next it usually switches sides."
+      },
+      "sources": [
+        {
+          "label": "NASA Science, «Io: Facts»",
+          "url": "https://science.nasa.gov/jupiter/jupiter-moons/io/facts/"
+        },
+        {
+          "label": "JPL, «Planetary Satellite Physical Parameters»",
+          "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "NASA · Ío",
+            "en": "NASA · Io"
+          },
+          "url": "https://science.nasa.gov/jupiter/jupiter-moons/io/"
+        },
+        {
+          "label": {
+            "es": "Wikipedia · Ío",
+            "en": "Wikipedia · Io"
+          },
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/%C3%8Do_(sat%C3%A9lite)",
+            "en": "https://en.wikipedia.org/wiki/Io_(moon)"
+          }
+        }
+      ]
+    },
+    "europa": {
+      "type": "moon",
+      "summary": {
+        "es": "Europa es la más chica de las cuatro lunas grandes de Júpiter, un poco más chica que nuestra Luna. Está cubierta de hielo cruzado por grietas rojizas, y esa superficie es joven: tiene menos de 100 millones de años. Debajo de una capa de hielo de 15 a 25 km habría un océano de agua salada que podría tener el doble de agua que todos los océanos de la Tierra. Da una vuelta a Júpiter en tres días y medio.",
+        "en": "Europa is the smallest of Jupiter's four big moons, a bit smaller than our Moon. It is covered in ice crossed by reddish cracks, and that surface is young: less than 100 million years old. Under a shell of ice 15 to 25 km thick there seems to be an ocean of salty water that could hold twice as much water as all of the Earth's oceans. It goes around Jupiter in three and a half days."
+      },
+      "sources": [
+        {
+          "label": "NASA Science, «Europa: Facts»",
+          "url": "https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/"
+        },
+        {
+          "label": "JPL, «Planetary Satellite Physical Parameters»",
+          "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "NASA · Europa",
+            "en": "NASA · Europa"
+          },
+          "url": "https://science.nasa.gov/jupiter/jupiter-moons/europa/"
+        },
+        {
+          "label": {
+            "es": "Wikipedia · Europa",
+            "en": "Wikipedia · Europa"
+          },
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Europa_(sat%C3%A9lite)",
+            "en": "https://en.wikipedia.org/wiki/Europa_(moon)"
+          }
+        }
+      ]
+    },
+    "ganymede": {
+      "type": "moon",
+      "summary": {
+        "es": "Ganimedes es la luna más grande del sistema solar: es más grande que Mercurio y que Plutón. Es la única luna conocida que tiene su propio campo magnético. Bajo una corteza de hielo de unos 150 km tendría un océano de unos 100 km de profundidad. Da una vuelta a Júpiter en poco más de 7 días, y es la más brillante de las cuatro en los binoculares.",
+        "en": "Ganymede is the largest moon in the Solar System: it is bigger than Mercury and Pluto. It is the only moon known to have its own magnetic field. Under a crust of ice about 150 km thick there seems to be an ocean about 100 km deep. It goes around Jupiter in a little over 7 days, and it is the brightest of the four in binoculars."
+      },
+      "sources": [
+        {
+          "label": "NASA Science, «Ganymede: Facts»",
+          "url": "https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/"
+        },
+        {
+          "label": "JPL, «Planetary Satellite Physical Parameters»",
+          "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "NASA · Ganimedes",
+            "en": "NASA · Ganymede"
+          },
+          "url": "https://science.nasa.gov/jupiter/jupiter-moons/ganymede/"
+        },
+        {
+          "label": {
+            "es": "Wikipedia · Ganimedes",
+            "en": "Wikipedia · Ganymede"
+          },
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Ganimedes_(sat%C3%A9lite)",
+            "en": "https://en.wikipedia.org/wiki/Ganymede_(moon)"
+          }
+        }
+      ]
+    },
+    "callisto": {
+      "type": "moon",
+      "summary": {
+        "es": "Calisto es la segunda luna más grande de Júpiter, casi del tamaño del planeta Mercurio. Su superficie tiene unos 4.000 millones de años y es la más llena de cráteres del sistema solar; no tiene volcanes activos. Es la más lejana de las cuatro y tarda casi 17 días en dar una vuelta a Júpiter, así que en los binoculares es la que más se aleja de él.",
+        "en": "Callisto is Jupiter's second largest moon, about the size of the planet Mercury. Its surface is about 4 billion years old and the most heavily cratered in the Solar System; it has no active volcanoes. It is the farthest of the four and takes almost 17 days to go around Jupiter, so in binoculars it is the one that strays farthest from it."
+      },
+      "sources": [
+        {
+          "label": "NASA Science, «Callisto: Facts»",
+          "url": "https://science.nasa.gov/jupiter/jupiter-moons/callisto/facts/"
+        },
+        {
+          "label": "JPL, «Planetary Satellite Physical Parameters»",
+          "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "NASA · Calisto",
+            "en": "NASA · Callisto"
+          },
+          "url": "https://science.nasa.gov/jupiter/jupiter-moons/callisto/"
+        },
+        {
+          "label": {
+            "es": "Wikipedia · Calisto",
+            "en": "Wikipedia · Callisto"
+          },
+          "url": {
+            "es": "https://es.wikipedia.org/wiki/Calisto_(sat%C3%A9lite)",
+            "en": "https://en.wikipedia.org/wiki/Callisto_(moon)"
           }
         }
       ]

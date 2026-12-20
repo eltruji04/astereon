@@ -167,6 +167,7 @@ function currentCitySky() {
 /** An object's name, as the search lists it (a point on the sky carries its own). */
 function nameOf({ kind, id, name }) {
   if (kind === "point") return name ?? "";
+  if (kind === "moon") return texts.jupiterMoons[id];
   return searchIndex.find((entry) => entry.kind === kind && entry.id === id)?.name ?? "";
 }
 
@@ -437,7 +438,7 @@ function showCard() {
         ? { kind: "deepsky", object: data.deepSkyById.get(selected.id) }
         : selected.kind === "satellite"
           ? { kind: "satellite", id: selected.id, record: data.satellitesById.get(selected.id).record }
-          : { kind: "body", id: selected.id };
+          : { kind: selected.kind === "moon" ? "moon" : "body", id: selected.id };
   const info = cardInfo(object, currentTime(timeState), place, texts, { simulated: !timeState.live });
   card.show(info, data.cards[cardKey(selected)] ?? null, { pathShown: objectPath.isOf(selected) });
 }

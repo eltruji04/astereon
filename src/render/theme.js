@@ -38,6 +38,14 @@ export const SKY_STYLE = {
       Uranus: "#c4ecee",
       Neptune: "#8fb2ee",
     },
+    // Jupiter's four big moons, next to its disk (src/render/jupiterMoons.js)
+    moons: {
+      radius: 2.5,
+      color: "rgb(240, 234, 220)",
+      edge: "rgba(40, 30, 20, 0.7)", // ring around a moon crossing in front of Jupiter
+      shadow: "rgba(240, 234, 220, 0.45)", // a moon in Jupiter's shadow: only its outline
+      label: { font: `500 11px ${FONT}`, color: "rgba(232, 234, 242, 0.75)", gap: 12 },
+    },
     // Far away, planets are dots like the stars, with these tints
     dots: {
       Mercury: "rgb(232, 226, 214)",
@@ -301,6 +309,13 @@ export function nightSkyStyle(red) {
       colors: Object.fromEntries(Object.keys(SKY_STYLE.bodies.colors).map((id) => [id, solid])),
       // Planets far away: the same red as the stars
       dots: Object.fromEntries(Object.keys(SKY_STYLE.bodies.dots).map((id) => [id, solid])),
+      moons: {
+        ...SKY_STYLE.bodies.moons,
+        color: solid,
+        edge: "rgba(0, 0, 0, 0.8)",
+        shadow: shade(0.45),
+        label: { ...SKY_STYLE.bodies.moons.label, color: shade(0.75) },
+      },
       // Up close: every color turned into the red of the same brightness
       disk: toRed(SKY_STYLE.bodies.disk, red),
       label: { ...SKY_STYLE.bodies.label, color: shade(0.75) },
